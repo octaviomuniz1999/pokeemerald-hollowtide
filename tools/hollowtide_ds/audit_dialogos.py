@@ -19,8 +19,8 @@ import ndspy.narc, ndspy.rom
 sys.path.insert(0, os.path.dirname(__file__))
 
 HDR_NAMES = r"\.equ\s+(MAP_\w+)\s*,\s*(\d+)"
-OUTDOOR = [60, 33, 67, 34, 35, 77]          # Dawnmere, Route 1, Harvestvale, Route 2 (R30+R31), Breezeport
-STOP = {43}                                # Route 39 (Route 3, ainda nao montada) nao e expandida
+OUTDOOR = [60, 33, 67, 34, 35, 77, 43, 76]  # Dawnmere, Route 1, Harvestvale, Route 2 (R30+R31), Breezeport, Route 3, Ferralia
+STOP = set()
 HGSS_NAMES = ["Elm", "Lyra", "Ethan", "Kris", "Johto", "Kanto", "Silver", "Kurt", "Falkner", "Bugsy", "Whitney", "Morty",
               "Chuck", "Jasmine", "Pryce", "Clair", "Lance", "New Bark", "Cherrygrove", "Violet", "Azalea", "Goldenrod",
               "Ecruteak", "Olivine", "Cianwood", "Mahogany", "Blackthorn", "Sprout Tower", "Bell Tower", "Ho-Oh", "Lugia",
@@ -102,14 +102,14 @@ def region(hg, hdrs):
         if m in seen:
             continue
         seen.add(m)
-        if m in STOP or hdrs[m]["events"] not in ev:
+        if m in STOP or m not in hdrs or hdrs[m]["events"] not in ev:   # 4095: warp "volta ao ultimo mapa"
             continue
         for w in json.load(open(ev[hdrs[m]["events"]])).get("warp_events", []):
             dest = w.get("dest_header_id")
             d = by_name.get(dest) if isinstance(dest, str) else dest
             if d is not None and d not in seen:
                 q.append(d)
-    return sorted(seen), ev
+    return sorted(m for m in seen if m in hdrs), ev
 
 
 def script_file(hg, n):

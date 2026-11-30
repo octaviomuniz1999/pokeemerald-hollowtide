@@ -644,5 +644,134 @@
    "gba": "MauvilleCity_Gym_Text_GymStatueCertified",
    "_por_que": "Ferralia (25/11): patio de cargas e ginasio do GBA"
   }
+ },
+ "583": {
+  "_": "Centro Pokemon de Ferralia (T25PC0101)",
+  "2": {
+   "gba": "RustboroCity_PokemonCenter_1F_Text_PokemonHavePersonalities",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, Centro; a fala do HGSS citava o Prof. Oak)"
+  },
+  "4": {
+   "gba": "RustboroCity_PokemonCenter_1F_Text_MaleAndFemalePokemon",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, Centro). A menina do HM Cut do GBA fica de fora: a casa do cortador nao e uma porta de Ferralia"
+  }
+ },
+ "592": {
+  "_": "loja de departamentos de Ferralia, 1o andar (T25R1001)",
+  "0": {
+   "hgss_replace": [
+    [
+     "Goldenrod",
+     "Ferralia"
+    ]
+   ],
+   "_por_que": "interiores de Ferralia (30/11): a loja de Goldenrod faz o papel do Mart de Ferralia; so o nome da cidade muda"
+  },
+  "1": {
+   "gba": "RustboroCity_Mart_Text_BuyingHealsInCaseOfShroomish",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, Mart; a do HGSS citava o Game Corner)"
+  },
+  "3": {
+   "gba": "RustboroCity_Mart_Text_ShouldBuySuperPotionsInstead",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, Mart)"
+  },
+  "5": {
+   "gba": "RustboroCity_Mart_Text_GettingEscapeRopeJustInCase",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, Mart)"
+  }
+ },
+ "593": {
+  "_": "loja de departamentos de Ferralia, 2o andar (T25R1002)",
+  "2": {
+   "hgss_replace": [
+    [
+     "Goldenrod",
+     "Ferralia"
+    ]
+   ],
+   "_por_que": "interiores de Ferralia (30/11): fala generica do HGSS mantida; so o nome da cidade muda"
+  }
+ },
+ "597": {
+  "_": "terraco da loja de departamentos de Ferralia (T25R1006)",
+  "10": {
+   "hgss_replace": [
+    [
+     "Goldenrod",
+     "Ferralia"
+    ]
+   ],
+   "_por_que": "interiores de Ferralia (30/11): o sorteio diario fica (funcional); so o nome da cidade muda"
+  }
+ },
+ "584": {
+  "_": "bicicletaria de Ferralia (T25R0201) = RustboroCity_Flat1_1F no GBA",
+  "0": {
+   "gba": "RustboroCity_Flat1_1F_Text_EveryPokemonHasAbility",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, Flat1). O dono nao empresta bicicleta: Lunia nao tem bicicleta no GBA, e a do HGSS vinha de Cerulean (Kanto)"
+  }
+ },
+ "586": {
+  "_": "casa de Ferralia (T25R0401, casa do Bill no HGSS) = RustboroCity_House2 no GBA",
+  "9": {
+   "gba": "RustboroCity_House2_Text_TrainerSchoolExcellent",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, House2; a mae do Bill citava Ecruteak)"
+  },
+  "11": {
+   "gba": "RustboroCity_House2_Text_RoxanneKnowsALot",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, House2: no GBA a menina fala do Vessel)"
+  }
+ },
+ "587": {
+  "_": "estacao de Ferralia (T25R0501) = PalmStationFerralia no GBA; script 0893 do overlay",
+  "0": {
+   "gba": "Palm250_TextSuspended",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (estacao: o atendente; os trens voltam depois de Voltara)"
+  },
+  "1": {
+   "gba": "Palm250_TextStaff",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (estacao: funcionario do PORYGON antes da insignia 3 e a catraca)"
+  },
+  "2": {
+   "gba": "Palm250_TextFerrTraveler",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (estacao: viajante)"
+  },
+  "3": {
+   "gba": "Palm250_TextFerrTraveler2",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (estacao: viajante 2)"
+  },
+  "4": "{STRVAR_1 3, 0, 0} received PORYGON!",
+  "5": "Give a nickname to\\nthe PORYGON you received? {YESNO 0}",
+  "6": {
+   "gba": "Palm260_TextPorygonOffer",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (presente do PORYGON depois da insignia do Vessel)"
+  },
+  "7": {
+   "gba": "gText_NoMoreRoomForPokemon",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (equipe cheia; no DS o PORYGON espera, como o Eevee do Bill)"
+  },
+  "8": {
+   "gba": "Palm260_TextPorygonAfter",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (depois do presente)"
+  },
+  "_4": "Palm260_TextObtainedMon do GBA ({PLAYER} received {STR_VAR_2}!) com o nome da especie escrito"
+ },
+ "590": {
+  "_": "casa de Ferralia (T25R0801) = RustboroCity_House3 no GBA",
+  "0": {
+   "gba": "RustboroCity_House3_Text_IGivePerfectlySuitedNicknames",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, House3)"
+  },
+  "1": {
+   "gba": "RustboroCity_House3_Text_NamingPikachuPekachu",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, House3)"
+  }
+ },
+ "585": {
+  "_": "casa de Ferralia (T25R0301) = RustboroCity_House1 no GBA",
+  "8": {
+   "gba": "RustboroCity_House1_Text_AllSortsOfPlaces",
+   "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, House1: o andarilho). A senhora da amizade fica (funcional); a troca do Seedot do GBA fica de fora"
+  }
  }
 }

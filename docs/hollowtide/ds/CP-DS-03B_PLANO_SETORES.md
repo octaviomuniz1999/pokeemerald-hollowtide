@@ -577,8 +577,34 @@ partição das células entre os mapas não mudasse. O desenho agora tem 6x8 cé
 - **Teste:** `qa_ferralia_ginasio.py` 8/8, numa sessão só: porta fechada, Vessel pede ajuda, os dois recrutas, Vessel
   agradece, a porta abre e o jogador entra; dentro, o guia fala e Vessel luta.
 
-**Pendente:** os interiores de Ferralia com os NPCs do GBA; a Route 4 (a leste de Ferralia no GBA, onde no desenho já
-estão Harvestvale e a Route 2: precisa de outro lugar).
+**Etapa 4 (30/11): interiores com os NPCs do GBA** (`texts.json`, `0720`, overlays `0890`/`0892`/`0893`;
+gerador `tools/hollowtide_ds/ferralia_interiores.py`)
+- O GBA liga as portas de Ferralia a interiores de Rustboro (Centro, Mart, casas, prédios) e à estação
+  PalmStationFerralia. Cada NPC de Goldenrod que tem par no GBA recebe a fala dele:
+  - Centro: o homem e o garoto (a fala do HGSS citava o Prof. Oak);
+  - loja, 1º andar: os três clientes (Parlyz Heals, Super Potions, Escape Rope) e "Ferralia Department Store";
+  - bicicletaria (Flat1 no GBA): o dono fala a do morador. Ele não empresta a bicicleta, porque Lunia não tem
+    bicicleta no GBA;
+  - casa do Bill (House2 no GBA): a mãe e a irmã falam a da moradora e a da menina (a do Vessel). O Bill e o Eevee saem;
+  - casas House1 e House3: o andarilho, o senhor dos apelidos e a senhora do Pekachu.
+- **Estação:** o guarda na frente da catraca é o atendente da Lunia Railway ("trens suspensos até Voltara voltar");
+  a catraca do Magnet Train dá a fala de staff do GBA e devolve o jogador. Entram o funcionário do PORYGON e os dois
+  viajantes do GBA. O PORYGON (nível 24) vem depois da insígnia do Vessel, com a pergunta do apelido
+  (`FLAG_HT_GIFT_PORYGON`).
+- **Saem** os NPCs do HGSS sem par no GBA (`hidden_flag FLAG_GOT_TRAINER_CARD`): o Bill, o rapaz do rádio e a
+  Whitney do terraço, a menina do Abra do Game Corner (2º andar). Nos outros andares, só "Goldenrod" virou "Ferralia"
+  (sorteio do terraço, cliente do 2º andar); as falas da invasão Rocket só aparecem durante ela, que Lunia não tem.
+- **Ficam** (funcionais e neutros): o Name Rater (o Flat2 do GBA é a casa dos operários, mas a sala é a do Name
+  Rater), a senhora da amizade, o sorteio, o elevador, as vendedoras. Ficam de fora: a menina do HM Cut do Centro (a
+  casa do cortador não é uma porta de Ferralia), a troca do Seedot (House1) e o Pikachu (House3).
+- **Ferramentas:** `flags.py` não conta como uso do HGSS os arquivos que os patches de Lunia mexem (a zona de Ferralia
+  usa a flag do pátio como `hidden_flag`); `audit_dialogos.py` expande também a Route 3 e Ferralia.
+- **Teste:** `qa_ferralia_interiores.py` 18/18 (cada NPC trocado fala a do GBA; as salas sem os NPCs do HGSS) e
+  `--porygon` com a prova `provas/porygon` (o warp do QA recarrega o estado diante do PC, então a flag do Vessel vem
+  da prova): oferta, "received PORYGON!", apelido recusado e a fala de depois.
+
+**Pendente:** a Route 4 (a leste de Ferralia no GBA, onde no desenho já estão Harvestvale e a Route 2: precisa de
+outro lugar).
 
 **Validação:**
 - Varredura visual de Ferralia (48 capturas).

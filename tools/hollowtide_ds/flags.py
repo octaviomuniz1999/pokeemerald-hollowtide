@@ -22,7 +22,15 @@ KANTO = re.compile(r"_(T0[1-9]|T1[01]|R0[1-9]|R1[0-9]|R2[0-8]|D0[1-9])")
 def pool(hg):
     flags = {k: int(v) for k, v in re.findall(r"\.equ\s+(FLAG_\w+)\s*,\s*(\d+)\b", open(os.path.join(hg, "asm/include/flags.inc")).read())}
     uses = collections.defaultdict(set)
+    # arquivos que os patches de Lunia mexem (ex.: a zona de Ferralia usa a flag do HGSS por tras da do patio de
+    # cargas como hidden_flag) nao contam como uso do HGSS
+    nossos = set()
+    for pf in glob.glob(os.path.join(REPO, "hollowtide_ds/patches/content/*.patch")):
+        nossos |= {os.path.basename(m) for m in re.findall(r"^\+\+\+ b/(\S+)", open(pf, errors="ignore").read(), re.M)}
+    nossos |= {os.path.basename(f) for f in glob.glob(os.path.join(REPO, "hollowtide_ds/patches/content/overlay/**/*"), recursive=True)}
     for f in glob.glob(os.path.join(hg, "data/scr_seq/*.s")) + glob.glob(os.path.join(hg, "data/eventdata/zone_event/*.json")):
+        if os.path.basename(f) in nossos:
+            continue
         for m in set(re.findall(r"\bFLAG_\w+", open(f, errors="ignore").read())):
             uses[m].add(os.path.basename(f))
     ccode = "".join(open(f, errors="ignore").read() for f in glob.glob(os.path.join(hg, "src/**/*.c"), recursive=True)

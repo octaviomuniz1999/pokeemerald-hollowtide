@@ -348,6 +348,113 @@
  Oh, no. You made Whitney cry.\rIt’s OK. She’ll stop soon.\nShe always cries when she loses.\r
  Yo! Champ in the making!\rThis Gym is home to Normal-type\nPokémon Trainers.\rI recommend you use Fighting-type\nPokémon.
  You won? Great! I was busy admiring\nthe powerful Trainers here.
+--- a/data/text/custom/583.txt
++++ b/data/text/custom/583.txt
+@@ -1,7 +1,7 @@
+ The Colosseum upstairs is for\nlink battles.\rBattle records, such as how many times\nyou had link battles and the results,\fare recorded on the back of your\fTrainer Card.
+ Oh, you are a Team Rocket member...
+-I wonder how many kinds of Pokémon\nthere are in the world.\rA long time ago, Professor Oak said\nthere were 150 different kinds...\rSince then, many new Pokémon have\nbeen discovered in different regions.\rThere are almost 500 different kinds\nknown now...
++My Pokémon has a Naive nature, and my\nfriend’s has a Jolly nature.\rIt’s fascinating how Pokémon have\npersonalities!
+ Team Rocket...!
+-A higher level Pokémon doesn’t\nalways win.\rAfter all, it may have a type\ndisadvantage.\rI don’t think there is a single\nPokémon that is the toughest.
++Just like people, there are male and\nfemale Pokémon.\rBut no one seems to have any idea how\nthey’re different.
+ I think I’ve met you before...\rYou must have a reason for\nlooking like that...?
+ Hey, I don’t mind restoring a Pokémon’s\nhealth, even when they belong to\fTeam Rocket...\rBut stay away from other places, OK?
+--- a/data/text/custom/584.txt
++++ b/data/text/custom/584.txt
+@@ -1,4 +1,4 @@
+-Sigh... I opened a branch here,\nbut I can’t sell my Bicycles.\fWhy is that?\rCould you ride a Bicycle and\nadvertise for me? {YESNO 0}
++Every Pokémon has a special ability\nthat it can use.
+ Really? Great!\rGive me your name and phone number,\nand I’ll loan you a Bicycle. {YESNO 0}
+                   
+ The main shop is at Cerulean\nback in Kanto.\rSay hello to the shop manager\nif you happen to go there!\rOur Bicycles are first-rate!\nYou can ride them in Kanto, too!
+--- a/data/text/custom/585.txt
++++ b/data/text/custom/585.txt
+@@ -6,4 +6,4 @@
+ You should treat it better.\nIt’s not used to you.
+ It doesn’t seem to like you at all.\nIt looks mean.
+ I keep losing in battles, and my\nPokémon end up fainting...\rMaybe that’s why my Pokémon don’t\nlike me much...
+-When I use an item on my Pokémon,\nit acts really glad!
++In all sorts of places, there are all\nsorts of Pokémon and people.\rI find that fascinating, so I go to all\nsorts of places.
+--- a/data/text/custom/586.txt
++++ b/data/text/custom/586.txt
+@@ -7,9 +7,9 @@
+ Bill: I used to do experiments on\ntransferring things.\rBoth the GTS and Nintendo Wi-Fi\nConnection were inspired by\fmy machine that transfers things!
+ Give a nickname to\nthe EEVEE you received? {YESNO 0}
+                          
+-Oh, you collect Pokémon?\nMy son Bill is an expert.\rHe just got called to the Pokémon\nCenter in Ecruteak City.
++The Trainer’s School is excellent.\rIf you study there, you could even\nbecome a Gym Leader.
+ Whatever happens, it makes me happy\nto see my own son.
+-My big brother Bill made the\nPokémon Storage System.
++Vessel, the Gym Leader, builds his\nown machines out of scrap steel.\rThey say his Pokémon can hear\nmetal sing!
+ Are you a Trainer?\rI’ve got a useful phone number\nfor you. {YESNO 0}
+ {STRVAR_1 3, 0, 0} registered Bill\nin the Pokégear!
+ My brother made the\nPokémon Storage System.\rI was going to give you Bill’s number...
+--- a/data/text/custom/587.txt
++++ b/data/text/custom/587.txt
+@@ -1,10 +1,10 @@
+-The train hasn’t come in...\rI know! I’ll carry the passengers on\nmy back!\rThat won’t work.
+-The Magnet Train is back in service!\rPassengers need to go through the\ngate for the automatic ticket check...\r
+-...Beep!\rI am so sorry, but you need a\nMagnet Train Pass to get on\fthe Magnet Train...\r
+-Passengers need to go through the\ngate for the automatic ticket check...\r
+-Ping...fwip!\nHere is your Pass back.\rThis train is about to leave\nfor Saffron City.
+-Enjoy the attractive and magnetic\njourney!
+-We are arriving at Goldenrod!\nGoldenrod! The accent is on the “o”!
+-Enjoy the attractive and magnetic\njourney!\r
+-I’m the President.\rMy dream was to build a train that\nis faster than any Pokémon.\rIt really brings Johto much closer\nto Kanto.
++Welcome to the Lunia Railway.\rI’m sorry, all trains are\nsuspended. The whole line lost\rpower when Voltara went dark.
++Sorry, the platforms are for staff\nand passengers with tickets only.
++This used to be the railway company’s\nhead office. Now it’s the station too.
++Ferralia, Tradepost, Voltara…\nI commute between all three!
++{STRVAR_1 3, 0, 0} received PORYGON!
++Give a nickname to\nthe PORYGON you received? {YESNO 0}
++Thanks to you, the cargo is moving\nagain and our network is back online.\rWhile we rebuilt the timetables, this\nPokémon showed up in our data.\rIt’s a Porygon. It should see the real\nworld. Will you take it?
++There’s no more room for Pokémon!\rThe Pokémon Boxes are full and\ncan’t accept any more!
++Some say an Up-Grade can make\nPorygon even smarter. Data\rnever stops growing, I guess!
+ We request that you make sure you\nrefrain from keeping large Pokémon out\fat the station.
+--- a/data/text/custom/590.txt
++++ b/data/text/custom/590.txt
+@@ -1,2 +1,2 @@
+-Once while I was battling, my Pokémon\ncouldn’t use any moves.\rThe Power Points, or PP, of its\nmoves were all gone.
+-Sometimes, a healthy Pokémon\nmay be unable to use its moves.\rIf that happens, heal it at a\nPokémon Center or use an item.
++For my own Pokémon, I give them\nperfectly suited nicknames!\rIt’s my expression of, uh…\noriginality, yes, that’s it!
++But giving the name Pekachu to\na Pikachu? It seems pointless.\rI suppose it is good to use a name\nthat’s easy to understand, but…
+--- a/data/text/custom/592.txt
++++ b/data/text/custom/592.txt
+@@ -1,8 +1,8 @@
+-Welcome to the Goldenrod\nDepartment Store.
+-The department store has a\ndecent selection.\rBut some items are only available\nas Game Corner prizes.
++Welcome to the Ferralia\nDepartment Store.
++I’m buying some Parlyz Heals and\nAntidotes.\rThe bugs up on the Serra trail\nreally sting, you know.
+ What kind of business would a\nTeam Rocket member have here?\rWe aren’t selling sanity here.
+-I’m raring to shop again today!
++My Pokémon evolved.\nIt has a lot of HP now.\rI should buy Super Potions for it\ninstead of ordinary Potions.
+ Be it Team Rocket, “Team Pocket,” or\nwhatever...leave me alone!\rI’m busy shopping and have no time\nto waste!
+-Mom’s good at bargain hunting.\rShe always buys stuff at lower prices.
++I’m getting an Escape Rope just in\ncase I get lost in a cave.\rI just need to use it to get back to\nthe entrance.
+ Mom told me to stay away from\npeople in black suits.
+ 1F Service Counter\n2F Trainer’s Market\f3F Battle Collection\f4F Medicine Box\f5F TM Corner\f6F Rooftop Atrium
+--- a/data/text/custom/593.txt
++++ b/data/text/custom/593.txt
+@@ -1,6 +1,6 @@
+ The ladies at this department store\neven greet kids like me with respect.\rThat’s what I call professional!
+ The ladies at this department store\nnever change their attitude.\rBe it in front of a regular customer\nor a Team Rocket member.\rThat’s what I call professional!
+-The existence of this department store\ntells me that Goldenrod is a big city.\rThe selection here is unmatched\nanywhere else.
++The existence of this department store\ntells me that Ferralia is a big city.\rThe selection here is unmatched\nanywhere else.
+ You better listen to me.\rQuit being a Team Rocket member\nalready!
+ I got my ABRA at the Game Corner.\fNow it’s my best partner.
+ Oh, Team Rocket!\nPlease don’t take my ABRA away!
+--- a/data/text/custom/597.txt
++++ b/data/text/custom/597.txt
+@@ -8,7 +8,7 @@
+ Clang!\rBonus! Another can of {STRVAR_1 8, 0, 0}\ndropped down.\r
+ Not enough money...
+ Decided not to buy a drink.
+-The must-try of the Goldenrod\nDepartment Store!\fWelcome to the Daily Drawing Corner!\rYou can try it for $300, and we have\nwonderful prizes!\rWould you like to try it? {YESNO 0}
++The must-try of the Ferralia\nDepartment Store!\fWelcome to the Daily Drawing Corner!\rYou can try it for $300, and we have\nwonderful prizes!\rWould you like to try it? {YESNO 0}
+ All right. Please draw one!\r...\n...\r
+ Wow!\nYou’ve got yourself the no. {STRVAR_1 50, 0, 0} prize!\rPlease take it.\r
+                
 --- a/data/text/custom/604.txt
 +++ b/data/text/custom/604.txt
 @@ -1,9 +1,22 @@

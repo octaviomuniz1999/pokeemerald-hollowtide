@@ -153,6 +153,15 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 30/11/2026 — Interiores de Ferralia
+- As portas de Ferralia continuam nos interiores de Goldenrod, mas cada NPC com par no interior que o GBA liga à mesma
+  porta (Rustboro e a estação) fala a do GBA. Os do HGSS sem par saem (Bill, rádio, Whitney, Abra); os funcionais
+  e neutros ficam (Name Rater, senhora da amizade, sorteio, elevador).
+- A bicicletaria não empresta bicicleta: Lunia não tem bicicleta no GBA.
+- A estação é a da Lunia Railway com os trens suspensos (o GBA os religa depois de Voltara). O PORYGON da estação vem
+  depois da insígnia do Vessel, como no GBA (lá, a 3ª insígnia).
+- Ficam de fora a menina do HM Cut (a casa do cortador não é porta de Ferralia), a troca do Seedot e o Pikachu.
+
 ## 25/11/2026 — Ferralia original e desenho deslocado
 - O desenho global andou uma célula para leste (+32 em x): Ferralia, acima da Route 3, passava da borda. Deslocar uma
   célula inteira preserva a partição de células e headers de todos os mapas já prontos.

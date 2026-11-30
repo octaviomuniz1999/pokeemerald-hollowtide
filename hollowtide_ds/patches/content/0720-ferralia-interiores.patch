@@ -1,0 +1,115 @@
+--- a/data/eventdata/zone_event/185_T25R1002.json
++++ b/data/eventdata/zone_event/185_T25R1002.json
+@@ -68,7 +68,7 @@
+       "graphics_id": "SPRITE_GSGIRL1",
+       "movement_type": 3,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T25R1002_003 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+--- a/data/eventdata/zone_event/189_T25R1006.json
++++ b/data/eventdata/zone_event/189_T25R1006.json
+@@ -58,7 +58,7 @@
+       "graphics_id": "SPRITE_GSGIRL2",
+       "movement_type": 3,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T25R1006_001 + 1",
+       "initial_dir": 2,
+       "param0": 0,
+@@ -92,7 +92,7 @@
+       "graphics_id": "SPRITE_GSLEADER3",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_UNK_26F",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T25R1006_007 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+--- a/data/eventdata/zone_event/190_T25R0501.json
++++ b/data/eventdata/zone_event/190_T25R0501.json
+@@ -27,6 +27,57 @@
+       "movement_range_z": 0,
+       "x": 6,
+       "z": 8,
++      "y": 0
++    },
++    {
++      "id": "obj_T25R0501_ht_porygon",
++      "graphics_id": "SPRITE_ASSISTANTM",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T25R0501_008 + 1",
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 10,
++      "z": 9,
++      "y": 0
++    },
++    {
++      "id": "obj_T25R0501_ht_viajante",
++      "graphics_id": "SPRITE_MAN1",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T25R0501_009 + 1",
++      "initial_dir": 3,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 2,
++      "z": 12,
++      "y": 0
++    },
++    {
++      "id": "obj_T25R0501_ht_viajante2",
++      "graphics_id": "SPRITE_WOMAN2",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T25R0501_010 + 1",
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 9,
++      "z": 15,
+       "y": 0
+     }
+   ],
+--- a/data/scr_seq/include/event_T25R0501.inc
++++ b/data/scr_seq/include/event_T25R0501.inc
+@@ -12,4 +12,10 @@
+ 
+ .equ obj_T25R0501_policeman, 0
+ 
++.equ _EV_scr_seq_T25R0501_008, 8
++.equ _EV_scr_seq_T25R0501_009, 9
++.equ _EV_scr_seq_T25R0501_010, 10
++.equ obj_T25R0501_ht_porygon, 1
++.equ obj_T25R0501_ht_viajante, 2
++.equ obj_T25R0501_ht_viajante2, 3
+ .endif //SCR_SEQ_T25R0501_H_
+--- a/data/eventdata/zone_event/196_T25R0401.json
++++ b/data/eventdata/zone_event/196_T25R0401.json
+@@ -7,7 +7,7 @@
+       "graphics_id": "SPRITE_MASAKI",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_GOLDENROD_BILL",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T25R0401_000 + 1",
+       "initial_dir": 2,
+       "param0": 0,
