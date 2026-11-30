@@ -94,6 +94,8 @@ MODELOS = {
     0x58: dict(nome="ko_station (estacao do Magnet Train)", x0=-3.67, x1=5.5, z0=-2.35,
                porta=(0x0F, -1.005, 2.313, 0.122), dtile=(-1.0, 2.69)),
     0x65: dict(nome="ko_h03x (predio de Goldenrod, sem entrada)", x0=-2.43, x1=2.89, z0=-1.94, porta=None, dtile=(0, 0)),
+    # Route 4 (30/11): caixa do modelo (cabecalho do nsbmd, ~92 unidades por tile, calibrado em ko_h01/ko_cycle)
+    0xA5: dict(nome="r34_educate (galpao da Route 34)", x0=-3.36, x1=4.03, z0=-2.55, porta=None, dtile=(0, 0)),
 }
 # Por mapa: retangulo da construcao no GBA (x0, y0, x1, y1, inclusivo, coordenadas do mapa do GBA), modelo, tile da porta
 # no DS (= warp do GBA, salvo quando o modelo nao deixa) e se a porta e de verdade (warp) ou decorativa; "ajustes" sao
@@ -180,6 +182,11 @@ CONSTRUCOES = {
         dict(rect=(18, 58, 21, 61), modelo=0x6D, porta=(19, 61), warp=False, altura=1,
              nota="casa da praia de porta trancada (Palm280_DoorLocked na porta), a mesma casa azul de Breezeport"),
     ],
+    "Route4": [
+        # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
+        dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
+             nota="galpao de porta trancada (Palm280_DoorLocked)"),
+    ],
     "Route1": [
         dict(rect=(4, 17, 10, 20), modelo=0x14, porta=(5, 20), warp=False, altura=1,
              nota="casa da horta (porta decorativa no GBA, sem warp); a casa de Pallet (mst_rdh), de telhado vermelho, "
@@ -251,7 +258,18 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         "Route2": ("PalmRoute02", 35, 107),        # ligacoes do GBA: Route 2 abaixo de Harvestvale (deslocamento 0)
         "Brisa": ("PalmBrisa", 35, 155),           # e Breezeport abaixo da Route 2 (deslocamento 0)
         "Route3": ("PalmRoute03", -21, 135),       # Route 3 a oeste de Breezeport (ligacao "left", deslocamento -20)
-        "Ferralia": ("PalmFerralia", -37, 71)}     # Ferralia acima da Route 3 (ligacao "up", deslocamento -16)
+        "Ferralia": ("PalmFerralia", -37, 71),     # Ferralia acima da Route 3 (ligacao "up", deslocamento -16)
+        # Route 4 e Tradepost (30/11): no GBA a Route 4 sai do lado leste de Ferralia, onde no desenho estao
+        # Harvestvale e a Route 2 (as ligacoes do GBA nao formam um plano). Ficam no fundo do desenho, na coluna 0
+        # (x 12 no desenho: a divisa Route 4 | Tradepost cai numa divisa de celula), com espaco ao norte para a
+        # Route 5, Pillarton, Route 6, Serenia, Route 7 e Horizon nas posicoes das ligacoes do GBA. Ferralia liga a
+        # Route 4 por uma casa de portao (warp), como os portoes do HGSS.
+        "Route4": ("PalmRoute04", -50, 459)}
+# Tradepost entra na etapa seguinte em ("PalmTradepost", 2, 459): a direita da Route 4 (ligacao "right", deslocamento 0)
+# Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
+# Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
+# a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
+SETAS = {"Ferralia": [(70, 40, ">"), (70, 41, ">")], "Route4": [(0, 16, "<"), (0, 17, "<")]}
 # Bases de lampiao do GBA (auditoria de 25/11): viravam tile bloqueado sem modelo (um quadrado de grama no meio da
 # calcada e uma parede invisivel). Recebem o poste de Olivine (as_light, 0xF8, acrescentado a lista 6 no land.json).
 LAMPIOES = {"gTileset_Lilycove": {0x361, 0x364},          # 0x362 e topo de lampiao (andavel)
@@ -559,7 +577,7 @@ def rochas_soltas(tiles, hh, w, h):
 
 
 def build_global():
-    W, H = 192, 256                                   # 6x8 celulas (Ferralia na coluna 0)
+    W, H = 288, 512                                   # 9x16 celulas (Ferralia na coluna 0; Route 4 no fundo)
     grid = [["T"] * W for _ in range(H)]
     alt = [["1"] * W for _ in range(H)]
     owner = [[None] * W for _ in range(H)]
@@ -591,6 +609,14 @@ def build_global():
                 grid[gy + y][gx + x] = tiles[y * w + x]
                 alt[gy + y][gx + x] = str(hh[y * w + x])
                 owner[gy + y][gx + x] = key
+        for sx_, sy_, seta in SETAS.get(key, ()):
+            assert grid[gy + sy_][gx + sx_] == "=", (key, sx_, sy_, grid[gy + sy_][gx + sx_])
+            grid[gy + sy_][gx + sx_] = seta
+            # a seta so dispara quando o passo na direcao dela esbarra: o tile seguinte vira arvore (no portao de
+            # Ferralia a estrada seguia um tile para leste, ate a coluna 71)
+            nx_ = sx_ + (1 if seta == ">" else -1)
+            if 0 <= nx_ < w and grid[gy + sy_][gx + nx_] not in "T#BcR~":
+                grid[gy + sy_][gx + nx_] = "T"
         objs, rel = construcoes(key, gx, gy, grid, alt)
         objetos += objs
         sec = load_map(name)[1]["secondary_tileset"]
@@ -632,7 +658,10 @@ def build_global():
                 if not (y >= gy + h or (gy <= y < gy + h and (x < gx or x >= gx + w))):
                     continue
                 sx, sy = min(max(x, gx), gx + w - 1), min(max(y, gy), gy + h - 1)
-                if owner[sy][sx] == key and grid[sy][sx] == "~" and (y >= gy + h or abs(x - sx) <= 32):
+                # ate uma celula alem do mapa: com o desenho maior (30/11, Route 4 no fundo), o mar de Breezeport
+                # descia ate o fim do desenho e cobria a Route 4
+                if owner[sy][sx] == key and grid[sy][sx] == "~" and (y >= gy + h or abs(x - sx) <= 32) and \
+                        y - sy <= 32:
                     grid[y][x], alt[y][x] = "~", alt[sy][sx]
     return grid, alt, owner, report, objetos
 

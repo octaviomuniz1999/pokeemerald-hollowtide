@@ -80,6 +80,30 @@
  Huh? What?\nWhat about that Pokémon?\fI don’t have any mail.\rZzz...
  This Mail isn’t for me.
  Oh, hey! I got an email!\r...\nHuh?\fI don’t know this Pokémon.\fI’ll just let you take care of it.\r
+--- a/data/text/custom/384.txt
++++ b/data/text/custom/384.txt
+@@ -16,7 +16,7 @@
+                    
+                                 
+                                               
+-I’m on patrol for suspicious individuals.
++This old shed used to be full of\ngrain and coffee from Harvestvale.\rSince the trains stopped, we carry\neverything by cart. Slow, but honest.
+ Irene: Who are you?!\r
+                
+ Irene: I’ll tell my sister about you!\r
+@@ -31,9 +31,9 @@
+ Kate: You are so strong.\nWe lost with no excuses...\rHere, take this!\r
+                            
+ Kate: I’m sorry we jumped you.\rWe never expected anyone to find \nus here.\fYou sure startled us.
+-Rt. 34\nSouth to Azalea Town
+-Trainer Tips\rNorth to Goldenrod City\nThe Radio Tower at Goldenrod is giving\faway Radio Cards.\rAnswer their questions and receive a\nRadio Card!
+-Pokémon Day Care\nLet us raise your Pokémon for you!
++Route 4 - Caravan Road West:\nFerralia City East: Tradepost
++Tradepost just ahead.\n“Two banks, one market.”
++The door is locked.
+ Lyra: Grandpa!\r
+ Lyra: Good work, Grandpa!\nThe Pokémon you raised for me has\fbeen as healthy as can be!\rYou look fit, too!\r
+ Lyra: Hi, {STRVAR_1 3, 0, 0}!\r
 --- a/data/text/custom/396.txt
 +++ b/data/text/custom/396.txt
 @@ -1,6 +1,6 @@

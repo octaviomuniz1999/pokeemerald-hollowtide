@@ -23,6 +23,9 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0717-ferralia-eventos-gba.patch   (zone_event/073_T25.json: Ferralia original, header de Goldenrod)
   0718-ferralia-scripts.patch       (scr_seq_0885_T25.s: NPCs, placas, patio de cargas, porta do ginasio e portao leste)
   0719-ferralia-ginasio-eventos.patch (zone_event/133_T25GYM0101.json: Vessel e os treinadores do ginasio)
+  0721-route4-eventos-gba.patch     (zone_event/035_R34.json: Route 4 original, header da Route 34)
+  0722-route4-scripts.patch         (scr_seq_0237_R34.s e scr_seq_0141.s: comerciante, placas, porta e itens)
+  0723-portao-ferralia-route4.patch (zone_event/094_R31R0101.json: a casa de portao entre Ferralia e a Route 4)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -215,9 +218,47 @@ ZONAS = {
                "MAP_T25R0901": (5, 12), "MAP_T25R0201": (8, 27),
                "MAP_T25GYM0101": (49, 12), "MAP_R35R0101": (26, 5), "MAP_T25R0601": (31, 5), "MAP_T25SP0101": (32, 5),
                "MAP_D23R0101": (25, 6), "MAP_D37R0101": (26, 6), "MAP_T25R1201": (31, 6)},
-        # portao leste (Palm103_EastGate): a Route 4 nao existe. O gatilho de Goldenrod so disparava durante a invasao
-        # Rocket (variavel e valor do HGSS): com a variavel temporaria em 0 ele dispara sempre
-        coord={"_EV_scr_seq_T25_017 + 1": ("gba", 70, 40, 1, 2, {"var": "VAR_TEMP_x4002", "value": 0})},
+        # portao leste (30/11): a estrada termina em setas de warp (70,40 e 70,41; a coluna 71 e da celula da Route 2) que levam a casa de portao
+        # R31R0101 e dela a Route 4 (warps 17 e 18 de Goldenrod; a porta oeste do portao volta para o 17). O gatilho do
+        # portao fechado (script 017) sai
+        coord={}, tirar_coord={"_EV_scr_seq_T25_017 + 1"},
+        novos_warp=[((70, 40), "MAP_R31R0101", 0), ((70, 41), "MAP_R31R0101", 0)],
+    ),
+    # Route 4 (PalmRoute04), header da Route 34 (area 5, a de Goldenrod). Tres dos treinadores da Route 34 viram Yue,
+    # Qiao e Mara (ids ja convertidos no 0100); a moca da creche vira o comerciante; as duas bolas de item da Route 34 e
+    # a da Route 35 (fora de Lunia) viram a Super Potion e as duas Oran Berries do GBA (0722). Os do HGSS que sobram
+    # (creche, policial, as gemeas, Brandon) ficam escondidos; os warps da creche vao para o telhado do galpao.
+    "035_R34": dict(
+        origem=ORIGENS["Route4"],
+        objetos={"TRAINER_YOUNGSTER_SAMUEL - 1 + _std_npc_trainer": ((16, 18), "cima", {            # Yue (Palm110_RouteYUE)
+                     "script": "509 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSGIRL1", "param0": 2}),
+                 "TRAINER_PICNICKER_GINA - 1 + _std_npc_trainer": ((38, 15), "baixo", {              # Qiao
+                     "script": "416 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_FIGHTER", "param0": 1}),
+                 "TRAINER_YOUNGSTER_IAN - 1 + _std_npc_trainer": ((48, 13), "esquerda", {            # Mara
+                     "script": "412 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_MIDDLEWOMAN1", "param0": 3}),
+                 "_EV_scr_seq_R34_006 + 1": ((8, 18), "cima", {"graphics_id": "SPRITE_MAN2"}),      # Palm110_Trader
+                 "std_itemball_r34_nugget": ((19, 12), None),        # Super Potion (0722)
+                 "std_itemball_r34_tm63": ((17, 22), None)},          # Oran Berry (0722)
+        esconder={"TRAINER_POLICEMAN_KEITH - 1 + _std_npc_trainer", "TRAINER_CAMPER_TODD - 1 + _std_npc_trainer",
+                  "TRAINER_POKEFAN_M_BRANDON - 1 + _std_npc_trainer", "_EV_scr_seq_R34_002 + 1", "_EV_scr_seq_R34_007 + 1",
+                  "_EV_scr_seq_R34_008 + 1", "_EV_scr_seq_R34_012 + 1", "std_daycare_man", 0},
+        placas={"_EV_scr_seq_R34_009 + 1": (13, 15),                 # Palm110_SignWest
+                "_EV_scr_seq_R34_010 + 1": (49, 15),                 # Palm110_SignEast
+                "_EV_scr_seq_R34_011 + 1": (7, 15)},                 # porta trancada do galpao (Palm280_DoorLocked)
+        tirar_placas={"std_hiddenitem_r34_rare_candy", "std_hiddenitem_r34_super_potion",
+                      "std_hiddenitem_r34_t25_super_potion"},         # itens escondidos do HGSS: o GBA nao tem
+        warps={"MAP_R34R0201": (5, 12), "MAP_R34R0101": (9, 12)},
+        coord={}, tirar_coord={"_EV_scr_seq_R34_003 + 1", "_EV_scr_seq_R34_004 + 1", "_EV_scr_seq_R34_005 + 1"},
+        novos_obj=[{"de": "036_R35", "script": "std_itemball_r35_parlyz_heal", "mapa": "Route4", "gba": (17, 23)}],
+        # seta de warp no comeco da estrada (0,16 e 0,17): volta para a casa de portao (porta leste, warp 1)
+        novos_warp=[((0, 16), "MAP_R31R0101", 1), ((0, 17), "MAP_R31R0101", 1)],
+    ),
+    # Casa de portao entre Ferralia e a Route 4 (30/11): a do HGSS entre a Route 31 e Violet (portas oeste e leste). A
+    # porta oeste leva a Ferralia (warp 17 de Goldenrod, a seta 70,40), a leste a Route 4 (warp 3 da Route 34, a seta
+    # 0,16). O porteiro fica (fala generica de ginasio)
+    "094_R31R0101": dict(
+        origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+        destinos={0: ("MAP_T25", 17), 1: ("MAP_R34", 3)},
     ),
     # Ginasio de Ferralia (GBA MauvilleCity_Gym do Hollowtide: Vessel e treinadores) no interior do ginasio de Goldenrod;
     # posicoes do HGSS (origem 0,0: interior). Os 4 treinadores de Goldenrod viram Kirk, Shawn, Ben e Vivian; o 5o do
@@ -255,7 +296,7 @@ def mover(j, z):
         elif o["script"] in z.get("esconder", ()):
             o["hidden_flag"] = "FLAG_GOT_TRAINER_CARD"   # ligada no comeco do jogo: o NPC do HGSS nunca aparece
     j["coord_events"] = [c for c in j.get("coord_events", []) if c["script"] not in z.get("tirar_coord", ())]
-    j["bg_events"] = [b for b in j["bg_events"] if b["script"] not in z["tirar_placas"]]
+    j["bg_events"] = [b for b in j.get("bg_events", []) if b["script"] not in z["tirar_placas"]]
     usados = {}
     for b in j["bg_events"]:
         if b["script"] in z["placas"]:
@@ -267,6 +308,11 @@ def mover(j, z):
     for wp in j["warp_events"]:
         if wp["dest_header_id"] in z["warps"]:
             wp["x"], wp["z"] = w(*z["warps"][wp["dest_header_id"]])
+    for i, (dest, did) in z.get("destinos", {}).items():   # porta que leva a outro mapa (casa de portao)
+        j["warp_events"][i]["dest_header_id"], j["warp_events"][i]["dest_warp_id"] = dest, did
+    for (x, y), dest, did in z.get("novos_warp", []):      # seta de warp no fim de uma estrada (portao)
+        wx, wz = w(x, y)
+        j["warp_events"].append({"x": wx, "z": wz, "dest_header_id": dest, "dest_warp_id": did, "y": 0})
     for o in z.get("novos_obj", []):
         src = json.load(open(os.path.join(HG, f"data/eventdata/zone_event/{o['de']}.json")))
         n = dict(next(e for e in src["object_events"] if e["script"] == o["script"]))
@@ -424,6 +470,34 @@ def main(hg, out):
                                "_HT_StepDown:\n\tstep MOVEMENT_STEP_DOWN, 1\n\tstep_end\n\t.balign 4\n")
     open(os.path.join(out, "0718-ferralia-scripts.patch"), "w").write(diff(rel, old, new))
     zona(hg, out, "133_T25GYM0101", "0719-ferralia-ginasio-eventos.patch")
+    # Route 4: eventos da Route 34 nas posicoes do GBA, scripts simples com as falas do GBA (banco 384) e os itens
+    zona(hg, out, "035_R34", "0721-route4-eventos-gba.patch")
+    rel = "data/scr_seq/scr_seq_0237_R34.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for n, msg, nota, f in (("006", 18, "comerciante (Palm110_Trader)", "npc"), ("009", 33, "Palm110_SignWest", "placa"),
+                            ("010", 34, "Palm110_SignEast", "placa"),
+                            ("011", 35, "porta trancada do galpao (Palm280_DoorLocked)", "placa")):
+        a_ = new.index(f"scr_seq_R34_{n}:\n")
+        b_ = new.find("\n\n", a_) + 1 or new.index("\tend\n", a_) + len("\tend\n")   # o ultimo nao tem linha em branco
+        corpo = (f"scr_seq_R34_{n}:   // Route 4: {nota}\n\tsimple_npc_msg {msg}\n\tend\n" if f == "npc" else
+                 f"scr_seq_R34_{n}:   // Route 4: {nota}\n\tplay_se SEQ_SE_DP_SELECT\n\tlockall\n\tnpc_msg {msg}\n"
+                 "\twait_button\n\tclosemsg\n\treleaseall\n\tend\n")
+        new = new[:a_] + corpo + new[b_:]
+    assert new != old
+    parts = [diff(rel, old, new)]
+    rel = "data/scr_seq/scr_seq_0141.s"          # itens (hunks fora dos da Route 3, 0716)
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for scr, era, item, nota in (("047", 92, 26, "Super Potion (PalmRoute04 19,12); era Nugget da Route 34"),
+                                 ("048", 390, 155, "Oran Berry (PalmRoute04 17,22); era TM63 da Route 34"),
+                                 ("062", 22, 155, "Oran Berry (PalmRoute04 17,23); era Parlyz Heal da Route 35")):
+        a_ = f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {era}\n"
+        assert a_ in new, scr
+        new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0722-route4-scripts.patch"), "w").write("".join(parts))
+    zona(hg, out, "094_R31R0101", "0723-portao-ferralia-route4.patch")
     rel = "data/scr_seq/scr_seq_0850_T21.s"
     old = open(os.path.join(hg, rel)).read()
     new = old.replace("// chegada pelo leste (Route 1)", "// chegada pelo norte (Route 1), como no GBA (Palm072_Arrival)")

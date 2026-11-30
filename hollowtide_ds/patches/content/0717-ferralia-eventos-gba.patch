@@ -614,7 +614,7 @@
        "script": "_EV_scr_seq_T25_032 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -460,120 +500,120 @@
+@@ -460,135 +500,149 @@
    ],
    "warp_events": [
      {
@@ -767,24 +767,30 @@
 +      "x": 56,
 +      "z": 98,
        "dest_header_id": "MAP_T25R1201",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
++      "x": 95,
++      "z": 132,
++      "dest_header_id": "MAP_R31R0101",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
++      "x": 95,
++      "z": 133,
++      "dest_header_id": "MAP_R31R0101",
        "dest_warp_id": 0,
        "y": 0
-@@ -582,13 +622,23 @@
+     }
+   ],
    "coord_events": [
      {
-       "script": "_EV_scr_seq_T25_017 + 1",
+-      "script": "_EV_scr_seq_T25_017 + 1",
 -      "x": 354,
 -      "z": 376,
 -      "width": 10,
-+      "x": 95,
-+      "z": 132,
-+      "width": 1,
-+      "length": 2,
-+      "y": 0,
-+      "value": 0,
-+      "var": "VAR_TEMP_x4002"
-+    },
-+    {
 +      "script": "_EV_scr_seq_T25_026 + 1",
 +      "x": 74,
 +      "z": 105,

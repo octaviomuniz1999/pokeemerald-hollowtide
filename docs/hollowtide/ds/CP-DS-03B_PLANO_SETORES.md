@@ -603,8 +603,49 @@ gerador `tools/hollowtide_ds/ferralia_interiores.py`)
   `--porygon` com a prova `provas/porygon` (o warp do QA recarrega o estado diante do PC, então a flag do Vessel vem
   da prova): oferta, "received PORYGON!", apelido recusado e a fala de depois.
 
-**Pendente:** a Route 4 (a leste de Ferralia no GBA, onde no desenho já estão Harvestvale e a Route 2: precisa de
-outro lugar).
+## Route 4 (30/11)
+
+**Onde fica.** No GBA a Route 4 sai do lado leste de Ferralia e leva a Tradepost; dali a Route 5 sobe para Pillarton,
+a Route 6 e Serenia seguem para leste, e a Route 7 sobe para Horizon. No desenho, o lado leste de Ferralia já é
+Harvestvale e a Route 2 (as ligações do GBA não formam um plano). A sequência vai para o fundo do desenho:
+- O desenho passou de 6×8 para 9×16 células (288×512 tiles; a matriz 0 do HGSS tem 47×17). A área antiga ficou
+  idêntica (0 tiles diferentes).
+- A Route 4 fica em (12,480), no fundo da coluna 0. A divisa Route 4 | Tradepost cai numa divisa de célula.
+- Sobra espaço ao norte para Route 5, Pillarton, Route 6, Serenia, Route 7 e Horizon nas posições das ligações do GBA.
+- O mar além dos mapas agora vai só até uma célula abaixo de cada mapa: com o desenho maior, o mar de Breezeport descia
+  até o fim e cobria a Route 4.
+
+**Portão de Ferralia.** Ferralia liga a Route 4 por uma casa de portão, como os portões do HGSS:
+- O fim da estrada leste de Ferralia (70,40 e 70,41) é uma seta de warp (comportamento 0x62, o dos tapetes das casas
+  de portão; letra `>` no `mapa_grade.py`). A coluna 71 cai na célula da Route 2, onde o warp do header de Ferralia não
+  vale; ela virou árvore, porque a seta só dispara quando o passo esbarra.
+- A seta leva à casa de portão do HGSS entre a Route 31 e Violet (R31R0101, portas oeste e leste; `0723`). A porta
+  leste leva ao começo da Route 4 (0,16 e 0,17), que tem a seta de volta (`<`, 0x63).
+- O porteiro fica, com a fala genérica de ginásio. Sai o gatilho do portão fechado de Ferralia.
+
+**Mapa.** Header da Route 34 (área 5, a de Goldenrod: mesma lista de construções e texturas de Ferralia).
+- Doadores: os blocos da Route 34 (35-37) e os de Goldenrod (39 e 41, com flores e paredão).
+- A cerca do gerador vira a `fence_a` da Route 34.
+- O galpão do comerciante é o prédio da Route 34 (`r34_educate`), com a porta trancada do GBA.
+
+**Eventos** (`0721`, `0722`; textos no banco 384):
+- Yue, Qiao e Mara lutam pela visão, nos objetos dos treinadores da Route 34 (ids já convertidos no `0100`).
+- O comerciante e as placas oeste e leste têm as falas do GBA; a porta do galpão está trancada.
+- Os itens são os do GBA: Super Potion e duas Oran Berries. Usam as bolas da Route 34 e uma da Route 35, que fica fora
+  de Lunia.
+- Saem a creche, os policiais, as gêmeas e o Brandon; os warps da creche vão para o telhado do galpão.
+- Nome do lugar "Route 4"; encontros do GBA na tabela da Route 34.
+
+**Teste:** `qa_route4.py` 13/13:
+- Ferralia → portão → Route 4, e a volta ao portão.
+- Os três treinadores.
+- As duas placas e a porta do galpão.
+- O comerciante e os três itens.
+
+Varredura visual da Route 4: 16 capturas, mais a casa de portão por dentro.
+
+**Próximo:** Tradepost, à direita da Route 4 no desenho (origem GBA (2,459)). Header pensado: Vermilion (T06,
+área 11, um porto; a Route 5 pode usar o da Route 6, da mesma área).
 
 **Validação:**
 - Varredura visual de Ferralia (48 capturas).

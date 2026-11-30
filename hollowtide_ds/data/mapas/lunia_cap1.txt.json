@@ -559,7 +559,7 @@
      104
     ],
     "warp": true,
-    "nota": "ginasio (MAUVILLE_CITY_GYM)"
+    "nota": "ginasio (MAUVILLE_CITY_GYM); fechado por gatilho ate o patio de cargas"
    },
    {
     "modelo": "ko_seimei (casa do avaliador de nomes)",
@@ -701,6 +701,27 @@
     ],
     "warp": false,
     "nota": "predio de porta trancada"
+   }
+  ]
+ },
+ "Route4": {
+  "gba": "PalmRoute04",
+  "origem": [
+   12,
+   480
+  ],
+  "tam": [
+   52,
+   32
+  ],
+  "desconhecidos": {},
+  "warps": [],
+  "construcoes": [
+   {
+    "modelo": "r34_educate (galpao da Route 34)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "galpao de porta trancada (Palm280_DoorLocked)"
    }
   ]
  }

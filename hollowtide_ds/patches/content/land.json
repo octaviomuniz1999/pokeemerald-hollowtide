@@ -14,7 +14,8 @@
    "Route2": 34,
    "Brisa": 77,
    "Route3": 43,
-   "Ferralia": 76
+   "Ferralia": 76,
+   "Route4": 38
   },
   "padrao": 60,
   "modelos_area": [
@@ -98,6 +99,13 @@
     43,
     40,
     41
+   ],
+   "38": [
+    35,
+    36,
+    37,
+    39,
+    41
    ]
   },
   "substituir": {
@@ -113,8 +121,12 @@
     "road01_r": "ko_land_r1",
     "egrass": "grass01_a",
     "fence_b": "ko_fence_a"
+   },
+   "38": {
+    "fence_b": "fence_a"
    }
   },
-  "_ferralia_por_que": "25/11: Ferralia (PalmFerralia) acima da Route 3, header de Goldenrod (T25, area 5: lista de construcoes 4 e texturas 5), doadores dos blocos de Goldenrod (38-43); calcada, borda, mato e cerca do gerador viram os materiais de Goldenrod (ko_land_a, ko_land_r1, grass01_a, ko_fence_a)"
+  "_ferralia_por_que": "25/11: Ferralia (PalmFerralia) acima da Route 3, header de Goldenrod (T25, area 5: lista de construcoes 4 e texturas 5), doadores dos blocos de Goldenrod (38-43); calcada, borda, mato e cerca do gerador viram os materiais de Goldenrod (ko_land_a, ko_land_r1, grass01_a, ko_fence_a)",
+  "_route4_por_que": "30/11: Route 4 original (PalmRoute04) no fundo do desenho (o lado leste de Ferralia, onde o GBA a liga, e Harvestvale/Route 2 no desenho), header da Route 34 (area 5, a de Goldenrod: mesma lista de construcoes e texturas de Ferralia), doadores dos blocos da Route 34 (35-37) e de Goldenrod (39, 41: flores e paredao); a cerca do gerador vira a fence_a da Route 34. Ferralia liga a Route 4 por uma casa de portao (R31R0101) com setas de warp"
  }
 ]

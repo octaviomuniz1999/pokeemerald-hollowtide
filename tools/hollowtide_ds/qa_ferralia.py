@@ -3,8 +3,8 @@
 
 Casos: portas de verdade (Centro, Mart, estacao, casa) levam a um interior; a porta do ginasio fica fechada antes do
 patio de cargas (gatilho na frente dela: fala e volta um passo);
-placa da cidade e o recepcionista falam; o portao leste devolve o jogador (a Route 4 nao existe); a saida sul leva a
-Route 3 a pe.
+placa da cidade e o recepcionista falam; o portao leste leva a casa de portao da Route 4 (seta de warp, 30/11); a
+saida sul leva a Route 3 a pe.
 Uso: qa_ferralia.py ROM ESTADO_DO_QUARTO PASTA
 """
 import os, sys
@@ -23,7 +23,7 @@ CASOS = [
     ("ginasio_trancado", (49, 15), ["UP"] * 3, "fica", None),   # o gatilho de 49,13 so dispara ao pisar nele
     ("placa_da_cidade", (39, 48), [], "fica", "UP"),
     ("recepcionista", (41, 48), [], "fica", "UP"),
-    ("portao_leste", (67, 40), ["RIGHT"] * 4, "leste_fechado", None),
+    ("portao_leste", (67, 40), ["RIGHT"] * 6, "portao", None),
     ("descida_para_route3", (42, 60), ["DOWN"] * 8, "route3", None),
 ]
 
@@ -55,8 +55,8 @@ def main(rom, estado, pasta):
             ok = mapa not in (None, FERRALIA, ROUTE3)
         elif cond == "fica":
             ok = mapa == FERRALIA and caixa
-        elif cond == "leste_fechado":
-            ok = mapa == FERRALIA and gx is not None and gx <= 69 and caixa
+        elif cond == "portao":                            # casa de portao da Route 4 (R31R0101)
+            ok = mapa == 97
         else:
             ok = mapa == ROUTE3
         ok_total &= ok

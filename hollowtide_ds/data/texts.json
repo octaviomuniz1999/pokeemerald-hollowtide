@@ -773,5 +773,24 @@
    "gba": "RustboroCity_House1_Text_AllSortsOfPlaces",
    "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (Rustboro, House1: o andarilho). A senhora da amizade fica (funcional); a troca do Seedot do GBA fica de fora"
   }
+ },
+ "384": {
+  "_": "Route 4 (header da Route 34, scripts 237)",
+  "18": {
+   "gba": "Palm110_Trader_Text",
+   "_por_que": "Route 4 original (30/11): fala do GBA no script da Route 34 reaproveitado (0722)"
+  },
+  "33": {
+   "gba": "Palm110_SignWest_Text",
+   "_por_que": "Route 4 original (30/11): fala do GBA no script da Route 34 reaproveitado (0722)"
+  },
+  "34": {
+   "gba": "Palm110_SignEast_Text",
+   "_por_que": "Route 4 original (30/11): fala do GBA no script da Route 34 reaproveitado (0722)"
+  },
+  "35": {
+   "gba": "Palm280_TextDoorLocked",
+   "_por_que": "Route 4 original (30/11): fala do GBA no script da Route 34 reaproveitado (0722) (porta do galpao)"
+  }
  }
 }

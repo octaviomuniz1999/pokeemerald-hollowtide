@@ -1,0 +1,102 @@
+--- a/data/scr_seq/scr_seq_0237_R34.s
++++ b/data/scr_seq/scr_seq_0237_R34.s
+@@ -796,14 +796,9 @@
+ 	goto _09D5
+ 
+ 	.byte 0x02, 0x00
+-scr_seq_R34_006:
+-	play_se SEQ_SE_DP_SELECT
+-	lockall
+-	faceplayer
+-	compare VAR_UNK_4097, 1
+-	goto_if_ne _0A1A
+-	npc_msg 22
+-	goto _0A1D
++scr_seq_R34_006:   // Route 4: comerciante (Palm110_Trader)
++	simple_npc_msg 18
++	end
+ 
+ _0A1A:
+ 	npc_msg 23
+@@ -843,27 +838,30 @@
+ 	releaseall
+ 	end
+ 
+-scr_seq_R34_009:
+-	scrcmd_055 3, 0
+-	scrcmd_057 3
+-	scrcmd_058
+-	trainer_tips 34, VAR_SPECIAL_RESULT
+-	callstd std_signpost
+-	end
+-
+-scr_seq_R34_010:
+-	scrcmd_055 2, 0
+-	scrcmd_057 3
+-	scrcmd_058
+-	trainer_tips 35, VAR_SPECIAL_RESULT
+-	callstd std_signpost
+-	end
+-
+-scr_seq_R34_011:
+-	direction_signpost 33, 1, 4, VAR_SPECIAL_RESULT
+-	scrcmd_057 3
+-	scrcmd_058
+-	scrcmd_060 VAR_SPECIAL_RESULT
+-	callstd std_signpost
+-	end
+-	.balign 4
++scr_seq_R34_009:   // Route 4: Palm110_SignWest
++	play_se SEQ_SE_DP_SELECT
++	lockall
++	npc_msg 33
++	wait_button
++	closemsg
++	releaseall
++	end
++
++scr_seq_R34_010:   // Route 4: Palm110_SignEast
++	play_se SEQ_SE_DP_SELECT
++	lockall
++	npc_msg 34
++	wait_button
++	closemsg
++	releaseall
++	end
++
++scr_seq_R34_011:   // Route 4: porta trancada do galpao (Palm280_DoorLocked)
++	play_se SEQ_SE_DP_SELECT
++	lockall
++	npc_msg 35
++	wait_button
++	closemsg
++	releaseall
++	end
++	.balign 4
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -566,13 +566,13 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_047:
+-	setvar VAR_SPECIAL_x8008, 92
++	setvar VAR_SPECIAL_x8008, 26   // Hollowtide: Super Potion (PalmRoute04 19,12); era Nugget da Route 34
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_048:
+-	setvar VAR_SPECIAL_x8008, 390
++	setvar VAR_SPECIAL_x8008, 155   // Hollowtide: Oran Berry (PalmRoute04 17,22); era TM63 da Route 34
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+@@ -656,7 +656,7 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_062:
+-	setvar VAR_SPECIAL_x8008, 22
++	setvar VAR_SPECIAL_x8008, 155   // Hollowtide: Oran Berry (PalmRoute04 17,23); era Parlyz Heal da Route 35
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 

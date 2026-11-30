@@ -153,6 +153,15 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 30/11/2026 — Route 4 no fundo do desenho, com casa de portão
+- As ligações do GBA não formam um plano: o lado leste de Ferralia, onde o GBA liga a Route 4, já é Harvestvale e a
+  Route 2 no desenho. A Route 4 e o que vem depois (Tradepost, Route 5, Pillarton...) vão para o fundo do desenho, que
+  cresceu para 9×16 células. Entre eles, as posições relativas das ligações do GBA ficam.
+- A quebra entre Ferralia e a Route 4 é uma casa de portão do HGSS (a da Route 31): seta de warp no fim da estrada de
+  Ferralia, porta leste para a Route 4. É como os portões entre rota e cidade do HGSS. Os mapas continuam tile a
+  tile; só a ligação muda.
+- Route 4 com o header da Route 34 (mesma área de Ferralia) e o galpão da Route 34 no lugar do galpão do GBA.
+
 ## 30/11/2026 — Interiores de Ferralia
 - As portas de Ferralia continuam nos interiores de Goldenrod, mas cada NPC com par no interior que o GBA liga à mesma
   porta (Rustboro e a estação) fala a do GBA. Os do HGSS sem par saem (Bill, rádio, Whitney, Abra); os funcionais

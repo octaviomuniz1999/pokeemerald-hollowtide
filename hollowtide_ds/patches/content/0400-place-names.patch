@@ -18,7 +18,7 @@
  Ecruteak City
  Mahogany Town
  Lake of Rage
-@@ -175,9 +175,9 @@
+@@ -175,17 +175,17 @@
  Route 26
  Route 27
  Route 28
@@ -30,8 +30,9 @@
 +Route 2
  Route 32
  Route 33
- Route 34
-@@ -185,7 +185,7 @@
+-Route 34
++Route 4
+ Route 35
  Route 36
  Route 37
  Route 38
