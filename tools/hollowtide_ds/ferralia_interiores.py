@@ -7,7 +7,7 @@ precisam de outra logica estao no overlay (0890 bicicletaria, 0892 casa do Bill,
 o que muda nas zonas:
   - sai quem e do HGSS e nao tem par no GBA: Bill (a casa e a House2 do GBA), o rapaz do radio e a Whitney do
     terraco da loja, a menina do Abra do Game Corner (2o andar) — hidden_flag FLAG_GOT_TRAINER_CARD, ligada desde a
-    cena da mae (como em interiores.py);
+    cena da mae (como em interiores.py); o trocador do 5o andar sai porque a troca dele e a do Machoke de Tradepost;
   - a estacao ganha os tres NPCs do GBA que faltam: o funcionario do PORYGON e os dois viajantes.
 Gera 0720-ferralia-interiores.patch sobre o hg-engine montado com a pasta de conteudo (sem este patch).
 Uso: ferralia_interiores.py HG_ENGINE PASTA_SAIDA
@@ -20,6 +20,9 @@ ESCONDER = {
     "196_T25R0401": ["obj_T25R0401_masaki"],                                   # Bill
     "189_T25R1006": ["obj_T25R1006_gsgirl2", "obj_T25R1006_gsleader3"],         # radio (Buena) e Whitney
     "185_T25R1002": ["obj_T25R1002_gsgirl1"],                                   # Abra do Game Corner
+    # trocador do 5o andar (30/11): a troca dele (vaga 1 do a/1/1/2) virou a do Machoke do GBA, que e de Tradepost;
+    # aqui ele pediria um Drowzee pelo Machop do HGSS e daria outra coisa
+    "188_T25R1005": ["obj_T25R1005_gsbigman"],
 }
 # estacao: (id, sprite, script, x, z, direcao 0 cima 1 baixo 2 esquerda 3 direita)
 NOVOS = {

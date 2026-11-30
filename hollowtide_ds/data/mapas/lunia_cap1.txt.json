@@ -724,5 +724,115 @@
     "nota": "galpao de porta trancada (Palm280_DoorLocked)"
    }
   ]
+ },
+ "Tradepost": {
+  "gba": "PalmTradepost",
+  "origem": [
+   64,
+   480
+  ],
+  "tam": [
+   40,
+   32
+  ],
+  "desconhecidos": {},
+  "warps": [
+   [
+    77,
+    494,
+    "MAP_VERDANTURF_TOWN_POKEMON_CENTER_1F"
+   ],
+   [
+    84,
+    494,
+    "MAP_VERDANTURF_TOWN_MART"
+   ],
+   [
+    86,
+    487,
+    "MAP_VERDANTURF_TOWN_HOUSE"
+   ],
+   [
+    90,
+    508,
+    "MAP_FALLARBOR_TOWN_MOVE_RELEARNERS_HOUSE"
+   ],
+   [
+    78,
+    487,
+    "MAP_PALM_STATION_TRADEPOST"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "ybc_lnr (estacao do Magnet Train de Saffron)",
+    "porta_ds": [
+     79,
+     487
+    ],
+    "warp": true,
+    "nota": "estacao (PALM_STATION_TRADEPOST)"
+   },
+   {
+    "modelo": "kbc_h01 (casa de Vermilion)",
+    "porta_ds": [
+     86,
+     487
+    ],
+    "warp": true,
+    "nota": "casa (VERDANTURF_TOWN_HOUSE)"
+   },
+   {
+    "modelo": "kbc_h01 (casa de Vermilion)",
+    "porta_ds": [
+     99,
+     487
+    ],
+    "warp": false,
+    "nota": "quiosque de porta trancada"
+   },
+   {
+    "modelo": "pc (Centro Pokemon)",
+    "porta_ds": [
+     77,
+     494
+    ],
+    "warp": true,
+    "nota": "Centro Pokemon"
+   },
+   {
+    "modelo": "fs (Poke Mart)",
+    "porta_ds": [
+     84,
+     494
+    ],
+    "warp": true,
+    "nota": "Poke Mart"
+   },
+   {
+    "modelo": "ybc_mmc (casa grande de Saffron)",
+    "porta_ds": [
+     79,
+     508
+    ],
+    "warp": false,
+    "nota": "sede da Associacao, porta trancada"
+   },
+   {
+    "modelo": "kbc_h01 (casa de Vermilion)",
+    "porta_ds": [
+     90,
+     508
+    ],
+    "warp": true,
+    "nota": "casa do relembrador de golpes"
+   },
+   {
+    "modelo": null,
+    "porta_ds": null,
+    "warp": false,
+    "nota": "fonte -> espelho d'agua"
+   }
+  ]
  }
 }

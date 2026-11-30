@@ -644,8 +644,58 @@ Harvestvale e a Route 2 (as ligações do GBA não formam um plano). A sequênci
 
 Varredura visual da Route 4: 16 capturas, mais a casa de portão por dentro.
 
-**Próximo:** Tradepost, à direita da Route 4 no desenho (origem GBA (2,459)). Header pensado: Vermilion (T06,
-área 11, um porto; a Route 5 pode usar o da Route 6, da mesma área).
+## Tradepost (30/11), etapa 1: mapa, portas e eventos
+
+**Mapa.** PalmTradepost à direita da Route 4 (origem GBA (2,459); a divisa cai numa divisa de célula).
+- Header de Vermilion (T06, área 11: a cidade do porto), com doadores dos blocos de Vermilion (126-129). A cerca do
+  gerador vira a `fence_a`.
+- O terreno de Saffron, que tem estação de verdade, não tem estrada nem paredão; por isso ficou o de Vermilion.
+
+**Construções** (lista 10):
+- Estação: a do Magnet Train de Saffron (`ybc_lnr`). A porta fica um tile à direita da do GBA (15,7), porque a porta
+  do modelo está no terço direito e o prédio precisava caber na planta.
+- Casa, quiosque e casa do relembrador: a casa de Vermilion (`kbc_h01`). Centro e Mart: os modelos padrão.
+- Sede da Associação: a casa grande de Saffron (`ybc_mmc`), que cabe nas 5 linhas do GBA. As colunas que sobram da
+  planta viram calçada.
+- Fonte da praça (3×3 no GBA): o modelo de fonte do HGSS mede 7,5 tiles; vira um espelho d'água.
+- Postes: o de Goldenrod (`ko_light`).
+- Entram na lista a estação, a casa grande, as portas e o poste. Saem os modelos de Vermilion que Lunia não usa (fã-
+  clube, terminal, ginásio, iate, portas e placa deles, escada do metrô). O conjunto de texturas ganha 40 texturas.
+- As placas de Centro e Mart do GBA (na fachada) não viram mais placa solta. Em Ferralia, quatro delas eram
+  desenhadas dentro dos prédios; a correção vale para as duas cidades.
+
+**Eventos** (overlay `scr_seq_0776_T06.s` com 18 scripts; zona `0724`; include e item `0725`; textos no banco 483):
+- **Licença de carga, como no GBA:** Wen pede a licença original, o operador da estação entrega, Wen resolve. A
+  mensageira da Team Palm vai embora, o operário do norte sai e Wen dá a Amulet Coin. Flags
+  `FLAG_HT_TRADEPOST_WEN_ASKED`, `_PERMIT` e `_DONE`.
+- Fruteira (a fala muda depois), carregador, marinheiro, as cinco placas e as duas portas trancadas.
+- **Portão norte (Route 5):** fechado até a licença. Depois dele, árvores: a Route 5 ainda não existe.
+- **As quatro trocas do GBA** (Kadabra, Machoke, Graveler, Haunter) nas vagas 0-3 do `trades.json`, com as flags de
+  troca do HGSS dessas vagas. A pergunta e o "não é esse" do GBA bufferizam os nomes das espécies; aqui eles estão
+  escritos no texto.
+- **Portas:** casa, Centro e Mart levam aos interiores de Vermilion; a estação, à estação do Magnet Train de Saffron
+  (T11R0601); a casa do relembrador, à de Blackthorn (T30R0601). As saídas desses dois interiores voltam a Tradepost
+  (`0726`). Os interiores ainda têm os NPCs do HGSS: é a etapa 2.
+- **Bolas de item:** a do GBA é uma Great Ball; a de Vermilion sobra e fica escondida.
+- **Script de carga de Vermilion:** rodava o script 10 ao entrar no mapa (e o 14 com uma variável do HGSS). No script
+  novo esses números são NPCs, e o jogo travava ao chegar por warp. Tradepost ficou sem script de carga.
+- **Trocador do 5º andar da loja de Ferralia:** escondido (`0720`). A vaga dele virou a troca do Machoke de Tradepost,
+  e ele pediria um Drowzee pelo Machop com a fala do HGSS.
+
+**Teste:** `qa_tradepost.py` 24/24:
+- A Route 4 leva a Tradepost a pé.
+- As cinco portas levam a um interior.
+- As duas portas trancadas, as cinco placas e os cinco NPCs falam.
+- Os quatro trocadores fazem a pergunta.
+- O portão norte devolve o jogador.
+- O evento da licença numa sessão só.
+
+As capturas foram revisadas fala por fala: a primeira rodada passou com os NPCs trocados (o teste só confere a caixa
+de texto), e a zona foi corrigida. Na varredura visual de Tradepost, 12 capturas. A auditoria de diálogos não acha
+linha larga nem fala do HGSS na cidade.
+
+**Próximo:** etapa 2, os interiores de Tradepost com os NPCs do GBA (estação, Centro, Mart, casas, relembrador). Depois,
+a Route 5 ao norte.
 
 **Validação:**
 - Varredura visual de Ferralia (48 capturas).

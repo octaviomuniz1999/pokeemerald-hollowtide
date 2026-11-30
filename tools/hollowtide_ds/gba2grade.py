@@ -96,6 +96,11 @@ MODELOS = {
     0x65: dict(nome="ko_h03x (predio de Goldenrod, sem entrada)", x0=-2.43, x1=2.89, z0=-1.94, porta=None, dtile=(0, 0)),
     # Route 4 (30/11): caixa do modelo (cabecalho do nsbmd, ~92 unidades por tile, calibrado em ko_h01/ko_cycle)
     0xA5: dict(nome="r34_educate (galpao da Route 34)", x0=-3.36, x1=4.03, z0=-2.55, porta=None, dtile=(0, 0)),
+    # Tradepost (30/11): caixas do cabecalho do nsbmd; portas e dtile medidos no Vermilion e no Saffron do HGSS (objetos
+    # dos blocos 126-129 e 133-136 x warps das zonas 051_T06 e 056_T11)
+    0xD7: dict(nome="kbc_h01 (casa de Vermilion)", x0=-1.41, x1=1.77, z0=-1.15, porta=(0xDD, 0.125, 0.781, 0.0), dtile=(-0.5, 1.1875)),
+    0x100: dict(nome="ybc_lnr (estacao do Magnet Train de Saffron)", x0=-6.43, x1=3.21, z0=-2.87, porta=(0x104, 0.625, 2.004, 0.0), dtile=(0.0625, 2.25)),
+    0x102: dict(nome="ybc_mmc (casa grande de Saffron)", x0=-2.63, x1=3.29, z0=-2.14, porta=(0x103, 0.245, 0.594, 0.0), dtile=(-0.625, 1.0)),
 }
 # Por mapa: retangulo da construcao no GBA (x0, y0, x1, y1, inclusivo, coordenadas do mapa do GBA), modelo, tile da porta
 # no DS (= warp do GBA, salvo quando o modelo nao deixa) e se a porta e de verdade (warp) ou decorativa; "ajustes" sao
@@ -182,6 +187,23 @@ CONSTRUCOES = {
         dict(rect=(18, 58, 21, 61), modelo=0x6D, porta=(19, 61), warp=False, altura=1,
              nota="casa da praia de porta trancada (Palm280_DoorLocked na porta), a mesma casa azul de Breezeport"),
     ],
+    "Tradepost": [
+        # estacao (PALM_STATION_TRADEPOST): a de Saffron, com a porta um tile a direita da do GBA (14,7) para o predio
+        # (porta no terco direito do modelo) caber na planta
+        dict(rect=(10, 3, 18, 7), modelo=0x100, porta=(15, 7), warp=True, altura=1, nota="estacao (PALM_STATION_TRADEPOST)"),
+        dict(rect=(20, 4, 24, 7), modelo=0xD7, porta=(22, 7), warp=True, altura=1, nota="casa (VERDANTURF_TOWN_HOUSE)"),
+        dict(rect=(33, 4, 37, 7), modelo=0xD7, porta=(35, 7), warp=False, altura=1, nota="quiosque de porta trancada"),
+        dict(rect=(12, 12, 15, 14), modelo=0x28, porta=(13, 14), warp=True, altura=1, nota="Centro Pokemon"),
+        dict(rect=(19, 12, 22, 14), modelo=0x27, porta=(20, 14), warp=True, altura=1, nota="Poke Mart"),
+        # sede da Associacao de comercio (porta trancada, Palm111_AssociationSign): a casa grande de Saffron cabe nas 5
+        # linhas do GBA; as colunas que sobram da planta viram calcada
+        dict(rect=(13, 24, 18, 28), modelo=0x102, porta=(15, 28), warp=False, altura=1, nota="sede da Associacao, porta trancada",
+             ajustes=[((x, y), "=", "1") for x in (11, 12, 19) for y in range(24, 29)]),
+        dict(rect=(24, 25, 28, 28), modelo=0xD7, porta=(26, 28), warp=True, altura=1, nota="casa do relembrador de golpes"),
+        # fonte da praca (3x3 no GBA): o modelo de fonte do HGSS (ko_funsui, 7,5 tiles) nao cabe; vira um espelho d'agua
+        dict(rect=(22, 19, 24, 21), modelo=None, porta=None, warp=False, altura=1, nota="fonte -> espelho d'agua",
+             ajustes=[((x, y), "~", "1") for x in range(22, 25) for y in range(19, 22)]),
+    ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
@@ -223,6 +245,11 @@ def construcoes(key, gx, gy, grid, alt):
     """Carimba as construcoes do mapa no desenho global; devolve as linhas de [objetos] e o relatorio."""
     objs, rel = [], []
     for c in CONSTRUCOES.get(key, []):
+        if c["modelo"] is None:                          # so ajustes de tile (ex.: fonte do GBA que vira agua)
+            for (x, y), ch, a in c.get("ajustes", []):
+                grid[gy + y][gx + x] = ch; alt[gy + y][gx + x] = a
+            rel.append({"modelo": None, "porta_ds": None, "warp": False, "nota": c["nota"]})
+            continue
         M = MODELOS[c["modelo"]]
         if c.get("pos"):                                 # ponto do objeto dado direto (construcao sem porta)
             ox, oz = c["pos"]
@@ -264,8 +291,8 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # (x 12 no desenho: a divisa Route 4 | Tradepost cai numa divisa de celula), com espaco ao norte para a
         # Route 5, Pillarton, Route 6, Serenia, Route 7 e Horizon nas posicoes das ligacoes do GBA. Ferralia liga a
         # Route 4 por uma casa de portao (warp), como os portoes do HGSS.
-        "Route4": ("PalmRoute04", -50, 459)}
-# Tradepost entra na etapa seguinte em ("PalmTradepost", 2, 459): a direita da Route 4 (ligacao "right", deslocamento 0)
+        "Route4": ("PalmRoute04", -50, 459),
+        "Tradepost": ("PalmTradepost", 2, 459)}    # a direita da Route 4 (ligacao "right", deslocamento 0)
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
@@ -625,7 +652,7 @@ def build_global():
             if v & 0x3FF in lamps:
                 objetos.append(f"{MODELO_LAMPIAO[sec]} {gx + i % w} {gy + i // w} 0")
         for b in j.get("bg_events", []):                 # placas do GBA: modelo de placa do HGSS (board_b) no tile
-            if b.get("type") == "sign" and not re.search(r"Lamp|Keeper|DoorLocked", b.get("script", "")):
+            if b.get("type") == "sign" and not re.search(r"Lamp|Keeper|DoorLocked|ShowPokemonCenterSign|ShowPokemartSign", b.get("script", "")):
                 # placa de verdade (board_b, nas listas 0 e 6); lampioes e portas ficam sem modelo
                 objetos.append(f"30 {gx + b['x']} {gy + b['y']} 0")
         report[key] = {"gba": name, "origem": (gx, gy), "tam": (w, h), "desconhecidos": dict(unknown),

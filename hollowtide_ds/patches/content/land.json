@@ -15,7 +15,8 @@
    "Brisa": 77,
    "Route3": 43,
    "Ferralia": 76,
-   "Route4": 38
+   "Route4": 38,
+   "Tradepost": 54
   },
   "padrao": 60,
   "modelos_area": [
@@ -64,6 +65,27 @@
      115
     ],
     "_por_que": "Ferralia (25/11): o ginasio (hw_gym) e a barraca (as_bench) da borda oeste de Harvestvale ficam a uns 7 tiles da borda leste de Ferralia e aparecem na tela de quem esta la (lista 4 = Goldenrod); check_construcoes.py"
+   },
+   {
+    "lista": 10,
+    "acrescentar": [
+     256,
+     260,
+     258,
+     259,
+     95
+    ],
+    "remover": [
+     217,
+     218,
+     219,
+     119,
+     222,
+     223,
+     225,
+     290
+    ],
+    "_por_que": "30/11: Tradepost (header de Vermilion, area 11, lista 10): entram a estacao e a casa grande de Saffron (ybc_lnr, ybc_mmc e as portas) e o poste de Goldenrod (ko_light, os lampioes do tileset de Rustboro); saem os modelos de Vermilion que Lunia nao usa (fa-clube, terminal do porto, ginasio, iate, portas e placa deles, escada do metro) para caber no conjunto de texturas"
    }
   ],
   "nota": "CP-DS-03B: Dawnmere, Route 1, Harvestvale e Route 2 convertidos dos mapas do GBA (gba2grade.py), a partir da celula (0,0) da matriz 0 (canto superior esquerdo, vazio no HGSS). O desenho fica deslocado (30,21) para que cada celula tenha um mapa so (um header por celula). A Route 2 usa o header R30; o fim dela (linhas 32-47 do GBA) divide a linha de blocos 5 com Breezeport e fica com o header de Breezeport (T26, area 7: doadores de material de Olivine e da Route 39). A borda externa do desenho tem colisao. Os mapas do caminho A ficam nas celulas antigas, sem eventos.",
@@ -106,6 +128,12 @@
     37,
     39,
     41
+   ],
+   "54": [
+    126,
+    127,
+    128,
+    129
    ]
   },
   "substituir": {
@@ -124,9 +152,13 @@
    },
    "38": {
     "fence_b": "fence_a"
+   },
+   "54": {
+    "fence_b": "fence_a"
    }
   },
   "_ferralia_por_que": "25/11: Ferralia (PalmFerralia) acima da Route 3, header de Goldenrod (T25, area 5: lista de construcoes 4 e texturas 5), doadores dos blocos de Goldenrod (38-43); calcada, borda, mato e cerca do gerador viram os materiais de Goldenrod (ko_land_a, ko_land_r1, grass01_a, ko_fence_a)",
-  "_route4_por_que": "30/11: Route 4 original (PalmRoute04) no fundo do desenho (o lado leste de Ferralia, onde o GBA a liga, e Harvestvale/Route 2 no desenho), header da Route 34 (area 5, a de Goldenrod: mesma lista de construcoes e texturas de Ferralia), doadores dos blocos da Route 34 (35-37) e de Goldenrod (39, 41: flores e paredao); a cerca do gerador vira a fence_a da Route 34. Ferralia liga a Route 4 por uma casa de portao (R31R0101) com setas de warp"
+  "_route4_por_que": "30/11: Route 4 original (PalmRoute04) no fundo do desenho (o lado leste de Ferralia, onde o GBA a liga, e Harvestvale/Route 2 no desenho), header da Route 34 (area 5, a de Goldenrod: mesma lista de construcoes e texturas de Ferralia), doadores dos blocos da Route 34 (35-37) e de Goldenrod (39, 41: flores e paredao); a cerca do gerador vira a fence_a da Route 34. Ferralia liga a Route 4 por uma casa de portao (R31R0101) com setas de warp",
+  "_tradepost_por_que": "30/11: Tradepost original (PalmTradepost) a direita da Route 4, header de Vermilion (T06, area 11: cidade do porto); doadores dos blocos de Vermilion (126-129); a cerca do gerador vira a fence_a"
  }
 ]

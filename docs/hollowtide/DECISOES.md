@@ -153,6 +153,14 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 30/11/2026 — Tradepost
+- Header de Vermilion: a cidade do porto, com estrada e paredão no terreno. A estação de verdade vem de Saffron (modelo
+  acrescentado à lista). A porta da estação fica um tile à direita da do GBA.
+- A sede da Associação é a casa grande de Saffron, menor que a do GBA; a fonte 3×3 vira espelho d'água (a fonte do
+  HGSS mede 7,5 tiles).
+- As quatro trocas do GBA usam as vagas 0-3; o trocador do HGSS que oferecia a vaga 1 em Ferralia sai.
+- A casa do relembrador leva à de Blackthorn (o relembrador do HGSS).
+
 ## 30/11/2026 — Route 4 no fundo do desenho, com casa de portão
 - As ligações do GBA não formam um plano: o lado leste de Ferralia, onde o GBA liga a Route 4, já é Harvestvale e a
   Route 2 no desenho. A Route 4 e o que vem depois (Tradepost, Route 5, Pillarton...) vão para o fundo do desenho, que

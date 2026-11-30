@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/data/scr_seq/include/hollowtide_flags.inc
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,17 @@
 +// gerado por tools/hollowtide_ds/flags.py — flags de Lunia em flags de eventos de Kanto que saem do jogo
 +
 +.equ FLAG_HT_IRRIGATION_RESTORED, 233  // FLAG_GOT_TM37_FROM_ROUTE_27_WOMAN (scr_seq_0222_R27R0101.s)
@@ -15,3 +15,6 @@
 +.equ FLAG_HT_FERRALIA_CARGO_DONE, 304  // FLAG_GOT_UPGRADE_FROM_SAFFRON_CITY_GUARD (scr_seq_0837_T11R0701.s)
 +.equ FLAG_HT_DEFEATED_VESSEL, 305  // FLAG_GOT_CLEANSE_TAG_FROM_ROUTE_5_GRANDMA (scr_seq_0183_R05R0401.s)
 +.equ FLAG_HT_GIFT_PORYGON, 307  // FLAG_TRADE_PEWTER_CITY_HAUNTER_XATU (scr_seq_0753_T03PC0101.s)
++.equ FLAG_HT_TRADEPOST_WEN_ASKED, 308  // FLAG_GOT_NUGGET_FROM_ROUTE_2_MAN (scr_seq_0171_R02R0201.s)
++.equ FLAG_HT_TRADEPOST_PERMIT, 309  // FLAG_GOT_SACRED_ASH_FROM_ROUTE_2_LAB_AIDE (scr_seq_0172_R02R0301.s)
++.equ FLAG_HT_TRADEPOST_DONE, 311  // FLAG_GOT_TM47_FROM_ROUTE_28_CELEBRITY (scr_seq_0224_R28R0101.s)

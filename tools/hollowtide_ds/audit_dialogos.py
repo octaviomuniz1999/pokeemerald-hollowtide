@@ -19,7 +19,7 @@ import ndspy.narc, ndspy.rom
 sys.path.insert(0, os.path.dirname(__file__))
 
 HDR_NAMES = r"\.equ\s+(MAP_\w+)\s*,\s*(\d+)"
-OUTDOOR = [60, 33, 67, 34, 35, 77, 43, 76]  # Dawnmere, Route 1, Harvestvale, Route 2 (R30+R31), Breezeport, Route 3, Ferralia
+OUTDOOR = [60, 33, 67, 34, 35, 77, 43, 76, 38, 54]  # ... Route 3, Ferralia, Route 4, Tradepost
 STOP = set()
 HGSS_NAMES = ["Elm", "Lyra", "Ethan", "Kris", "Johto", "Kanto", "Silver", "Kurt", "Falkner", "Bugsy", "Whitney", "Morty",
               "Chuck", "Jasmine", "Pryce", "Clair", "Lance", "New Bark", "Cherrygrove", "Violet", "Azalea", "Goldenrod",

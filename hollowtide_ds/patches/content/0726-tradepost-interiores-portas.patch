@@ -1,0 +1,31 @@
+--- a/data/eventdata/zone_event/357_T11R0601.json
++++ b/data/eventdata/zone_event/357_T11R0601.json
+@@ -102,8 +102,8 @@
+     {
+       "x": 14,
+       "z": 20,
+-      "dest_header_id": "MAP_T11",
+-      "dest_warp_id": 6,
++      "dest_header_id": "MAP_T06",
++      "dest_warp_id": 7,
+       "y": 0
+     },
+     {
+--- a/data/eventdata/zone_event/262_T30R0601.json
++++ b/data/eventdata/zone_event/262_T30R0601.json
+@@ -92,9 +92,11 @@
+     {
+       "x": 4,
+       "z": 8,
+-      "dest_header_id": "MAP_T30",
+-      "dest_warp_id": 7,
++      "dest_header_id": "MAP_T06",
++      "dest_warp_id": 6,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file

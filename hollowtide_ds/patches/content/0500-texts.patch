@@ -116,6 +116,75 @@
  MILTANK: Mooo!
  Baoba: ...Ohh!\nWhat you are holding is...\fwhat they call...a Pokédex!\fHaven’t seen one of those in ages.\rMy name is Baoba!\rI used to run a Safari Zone in\nFuchsia City, but it was becoming\fout of date with new entertainment\foptions coming out.\rI decided to go overseas to learn\nthe newest technology and open a\fstate-of-the-art Safari Zone\fin Cianwood.\rIt may be more than a coincidence\nthat we are chatting.\rWhy don’t we register each other’s\nnumbers in the Pokégear?\rI can give you a call once the Safari\nZone is open before I call anyone else!\r
  Do you want to register? {YESNO 0}
+--- a/data/text/custom/483.txt
++++ b/data/text/custom/483.txt
+@@ -1,24 +1,41 @@
+-Vermilion Port is Kanto’s\nseaside gateway.\rLuxury liners from around the world\ndock here.
+-My Pokémon is preparing the land\nfor construction.\rBut I have no money to start\nthe project.
+-MACHOP: Guooh gogogoh!
+-There are eight Gyms in Kanto.\rThat big building is Vermilion’s\nPokémon Gym.
+-Skilled Trainers gather in Kanto.\nGym Leaders are especially strong.\rThey won’t be easy to defeat.
+-You’ve started to collect Kanto\nGym Badges?\rDon’t you agree that the Trainers\nhere are tough?
+-I guess you’ll be finished with your\nconquest of Kanto Gyms soon.\rLet me know if you get all\neight Badges.
+-Congratulations!\nYou got all the Kanto Gym Badges.\rI’ve got a reward for your efforts.\r
+-PP Max is a powerful item that\nraises a move’s top PP to its maximum.\fIt can change the way you battle!
+-PP Max is a powerful item that\nraises a move’s top PP to its maximum.\fIt can change the way you battle!
+-Vermilion City\nThe Port of Exquisite Sunsets
+-Vermilion City Pokémon Gym\nLeader: Lt. Surge\fThe Lightning American
+-Pokémon Fan Club\nAll Pokémon Fans Welcome!
+-Vermilion Port Entrance
+-Eusine: That was so close!\nI thought I could corner it by\fambushing it here...\rBut running on the water...\nis beyond me.\rStill, I am starting to see a pattern.\fSUICUNE prefers water!\fThat means...\r
+-Sorry, {STRVAR_1 3, 0, 0}!\nI’ve got to go!\r
+-Hi!\nMy name is Steven.\fThe Champion from the Hoenn region.\rHave we met...before?\rThat’s not possible.\nAll the Trainers I have battled\fseem to have the same look, anyway.\rEspecially the ones who gave me\ntough battles...\r
+-Steven: By the way, have you heard of\na Pokémon called LATIAS?\rI am investigating why LATIAS,\na Pokémon from Hoenn, decided to\fleave Hoenn to come here.\r
+-Steven: By the way, have you heard of\na Pokémon called LATIOS?\rI am investigating why LATIOS,\na Pokémon from Hoenn, decided to\fleave Hoenn to come here.\r
+-LATIAS is a Pokémon that has a lot\nto do with Soul Dew, a gemlike Orb.\rConsidering the fact that LATIAS is now\nin Kanto, it is possible to assume that\fthis has to do with the Soul Dew.\r
+-LATIOS is a Pokémon that has a lot\nto do with Soul Dew, a gemlike Orb.\rConsidering the fact that LATIOS is now\nin Kanto, it is possible to assume that\fthis has to do with Soul Dew.\r
+-LATIAS is a Pokémon that travels\na great distance.\rIt’ll be difficult to find without any\nmachine to track it with.\rBut any Trainer will be drawn to it,\nwon’t they?\r
+-LATIOS is a Pokémon that travels\na great distance.\rIt’ll be difficult to find without any\nmachine to track it with.\rBut any Trainer will be drawn to it,\nwon’t they?\r
+-Steven: I must go.\nMay our journeys cross again.\r
++Ah, a traveler. I’m Wen, head of\nthe Merchants’ Association.\rThat Team Palm messenger says the\nroad and the docks are theirs now.\r“Pay in Palm Coin or your cargo\nwaits forever,” she says.\rBut this market has an old charter.\nThe original Cargo Permit proves\ranyone may trade here freely.\nThe station keeps it in its archive.\rWould you ask the operator for it?\nThese old knees can’t climb stairs.
++The original Cargo Permit! Signed\nby every family on both banks.\rMessenger! Read this. No company\nowns these roads. Not now, not ever.
++Hah! Did you see her face?\rGoods only exist because people from\neverywhere can trade and trust.\rNobody should own every road.\nPlease, take this as thanks.
++The market is open again, thanks\nto you.\rThe road north to Pillarton is open\ntoo. Mind the river: the dams up\rthere have been acting strange.
++Passenger service is suspended.\nNo trains until the power is back.
++Wen sent you? For the Cargo Permit?\nOf course. Here it is.
++{STRVAR_1 3, 0, 0} received the Cargo Permit!
++Take good care of that permit.\nIt’s older than the railway!
++My oranges are rotting in a crate\nat the dock. Team Palm won’t release\rit unless I pay in their coin!
++My crates are back! Fresh fruit for\neveryone, paid any way you like!
++With Palm Coin, all your cargo moves\nthrough our network!\rYou just accept our terms... and\nall our future price changes.
++Both banks of the canal trade every\nday. That’s why they call this town\rTradepost. Well, that and the sign.
++The canal runs all the way to the\nsea. Boats used to come every day.
++Sorry, the road north is closed\nwhile Team Palm holds the cargo.\rThe Association needs the carts for\nthe flood repairs. Talk to Wen.
++Tradepost\n“Two banks, one market.”
++Merchants’ Association\nFree trade since the first caravan.
++Tradepost Station\nPassenger service suspended.
++North: Route 5 - Pillarton\nMind the river delta.
++Team Palm Logistics\n“One coin. One network. One future.”
++The door is locked.
++The road north is blocked by carts\nwaiting for Team Palm’s “fees.”\rMaybe Master Wen can sort it out.
++TRADEPOST rule: nobody owns the road,\nbut everybody trades on it!\rI’ll trade my KADABRA for\na MEOWTH. Deal? {YESNO 0}
++A fair trade! Funny thing, Kadabra\nalways changes when it changes hands.
++No deal? The fair is open all day.
++My Meowth already counts coins better\nthan I do!
++Hmm? That doesn’t look like\na MEOWTH to me.
++I need someone to help carry crates\nat the station. A TIMBURR would do.\rWant my MACHOKE in exchange? {YESNO 0}
++Treat it well! A traded Machoke gets\na lot stronger, you know.
++Too bad. These crates won’t move\nthemselves.
++Timburr and I move the cargo\ntogether now. Thanks again!
++Hmm? That doesn’t look like\na TIMBURR to me.
++I collect rocks from every road.\nI don’t have a ROGGENROLA yet!\rI’ll give you my GRAVELER for one.\nHow about it? {YESNO 0}
++Ha! Look at it! Some rocks only\nshine after a long trip.
++Maybe next time you pass by.
++My collection keeps growing. Every\nroad has its own kind of stone.
++Hmm? That doesn’t look like\na ROGGENROLA to me.
++Sometimes trash is a treasure.\nI’d love a TRUBBISH.\rI’ll trade my HAUNTER. It’s\na little spooky, but very loyal. {YESNO 0}
++Hehehe… Haunter always shows its\ntrue face after a trade.
++Too spooky? I understand.
++Trubbish and I clean the canal at\nnight. It’s happier than ever.
++Hmm? That doesn’t look like\na TRUBBISH to me.
+\ No newline at end of file
 --- a/data/text/custom/492.txt
 +++ b/data/text/custom/492.txt
 @@ -1,7 +1,7 @@

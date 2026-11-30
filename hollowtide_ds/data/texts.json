@@ -792,5 +792,156 @@
    "gba": "Palm280_TextDoorLocked",
    "_por_que": "Route 4 original (30/11): fala do GBA no script da Route 34 reaproveitado (0722) (porta do galpao)"
   }
+ },
+ "483": {
+  "_": "Tradepost (header de Vermilion, scripts 776 no overlay)",
+  "0": {
+   "gba": "Palm111_TextWenAsk",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "1": {
+   "gba": "Palm111_TextWenResolve",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "2": {
+   "gba": "Palm111_TextWenReward",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "3": {
+   "gba": "Palm111_TextWenDone",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "4": {
+   "gba": "Palm111_TextOperatorIdle",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "5": {
+   "gba": "Palm111_TextOperatorGive",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "6": {
+   "gba": "Palm111_TextGotPermit",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "7": {
+   "gba": "Palm111_TextOperatorAfter",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "8": {
+   "gba": "Palm111_FruitSeller_Text",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "9": {
+   "gba": "Palm111_FruitSellerHappy_Text",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "10": {
+   "gba": "Palm111_PalmMessenger_Text",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "11": {
+   "gba": "Palm111_Porter_Text",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "12": {
+   "gba": "Palm111_DockSailor_Text",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "13": {
+   "gba": "Palm111_NorthWorker_Text",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "14": {
+   "gba": "Palm111_TownSign_Text",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "15": {
+   "gba": "Palm111_AssociationSign_Text",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "16": {
+   "gba": "Palm111_StationSign_Text",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "17": {
+   "gba": "Palm111_NorthSign_Text",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "18": {
+   "gba": "Palm111_KioskSign_Text",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "19": {
+   "gba": "Palm280_TextDoorLocked",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "20": {
+   "gba": "Palm121_TextNorthGate",
+   "_por_que": "Tradepost original (30/11): fala do GBA no script novo de Vermilion (overlay 0776)"
+  },
+  "21": "TRADEPOST rule: nobody owns the road,\\nbut everybody trades on it!\\rI’ll trade my KADABRA for\\na MEOWTH. Deal? {YESNO 0}",
+  "_21": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS",
+  "22": {
+   "gba": "Palm261_TextKadabraThanks",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "23": {
+   "gba": "Palm261_TextKadabraDecline",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "24": {
+   "gba": "Palm261_TextKadabraDone",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "25": "Hmm? That doesn’t look like\\na MEOWTH to me.",
+  "_25": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS (Palm261_TextTradeWrong)",
+  "26": "I need someone to help carry crates\\nat the station. A TIMBURR would do.\\rWant my MACHOKE in exchange? {YESNO 0}",
+  "_26": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS",
+  "27": {
+   "gba": "Palm261_TextMachokeThanks",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "28": {
+   "gba": "Palm261_TextMachokeDecline",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "29": {
+   "gba": "Palm261_TextMachokeDone",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "30": "Hmm? That doesn’t look like\\na TIMBURR to me.",
+  "_30": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS (Palm261_TextTradeWrong)",
+  "31": "I collect rocks from every road.\\nI don’t have a ROGGENROLA yet!\\rI’ll give you my GRAVELER for one.\\nHow about it? {YESNO 0}",
+  "_31": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS",
+  "32": {
+   "gba": "Palm261_TextGravelerThanks",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "33": {
+   "gba": "Palm261_TextGravelerDecline",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "34": {
+   "gba": "Palm261_TextGravelerDone",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "35": "Hmm? That doesn’t look like\\na ROGGENROLA to me.",
+  "_35": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS (Palm261_TextTradeWrong)",
+  "36": "Sometimes trash is a treasure.\\nI’d love a TRUBBISH.\\rI’ll trade my HAUNTER. It’s\\na little spooky, but very loyal. {YESNO 0}",
+  "_36": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS",
+  "37": {
+   "gba": "Palm261_TextHaunterThanks",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "38": {
+   "gba": "Palm261_TextHaunterDecline",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "39": {
+   "gba": "Palm261_TextHaunterDone",
+   "_por_que": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS"
+  },
+  "40": "Hmm? That doesn’t look like\\na TRUBBISH to me.",
+  "_40": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS (Palm261_TextTradeWrong)"
  }
 }

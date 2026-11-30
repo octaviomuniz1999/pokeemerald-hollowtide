@@ -1,0 +1,41 @@
+--- a/data/scr_seq/include/event_T06.inc
++++ b/data/scr_seq/include/event_T06.inc
+@@ -36,4 +36,8 @@
+ .equ obj_T06_minaki_2, 17
+ .equ obj_T06_daigo, 18
+ 
++.equ _EV_scr_seq_T06_014, 14
++.equ _EV_scr_seq_T06_015, 15
++.equ _EV_scr_seq_T06_016, 16
++.equ _EV_scr_seq_T06_017, 17
+ .endif //SCR_SEQ_T06_H_
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -1406,7 +1406,7 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_187:
+-	setvar VAR_SPECIAL_x8008, 319
++	setvar VAR_SPECIAL_x8008, 3   // Hollowtide: Great Ball (PalmTradepost 37,24); era o Luck Incense de Vermilion
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+--- a/data/scr_seq/scr_seq_0549_T06_hdr.s
++++ b/data/scr_seq/scr_seq_0549_T06_hdr.s
+@@ -23,16 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 10, 0
+-	.byte 1
+-	.word scr_seq_T06_map_scripts_2-.-4
+ 	.byte 0
+-
+-scr_seq_T06_map_scripts_2:
+-	.hword VAR_UNK_4130, 1, 14
+-	.hword 0
+-
+ 	.balign 4

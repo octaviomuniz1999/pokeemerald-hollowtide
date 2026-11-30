@@ -26,6 +26,9 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0721-route4-eventos-gba.patch     (zone_event/035_R34.json: Route 4 original, header da Route 34)
   0722-route4-scripts.patch         (scr_seq_0237_R34.s e scr_seq_0141.s: comerciante, placas, porta e itens)
   0723-portao-ferralia-route4.patch (zone_event/094_R31R0101.json: a casa de portao entre Ferralia e a Route 4)
+  0724-tradepost-eventos-gba.patch  (zone_event/051_T06.json: Tradepost original, header de Vermilion)
+  0725-tradepost-scripts.patch      (event_T06.inc: scripts 014-017 do overlay; scr_seq_0141.s: a Great Ball)
+  0726-tradepost-interiores-portas.patch (saidas da estacao de Saffron e da casa do relembrador de Blackthorn)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -35,6 +38,7 @@ from lunia_mundo import X0, Z0, ORIGENS, gba   # canto do desenho na matriz 0 e 
 HG = None
 _FLAGS = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "hollowtide_ds/data/flags.json")))
 CARGO = _FLAGS["FLAG_HT_FERRALIA_CARGO_DONE"]           # flag do HGSS por tras da do Hollowtide (para o JSON de zona)
+TRADEPOST = _FLAGS["FLAG_HT_TRADEPOST_DONE"]
 OLHA = {"cima": (14, 0), "baixo": (15, 1), "esquerda": (16, 2), "direita": (17, 3)}
 
 ZONAS = {
@@ -260,6 +264,63 @@ ZONAS = {
         origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
         destinos={0: ("MAP_T25", 17), 1: ("MAP_R34", 3)},
     ),
+    # Tradepost (PalmTradepost), header de Vermilion (T06). Script novo inteiro no overlay (scr_seq_0776_T06.s, 18
+    # scripts; os 014-017 entram no event_T06.inc pelo 0725). Os NPCs de Vermilion viram os do GBA; as seis pedras
+    # quebraveis viram o operario do norte e os quatro trocadores; os de script 0 (Suicune, Eusine, Steven), a arvore e
+    # a segunda bola ficam escondidos. Portas: casa, Centro e Mart nos interiores de Vermilion; a estacao no interior da
+    # estacao do Magnet Train de Saffron (warp 7, era o do porto) e a casa do relembrador no de Blackthorn (warp 6, era o
+    # do ginasio), com as saidas trocadas no 0726
+    "051_T06": dict(
+        origem=ORIGENS["Tradepost"],
+        # (os objetos de Vermilion ficam com o script do NPC do GBA no script novo: 000 Wen, 001 operador, 002
+        # fruteira, 003 mensageira, 004 carregador, 010 marinheiro, 012 operario, 014-017 trocas)
+        objetos={"_EV_scr_seq_T06_003 + 1": ((21, 25), "baixo", {"script": "_EV_scr_seq_T06_000 + 1"}),          # Wen
+                 "_EV_scr_seq_T06_000 + 1": ((14, 9), "baixo", {"script": "_EV_scr_seq_T06_001 + 1",            # operador
+                                                                "graphics_id": "SPRITE_MAN2"}),
+                 "_EV_scr_seq_T06_001 + 1": ((19, 17), "direita", {"script": "_EV_scr_seq_T06_002 + 1"}),       # fruteira
+                 "_EV_scr_seq_T06_002 + 1": ((8, 22), "baixo", {"script": "_EV_scr_seq_T06_004 + 1"}),          # carregador
+                 "_EV_scr_seq_T06_004 + 1": ((26, 17), "esquerda", {"script": "_EV_scr_seq_T06_003 + 1",        # mensageira
+                                                                     "graphics_id": "SPRITE_ROCKETW", "hidden_flag": TRADEPOST}),
+                 "_EV_scr_seq_T06_010 + 1": ((36, 12), "esquerda", {"graphics_id": "SPRITE_SEAMAN",    # marinheiro
+                                                                     "hidden_flag": "FLAG_NOTHING"}),
+                 "std_field_rock_smash": [
+                     ((27, 5), "baixo", {"script": "_EV_scr_seq_T06_012 + 1", "graphics_id": "SPRITE_WORKMAN",
+                                         "hidden_flag": TRADEPOST}),                                   # operario do norte
+                     ((14, 18), "baixo", {"script": "_EV_scr_seq_T06_014 + 1", "graphics_id": "SPRITE_MAN3",
+                                          "hidden_flag": "FLAG_NOTHING"}),                             # troca do Kadabra
+                     ((16, 22), "baixo", {"script": "_EV_scr_seq_T06_015 + 1", "graphics_id": "SPRITE_FIGHTER",
+                                          "hidden_flag": "FLAG_NOTHING"}),                             # troca do Machoke
+                     ((17, 19), "baixo", {"script": "_EV_scr_seq_T06_016 + 1", "graphics_id": "SPRITE_MOUNT",
+                                          "hidden_flag": "FLAG_NOTHING"}),                             # troca do Graveler
+                     ((11, 18), "baixo", {"script": "_EV_scr_seq_T06_017 + 1", "graphics_id": "SPRITE_WOMAN3",
+                                          "hidden_flag": "FLAG_NOTHING"}),                             # troca do Haunter
+                     None],
+                 "std_itemball_t06_luck_incense": ((37, 24), None)},  # Great Ball (0725)
+        esconder={0, "std_field_cut", "std_itemball_t06_sticky_barb"},
+        placas={"_EV_scr_seq_T06_005 + 1": (3, 15),                  # Palm111_TownSign
+                "_EV_scr_seq_T06_006 + 1": (18, 29),                 # Palm111_AssociationSign
+                "_EV_scr_seq_T06_007 + 1": (19, 8),                  # Palm111_StationSign
+                "_EV_scr_seq_T06_008 + 1": (25, 8)},                 # Palm111_NorthSign
+        novos_bg=[{"script": "_EV_scr_seq_T06_009 + 1", "type": 1, "gba": (34, 8), "player_facing_dir": 4},   # quiosque
+                  {"script": "_EV_scr_seq_T06_013 + 1", "type": 1, "gba": (35, 7), "player_facing_dir": 4},   # portas
+                  {"script": "_EV_scr_seq_T06_013 + 1", "type": 1, "gba": (15, 28), "player_facing_dir": 4}], # trancadas
+        tirar_placas={"std_hiddenitem_t06_full_heal", "std_hiddenitem_t06_heart_scale", "std_hiddenitem_t06_pearl",
+                      "std_hiddenitem_t06_pearl_2", "std_hiddenitem_t06_big_pearl"},
+        warps={"MAP_T06R0101": (22, 7), "MAP_T06PC0101": (13, 14), "MAP_T06FS0101": (20, 14),
+               "MAP_P01R0103": (15, 7), "MAP_T06GYM0101": (26, 28),
+               "MAP_T06R0301": (11, 4), "MAP_T06R0401": (12, 4), "MAP_T06R0601": (13, 4)},   # sem par: telhado da estacao
+        destinos={7: ("MAP_T11R0601", 0), 6: ("MAP_T30R0601", 0)},
+        # portao norte (Palm121_NorthGate): o gatilho do HGSS so dispara com a variavel do HGSS; com a temporaria em 0
+        # dispara sempre (o script deixa passar depois da licenca)
+        coord={"_EV_scr_seq_T06_011 + 1": ("gba", 26, 1, 2, 1, {"var": "VAR_TEMP_x4004", "value": 0})},
+        tirar_coord={"_EV_scr_seq_T06_012 + 1"},
+    ),
+    # estacao de Tradepost: o interior da estacao do Magnet Train de Saffron (a saida volta ao warp 7 de Vermilion)
+    "357_T11R0601": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T06", 7)}),
+    # casa do relembrador de golpes de Tradepost: a de Blackthorn (a saida volta ao warp 6 de Vermilion)
+    "262_T30R0601": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T06", 6)}),
     # Ginasio de Ferralia (GBA MauvilleCity_Gym do Hollowtide: Vessel e treinadores) no interior do ginasio de Goldenrod;
     # posicoes do HGSS (origem 0,0: interior). Os 4 treinadores de Goldenrod viram Kirk, Shawn, Ben e Vivian; o 5o do
     # GBA (Angelo) fica de fora: o ginasio de Goldenrod nao tem um tile livre que nao feche o caminho. O quebra-cabeca de
@@ -283,9 +344,16 @@ ZONAS = {
 def mover(j, z):
     ox, oy = z["origem"]
     w = lambda x, y: (X0 + ox + x, Z0 + oy + y)
+    usados_obj = {}
     for o in j["object_events"]:
         if o["script"] in z["objetos"]:
             val = z["objetos"][o["script"]]
+            if isinstance(val, list):                    # varios objetos com o mesmo script: na ordem do arquivo
+                k = usados_obj.get(o["script"], 0); usados_obj[o["script"]] = k + 1
+                val = val[k] if k < len(val) else None
+                if val is None:
+                    o["hidden_flag"] = "FLAG_GOT_TRAINER_CARD"
+                    continue
             (x, y), lado = val[0], val[1]
             o["x"], o["z"] = w(x, y)
             if lado:
@@ -498,6 +566,31 @@ def main(hg, out):
     parts.append(diff(rel, old, new))
     open(os.path.join(out, "0722-route4-scripts.patch"), "w").write("".join(parts))
     zona(hg, out, "094_R31R0101", "0723-portao-ferralia-route4.patch")
+    # Tradepost: eventos de Vermilion nas posicoes do GBA; os scripts 014-017 no include; a Great Ball; as saidas da
+    # estacao e da casa do relembrador
+    zona(hg, out, "051_T06", "0724-tradepost-eventos-gba.patch")
+    rel = "data/scr_seq/include/event_T06.inc"
+    old = open(os.path.join(hg, rel)).read()
+    k_ = old.index("\n.endif")
+    novos = "".join(f".equ _EV_scr_seq_T06_{n:03d}, {n}\n" for n in range(14, 18) if f"_EV_scr_seq_T06_{n:03d}," not in old)
+    parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
+    rel = "data/scr_seq/scr_seq_0141.s"
+    old = open(os.path.join(hg, rel)).read()
+    a_ = "scr_seq_0141_187:\n\tsetvar VAR_SPECIAL_x8008, "
+    i_ = old.index(a_) + len(a_); j_ = old.index("\n", i_)
+    new = old[:i_] + "3   // Hollowtide: Great Ball (PalmTradepost 37,24); era o Luck Incense de Vermilion" + old[j_:]
+    parts.append(diff(rel, old, new))
+    # script de carga de Vermilion: rodava o script 10 ao entrar no mapa (e o 14 com uma variavel do HGSS), que no
+    # script novo sao NPCs (o jogo travava ao chegar por warp); Tradepost nao tem script de carga
+    rel = "data/scr_seq/scr_seq_0549_T06_hdr.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0725-tradepost-scripts.patch"), "w").write("".join(parts))
+    p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
+    zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
+    open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())
+    os.remove(os.path.join(out, "0726a.tmp")); os.remove(os.path.join(out, "0726b.tmp"))
     rel = "data/scr_seq/scr_seq_0850_T21.s"
     old = open(os.path.join(hg, rel)).read()
     new = old.replace("// chegada pelo leste (Route 1)", "// chegada pelo norte (Route 1), como no GBA (Palm072_Arrival)")
