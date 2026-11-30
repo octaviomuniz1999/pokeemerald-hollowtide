@@ -1,5 +1,23 @@
 --- a/data/eventdata/zone_event/357_T11R0601.json
 +++ b/data/eventdata/zone_event/357_T11R0601.json
+@@ -65,7 +65,7 @@
+     },
+     {
+       "id": "obj_T11R0601_gsgirl1",
+-      "graphics_id": "SPRITE_GSGIRL1",
++      "graphics_id": "SPRITE_ASSISTANTM",
+       "movement_type": 17,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -85,7 +85,7 @@
+       "graphics_id": "SPRITE_GSLEADER9",
+       "movement_type": 14,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_UNK_2F7",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T11R0601_007 + 1",
+       "initial_dir": 0,
+       "param0": 0,
 @@ -102,8 +102,8 @@
      {
        "x": 14,
@@ -13,6 +31,42 @@
      {
 --- a/data/eventdata/zone_event/262_T30R0601.json
 +++ b/data/eventdata/zone_event/262_T30R0601.json
+@@ -7,7 +7,7 @@
+       "graphics_id": "SPRITE_GSMIDDLEMAN1",
+       "movement_type": 15,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T30R0601_000 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -41,7 +41,7 @@
+       "graphics_id": "SPRITE_GSOLDMAN1",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T30R0601_003 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -58,7 +58,7 @@
+       "graphics_id": "SPRITE_GSOLDWOMAN1",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T30R0601_002 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -75,7 +75,7 @@
+       "graphics_id": "SPRITE_BABYBOY1_2",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T30R0601_004 + 1",
+       "initial_dir": 0,
+       "param0": 0,
 @@ -92,9 +92,11 @@
      {
        "x": 4,

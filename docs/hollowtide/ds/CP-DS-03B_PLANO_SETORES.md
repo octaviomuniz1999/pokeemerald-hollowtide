@@ -694,8 +694,31 @@ As capturas foram revisadas fala por fala: a primeira rodada passou com os NPCs 
 de texto), e a zona foi corrigida. Na varredura visual de Tradepost, 12 capturas. A auditoria de diálogos não acha
 linha larga nem fala do HGSS na cidade.
 
-**Próximo:** etapa 2, os interiores de Tradepost com os NPCs do GBA (estação, Centro, Mart, casas, relembrador). Depois,
-a Route 5 ao norte.
+## Tradepost (30/11), etapa 2: interiores com os NPCs do GBA
+
+Os interiores que o GBA liga às portas de Tradepost: Centro, Mart e casa de Verdanturf, a casa do relembrador de
+Fallarbor e a estação PalmStationTradepost. Textos nos bancos 486, 484, 487 e 535; zonas no `0726` e no `0727`.
+- **Centro** (T06PC0101): o senhor da confiança e o comerciante das histórias, nos NPCs do Snorlax e do Fast Ship. O
+  garoto das insígnias de Johto sai.
+- **Mart** (T06FS0101): a artesa (a taxa da Team Palm) e o garoto do X Special. A moça da Nest Ball do GBA fica de
+  fora: a loja do HGSS só tem dois clientes.
+- **Casa** (T06R0101, overlay `0781`): a dona do salão dá o FURFROU (nível 27) depois da licença de carga, como no GBA;
+  antes, ela fala da Liga. A moradora fala da Elite Four. Flag `FLAG_HT_GIFT_FURFROU`.
+- **Relembrador** (T30R0601): fica só o relembrador de golpes, como na casa do GBA. Saem o esquecedor de golpes, o
+  tutor dos golpes finais, a Wilma e o cartaz deles.
+- **Estação** (T11R0601, a do Magnet Train de Saffron):
+  - o guarda é o atendente da Lunia Railway, com os trens suspensos;
+  - a catraca e a menina do passe (agora o funcionário do GBA) falam a fala de staff;
+  - os dois passageiros são os viajantes do GBA;
+  - o Lt. Surge sai.
+- **QA:** os NPCs escondidos usam a flag da cena da mãe (`FLAG_GOT_TRAINER_CARD`), e o estado de QA parte do quarto,
+  antes dela. A prova `provas/porygon` liga essa flag (e a da licença de carga) para o teste ver as salas como no jogo.
+- **Ferramenta:** `flags.py` aceita uma flag reservada que perdeu o único uso do HGSS. É o caso de uma flag do script
+  de Vermilion, que agora é o de Tradepost.
+- **Teste:** `qa_tradepost_interiores.py` 13/13: cada NPC fala a fala do GBA; as salas aparecem sem os NPCs que saíram.
+  Com `--presente`: oferta, "received FURFROU!", apelido recusado e a fala de depois. As capturas foram revisadas.
+
+**Próximo:** a Route 5, ao norte de Tradepost (ligação "up", deslocamento 6).
 
 **Validação:**
 - Varredura visual de Ferralia (48 capturas).

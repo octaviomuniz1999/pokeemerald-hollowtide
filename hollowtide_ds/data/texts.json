@@ -943,5 +943,92 @@
   },
   "40": "Hmm? That doesn’t look like\\na TRUBBISH to me.",
   "_40": "Tradepost (30/11): troca do GBA (Palm261_Trade*); no GBA a pergunta e o 'nao e esse' bufferizam os nomes das especies ({STR_VAR_1}/{STR_VAR_2}), aqui escritos; a pergunta ganha o sim/nao do HGSS (Palm261_TextTradeWrong)"
+ },
+ "486": {
+  "_": "Centro Pokemon de Tradepost (T06PC0101) = VerdanturfTown_PokemonCenter_1F no GBA",
+  "0": {
+   "gba": "VerdanturfTown_PokemonCenter_1F_Text_FaithInYourPokemon",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (o senhor; a do HGSS falava do Snorlax da estrada)"
+  },
+  "1": {
+   "gba": "VerdanturfTown_PokemonCenter_1F_Text_FaithInYourPokemon",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (a mesma fala depois do Snorlax)"
+  },
+  "2": {
+   "gba": "VerdanturfTown_PokemonCenter_1F_Text_VisitForBattleTent",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (o comerciante; a do HGSS falava do Fast Ship)"
+  }
+ },
+ "484": {
+  "_": "Mart de Tradepost (T06FS0101) = VerdanturfTown_Mart no GBA",
+  "0": {
+   "gba": "VerdanturfTown_Mart_Text_NoStrategyGuidesForBattleTent",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (a artesa; a do HGSS falava da Equipe Rocket em Kanto)"
+  },
+  "1": {
+   "gba": "VerdanturfTown_Mart_Text_XSpecialIsCrucial",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (o garoto; a do HGSS falava de Saffron). A moca da Nest Ball do GBA fica de fora: a loja do HGSS tem so dois clientes"
+  }
+ },
+ "487": {
+  "_": "casa de Tradepost (T06R0101) = VerdanturfTown_House no GBA; script 0781 do overlay (FURFROU)",
+  "0": {
+   "gba": "VerdanturfTown_House_Text_TrainersGatherAtPokemonLeague",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (a dona do salao antes da licenca, Palm260_FurfrouBefore)"
+  },
+  "1": {
+   "gba": "VerdanturfTown_House_Text_DefeatEliteFourInARow",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (a moradora)"
+  },
+  "2": {
+   "gba": "Palm260_TextFurfrouOffer",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (presente do FURFROU depois da licenca de carga)"
+  },
+  "3": "{STRVAR_1 3, 0, 0} received FURFROU!",
+  "_3": "Palm260_TextObtainedMon do GBA ({PLAYER} received {STR_VAR_2}!) com o nome da especie escrito",
+  "4": "Give a nickname to\\nthe FURFROU you received? {YESNO 0}",
+  "5": {
+   "gba": "gText_NoMoreRoomForPokemon",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (equipe cheia: o FURFROU espera)"
+  },
+  "6": {
+   "gba": "Palm260_TextFurfrouAfter",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta"
+  }
+ },
+ "535": {
+  "_": "estacao de Tradepost (T11R0601, estacao de Saffron) = PalmStationTradepost no GBA",
+  "0": {
+   "gba": "Palm250_TextSuspended",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (o atendente na frente da catraca; trens suspensos ate Voltara)"
+  },
+  "1": {
+   "gba": "Palm250_TextStaff",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (catraca)"
+  },
+  "2": {
+   "gba": "Palm250_TextStaff",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (catraca, sem passe)"
+  },
+  "3": {
+   "gba": "Palm250_TextStaff",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (catraca)"
+  },
+  "8": {
+   "gba": "Palm250_TextTradTraveler",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (viajante)"
+  },
+  "9": {
+   "gba": "Palm250_TextTradTraveler",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (viajante, a mesma fala)"
+  },
+  "10": {
+   "gba": "Palm250_TextTradTraveler2",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (viajante 2)"
+  },
+  "11": {
+   "gba": "Palm250_TextStaff",
+   "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (o funcionario do GBA, Palm250_Staff)"
+  }
  }
 }

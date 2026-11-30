@@ -42,6 +42,7 @@ def pool(hg):
         u = uses.get(k, set())
         if len(u) == 1 and KANTO.search(next(iter(u))):
             out.append((v, k, next(iter(u))))
+    pool.uses = uses                                     # para a checagem das ja reservadas
     return sorted(out), flags
 
 
@@ -50,7 +51,9 @@ def main(hg, new_names):
     ok = {k for _, k, _ in cands}
     alloc = json.load(open(SRC)) if os.path.exists(SRC) else {}
     for name, hg_flag in alloc.items():
-        if hg_flag not in ok:
+        # uma flag ja reservada pode ter perdido o unico uso do HGSS (o script do mapa foi trocado por um de Lunia,
+        # ex.: o de Vermilion por Tradepost): sem uso nenhum ela continua segura
+        if hg_flag not in ok and pool.uses.get(hg_flag):
             raise SystemExit(f"{name}: {hg_flag} deixou de ser exclusiva de um script de Kanto — rever")
     used = set(alloc.values())
     free = [k for _, k, _ in cands if k not in used]
@@ -60,7 +63,7 @@ def main(hg, new_names):
     json.dump(alloc, open(SRC, "w"), indent=1)
     where = {k: f for _, k, f in cands}
     inc = ["// gerado por tools/hollowtide_ds/flags.py — flags de Lunia em flags de eventos de Kanto que saem do jogo", ""]
-    inc += [f".equ {n}, {flags[h]}  // {h} ({where[h]})" for n, h in alloc.items()]
+    inc += [f".equ {n}, {flags[h]}  // {h} ({where.get(h, 'sem uso no HGSS')})" for n, h in alloc.items()]
     with tempfile.TemporaryDirectory() as tmp:
         c = os.path.join(tmp, "inc")
         open(c, "w").write("\n".join(inc) + "\n")

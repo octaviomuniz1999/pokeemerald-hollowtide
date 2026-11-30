@@ -28,7 +28,9 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0723-portao-ferralia-route4.patch (zone_event/094_R31R0101.json: a casa de portao entre Ferralia e a Route 4)
   0724-tradepost-eventos-gba.patch  (zone_event/051_T06.json: Tradepost original, header de Vermilion)
   0725-tradepost-scripts.patch      (event_T06.inc: scripts 014-017 do overlay; scr_seq_0141.s: a Great Ball)
-  0726-tradepost-interiores-portas.patch (saidas da estacao de Saffron e da casa do relembrador de Blackthorn)
+  0726-tradepost-interiores-portas.patch (saidas da estacao de Saffron e da casa do relembrador de Blackthorn; NPCs
+                                    do HGSS que saem delas)
+  0727-tradepost-interiores.patch   (Centro, Mart e casa de Tradepost: NPCs do GBA)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -316,11 +318,26 @@ ZONAS = {
         tirar_coord={"_EV_scr_seq_T06_012 + 1"},
     ),
     # estacao de Tradepost: o interior da estacao do Magnet Train de Saffron (a saida volta ao warp 7 de Vermilion)
-    "357_T11R0601": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    # (etapa 2, 30/11: o Lt. Surge sai; a menina do passe vira o funcionario do GBA, Palm250_Staff)
+    "357_T11R0601": dict(origem=(0, 0), objetos={"_EV_scr_seq_T11R0601_003 + 1": ((12, 13), None, {"graphics_id": "SPRITE_ASSISTANTM"})},
+                         esconder={"_EV_scr_seq_T11R0601_007 + 1"}, placas={}, tirar_placas=set(), warps={}, coord={},
                          destinos={0: ("MAP_T06", 7)}),
     # casa do relembrador de golpes de Tradepost: a de Blackthorn (a saida volta ao warp 6 de Vermilion)
+    # (etapa 2: fica so o relembrador, como na casa do GBA; saem o esquecedor de golpes, o tutor dos golpes finais, a
+    # Wilma e o cartaz deles)
     "262_T30R0601": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         esconder={"_EV_scr_seq_T30R0601_000 + 1", "_EV_scr_seq_T30R0601_002 + 1",
+                                   "_EV_scr_seq_T30R0601_003 + 1", "_EV_scr_seq_T30R0601_004 + 1"},
                          destinos={0: ("MAP_T06", 6)}),
+    # interiores de Tradepost (etapa 2): Centro (sai o garoto das insignias de Johto), Mart (o garoto do X Special) e a
+    # casa do FURFROU (overlay 0781; a dona do salao e a moradora do GBA)
+    "315_T06PC0101": dict(origem=(0, 0), objetos={}, esconder={"_EV_scr_seq_T06PC0101_003 + 1"}, placas={},
+                          tirar_placas=set(), warps={}, coord={}),
+    "317_T06FS0101": dict(origem=(0, 0), objetos={"_EV_scr_seq_T06FS0101_003 + 1": ((6, 9), None, {"graphics_id": "SPRITE_BOY1"})},
+                          placas={}, tirar_placas=set(), warps={}, coord={}),
+    "318_T06R0101": dict(origem=(0, 0), objetos={"_EV_scr_seq_T06R0101_000 + 1": ((5, 5), "baixo", {"graphics_id": "SPRITE_WOMAN3"}),
+                                                 "_EV_scr_seq_T06R0101_001 + 1": ((7, 5), "baixo", {"graphics_id": "SPRITE_WOMAN2"})},
+                         placas={}, tirar_placas=set(), warps={}, coord={}),
     # Ginasio de Ferralia (GBA MauvilleCity_Gym do Hollowtide: Vessel e treinadores) no interior do ginasio de Goldenrod;
     # posicoes do HGSS (origem 0,0: interior). Os 4 treinadores de Goldenrod viram Kirk, Shawn, Ben e Vivian; o 5o do
     # GBA (Angelo) fica de fora: o ginasio de Goldenrod nao tem um tile livre que nao feche o caminho. O quebra-cabeca de
@@ -591,6 +608,11 @@ def main(hg, out):
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())
     os.remove(os.path.join(out, "0726a.tmp")); os.remove(os.path.join(out, "0726b.tmp"))
+    parts = []
+    for z_ in ("315_T06PC0101", "317_T06FS0101", "318_T06R0101"):
+        zona(hg, out, z_, "0727.tmp"); parts.append(open(os.path.join(out, "0727.tmp")).read())
+    os.remove(os.path.join(out, "0727.tmp"))
+    open(os.path.join(out, "0727-tradepost-interiores.patch"), "w").write("".join(parts))
     rel = "data/scr_seq/scr_seq_0850_T21.s"
     old = open(os.path.join(hg, rel)).read()
     new = old.replace("// chegada pelo leste (Route 1)", "// chegada pelo norte (Route 1), como no GBA (Palm072_Arrival)")

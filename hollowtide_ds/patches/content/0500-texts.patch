@@ -185,6 +185,36 @@
 +Trubbish and I clean the canal at\nnight. It’s happier than ever.
 +Hmm? That doesn’t look like\na TRUBBISH to me.
 \ No newline at end of file
+--- a/data/text/custom/484.txt
++++ b/data/text/custom/484.txt
+@@ -1,2 +1,2 @@
+-Team Rocket is no longer in Kanto.\nThat alone makes me happy.
+-I’m thinking about going shopping\nin Saffron.\rFollow the northern route, and you’ll\nbe there in no time.
++I came to sell my crafts, but Team\nPalm wants a fee in their coin first.
++For any Pokémon match, X Special\nis crucial.\rIt jacks up the power of some moves\neven though it’s only for one battle.
+--- a/data/text/custom/486.txt
++++ b/data/text/custom/486.txt
+@@ -1,4 +1,4 @@
+-A sleeping Pokémon is lying in the\nmiddle of the road.\rIt’s a fantastic opportunity to get it,\nbut how do you wake it up?
+-There used to be a sleeping Pokémon\nlying in the middle of the road.\fBut it seems to have disappeared.
+-The Fast Ship is a great place to\nmeet and battle Trainers.
++You can’t consider yourself\na real Trainer if you don’t\rhave faith in your Pokémon.\rOnly those people who can believe\nin their battling Pokémon can win\rthrough to the very end.
++You can’t consider yourself\na real Trainer if you don’t\rhave faith in your Pokémon.\rOnly those people who can believe\nin their battling Pokémon can win\rthrough to the very end.
++Traders from every town stop here\nbefore crossing the canal.\rYou hear all kinds of stories in\nthis Pokémon Center!
+ Oh? You have some Badges I’ve never\nseen before.\rOh, I get it. You got them in Johto.
+--- a/data/text/custom/487.txt
++++ b/data/text/custom/487.txt
+@@ -1,2 +1,7 @@
+-I am the Fishing Dude, the elder of\nthe Fishing Bros.\rHave you met the Fishing Guru at\nLake of Rage?\rHe dreams about seeing the world’s\ngreatest MAGIKARP.\rIf you don’t mind, could you show him\nany MAGIKARP you catch?\rWho knows, you may catch the\nMAGIKARP of his dreams.
+-You found something in between\nthe pages...\rIt’s a photo of people fishing...\nThey look identical!
++Far away, past all the Gyms, is the\nPokémon League.\rThe Trainers who gather there are\nall frighteningly well skilled.
++In the Pokémon League, I think\nthe rules say that you have to\rbattle the Elite Four all in a row.\rIf you lose to any of them, you\nhave to begin your challenge\ragain from the first one.
++With the fair open again, my salon is\nfull of customers!\rThis Furfrou was waiting for a new\npartner. It’s freshly groomed, too.\rWould you give it a home?
++{STRVAR_1 3, 0, 0} received FURFROU!
++Give a nickname to\nthe FURFROU you received? {YESNO 0}
++There’s no more room for Pokémon!\rThe Pokémon Boxes are full and\ncan’t accept any more!
++Bring it back anytime for a trim.\nA happy Furfrou is a stylish Furfrou!
+\ No newline at end of file
 --- a/data/text/custom/492.txt
 +++ b/data/text/custom/492.txt
 @@ -1,7 +1,7 @@
@@ -201,6 +231,32 @@
 +Nevard: That TM teaches Bullet\nSeed.\rIt fires a burst of seeds, two to\nfive times in a row!
 +Nevard: The fields change every\nseason, and so will you.\rKeep looking after your Pokémon.\nThey’ll look after you.
 +Harvestvale Pokémon Gym\nLeader: Nevard
+--- a/data/text/custom/535.txt
++++ b/data/text/custom/535.txt
+@@ -1,15 +1,15 @@
+-This is a problem!\rThe machine at the Power Plant\nis broken, and we’re not receiving\felectricity!\rI don’t know how long it will be until\nwe can get the Magnet Train going.
+-Thanks to someone who got the\nPower Plant up and running,\fthe Magnet Train is available again!\rPassengers need to go through the\ngate for the automatic ticket check...\r
+-...Beep!\rI am so sorry, but you need\na Magnet Train Pass to get on\fthe Magnet Train...\r
+-Passengers need to go through the\ngate for the automatic ticket check...\r
++Welcome to the Lunia Railway.\rI’m sorry, all trains are\nsuspended. The whole line lost\rpower when Voltara went dark.
++Sorry, the platforms are for staff\nand passengers with tickets only.
++Sorry, the platforms are for staff\nand passengers with tickets only.
++Sorry, the platforms are for staff\nand passengers with tickets only.
+ Ping...fwip!\nHere is your Pass back.\rThis train is about to leave\nfor Goldenrod City.
+ Enjoy the attractive and magnetic\njourney!
+ We have arrived at Saffron! Saffron!\nThe accent is on the “a”!
+ Enjoy the attractive and magnetic\njourney!\r
+-The Magnet Train is a super-modern\nrail liner that uses electricity and\fmagnets to attain incredible speeds.\rHowever, there isn’t any electricity.\nIt’s just an iron box.
+-Whew...\rHow many times have I gone back\nand forth between Kanto and Johto?
+-Before the Magnet Train station was\nbuilt, there was a house here.\rA little girl who was called Copycat\nused to live in it.
+-Hi. Do you have a Magnet Train Pass?\rI have one.\rAll the people in Saffron who ride the\nMagnet Train have Passes.
++Merchants ship everything by train.\nWhen the line stopped, prices went up.
++Merchants ship everything by train.\nWhen the line stopped, prices went up.
++I’m taking the train to Ferralia to\nsee the towers on the big avenue.
++Sorry, the platforms are for staff\nand passengers with tickets only.
+ Lt. Surge: Oh! I never expected to see\nyou at a place like this!\fWhat a coincidence!\rI can feel great electric power around\nthe Magnet Train station!\rYou had a PIKACHU, didn’t you?\nHow about trading it for my\fFrench PIKACHU? {YESNO 0}
+ Lt. Surge: My PIKACHU and\nyour PIKACHU up for a trade,\fwhat do you think?
+ Lt. Surge: Wow! Electrifying!\nLet’s trade ’em now!\r
 --- a/data/text/custom/542.txt
 +++ b/data/text/custom/542.txt
 @@ -1,12 +1,12 @@
