@@ -159,6 +159,9 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   de mato da Route 6 fica sem encontros.
 - A LAU (ESPEON da Jade) fica de fora: o HGSS não tem sprite parado de ESPEON.
 - **Problema conhecido:** a água de Serenia sai branca no header de Cerulean. A causa ainda está sendo investigada.
+- **Ginásio da Jade (etapa 2)** no interior do ginásio de Cerulean, com o conteúdo do GBA: a Jade, os três treinadores
+  e o guia. A insígnia ocupa a vaga da Storm Badge (a 5ª). A TM29 do HGSS já é Psychic, então não houve troca. O
+  quebra-cabeça dos espelhos e portas fica de fora.
 
 ## 01/12/2026 — Route 6
 - Header da Route 25, da área de Cerulean. A de Vermilion não tem mais header livre, e a de Cerulean tem a cidade

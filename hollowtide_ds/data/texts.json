@@ -1318,5 +1318,37 @@
    "gba": "Palm140_SignEast_Text",
    "_por_que": "Route 6 original (01/12): placa leste da Route 6, na zona de Serenia (a ponta leste da Route 6 cai na celula com o header de Serenia)"
   }
+ },
+ "469": {
+  "_": "ginasio de Serenia (interior do ginasio de Cerulean, scripts 760 no overlay)",
+  "0": {
+   "gba": "Palm150_TextJadeIntro",
+   "_por_que": "Serenia etapa 2 (01/12): ginasio da Jade (GBA PalmJadeGym do Hollowtide) no interior do ginasio de Cerulean"
+  },
+  "1": {
+   "gba": [
+    "Palm150_TextBadge",
+    "Palm150_TextBadgeExplain"
+   ],
+   "_por_que": "Serenia etapa 2 (01/12): ginasio da Jade (GBA PalmJadeGym do Hollowtide) no interior do ginasio de Cerulean"
+  },
+  "2": {
+   "gba": "Palm150_TextTM",
+   "_por_que": "Serenia etapa 2 (01/12): ginasio da Jade (GBA PalmJadeGym do Hollowtide) no interior do ginasio de Cerulean"
+  },
+  "3": {
+   "gba": "Palm150_TextJadeAfter",
+   "_por_que": "Serenia etapa 2 (01/12): ginasio da Jade (GBA PalmJadeGym do Hollowtide) no interior do ginasio de Cerulean"
+  },
+  "4": {
+   "gba": "Palm150_TextGuide",
+   "_por_que": "Serenia etapa 2 (01/12): ginasio da Jade (GBA PalmJadeGym do Hollowtide) no interior do ginasio de Cerulean. Sem as frases dos espelhos e das portas: o quebra-cabeca do GBA nao foi portado",
+   "replace": [
+    [
+     "\\rRead the three mirrors here and\\nremember their symbols in order.\\rIn each room, take the door that\\nshows the next symbol. A wrong door\\fbrings you back here!",
+     ""
+    ]
+   ]
+  }
  }
 }

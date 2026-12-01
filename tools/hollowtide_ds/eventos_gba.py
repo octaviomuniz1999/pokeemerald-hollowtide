@@ -42,6 +42,7 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0734-route6-scripts.patch         (script de nivel da Route 25 vazio; scr_seq_0141.s: os itens)
   0735-serenia-eventos-gba.patch    (zone_event/049_T04.json: Serenia original, header de Cerulean)
   0736-serenia-scripts.patch        (event_T04.inc: scripts 014-016 do overlay; o script de nivel de Cerulean sai)
+  0737-serenia-ginasio.patch        (zone_event/382_T04GYM0101.json e o script de nivel vazio: o ginasio da Jade)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -505,6 +506,29 @@ ZONAS = {
         tirar_warps={"MAP_T04R0401", "MAP_D03R0101"},
         coord={},
     ),
+    # Ginasio de Serenia (01/12, etapa 2: GBA PalmJadeGym do Hollowtide, Jade e tres treinadores) no interior do ginasio
+    # de Cerulean; a Jade no lugar da Misty, os tres treinadores no corredor da direita (o caminho a pe: a piscina do
+    # meio so se atravessa nadando), nos objetos dos dois marinheiros e de uma nadadora. Saem as outras nadadoras, o
+    # Rocket, a maquina e as estatuas (o GBA nao tem estatua). Scripts no overlay scr_seq_0760_T04GYM0101.s
+    "382_T04GYM0101": dict(
+        origem=(0, 0),
+        objetos={"_EV_scr_seq_T04GYM0101_000 + 1": ((10, 1), "baixo", {"graphics_id": "SPRITE_IDOL",
+                                                                       "hidden_flag": "FLAG_NOTHING"}),   # Jade
+                 "_EV_scr_seq_T04GYM0101_001 + 1": ((13, 21), "baixo", {"hidden_flag": "FLAG_NOTHING"}),  # guia
+                 "TRAINER_SAILOR_PARKER - 1 + _std_npc_trainer": ((17, 18), "direita", {                  # A (Randall)
+                     "script": "495 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSBOY2", "param0": 2,
+                     "hidden_flag": "FLAG_NOTHING"}),
+                 "TRAINER_SAILOR_EDDIE - 1 + _std_npc_trainer": ((17, 12), "direita", {                   # B (Mary)
+                     "script": "474 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ITAKO", "param0": 2,
+                     "hidden_flag": "FLAG_NOTHING"}),
+                 "TRAINER_SWIMMER_F_DIANA - 1 + _std_npc_trainer": ((19, 5), "baixo", {                   # C (Alexia)
+                     "script": "402 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSBOY2", "param0": 3,
+                     "hidden_flag": "FLAG_NOTHING"})},
+        esconder={"TRAINER_SWIMMER_F_JOY - 1 + _std_npc_trainer", "TRAINER_SWIMMER_F_BRIANA - 1 + _std_npc_trainer",
+                  0, "_EV_scr_seq_T04GYM0101_005 + 1"},
+        placas={}, tirar_placas={"_EV_scr_seq_T04GYM0101_002 + 1", "_EV_scr_seq_T04GYM0101_003 + 1"},
+        warps={}, coord={},
+    ),
     # interiores de Pillarton: saidas trocadas (Centro e Mart de Saffron, ginasio de Vermilion, casa de Vermilion)
     # etapa 3 (01/12): os NPCs de Saffron que tem par no interior do GBA (Lavaridge) falam a do GBA (bancos 532, 530 e
     # 489); posicoes do HGSS
@@ -891,6 +915,14 @@ def main(hg, out):
     old = open(os.path.join(hg, rel)).read()
     parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
     open(os.path.join(out, "0736-serenia-scripts.patch"), "w").write("".join(parts))
+    # ginasio de Serenia: a zona e o script de nivel vazio (o do ginasio de Cerulean rodava o script 5 e outros)
+    zona(hg, out, "382_T04GYM0101", "0737-serenia-ginasio.tmp")
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T04GYM0101_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts = [open(os.path.join(out, "0737-serenia-ginasio.tmp")).read(),
+             diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n")]
+    os.remove(os.path.join(out, "0737-serenia-ginasio.tmp"))
+    open(os.path.join(out, "0737-serenia-ginasio.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

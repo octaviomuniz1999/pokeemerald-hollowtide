@@ -213,6 +213,22 @@
 +The door is locked.
 +Serenia just ahead.\nPlease walk quietly.
 \ No newline at end of file
+--- a/data/text/custom/469.txt
++++ b/data/text/custom/469.txt
+@@ -1,8 +1,8 @@
+-{SIZE 200}Bump!{SIZE 100}\r
+-Oops! I so sorry!\nYou not hurt, OK?\fI very busy.\fNo time for talking with you.\fNot good for me if seen by somebody.\r
+-Oh no! You seen me already!\fI make big mistake!\r
+-Hey, you! Forget you see me, OK?\nYou seen, heard, known nothing, OK?\fBye!\fBye-bye a go-go!\r
+-Sorry, I’ll be out for a while.\nMisty, Gym Leader
++Jade: You remembered the mirrors.\nLau knew you would.\rLau trusts you. So do I. But\nthere’s something we must\runderstand before it’s too late.\rFirst, show me how clear your mind\ncan be!
++{STRVAR_1 3, 0, 0} received the Serenity Badge\nfrom Jade.\rThe Serenity Badge helps you stay\ncalm when the world is not.\rTake this as well.
++That TM is Psychic. A strong mind\nis the sharpest weapon.
++Jade: That presence Lau senses...\nit’s sad, not angry.\rWhoever it is, they are still trying\nto protect something. Keep going.
++Hey, future Champion {STRVAR_1 3, 0, 0}!\rThis is the Mirror Garden. Jade uses\nPsychic-type Pokémon.
+ Since Misty’s out, we’ll be away, too.\nGym Trainers
+ Cerulean City Pokémon Gym
+ Cerulean City Pokémon Gym\rLeader: Misty\nCertified Trainer!\f{STRVAR_1 3, 0, 0}
 --- a/data/text/custom/483.txt
 +++ b/data/text/custom/483.txt
 @@ -1,24 +1,41 @@

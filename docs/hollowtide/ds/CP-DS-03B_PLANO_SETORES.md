@@ -942,4 +942,30 @@ banco 467):
 
 Varredura visual: 20 capturas.
 
-**Próximo:** etapa 2, o ginásio da Jade (interior T04GYM0101); etapa 3, os interiores de Serenia.
+**Próximo:** etapa 2, o ginásio da Jade.
+
+## Serenia (01/12), etapa 2: o ginásio da Jade
+
+**Interior:** o ginásio de Cerulean (mapa 427, `T04GYM0101`), onde a porta da cidade já levava. O conteúdo é o do
+`PalmJadeGym` do GBA. Arquivos: overlay `scr_seq_0760_T04GYM0101.s`, zona e script de nível vazio no `0737`, textos
+no banco 469.
+- **Jade** (treinador 481) fica no lugar da Misty. Dá a 5ª insígnia e a TM29 Psychic, como no GBA (a TM29 do HGSS já é
+  Psychic).
+  - A insígnia é a Serenity Badge na vaga da Storm Badge, a que o portão norte de Serenia confere.
+  - A vitória fica em `FLAG_HT_DEFEATED_JADE`, na flag da TM23 da Jasmine, cujo script já é overlay do Hollowtide.
+- **Treinadores:** os três do GBA (495, 474, 402) lutam pela visão, no corredor da direita. É o caminho a pé: a piscina
+  do meio só se atravessa nadando.
+- O guia tem a fala do GBA, sem as frases dos espelhos e das portas.
+- **Adaptações:**
+  - o quebra-cabeça dos espelhos e portas do GBA não foi portado;
+  - saem as nadadoras, o Rocket, a máquina e as falas das estátuas. As estátuas de Cerulean ficam no mapa como
+    modelos, sem fala, porque o GBA não tem estátua;
+  - a fala de abertura da Jade fala dos espelhos e da LAU, como no GBA.
+
+**Teste:** `qa_serenia_ginasio.py` 6/6, numa ROM com as provas `visual` e `porygon`:
+- a saída leva à frente da porta em Serenia;
+- o guia fala;
+- os três treinadores lutam;
+- numa sessão só, a Jade fala, luta e dá a insígnia e a TM. A captura confirma a insígnia e a TM.
+
+**Próximo:** etapa 3, os interiores de Serenia (Centro, Mart e casas: Fortree no GBA).
