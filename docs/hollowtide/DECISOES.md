@@ -170,6 +170,10 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   - As falas dos treinadores ficam como no GBA, mesmo as duas que citam os portões. É o mesmo critério de Ferralia.
   - **Pendente do diretor:** o GBA dá a TM Bulldoze, mas o hg-engine não tem Bulldoze em nenhuma TM. Por ora o Tchum
     só dá a insígnia, sem TM e sem a fala da TM. É o caso da TM Hex da Jay, que o diretor trocou pela TM65.
+- **Interiores (etapa 3):** o GBA deixou os interiores de Lavaridge sem editar, com falas sobre fontes termais, o
+  Mt. Chimney e a Day Care. Elas entram como estão, por fidelidade ao GBA, e ficam como ponto para o diretor revisar.
+  Ficam de fora o tutor do Mimic, o ZIGZAGOON da casa e o 2º balcão do Mart de Saffron. O ZIGZAGOON sai porque o
+  HGSS não tem sprite parado dele, e o sprite de Pokémon que segue trava o mapa.
 
 ## 30/11/2026 — Route 5
 - Header da Route 6 (área de Vermilion), para a Route 5 ter o mesmo chão de Tradepost. As pontes de madeira do GBA

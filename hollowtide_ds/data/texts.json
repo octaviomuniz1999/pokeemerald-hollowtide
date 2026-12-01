@@ -1172,5 +1172,42 @@
    "gba": "FortreeCity_Gym_Text_GymStatueCertified",
    "_por_que": "Pillarton etapa 2 (01/12): ginasio do Tchum (GBA FortreeCity_Gym do Hollowtide) no interior do ginasio de Vermilion"
   }
+ },
+ "532": {
+  "_": "Centro Pokemon de Pillarton (T11PC0101, o de Saffron) = LavaridgeTown_PokemonCenter_1F no GBA",
+  "0": {
+   "gba": "LavaridgeTown_PokemonCenter_1F_Text_TrainersPokemonSpendTimeTogether",
+   "_por_que": "interiores de Pillarton (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (a moca; a do HGSS falava de Saffron)"
+  },
+  "1": {
+   "gba": "LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo",
+   "_por_que": "interiores de Pillarton (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (o senhor, no lugar do alpinista; a do HGSS falava da usina sem energia) (texto de Lavaridge que o GBA nao editou: fala de fontes termais, Mt. Chimney e Day Care, lugares de Hoenn)"
+  },
+  "2": {
+   "gba": "LavaridgeTown_PokemonCenter_1F_Text_TrainersShouldRestToo",
+   "_por_que": "interiores de Pillarton (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (a mesma fala depois da energia restaurada) (texto de Lavaridge que o GBA nao editou: fala de fontes termais, Mt. Chimney e Day Care, lugares de Hoenn)"
+  },
+  "3": {
+   "gba": "LavaridgeTown_PokemonCenter_1F_Text_HotSpringCanInvigorate",
+   "_por_que": "interiores de Pillarton (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (o garoto) (texto de Lavaridge que o GBA nao editou: fala de fontes termais, Mt. Chimney e Day Care, lugares de Hoenn)"
+  }
+ },
+ "530": {
+  "_": "Mart de Pillarton (T11FS0101, o de Saffron) = LavaridgeTown_Mart no GBA",
+  "0": {
+   "gba": "LavaridgeTown_Mart_Text_XSpeedFirstStrike",
+   "_por_que": "interiores de Pillarton (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (o especialista)"
+  },
+  "1": {
+   "gba": "LavaridgeTown_Mart_Text_LocalSpecialtyOnMtChimney",
+   "_por_que": "interiores de Pillarton (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (a senhora) (texto de Lavaridge que o GBA nao editou: fala de fontes termais, Mt. Chimney e Day Care, lugares de Hoenn)"
+  }
+ },
+ "489": {
+  "_": "casa de Pillarton (T06R0401, a de Vermilion) = LavaridgeTown_House no GBA",
+  "0": {
+   "gba": "LavaridgeTown_House_Text_WifeWarmingEggInHotSprings",
+   "_por_que": "interiores de Pillarton (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (o senhor, no lugar da senhora) (texto de Lavaridge que o GBA nao editou: fala de fontes termais, Mt. Chimney e Day Care, lugares de Hoenn)"
+  }
  }
 }

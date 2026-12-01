@@ -36,7 +36,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0730-pillarton-eventos-gba.patch  (zone_event/016_R11.json: Pillarton original, header da Route 11)
   0731-pillarton-scripts.patch      (event_R11.inc: scripts 004-013 do overlay; o script de carga da Route 11 sai)
   0732-pillarton-interiores-portas.patch (saidas do Centro e do Mart de Saffron, do ginasio e da casa de Vermilion;
-                                         o ginasio do Tchum no de Vermilion, etapa 2)
+                                         o ginasio do Tchum no de Vermilion, etapa 2; os NPCs do
+                                         GBA nos interiores, etapa 3)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -421,9 +422,18 @@ ZONAS = {
         coord={},
     ),
     # interiores de Pillarton: saidas trocadas (Centro e Mart de Saffron, ginasio de Vermilion, casa de Vermilion)
-    "363_T11PC0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    # etapa 3 (01/12): os NPCs de Saffron que tem par no interior do GBA (Lavaridge) falam a do GBA (bancos 532, 530 e
+    # 489); posicoes do HGSS
+    "363_T11PC0101": dict(origem=(0, 0),
+                          objetos={"_EV_scr_seq_T11PC0101_002 + 1": ((5, 14), None, {"graphics_id": "SPRITE_GENTLEMAN"})},
+                          placas={}, tirar_placas=set(), warps={}, coord={},
                           destinos={0: ("MAP_R11", 0)}),
-    "365_T11FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    # Mart: o GBA tem um vendedor so; sai o 2o balcao de Saffron (std_special_mart)
+    "365_T11FS0101": dict(origem=(0, 0),
+                          objetos={"_EV_scr_seq_T11FS0101_002 + 1": ((10, 4), None, {"graphics_id": "SPRITE_GSOLDMAN1"}),
+                                   "_EV_scr_seq_T11FS0101_003 + 1": ((7, 9), None, {"graphics_id": "SPRITE_OLDWOMAN1"})},
+                          esconder={"_EV_scr_seq_T11FS0101_001 + 1"},
+                          placas={}, tirar_placas=set(), warps={}, coord={},
                           destinos={0: ("MAP_R11", 1)}),
     # Ginasio de Pillarton (01/12, etapa 2: GBA FortreeCity_Gym do Hollowtide, Tchum e seis treinadores) no interior do
     # ginasio de Vermilion; posicoes do HGSS, nos tiles livres que nao fecham o caminho (o GBA e outra planta). Os 3
@@ -450,7 +460,13 @@ ZONAS = {
                                                 ((11, 19), "esquerda", 407, "SPRITE_PICNICGIRL_2", 2),  # Ashley
                                                 ((8, 9), "esquerda", 433, "SPRITE_MOUNT_2", 2))],       # Edwardo
         destinos={0: ("MAP_R11", 2)}),
-    "320_T06R0401": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    # casa: o senhor do GBA. O ZIGZAGOON fica de fora: o HGSS nao tem sprite parado dele, e o de Pokemon que segue
+    # (SPRITE_FOLLOWER_MON_ZIGZAGOON) como objeto do mapa deixa a tela preta ao entrar; sai o garoto do HGSS. O tutor
+    # do Mimic tambem fica de fora
+    "320_T06R0401": dict(origem=(0, 0),
+                         objetos={"_EV_scr_seq_T06R0401_000 + 1": ((2, 4), None, {"graphics_id": "SPRITE_GSOLDMAN1"})},
+                         esconder={"_EV_scr_seq_T06R0401_001 + 1"},
+                         placas={}, tirar_placas=set(), warps={}, coord={},
                          destinos={0: ("MAP_R06", 3)}),
     # Ginasio de Ferralia (GBA MauvilleCity_Gym do Hollowtide: Vessel e treinadores) no interior do ginasio de Goldenrod;
     # posicoes do HGSS (origem 0,0: interior). Os 4 treinadores de Goldenrod viram Kirk, Shawn, Ben e Vivian; o 5o do

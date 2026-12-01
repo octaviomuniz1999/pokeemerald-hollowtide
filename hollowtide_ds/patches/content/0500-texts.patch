@@ -273,6 +273,12 @@
 +There’s no more room for Pokémon!\rThe Pokémon Boxes are full and\ncan’t accept any more!
 +Bring it back anytime for a trim.\nA happy Furfrou is a stylish Furfrou!
 \ No newline at end of file
+--- a/data/text/custom/489.txt
++++ b/data/text/custom/489.txt
+@@ -1,2 +1,2 @@
+-Do you know about the Magnet Train?\rIt’s a railway that connects\nKanto and Johto.
++My wife’s warming an Egg in the hot\nsprings. This is what she told me.\rShe left two Pokémon with the Day Care.\nAnd they discovered that Egg!
+ Saffron! Saffron!\nI want to go to Saffron City to see\fthe Magnet Train.\rMagnet Train!
 --- a/data/text/custom/492.txt
 +++ b/data/text/custom/492.txt
 @@ -1,7 +1,7 @@
@@ -289,6 +295,24 @@
 +Nevard: That TM teaches Bullet\nSeed.\rIt fires a burst of seeds, two to\nfive times in a row!
 +Nevard: The fields change every\nseason, and so will you.\rKeep looking after your Pokémon.\nThey’ll look after you.
 +Harvestvale Pokémon Gym\nLeader: Nevard
+--- a/data/text/custom/530.txt
++++ b/data/text/custom/530.txt
+@@ -1,2 +1,2 @@
+-There’s a big Radio Tower in\nLavender Town.
+-I want to become stronger, but I’m\nnot good yet...\rCould you show me how sometime?
++Use X Speed to add to a Pokémon’s\nSpeed in battle.\rThat will help it get in the first\nstrike--a decided advantage!
++On Mt. Chimney’s peak, there’s a local\nspecialty that you can buy only there.\rGive it to a Pokémon--it will be elated.
+--- a/data/text/custom/532.txt
++++ b/data/text/custom/532.txt
+@@ -1,4 +1,4 @@
+-What are Johto’s Pokémon Centers like?\r...Oh, I see. So they’re not much\ndifferent from the ones in Kanto.\rThen I’ll get my friend in Johto to\ncatch a MARILL and trade it to me!
+-I just happened to come through the\nRock Tunnel. There was some commotion\fat the Power Plant.
+-Adventures are not always full of\noceans and mountains!\rDaily life can be quite adventurous!\r...By the way, I’ve heard people\ntalking about a cave in Cerulean.\rDo you know anything?
+-Silph Co.’s head office and the\nMagnet Train station--\fthey’re the places to see in Saffron.
++I think Pokémon get closer to their\nTrainers if they spend time together.\rThe longer the better.\nThat’s what I think.
++Hohoho! Hey, kid, you can reach\nthe hot springs from here.\rIf Pokémon are getting rest, so too\nshould their Trainers.
++Hohoho! Hey, kid, you can reach\nthe hot springs from here.\rIf Pokémon are getting rest, so too\nshould their Trainers.
++It’s sort of magical how just sitting\nin a hot-spring pool can invigorate.\rI wish I could let my Pokémon\nsoak, too.
 --- a/data/text/custom/535.txt
 +++ b/data/text/custom/535.txt
 @@ -1,15 +1,15 @@

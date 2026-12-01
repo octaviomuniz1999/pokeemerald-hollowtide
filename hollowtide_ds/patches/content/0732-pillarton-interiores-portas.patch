@@ -1,5 +1,14 @@
 --- a/data/eventdata/zone_event/363_T11PC0101.json
 +++ b/data/eventdata/zone_event/363_T11PC0101.json
+@@ -99,7 +99,7 @@
+     },
+     {
+       "id": "obj_T11PC0101_mount_2",
+-      "graphics_id": "SPRITE_MOUNT_2",
++      "graphics_id": "SPRITE_GENTLEMAN",
+       "movement_type": 17,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
 @@ -136,8 +136,8 @@
      {
        "x": 8,
@@ -22,6 +31,33 @@
 \ No newline at end of file
 --- a/data/eventdata/zone_event/365_T11FS0101.json
 +++ b/data/eventdata/zone_event/365_T11FS0101.json
+@@ -21,7 +21,7 @@
+     },
+     {
+       "id": "obj_T11FS0101_gsman3",
+-      "graphics_id": "SPRITE_GSMAN3",
++      "graphics_id": "SPRITE_GSOLDMAN1",
+       "movement_type": 5,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -38,7 +38,7 @@
+     },
+     {
+       "id": "obj_T11FS0101_gswoman3",
+-      "graphics_id": "SPRITE_GSWOMAN3",
++      "graphics_id": "SPRITE_OLDWOMAN1",
+       "movement_type": 17,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -58,7 +58,7 @@
+       "graphics_id": "SPRITE_SHOPM1_2",
+       "movement_type": 17,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T11FS0101_001 + 1",
+       "initial_dir": 3,
+       "param0": 0,
 @@ -109,9 +109,11 @@
      {
        "x": 4,
@@ -356,6 +392,24 @@
 \ No newline at end of file
 --- a/data/eventdata/zone_event/320_T06R0401.json
 +++ b/data/eventdata/zone_event/320_T06R0401.json
+@@ -4,7 +4,7 @@
+   "object_events": [
+     {
+       "id": "obj_T06R0401_middlewoman1_2",
+-      "graphics_id": "SPRITE_MIDDLEWOMAN1_2",
++      "graphics_id": "SPRITE_GSOLDMAN1",
+       "movement_type": 0,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -24,7 +24,7 @@
+       "graphics_id": "SPRITE_GSBOY1",
+       "movement_type": 20,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T06R0401_001 + 1",
+       "initial_dir": 3,
+       "param0": 0,
 @@ -41,9 +41,11 @@
      {
        "x": 4,

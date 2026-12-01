@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Teste dirigido dos interiores de Pillarton (01/12, etapa 3), na ROM de conteudo + provas/visual + provas/porygon
+(a porygon liga FLAG_GOT_TRAINER_CARD, a da cena da mae, que esconde os NPCs do HGSS que saem).
+
+Para cada NPC que recebeu a fala do GBA (Centro de Saffron, Mart de Saffron, casa de Vermilion = os interiores de
+Lavaridge no GBA): warp para a frente dele, vira, aperta A, confere a caixa de texto e salva a captura (revisar). A
+sala do Mart tambem e fotografada sem o 2o balcao. Mesmo laco do qa_tradepost_interiores.
+Uso: qa_pillarton_interiores.py ROM ESTADO_DO_QUARTO PASTA
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import qa_tradepost_interiores as T
+
+CENTRO, MART, CASA = 407, 409, 363
+CASOS = [
+    # nome, mapa, x, z (onde o jogador fica), lado para falar ou None (so a foto)
+    ("centro_moca", CENTRO, 13, 13, "RIGHT"),
+    ("centro_senhor", CENTRO, 5, 15, "UP"),
+    ("centro_garoto", CENTRO, 3, 19, "UP"),
+    ("mart_especialista", MART, 10, 5, "UP"),
+    ("mart_senhora", MART, 7, 10, "UP"),
+    ("mart_sem_2o_balcao", MART, 5, 5, None),
+    ("casa_senhor", CASA, 2, 5, "UP"),
+    ("casa_sem_garoto", CASA, 5, 6, None),
+]
+
+if __name__ == "__main__":
+    import shutil
+    if "FAKETIME" not in os.environ and shutil.which("faketime"):
+        os.execvp("faketime", ["faketime", "-f", "@2026-11-25 13:00:00", sys.executable] + sys.argv)
+    sys.exit(0 if T.main(*sys.argv[1:4], casos=CASOS, rotulo="Pillarton interiores") else 1)

@@ -57,12 +57,12 @@ def presente_furfrou(v, pasta):
     return ok
 
 
-def main(rom, estado, pasta, presente=False):
+def main(rom, estado, pasta, presente=False, casos=None, rotulo="Tradepost interiores"):
     os.makedirs(pasta, exist_ok=True)
     v = Visita(rom, estado, pasta)
     d = v.d
     ok_total = True
-    for nome, mapa, x, z, lado in CASOS:
+    for nome, mapa, x, z, lado in (casos or CASOS):
         caixa = None
         # alguns NPCs andam pela sala (raio de 1 tile): sem fala, espera ele voltar e tenta de novo (ate 8 vezes)
         # casa do NPC = o tile para onde o jogador olha; nas tentativas seguintes fala de cada lado dela
@@ -88,7 +88,7 @@ def main(rom, estado, pasta, presente=False):
         print(f"{nome:28} {w} {'caixa' if caixa else ('' if caixa is None else 'SEM caixa')} {'ok' if ok else 'FALHOU'}")
     if presente:
         ok_total &= presente_furfrou(v, pasta)
-    print("RESULTADO Tradepost interiores:", "ok" if ok_total else "FALHOU")
+    print(f"RESULTADO {rotulo}:", "ok" if ok_total else "FALHOU")
     return ok_total
 
 

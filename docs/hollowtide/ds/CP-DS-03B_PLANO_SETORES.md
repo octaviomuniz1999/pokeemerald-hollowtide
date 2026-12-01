@@ -832,6 +832,28 @@ não acontece: o jogo guarda em RAM onde fica cada arquivo do pacote de scripts,
 as builds.
 
 **Próximo:** etapa 3, os interiores de Pillarton (Centro, Mart, casa).
+
+## Pillarton (01/12), etapa 3: interiores com os NPCs do GBA
+
+O GBA liga as portas de Pillarton aos interiores de Lavaridge (Centro, Mart e casa); no DS elas levam ao Centro e ao
+Mart de Saffron e à casa de Vermilion. Cada NPC do HGSS que tem par no GBA fala a fala do GBA, nas posições do HGSS.
+Textos nos bancos 532, 530 e 489; zonas no `0732`.
+- **Centro** (T11PC0101): a moça, o senhor (no lugar do alpinista da usina) e o garoto. As atendentes do Union Room,
+  do Colosseum e do cartão de treinador ficam.
+- **Mart** (T11FS0101): o especialista do X Speed e a senhora. O 2º balcão de Saffron sai, porque o GBA tem um vendedor
+  só.
+- **Casa** (T06R0401): o senhor, no lugar da senhora. Ficam de fora o ZIGZAGOON e o tutor do Mimic, e o garoto do HGSS
+  sai.
+  - O HGSS não tem sprite parado do ZIGZAGOON.
+  - O sprite de Pokémon que segue (`SPRITE_FOLLOWER_MON_ZIGZAGOON`), posto como objeto do mapa, deixa a tela preta ao
+    entrar. Foi conferido no teste.
+- **Textos de Hoenn:** o GBA não editou estes interiores. As falas citam fontes termais, o Mt. Chimney e a Day Care,
+  que Lunia não tem. Entram como estão, pelo critério de seguir o GBA (como as de Verdanturf em Tradepost), e ficam
+  marcadas para o diretor.
+
+**Teste:** `qa_pillarton_interiores.py` (o laço do `qa_tradepost_interiores`, que ganhou os parâmetros `casos` e
+`rotulo`), numa ROM com as provas `visual` e `porygon`: 8/8, com cada NPC trocado falando a fala do GBA e as salas sem
+os NPCs que saíram. As capturas foram revisadas.
 Depois, a Route 6 e Serenia a leste, e a Route 12 a oeste da Route 5.
 
 **Validação:**
