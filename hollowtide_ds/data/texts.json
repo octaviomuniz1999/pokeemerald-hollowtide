@@ -1132,5 +1132,45 @@
    "gba": "Palm142_TextEastGate",
    "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
   }
+ },
+ "485": {
+  "_": "ginasio de Pillarton (interior do ginasio de Vermilion, scripts 778 no overlay)",
+  "0": {
+   "gba": "FortreeCity_Gym_Text_WinonaIntro",
+   "_por_que": "Pillarton etapa 2 (01/12): ginasio do Tchum (GBA FortreeCity_Gym do Hollowtide) no interior do ginasio de Vermilion"
+  },
+  "1": {
+   "gba": [
+    "FortreeCity_Gym_Text_ReceivedFeatherBadge",
+    "FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis"
+   ],
+   "_por_que": "Pillarton etapa 2 (01/12): ginasio do Tchum (GBA FortreeCity_Gym do Hollowtide) no interior do ginasio de Vermilion"
+  },
+  "2": {
+   "gba": "FortreeCity_Gym_Text_WinonaPostBattle",
+   "_por_que": "Pillarton etapa 2 (01/12): ginasio do Tchum (GBA FortreeCity_Gym do Hollowtide) no interior do ginasio de Vermilion"
+  },
+  "3": {
+   "gba": "FortreeCity_Gym_Text_GymGuideAdvice",
+   "_por_que": "Pillarton etapa 2 (01/12): ginasio do Tchum (GBA FortreeCity_Gym do Hollowtide) no interior do ginasio de Vermilion. Sem a frase dos portoes giratorios: o quebra-cabeca do GBA nao foi portado (o HGSS nao tem portao giratorio)",
+   "replace": [
+    [
+     "\\rThe turning gates here work like\\nfloodgates. Push them to open a path!",
+     ""
+    ]
+   ]
+  },
+  "4": {
+   "gba": "FortreeCity_Gym_Text_GymGuidePostVictory",
+   "_por_que": "Pillarton etapa 2 (01/12): ginasio do Tchum (GBA FortreeCity_Gym do Hollowtide) no interior do ginasio de Vermilion"
+  },
+  "5": {
+   "gba": "FortreeCity_Gym_Text_GymStatue",
+   "_por_que": "Pillarton etapa 2 (01/12): ginasio do Tchum (GBA FortreeCity_Gym do Hollowtide) no interior do ginasio de Vermilion"
+  },
+  "6": {
+   "gba": "FortreeCity_Gym_Text_GymStatueCertified",
+   "_por_que": "Pillarton etapa 2 (01/12): ginasio do Tchum (GBA FortreeCity_Gym do Hollowtide) no interior do ginasio de Vermilion"
+  }
  }
 }

@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/data/scr_seq/include/hollowtide_flags.inc
-@@ -0,0 +1,22 @@
+@@ -0,0 +1,23 @@
 +// gerado por tools/hollowtide_ds/flags.py — flags de Lunia em flags de eventos de Kanto que saem do jogo
 +
 +.equ FLAG_HT_IRRIGATION_RESTORED, 233  // FLAG_GOT_TM37_FROM_ROUTE_27_WOMAN (scr_seq_0222_R27R0101.s)
@@ -23,3 +23,4 @@
 +.equ FLAG_HT_PILLARTON_VALVE_2, 383  // FLAG_GOT_TM80_FROM_BROCK (scr_seq_0752_T03GYM0101.s)
 +.equ FLAG_HT_PILLARTON_VALVE_3, 348  // FLAG_GOT_LUCKY_PUNCH_FROM_ROUTE_14_WOMAN (scr_seq_0202_R14.s)
 +.equ FLAG_HT_PILLARTON_WATER, 384  // FLAG_GOT_TM03_FROM_MISTY (scr_seq_0760_T04GYM0101.s)
++.equ FLAG_HT_DEFEATED_TCHUM, 385  // FLAG_GOT_TM34_FROM_LT_SURGE (scr_seq_0778_T06GYM0101.s)

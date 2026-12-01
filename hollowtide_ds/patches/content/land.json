@@ -178,5 +178,13 @@
   "_tradepost_por_que": "30/11: Tradepost original (PalmTradepost) a direita da Route 4, header de Vermilion (T06, area 11: cidade do porto); doadores dos blocos de Vermilion (126-129); a cerca do gerador vira a fence_a",
   "_route5_por_que": "30/11: Route 5 original (PalmRoute05) acima de Tradepost, header da Route 6 (area 11, a de Vermilion: a Route 6 fica ao norte de Vermilion no HGSS), doadores do bloco da Route 6 (130) e dos de Vermilion (126-129: flores e paredao)",
   "_pillarton_por_que": "01/12: Pillarton original (PalmPillarton) acima da Route 5, header da Route 11 (area 11, a de Vermilion: a mesma de Tradepost e da Route 5, sem emenda de textura no meio da cidade), doadores dos blocos da Route 11 (131-132) e de Vermilion (126-129). A linha de baixo de Pillarton (y 32-43 do GBA) cai nas celulas da Route 5 (linha 13), que ficam com o header dela: os eventos dessa faixa estao na zona da Route 6"
+ },
+ {
+  "land": 313,
+  "nota": "ginasio de Pillarton (interior do ginasio de Vermilion, mapa 365): saem os feixes da barreira eletrica (modelos 199 e 200). O quebra-cabeca do GBA nao foi portado; sem o vermilion_gym_init (que so os abre com a Thunder Badge) eles ficariam acesos sobre um corredor livre",
+  "remover": [
+   3,
+   4
+  ]
  }
 ]

@@ -161,6 +161,15 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   da Route 5.
 - As válvulas da represa são placas (o HGSS não tem modelo de válvula). A porta do ginásio fechada tem a fala da porta
   trancada.
+- **Ginásio do Tchum (etapa 2)** no interior do ginásio de Vermilion, com o conteúdo do GBA: o Tchum, os seis
+  treinadores, o guia e as estátuas.
+  - A insígnia ocupa a vaga da Fog Badge (a 4ª), a que o portão leste confere.
+  - O quebra-cabeça dos portões giratórios do GBA fica de fora, porque o HGSS não tem portão giratório. A frase do
+    guia sobre os portões também sai.
+  - A barreira elétrica de Vermilion sai inteira, objetos e feixes. As latas ficam como cenário, sem fala.
+  - As falas dos treinadores ficam como no GBA, mesmo as duas que citam os portões. É o mesmo critério de Ferralia.
+  - **Pendente do diretor:** o GBA dá a TM Bulldoze, mas o hg-engine não tem Bulldoze em nenhuma TM. Por ora o Tchum
+    só dá a insígnia, sem TM e sem a fala da TM. É o caso da TM Hex da Jay, que o diretor trocou pela TM65.
 
 ## 30/11/2026 — Route 5
 - Header da Route 6 (área de Vermilion), para a Route 5 ter o mesmo chão de Tradepost. As pontes de madeira do GBA

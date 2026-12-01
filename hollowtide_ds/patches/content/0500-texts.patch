@@ -230,6 +230,26 @@
 -I’m thinking about going shopping\nin Saffron.\rFollow the northern route, and you’ll\nbe there in no time.
 +I came to sell my crafts, but Team\nPalm wants a fee in their coin first.
 +For any Pokémon match, X Special\nis crucial.\rIt jacks up the power of some moves\neven though it’s only for one battle.
+--- a/data/text/custom/485.txt
++++ b/data/text/custom/485.txt
+@@ -1,10 +1,10 @@
+-Lt. Surge: Hey, you little tyke!\rIt may not be very smart to\nchallenge me, but it takes guts!\rWhen it comes to Electric-type Pokémon,\nI’m number one!\rI’ve never lost on the battlefield.\rI’ll zap you just like I do all my\nenemies in battle!\r
+-Lt. Surge: Arrrgh!\nYou are strong!\rOK, kid.\nYou get the Thunder Badge!\r
+-{STRVAR_1 3, 0, 0} received\nthe Thunder Badge from Lt. Surge!
+-Lt. Surge: That Thunder Badge suits\nthose who’ve defeated me!\fTake good care of it, OK?\rThere is something else.\nHere is a great TM for you!\r
+-Lt. Surge: That TM contains\nShock Wave... Zzzap!\rUse it to go like lightning!\rWhen you go north, you will see\na big city called Saffron!
+-Lt. Surge: Hey, kid!\nStill slugging and chugging away?\rWhen you go north, you will see a\nbig city called Saffron!
+-Yo! Legend in the making!\nYou lucked out this time.\rThe traps at this Gym have been out\nof order for a while.\rBut the traps are back up and\nrunning now!\fWhy lucky, you may ask...\rBecause you can train yourself better\nthat way!\rMake up your mind and go for Lt. Surge!
++So the hero of the dam made it\nthrough my floodgates!\rIt’s time for some TeRapy.\rPromise me one thing: whatever\nhappens, don’t lose your footing!\r...Okay, that one was awful.\nI know. Let’s battle!
++{STRVAR_1 3, 0, 0} received the Pillar Badge\nfrom Tchum.\rThe Pillar Badge shows you can\nstand firm when the ground shakes.\rWear it well, and stay grounded!
++Nevard was right about you.\rA city stands on its pillars, and\npeople stand on each other.\rRemember that out there.
++Hey, future Champion {STRVAR_1 3, 0, 0}!\rTchum, the Leader of Pillarton Gym,\nuses Ground-type Pokémon.\rWater and Grass moves soak right\ninto them. Electric moves? Useless!
++You beat Tchum! Now that’s what I\ncall breaking new ground!
++Pillarton City Pokémon Gym
++Pillarton City Pokémon Gym\rTchum’s Certified Trainers:\n{STRVAR_1 3, 0, 0}
+ Whew! That was an electrifying bout!\nIt sure made my nerves tingle.
+ Nope! Nothing here but trash.
+ ...\nOh, you found a secret switch at the\fbottom of the trash can!\fBetter press it.
 --- a/data/text/custom/486.txt
 +++ b/data/text/custom/486.txt
 @@ -1,4 +1,4 @@

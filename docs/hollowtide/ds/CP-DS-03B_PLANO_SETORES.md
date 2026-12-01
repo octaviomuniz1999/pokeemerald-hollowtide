@@ -796,6 +796,42 @@ Varredura visual: 21 capturas.
 Varredura visual: 30 capturas.
 
 **Próximo:** etapa 2, o ginásio do Tchum (no interior do ginásio de Vermilion); etapa 3, os interiores de Pillarton.
+
+## Pillarton (01/12), etapa 2: o ginásio do Tchum
+
+**Interior:** o ginásio de Vermilion (mapa 365, `T06GYM0101`), onde a porta da cidade já levava. O conteúdo é o do
+`FortreeCity_Gym` do GBA. Arquivos: overlay `scr_seq_0778_T06GYM0101.s`, zona no `0732`, textos no banco 485.
+- **Tchum** (treinador 515) fica no lugar do Lt. Surge, com o sprite que usa na rua. Ele luta e dá a 4ª insígnia,
+  que ocupa a vaga da Fog Badge. É a insígnia que o portão leste de Pillarton confere
+  (`FLAG_HT_DEFEATED_TCHUM`, na flag do TM34 do Lt. Surge, que só o script deste ginásio usava).
+- **Treinadores:** os seis do GBA lutam pela visão (`std_npc_trainer`, falas do `0100`). Ficam nos tiles livres do
+  ginásio de Vermilion que não fecham o caminho, porque a planta do GBA é outra:
+  - Jared, Darius e Flint nos três treinadores de Vermilion;
+  - Humberto, Ashley e Edwardo como objetos novos (`novos_obj` com `pos`, o tile do interior).
+- O guia e as estátuas têm as falas do GBA. A frase do guia sobre os portões giratórios saiu.
+- **Adaptações** (registradas em `DECISOES.md`):
+  - o quebra-cabeça dos portões giratórios não foi portado, porque o HGSS não tem portão giratório;
+  - sai a barreira elétrica. A colisão vinha de objetos, agora escondidos com `FLAG_GOT_TRAINER_CARD`. Os feixes
+    eram os modelos 199 e 200 do bloco 313 e foram tirados no `land.json`. O `vermilion_gym_init` (decomp:
+    `InitVermilionGym`) só abre os feixes se o jogador tiver a Thunder Badge, e o `vermilion_gym_lock_action` anima a
+    trava e trava o jogo num script de nível. Os scripts de nível ficam vazios;
+  - as latas de lixo continuam como cenário, mas sem as placas.
+- **Pendente do diretor:** a TM Bulldoze do GBA não existe como TM no hg-engine. Por ora o Tchum só dá a insígnia.
+
+**Teste:** `qa_pillarton_ginasio.py`, numa ROM com as provas `visual` e `porygon`. A `porygon` liga
+`FLAG_GOT_TRAINER_CARD`, que no jogo vem da cena da mãe, e com isso esconde a barreira.
+- A saída leva à frente da porta em Pillarton.
+- A estátua da direita e o guia falam. A da esquerda fica na visão do Humberto.
+- Os seis treinadores lutam pela visão.
+- O corredor até o Tchum está livre.
+- Numa sessão só, o Tchum fala, luta e dá a insígnia, e depois tem a fala de depois.
+- Saindo para Pillarton e voltando, o corredor continua livre.
+
+**Ferramenta:** o estado base do QA (`ds_intro.py`) é refeito para cada ROM. Com um estado de outra ROM, o warp do PC
+não acontece: o jogo guarda em RAM onde fica cada arquivo do pacote de scripts, e esse pacote muda de tamanho entre
+as builds.
+
+**Próximo:** etapa 3, os interiores de Pillarton (Centro, Mart, casa).
 Depois, a Route 6 e Serenia a leste, e a Route 12 a oeste da Route 5.
 
 **Validação:**

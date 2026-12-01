@@ -35,7 +35,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0729-route5-scripts.patch         (event_R06.inc: scripts 002-004 do overlay da Route 6; scr_seq_0141.s: os itens)
   0730-pillarton-eventos-gba.patch  (zone_event/016_R11.json: Pillarton original, header da Route 11)
   0731-pillarton-scripts.patch      (event_R11.inc: scripts 004-013 do overlay; o script de carga da Route 11 sai)
-  0732-pillarton-interiores-portas.patch (saidas do Centro e do Mart de Saffron, do ginasio e da casa de Vermilion)
+  0732-pillarton-interiores-portas.patch (saidas do Centro e do Mart de Saffron, do ginasio e da casa de Vermilion;
+                                         o ginasio do Tchum no de Vermilion, etapa 2)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -424,8 +425,31 @@ ZONAS = {
                           destinos={0: ("MAP_R11", 0)}),
     "365_T11FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
                           destinos={0: ("MAP_R11", 1)}),
-    "322_T06GYM0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                           destinos={0: ("MAP_R11", 2)}),
+    # Ginasio de Pillarton (01/12, etapa 2: GBA FortreeCity_Gym do Hollowtide, Tchum e seis treinadores) no interior do
+    # ginasio de Vermilion; posicoes do HGSS, nos tiles livres que nao fecham o caminho (o GBA e outra planta). Os 3
+    # treinadores de Vermilion viram Jared, Darius e Flint; Humberto, Ashley e Edwardo entram como objetos novos. Saem a
+    # barreira eletrica (objetos) e as latas de lixo (placas): o quebra-cabeca dos portoes giratorios do GBA nao foi
+    # portado (scripts no overlay: scr_seq_0778_T06GYM0101.s)
+    "322_T06GYM0101": dict(
+        origem=(0, 0),
+        objetos={"TRAINER_GUITARIST_VINCENT - 1 + _std_npc_trainer": ((5, 13), "baixo", {           # Jared
+                     "script": "460 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_MOUNT_2", "param0": 3}),
+                 "TRAINER_JUGGLER_HORTON - 1 + _std_npc_trainer": ((3, 16), "direita", {           # Darius
+                     "script": "424 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_MOUNT_2", "param0": 3}),
+                 "TRAINER_GENTLEMAN_GREGORY - 1 + _std_npc_trainer": ((10, 14), "esquerda", {      # Flint
+                     "script": "438 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_CAMPBOY_2", "param0": 2}),
+                 "_EV_scr_seq_T06GYM0101_023 + 1": ((6, 4), "baixo", {"graphics_id": "SPRITE_GSMIDDLEMAN1",
+                                                                     "hidden_flag": "FLAG_NOTHING"}),   # Tchum
+                 "_EV_scr_seq_T06GYM0101_024 + 1": ((9, 20), "baixo")},                       # guia
+        esconder={f"_EV_scr_seq_T06GYM0101_{n:03} + 1" for n in range(15, 21)},              # barreira eletrica
+        placas={}, tirar_placas={f"_EV_scr_seq_T06GYM0101_{n:03} + 1" for n in range(15)},   # latas de lixo
+        warps={}, coord={},
+        novos_obj=[{"de": "322_T06GYM0101", "script": "TRAINER_GUITARIST_VINCENT - 1 + _std_npc_trainer", "pos": p,
+                    "lado": lado, "campos": {"script": f"{t} - 1 + _std_npc_trainer", "graphics_id": spr, "param0": vis}}
+                   for p, lado, t, spr, vis in (((2, 21), "direita", 457, "SPRITE_MOUNT_2", 3),         # Humberto
+                                                ((11, 19), "esquerda", 407, "SPRITE_PICNICGIRL_2", 2),  # Ashley
+                                                ((8, 9), "esquerda", 433, "SPRITE_MOUNT_2", 2))],       # Edwardo
+        destinos={0: ("MAP_R11", 2)}),
     "320_T06R0401": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
                          destinos={0: ("MAP_R06", 3)}),
     # Ginasio de Ferralia (GBA MauvilleCity_Gym do Hollowtide: Vessel e treinadores) no interior do ginasio de Goldenrod;
@@ -498,7 +522,7 @@ def mover(j, z):
         src = json.load(open(os.path.join(HG, f"data/eventdata/zone_event/{o['de']}.json")))
         n = dict(next(e for e in src["object_events"] if e["script"] == o["script"]))
         n["id"] = len(j["object_events"])               # id numerico (um nome obj_* precisaria de simbolo no hg-engine)
-        n["x"], n["z"] = gba(o["mapa"], *o["gba"])
+        n["x"], n["z"] = w(*o["pos"]) if "pos" in o else gba(o["mapa"], *o["gba"])   # pos: tile do interior
         if o.get("lado"):
             n["movement_type"], n["initial_dir"] = OLHA[o["lado"]]
             n["movement_range_x"] = n["movement_range_z"] = 0
