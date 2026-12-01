@@ -47,6 +47,7 @@ GENERAL.update({0x071: "#", 0x073: "#", 0x075: "#", 0x07B: "#", 0x0E2: "#",     
 GENERAL.update({0x1D4: "T", 0x1D5: "T", 0x1E4: "T", 0x1E5: "T", 0x1E6: "T", 0x1E7: "T",      # arvores grandes (Harvestvale)
                 0x10C: "=", 0x104: "=", 0x114: "=", 0x124: "="})   # terra arada da plantacao e areias
 GENERAL.update({0x0C6: "T", 0x0C7: "T"})                            # moita escura da borda oeste (Route 3)
+GENERAL.update({0x002: ".", 0x0D3: ".", 0x0D4: "."})                # Route 5: grama clara e cantos de margem (quase todo grama)
 PRIMARY_BUILDINGS = [range(0x028, 0x064), range(0x1AA, 0x1CE)]   # Mart/PC e ginasio do tileset General
 for i in range(0x008, 0x023):
     if i not in (0x00D, 0x00E, 0x00F, 0x016, 0x017, 0x01B, 0x01D, 0x01E, 0x01F):
@@ -292,7 +293,8 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # Route 5, Pillarton, Route 6, Serenia, Route 7 e Horizon nas posicoes das ligacoes do GBA. Ferralia liga a
         # Route 4 por uma casa de portao (warp), como os portoes do HGSS.
         "Route4": ("PalmRoute04", -50, 459),
-        "Tradepost": ("PalmTradepost", 2, 459)}    # a direita da Route 4 (ligacao "right", deslocamento 0)
+        "Tradepost": ("PalmTradepost", 2, 459),    # a direita da Route 4 (ligacao "right", deslocamento 0)
+        "Route5": ("PalmRoute05", 8, 407)}         # acima de Tradepost (ligacao "up", deslocamento 6)
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la

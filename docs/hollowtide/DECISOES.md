@@ -153,6 +153,10 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 30/11/2026 — Route 5
+- Header da Route 6 (área de Vermilion), para a Route 5 ter o mesmo chão de Tradepost. As pontes de madeira do GBA
+  viram caminho sobre o rio, e as pedras do areal viram blocos de rocha.
+
 ## 30/11/2026 — Tradepost
 - Header de Vermilion: a cidade do porto, com estrada e paredão no terreno. A estação de verdade vem de Saffron (modelo
   acrescentado à lista). A porta da estação fica um tile à direita da do GBA.

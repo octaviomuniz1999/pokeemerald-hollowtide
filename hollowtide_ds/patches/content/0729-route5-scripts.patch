@@ -1,0 +1,62 @@
+--- a/data/scr_seq/scr_seq_0184_R06.s
++++ b/data/scr_seq/scr_seq_0184_R06.s
+@@ -31,15 +31,22 @@
+ scrdef scr_seq_R06_001
+ scrdef_end
+ 
+-scr_seq_R06_000:
+-	simple_npc_msg 0
++scr_seq_R06_000:   // Route 5: placa norte (Palm120_SignNorth)
++	play_se SEQ_SE_DP_SELECT
++	lockall
++	npc_msg 0
++	wait_button
++	closemsg
++	releaseall
+ 	end
+ 
+-scr_seq_R06_001:
+-	scrcmd_055 2, 0
+-	scrcmd_057 3
+-	scrcmd_058
+-	trainer_tips 1, VAR_SPECIAL_RESULT
+-	callstd std_signpost
++scr_seq_R06_001:   // Route 5: placa sul (Palm120_SignSouth)
++	play_se SEQ_SE_DP_SELECT
++	lockall
++	npc_msg 1
++	wait_button
++	closemsg
++	releaseall
+ 	end
++
+ 	.balign 4
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -650,7 +650,7 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_061:
+-	setvar VAR_SPECIAL_x8008, 393
++	setvar VAR_SPECIAL_x8008, 38   // Hollowtide: Ether (PalmRoute05 6,11); era o TM66 da Route 35
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+@@ -1430,7 +1430,7 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_191:
+-	setvar VAR_SPECIAL_x8008, 389
++	setvar VAR_SPECIAL_x8008, 26   // Hollowtide: Super Potion (PalmRoute05 13,32); era o TM62 da Route 6
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+@@ -1550,7 +1550,7 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_211:
+-	setvar VAR_SPECIAL_x8008, 413
++	setvar VAR_SPECIAL_x8008, 237   // Hollowtide: Soft Sand (PalmRoute05 37,22); era o TM86 da Route 11
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 

@@ -31,6 +31,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0726-tradepost-interiores-portas.patch (saidas da estacao de Saffron e da casa do relembrador de Blackthorn; NPCs
                                     do HGSS que saem delas)
   0727-tradepost-interiores.patch   (Centro, Mart e casa de Tradepost: NPCs do GBA)
+  0728-route5-eventos-gba.patch     (zone_event/011_R06.json: Route 5 original, header da Route 6)
+  0729-route5-scripts.patch         (scr_seq_0184_R06.s e scr_seq_0141.s: as duas placas e os tres itens)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -338,6 +340,30 @@ ZONAS = {
     "318_T06R0101": dict(origem=(0, 0), objetos={"_EV_scr_seq_T06R0101_000 + 1": ((5, 5), "baixo", {"graphics_id": "SPRITE_WOMAN3"}),
                                                  "_EV_scr_seq_T06R0101_001 + 1": ((7, 5), "baixo", {"graphics_id": "SPRITE_WOMAN2"})},
                          placas={}, tirar_placas=set(), warps={}, coord={}),
+    # Route 5 (PalmRoute05), header da Route 6 (area 11, a de Vermilion). Os dois treinadores e as gemeas da Route 6
+    # viram Tiago, Odair, Lia e Dudu (ids ja convertidos no 0100); o guarda da estrada fechada sai e o script dele vira a
+    # placa norte (0729); as bolas de item da Route 6, da Route 11 e da Route 35 (fora de Lunia) viram a Super Potion, a
+    # Soft Sand e o Ether do GBA. Os warps do HGSS (portao subterraneo) vao para as arvores da borda
+    "011_R06": dict(
+        origem=ORIGENS["Route5"],
+        objetos={"TRAINER_CAMPER_VIRGIL - 1 + _std_npc_trainer": ((19, 45), "direita", {                  # Tiago
+                     "script": "512 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_FISHING_2", "param0": 2}),
+                 "TRAINER_PICNICKER_SELINA - 1 + _std_npc_trainer": ((13, 27), "direita", {               # Odair
+                     "script": "514 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_MOUNT", "param0": 1}),
+                 "TRAINER_TWINS_DAY_AND_DANI - 1 + _std_npc_trainer": ((19, 5), "esquerda", {             # Lia
+                     "script": "461 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_PICNICGIRL_2", "param0": 2}),
+                 "TRAINER_TWINS_DAY_AND_DANI - 1 + _std_npc_trainer_2": ((35, 26), "cima", {              # Dudu
+                     "script": "466 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_MOUNT", "param0": 3}),
+                 "std_itemball_r06_tm62": ((13, 32), None, {"hidden_flag": "FLAG_HIDE_ITEMBALL_R06_TM62"})},  # Super Potion
+        esconder={"_EV_scr_seq_R06_000 + 1"},
+        placas={"_EV_scr_seq_R06_001 + 1": (19, 48)},                # Palm120_SignSouth
+        novos_bg=[{"script": "_EV_scr_seq_R06_000 + 1", "type": 1, "gba": (18, 8), "player_facing_dir": 4}],  # SignNorth
+        tirar_placas=set(),
+        warps={"MAP_R06R0201": (2, 2), "MAP_R06R0101": (3, 2)},
+        coord={},
+        novos_obj=[{"de": "016_R11", "script": "std_itemball_r11_tm86", "mapa": "Route5", "gba": (37, 22)},  # Soft Sand
+                   {"de": "036_R35", "script": "std_itemball_r35_tm66", "mapa": "Route5", "gba": (6, 11)}],  # Ether
+    ),
     # Ginasio de Ferralia (GBA MauvilleCity_Gym do Hollowtide: Vessel e treinadores) no interior do ginasio de Goldenrod;
     # posicoes do HGSS (origem 0,0: interior). Os 4 treinadores de Goldenrod viram Kirk, Shawn, Ben e Vivian; o 5o do
     # GBA (Angelo) fica de fora: o ginasio de Goldenrod nao tem um tile livre que nao feche o caminho. O quebra-cabeca de
@@ -604,6 +630,26 @@ def main(hg, out):
     new = old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"
     parts.append(diff(rel, old, new))
     open(os.path.join(out, "0725-tradepost-scripts.patch"), "w").write("".join(parts))
+    # Route 5: eventos da Route 6 nas posicoes do GBA; as duas placas (banco 334) e os itens
+    zona(hg, out, "011_R06", "0728-route5-eventos-gba.patch")
+    rel = "data/scr_seq/scr_seq_0184_R06.s"
+    old = open(os.path.join(hg, rel)).read()
+    a_ = old.index("scr_seq_R06_000:\n"); b_ = old.index("\t.balign 4", a_)
+    placa_ = lambda n, k, nota: (f"scr_seq_R06_{n}:   // Route 5: {nota}\n\tplay_se SEQ_SE_DP_SELECT\n\tlockall\n"
+                                 f"\tnpc_msg {k}\n\twait_button\n\tclosemsg\n\treleaseall\n\tend\n\n")
+    new = old[:a_] + placa_("000", 0, "placa norte (Palm120_SignNorth)") + placa_("001", 1, "placa sul (Palm120_SignSouth)") + old[b_:]
+    parts = [diff(rel, old, new)]
+    rel = "data/scr_seq/scr_seq_0141.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for scr, item, nota in (("191", 26, "Super Potion (PalmRoute05 13,32); era o TM62 da Route 6"),
+                            ("211", 237, "Soft Sand (PalmRoute05 37,22); era o TM86 da Route 11"),
+                            ("061", 38, "Ether (PalmRoute05 6,11); era o TM66 da Route 35")):
+        a_ = f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, "
+        i_ = new.index(a_) + len(a_); j_ = new.index("\n", i_)
+        new = new[:i_] + f"{item}   // Hollowtide: {nota}" + new[j_:]
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0729-route5-scripts.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

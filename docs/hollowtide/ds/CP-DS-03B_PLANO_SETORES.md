@@ -718,7 +718,36 @@ Fallarbor e a estação PalmStationTradepost. Textos nos bancos 486, 484, 487 e 
 - **Teste:** `qa_tradepost_interiores.py` 13/13: cada NPC fala a fala do GBA; as salas aparecem sem os NPCs que saíram.
   Com `--presente`: oferta, "received FURFROU!", apelido recusado e a fala de depois. As capturas foram revisadas.
 
-**Próximo:** a Route 5, ao norte de Tradepost (ligação "up", deslocamento 6).
+## Route 5 (30/11)
+
+**Mapa.** PalmRoute05 (42×52, o delta do rio) acima de Tradepost (origem GBA (8,407), (70,428) no desenho). A divisa
+com Tradepost cai numa divisa de célula, e o rio continua o canal de Tradepost.
+- Header da Route 6 (área 11, a de Vermilion: no HGSS ela fica ao norte de Vermilion), com o mesmo texturizado de
+  Tradepost. Doadores: o bloco da Route 6 (130) e os de Vermilion (126-129, com flores e paredão).
+- Metatiles novos na tabela geral: a grama clara (0x002) e dois cantos de margem (0x0D3, 0x0D4) viram grama.
+- As pontes de madeira do GBA viram caminho sobre o rio, como a de Tradepost. As pedras do areal viram rocha solta
+  (bloco de pedra 1 tile acima do chão, como na Route 3).
+
+**Eventos** (`0728`, `0729`; textos no banco 334):
+- Tiago, Odair, Lia e Dudu lutam pela visão, nos dois treinadores e nas gêmeas da Route 6 (ids já convertidos no
+  `0100`).
+- As placas sul e norte têm as falas do GBA. O guarda da estrada fechada da Route 6 sai, e o script dele vira a placa
+  norte.
+- Os itens são os do GBA: Super Potion, Soft Sand e Ether, nas bolas da Route 6, da Route 11 e da Route 35 (fora de
+  Lunia).
+- Nome do lugar "Route 5"; encontros do GBA na tabela da Route 6.
+- O portão norte de Tradepost abre depois da licença de carga. As saídas norte (Pillarton) e oeste (Route 12) dão em
+  árvores: esses mapas ainda não existem.
+
+**Teste:** `qa_route5.py` 11/11, na ROM com `provas/porygon` (licença ligada):
+- Tradepost → Route 5 a pé e a volta.
+- Os quatro treinadores.
+- As duas placas e os três itens.
+
+Varredura visual: 21 capturas.
+
+**Próximo:** Pillarton, ao norte da Route 5 (ligação "up", deslocamento -4: origem GBA (4,363)). Depois, a Route 12
+a oeste da Route 5.
 
 **Validação:**
 - Varredura visual de Ferralia (48 capturas).

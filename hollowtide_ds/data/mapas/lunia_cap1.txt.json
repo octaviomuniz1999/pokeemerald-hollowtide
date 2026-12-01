@@ -834,5 +834,19 @@
     "nota": "fonte -> espelho d'agua"
    }
   ]
+ },
+ "Route5": {
+  "gba": "PalmRoute05",
+  "origem": [
+   70,
+   428
+  ],
+  "tam": [
+   42,
+   52
+  ],
+  "desconhecidos": {},
+  "warps": [],
+  "construcoes": []
  }
 }

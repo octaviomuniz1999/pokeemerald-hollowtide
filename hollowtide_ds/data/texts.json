@@ -1030,5 +1030,16 @@
    "gba": "Palm250_TextStaff",
    "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (o funcionario do GBA, Palm250_Staff)"
   }
+ },
+ "334": {
+  "_": "Route 5 (header da Route 6, scripts 184)",
+  "0": {
+   "gba": "Palm120_SignNorth_Text",
+   "_por_que": "Route 5 original (30/11): fala do GBA no script da Route 6 reaproveitado (0729) (era o guarda da estrada fechada)"
+  },
+  "1": {
+   "gba": "Palm120_SignSouth_Text",
+   "_por_que": "Route 5 original (30/11): fala do GBA no script da Route 6 reaproveitado (0729) (era a placa do caminho subterraneo)"
+  }
  }
 }

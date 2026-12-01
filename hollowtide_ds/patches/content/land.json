@@ -16,7 +16,8 @@
    "Route3": 43,
    "Ferralia": 76,
    "Route4": 38,
-   "Tradepost": 54
+   "Tradepost": 54,
+   "Route5": 14
   },
   "padrao": 60,
   "modelos_area": [
@@ -134,6 +135,13 @@
     127,
     128,
     129
+   ],
+   "14": [
+    130,
+    126,
+    127,
+    128,
+    129
    ]
   },
   "substituir": {
@@ -159,6 +167,7 @@
   },
   "_ferralia_por_que": "25/11: Ferralia (PalmFerralia) acima da Route 3, header de Goldenrod (T25, area 5: lista de construcoes 4 e texturas 5), doadores dos blocos de Goldenrod (38-43); calcada, borda, mato e cerca do gerador viram os materiais de Goldenrod (ko_land_a, ko_land_r1, grass01_a, ko_fence_a)",
   "_route4_por_que": "30/11: Route 4 original (PalmRoute04) no fundo do desenho (o lado leste de Ferralia, onde o GBA a liga, e Harvestvale/Route 2 no desenho), header da Route 34 (area 5, a de Goldenrod: mesma lista de construcoes e texturas de Ferralia), doadores dos blocos da Route 34 (35-37) e de Goldenrod (39, 41: flores e paredao); a cerca do gerador vira a fence_a da Route 34. Ferralia liga a Route 4 por uma casa de portao (R31R0101) com setas de warp",
-  "_tradepost_por_que": "30/11: Tradepost original (PalmTradepost) a direita da Route 4, header de Vermilion (T06, area 11: cidade do porto); doadores dos blocos de Vermilion (126-129); a cerca do gerador vira a fence_a"
+  "_tradepost_por_que": "30/11: Tradepost original (PalmTradepost) a direita da Route 4, header de Vermilion (T06, area 11: cidade do porto); doadores dos blocos de Vermilion (126-129); a cerca do gerador vira a fence_a",
+  "_route5_por_que": "30/11: Route 5 original (PalmRoute05) acima de Tradepost, header da Route 6 (area 11, a de Vermilion: a Route 6 fica ao norte de Vermilion no HGSS), doadores do bloco da Route 6 (130) e dos de Vermilion (126-129: flores e paredao)"
  }
 ]
