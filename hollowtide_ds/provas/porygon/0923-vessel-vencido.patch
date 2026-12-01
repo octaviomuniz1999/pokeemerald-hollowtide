@@ -1,12 +1,13 @@
 --- a/data/scr_seq/scr_seq_0846_T20R0202.s
 +++ b/data/scr_seq/scr_seq_0846_T20R0202.s
-@@ -35,6 +35,9 @@
+@@ -35,6 +35,10 @@
  	scrcmd_609
  	lockall
  	give_mon SPECIES_TYRANITAR, 60, 0, 0, 0, VAR_SPECIAL_RESULT   // um Pokemon para as batalhas do teste dirigido
 +	setflag FLAG_GOT_CLEANSE_TAG_FROM_ROUTE_5_GRANDMA   // = FLAG_HT_DEFEATED_VESSEL: presente do PORYGON (so QA)
 +	setflag FLAG_GOT_TM47_FROM_ROUTE_28_CELEBRITY   // = FLAG_HT_TRADEPOST_DONE: presente do FURFROU (so QA)
 +	setflag FLAG_GOT_TRAINER_CARD   // a cena da mae (o QA parte do quarto, antes dela): esconde os NPCs do HGSS que saem
++	give_badge BADGE_FOG   // a 4a insignia (a do Tchum): o portao leste de Pillarton deixa passar para a Route 6 (so QA)
  	wait 20, VAR_SPECIAL_x800A   // varredura visual: o robo troca o destino do warp na RAM durante a espera
  	warp MAP_T20, 0, 1111, 2222, DIR_SOUTH
  	releaseall

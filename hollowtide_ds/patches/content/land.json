@@ -18,7 +18,8 @@
    "Route4": 38,
    "Tradepost": 54,
    "Route5": 14,
-   "Pillarton": 19
+   "Pillarton": 19,
+   "Route6": 29
   },
   "padrao": 60,
   "modelos_area": [
@@ -150,6 +151,12 @@
     127,
     128,
     129
+   ],
+   "29": [
+    146,
+    147,
+    148,
+    149
    ]
   },
   "substituir": {
@@ -177,7 +184,8 @@
   "_route4_por_que": "30/11: Route 4 original (PalmRoute04) no fundo do desenho (o lado leste de Ferralia, onde o GBA a liga, e Harvestvale/Route 2 no desenho), header da Route 34 (area 5, a de Goldenrod: mesma lista de construcoes e texturas de Ferralia), doadores dos blocos da Route 34 (35-37) e de Goldenrod (39, 41: flores e paredao); a cerca do gerador vira a fence_a da Route 34. Ferralia liga a Route 4 por uma casa de portao (R31R0101) com setas de warp",
   "_tradepost_por_que": "30/11: Tradepost original (PalmTradepost) a direita da Route 4, header de Vermilion (T06, area 11: cidade do porto); doadores dos blocos de Vermilion (126-129); a cerca do gerador vira a fence_a",
   "_route5_por_que": "30/11: Route 5 original (PalmRoute05) acima de Tradepost, header da Route 6 (area 11, a de Vermilion: a Route 6 fica ao norte de Vermilion no HGSS), doadores do bloco da Route 6 (130) e dos de Vermilion (126-129: flores e paredao)",
-  "_pillarton_por_que": "01/12: Pillarton original (PalmPillarton) acima da Route 5, header da Route 11 (area 11, a de Vermilion: a mesma de Tradepost e da Route 5, sem emenda de textura no meio da cidade), doadores dos blocos da Route 11 (131-132) e de Vermilion (126-129). A linha de baixo de Pillarton (y 32-43 do GBA) cai nas celulas da Route 5 (linha 13), que ficam com o header dela: os eventos dessa faixa estao na zona da Route 6"
+  "_pillarton_por_que": "01/12: Pillarton original (PalmPillarton) acima da Route 5, header da Route 11 (area 11, a de Vermilion: a mesma de Tradepost e da Route 5, sem emenda de textura no meio da cidade), doadores dos blocos da Route 11 (131-132) e de Vermilion (126-129). A linha de baixo de Pillarton (y 32-43 do GBA) cai nas celulas da Route 5 (linha 13), que ficam com o header dela: os eventos dessa faixa estao na zona da Route 6",
+  "_route6_por_que": "01/12: Route 6 original (PalmRoute06) a direita de Pillarton, header da Route 25 (area 13, a de Cerulean: a area de Vermilion nao tem mais header livre, e a 13 tem a cidade, Cerulean, para Serenia logo a leste), doadores dos blocos da Route 25 (146-149). As primeiras 6 colunas caem na celula (3,12), que fica com o header de Pillarton"
  },
  {
   "land": 313,

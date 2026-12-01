@@ -1131,6 +1131,10 @@
   "17": {
    "gba": "Palm142_TextEastGate",
    "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "18": {
+   "gba": "Palm140_SignWest_Text",
+   "_por_que": "Route 6 original (01/12): placa oeste da Route 6, na zona de Pillarton (a coluna 3 da Route 6 cai numa celula com o header de Pillarton)"
   }
  },
  "485": {
@@ -1208,6 +1212,17 @@
   "0": {
    "gba": "LavaridgeTown_House_Text_WifeWarmingEggInHotSprings",
    "_por_que": "interiores de Pillarton (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (o senhor, no lugar da senhora) (texto de Lavaridge que o GBA nao editou: fala de fontes termais, Mt. Chimney e Day Care, lugares de Hoenn)"
+  }
+ },
+ "363": {
+  "_": "Route 6 (header da Route 25, scripts 216 no overlay)",
+  "1": {
+   "gba": "Palm140_SignEast_Text",
+   "_por_que": "Route 6 original (01/12): fala do GBA no script da Route 25 (overlay 0216)"
+  },
+  "2": {
+   "gba": "Palm140_Shrine_Text",
+   "_por_que": "Route 6 original (01/12): fala do GBA no script da Route 25 (overlay 0216) (o santuario)"
   }
  }
 }

@@ -1,0 +1,40 @@
+--- a/data/scr_seq/scr_seq_0461_R25_hdr.s
++++ b/data/scr_seq/scr_seq_0461_R25_hdr.s
+@@ -23,12 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 4, 0
+-	.byte 4
+-	.hword 9, 0
+ 	.byte 0
+-
+ 	.balign 4
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -1496,19 +1496,19 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_202:
+-	setvar VAR_SPECIAL_x8008, 269
++	setvar VAR_SPECIAL_x8008, 28   // Hollowtide: Revive (PalmRoute06 6,31); era a Light Clay da Route 9
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_203:
+-	setvar VAR_SPECIAL_x8008, 24
++	setvar VAR_SPECIAL_x8008, 51   // Hollowtide: PP Up (PalmRoute06 50,4); era a Max Potion da Route 9
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_204:
+-	setvar VAR_SPECIAL_x8008, 46
++	setvar VAR_SPECIAL_x8008, 248   // Hollowtide: Twisted Spoon (PalmRoute06 22,7); era o Protein da Route 25
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 

@@ -862,3 +862,34 @@ Depois, a Route 6 e Serenia a leste, e a Route 12 a oeste da Route 5.
   ko_game e ko_seimei na lista 0.
 - `qa_ferralia.py` 9/9: portas do Centro, Mart, estação e casa; ginásio trancado; placa; recepcionista; portão
   leste; descida para a Route 3.
+
+## Route 6 (01/12)
+
+**Mapa.** PalmRoute06 (54×36) à direita de Pillarton (origem GBA (60,363), (122,384) no desenho), na ligação "right"
+do GBA. A estrada do portão leste de Pillarton continua na da Route 6.
+- **Header:** o da Route 25 (área 13, a de Cerulean). A área de Vermilion não tem mais header livre, e a 13 tem uma
+  cidade (Cerulean) para Serenia, logo a leste. Doadores: os blocos da Route 25 (146-149).
+- **Célula (3,12):** as 6 primeiras colunas da Route 6 caem nela, que fica com o header de Pillarton. A placa oeste
+  (3,19) fica por isso na zona de Pillarton, como script 014 do overlay `0197` (banco 346, fala 18).
+- A cerca de flores, a areia com pedras, a lagoa e o mato vêm do GBA tile a tile, sem metatile novo.
+
+**Eventos** (zona `0733`; script de nível vazio e itens no `0734`; overlay `scr_seq_0216_R25.s`; textos no banco 363):
+- Ren, Mika, Sayo e Hana lutam pela visão (treinadores 504, 478, 502 e 496 do `0100`), nos quatro primeiros
+  treinadores da Route 25.
+- Placas: a leste e o santuário, nos scripts 005/006 (eram do Eusine).
+- Itens: o Twisted Spoon (bola da Route 25), o PP Up e o Revive (bolas da Route 9, fora de Lunia).
+- Sai o resto da Route 25:
+  - os outros treinadores, a Misty, o Suicune, o Eusine e a árvore de corte;
+  - o gatilho e a porta da casa do Bill. O gerador ganhou `tirar_warps`.
+- Nome "Route 6" e os encontros do GBA (`ENCDATA_R25_ROUTE_25`).
+
+**Teste:** `qa_route6.py` 12/12, numa ROM com as provas `visual` e `porygon`. A prova agora dá também a 4ª insígnia,
+que abre o portão leste.
+- Pillarton → Route 6 pelo portão, e a volta.
+- Os quatro treinadores.
+- As três placas.
+- Os três itens.
+
+Varredura visual: 20 capturas.
+
+**Próximo:** Serenia (PalmSerenia, 44×40, logo a leste; header de Cerulean, T04), com o ginásio da Jade.

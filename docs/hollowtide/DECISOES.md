@@ -153,6 +153,12 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 01/12/2026 — Route 6
+- Header da Route 25, da área de Cerulean. A de Vermilion não tem mais header livre, e a de Cerulean tem a cidade
+  para Serenia. Na divisa com Pillarton muda a textura do chão, como entre a Route 4 e Tradepost.
+- A placa oeste fica na zona de Pillarton, porque a coluna dela cai numa célula com o header de Pillarton.
+- O teste da Route 6 usa a prova `porygon`, que agora dá a 4ª insígnia (só QA).
+
 ## 01/12/2026 — Pillarton
 - Header da Route 11, o último da área de Vermilion: com outro, a textura do chão mudaria no meio da cidade (a faixa sul
   cai nas células da Route 5).

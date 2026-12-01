@@ -38,6 +38,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0732-pillarton-interiores-portas.patch (saidas do Centro e do Mart de Saffron, do ginasio e da casa de Vermilion;
                                          o ginasio do Tchum no de Vermilion, etapa 2; os NPCs do
                                          GBA nos interiores, etapa 3)
+  0733-route6-eventos-gba.patch     (zone_event/026_R25.json: Route 6 original, header da Route 25)
+  0734-route6-scripts.patch         (script de nivel da Route 25 vazio; scr_seq_0141.s: os itens)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -413,6 +415,9 @@ ZONAS = {
                   {"script": "_EV_scr_seq_R11_009 + 1", "type": 1, "gba": (26, 6), "player_facing_dir": 4},
                   {"script": "_EV_scr_seq_R11_010 + 1", "type": 1, "gba": (36, 6), "player_facing_dir": 4},
                   {"script": "_EV_scr_seq_R11_011 + 1", "type": 1, "gba": (47, 7), "player_facing_dir": 4}],   # usina
+        # placa oeste da Route 6 (script 014): a coluna 3 da Route 6 cai na celula (3,12), com o header de Pillarton
+        novos_bg_extra=[{"script": "_EV_scr_seq_R11_014 + 1", "type": 1, "mapa": "Route6", "gba": (3, 19),
+                         "player_facing_dir": 4}],
         novos_coord=[{"script": "_EV_scr_seq_R11_012 + 1", "gba": (43, 19), "width": 1, "length": 1, "value": 0,
                       "var": "VAR_TEMP_x4005"},                                                             # ginasio
                      {"script": "_EV_scr_seq_R11_013 + 1", "gba": (54, 20), "width": 1, "length": 2, "value": 0,
@@ -420,6 +425,36 @@ ZONAS = {
         warps={"MAP_R11R0101": [(10, 16), (17, 16)], "MAP_D01R0101": (43, 18)},
         destinos={0: ("MAP_T11PC0101", 0), 1: ("MAP_T11FS0101", 0), 2: ("MAP_T06GYM0101", 0)},
         coord={},
+    ),
+    # Route 6 (PalmRoute06, 01/12), header da Route 25 (area 13, a de Cerulean). Os quatro primeiros treinadores da
+    # Route 25 viram Ren, Mika, Sayo e Hana (ids ja convertidos no 0100); o resto da Route 25 sai (treinadores, Misty,
+    # Suicune, Eusine, a arvore de corte, o gatilho e a porta da casa do Bill). A bola da Route 25 e duas da Route 9
+    # (fora de Lunia) viram o Twisted Spoon, o PP Up e o Revive (0734). Placas: a da Route 25 e duas novas nos
+    # scripts 005/006 do overlay (scr_seq_0216_R25.s), que eram do Eusine
+    "026_R25": dict(
+        origem=ORIGENS["Route6"],
+        objetos={"TRAINER_SCHOOL_KID_M_DUDLEY - 1 + _std_npc_trainer": ((24, 13), "baixo", {                # Ren
+                     "script": "504 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSBOY2", "param0": 1}),
+                 "TRAINER_LASS_ELLEN - 1 + _std_npc_trainer": ((8, 19), "baixo", {                          # Mika
+                     "script": "478 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSGIRL1", "param0": 1}),
+                 "TRAINER_SCHOOL_KID_M_JOE - 1 + _std_npc_trainer": ((32, 18), "esquerda", {                # Sayo
+                     "script": "502 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ITAKO", "param0": 1}),
+                 "TRAINER_LASS_LAURA - 1 + _std_npc_trainer": ((45, 19), "baixo", {                         # Hana
+                     "script": "496 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_WOMAN5", "param0": 1}),
+                 "std_itemball_r25_protein": ((22, 7), None)},                                              # Twisted Spoon
+        esconder={"TRAINER_LASS_SHANNON - 1 + _std_npc_trainer", "TRAINER_CAMPER_LLOYD - 1 + _std_npc_trainer",
+                  "TRAINER_SUPER_NERD_PAT - 1 + _std_npc_trainer", "_EV_scr_seq_R25_001 + 1", 0, "std_field_cut",
+                  "_EV_scr_seq_R25_005 + 1", "_EV_scr_seq_R25_006 + 1", "_EV_scr_seq_R25_007 + 1",
+                  "_EV_scr_seq_R25_009 + 1"},
+        placas={},
+        # a placa oeste (3,19) cai na celula com o header de Pillarton: fica na zona dela (script 014 do overlay 0197)
+        tirar_placas={"std_hiddenitem_r25_revive", "_EV_scr_seq_R25_002 + 1"},
+        novos_bg=[{"script": "_EV_scr_seq_R25_005 + 1", "type": 1, "gba": (50, 19), "player_facing_dir": 4},   # leste
+                  {"script": "_EV_scr_seq_R25_006 + 1", "type": 1, "gba": (12, 18), "player_facing_dir": 4}],  # santuario
+        novos_obj=[{"de": "014_R09", "script": "std_itemball_r09_max_potion", "mapa": "Route6", "gba": (50, 4)},  # PP Up
+                   {"de": "014_R09", "script": "std_itemball_r09_light_clay", "mapa": "Route6", "gba": (6, 31)}],  # Revive
+        tirar_warps={"MAP_R25R0101"}, tirar_coord={"_EV_scr_seq_R25_000 + 1", "_EV_scr_seq_R25_004 + 1"},
+        warps={}, coord={},
     ),
     # interiores de Pillarton: saidas trocadas (Centro e Mart de Saffron, ginasio de Vermilion, casa de Vermilion)
     # etapa 3 (01/12): os NPCs de Saffron que tem par no interior do GBA (Lavaridge) falam a do GBA (bancos 532, 530 e
@@ -520,6 +555,9 @@ def mover(j, z):
                 k = usados.get(b["script"], 0); usados[b["script"]] = k + 1
                 pos = pos[min(k, len(pos) - 1)]
             b["x"], b["z"] = w(*pos)
+    # warps que saem (porta de um interior do HGSS que o mapa do GBA nao tem); os ids dos outros warps mudam, entao so
+    # serve para um mapa cujos warps ninguem mais usa
+    j["warp_events"] = [wp for wp in j["warp_events"] if wp["dest_header_id"] not in z.get("tirar_warps", ())]
     usados_w = {}
     for wp in j["warp_events"]:
         if wp["dest_header_id"] in z["warps"]:
@@ -766,7 +804,7 @@ def main(hg, out):
     rel = "data/scr_seq/include/event_R11.inc"
     old = open(os.path.join(hg, rel)).read()
     k_ = old.index("\n.endif")
-    novos = "".join(f".equ _EV_scr_seq_R11_{n:03d}, {n}\n" for n in range(4, 14) if f"_EV_scr_seq_R11_{n:03d}," not in old)
+    novos = "".join(f".equ _EV_scr_seq_R11_{n:03d}, {n}\n" for n in range(4, 15) if f"_EV_scr_seq_R11_{n:03d}," not in old)
     parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
     rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_R11_hdr.s"))
     old = open(os.path.join(hg, rel)).read()
@@ -777,6 +815,22 @@ def main(hg, out):
         zona(hg, out, z_, "0732.tmp"); parts.append(open(os.path.join(out, "0732.tmp")).read())
     os.remove(os.path.join(out, "0732.tmp"))
     open(os.path.join(out, "0732-pillarton-interiores-portas.patch"), "w").write("".join(parts))
+    # Route 6: eventos da Route 25 nas posicoes do GBA; sem script de nivel; os itens (0141)
+    zona(hg, out, "026_R25", "0733-route6-eventos-gba.patch")
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_R25_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts = [diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n")]
+    rel = "data/scr_seq/scr_seq_0141.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for scr, item, nota in (("204", 248, "Twisted Spoon (PalmRoute06 22,7); era o Protein da Route 25"),
+                            ("203", 51, "PP Up (PalmRoute06 50,4); era a Max Potion da Route 9"),
+                            ("202", 28, "Revive (PalmRoute06 6,31); era a Light Clay da Route 9")):
+        a_ = f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, "
+        i_ = new.index(a_) + len(a_); j_ = new.index("\n", i_)
+        new = new[:i_] + f"{item}   // Hollowtide: {nota}" + new[j_:]
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0734-route6-scripts.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

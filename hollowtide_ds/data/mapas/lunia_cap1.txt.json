@@ -956,5 +956,19 @@
     "nota": "casa de porta trancada"
    }
   ]
+ },
+ "Route6": {
+  "gba": "PalmRoute06",
+  "origem": [
+   122,
+   384
+  ],
+  "tam": [
+   54,
+   36
+  ],
+  "desconhecidos": {},
+  "warps": [],
+  "construcoes": []
  }
 }

@@ -1,6 +1,6 @@
 --- a/data/scr_seq/include/event_R11.inc
 +++ b/data/scr_seq/include/event_R11.inc
-@@ -17,4 +17,14 @@
+@@ -17,4 +17,15 @@
  .equ obj_R11_gsbabyboy1_2, 8
  .equ obj_R11_gsbabyboy1_3, 9
  
@@ -14,6 +14,7 @@
 +.equ _EV_scr_seq_R11_011, 11
 +.equ _EV_scr_seq_R11_012, 12
 +.equ _EV_scr_seq_R11_013, 13
++.equ _EV_scr_seq_R11_014, 14
  .endif //SCR_SEQ_R11_H_
 --- a/data/scr_seq/scr_seq_0442_R11_hdr.s
 +++ b/data/scr_seq/scr_seq_0442_R11_hdr.s
