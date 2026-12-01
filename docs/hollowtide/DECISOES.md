@@ -154,7 +154,10 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
 ## 01/12/2026 — Route 7
-- Header da Route 9 (área 13). A lagoa sai com a água branca, o mesmo problema de Serenia; a investigação continua.
+- Header da Route 9 (área 13).
+- **Água branca resolvida (Serenia e Route 7).** Cada material vem de um doador que o desenha. Sem esse doador, o
+  material vem sem textura. Na área 13, só o bloco 149 da Route 25 desenha o mar, e ele entrou nos doadores dos
+  headers 52 e 17. Regra: todo material de água precisa de um doador que o desenhe.
 - Duas bolas da Route 9 ficam escondidas porque o script delas já é usado na Route 6 e em Serenia.
 
 ## 01/12/2026 — Serenia
@@ -162,7 +165,7 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   Serenia, onde estão o Centro, o Mart e as casas. Três eventos da Route 6 passam para a zona de Serenia, e um pedaço
   de mato da Route 6 fica sem encontros.
 - A LAU (ESPEON da Jade) fica de fora: o HGSS não tem sprite parado de ESPEON.
-- **Problema conhecido:** a água de Serenia sai branca no header de Cerulean. A causa ainda está sendo investigada.
+- A água do tanque e da lagoa vem do bloco 149 da Route 25 (ver Route 7).
 - **Ginásio da Jade (etapa 2)** no interior do ginásio de Cerulean, com o conteúdo do GBA: a Jade, os três treinadores
   e o guia. A insígnia ocupa a vaga da Storm Badge (a 5ª). A TM29 do HGSS já é Psychic, então não houve troca. O
   quebra-cabeça dos espelhos e portas fica de fora.

@@ -912,9 +912,10 @@ continua na de Serenia.
 
   As caixas vêm do cabeçalho do nsbmd, e as portas foram medidas nos objetos de Cerulean contra os warps. O tanque de
   pedra vira água por dentro.
-- **Problema conhecido:** a água (o tanque e a lagoa) sai branca nas células com o header de Cerulean, com qualquer
-  doador ou material de água. Nas células da Route 25 (mesma área, mesmos doadores) e em Tradepost ela sai azul. A
-  causa ainda não foi achada.
+- **Água (resolvido na rodada da Route 7):** o tanque e a lagoa saíam brancos. O `nsbmd.compose` pega cada material
+  de um doador que o desenha. Quando nenhum desenha, ele pega o primeiro que só o lista, e esse material não tem
+  textura ligada (registro de 0x2c bytes). Na área 13, só o bloco 149 da Route 25 desenha o mar (`sea_on`/`sea_un`).
+  Ele entrou nos doadores de Serenia (header 52), e a água sai azul.
 
 **Eventos** (overlay `scr_seq_0758_T04.s`, 17 scripts; zona `0735`; include e script de nível no `0736`; textos no
 banco 467):
@@ -1007,13 +1008,13 @@ com deslocamento 18. A estrada de baixo encaixa no portão norte de Serenia.
 - Nome "Route 7" e os encontros do GBA (`ENCDATA_R09_ROUTE_9`).
 - **Ferramenta:** o `mover` aceita zona sem `warp_events`.
 
-**Problema conhecido:** a água da lagoa sai branca, como em Serenia.
-- Testado sem mudança:
-  - o header da Route 9 e o da Route 24;
-  - doadores com a água da Route 25 primeiro.
-- Na Route 6 (header da Route 25, mesma área) e nos mapas da área de Vermilion a água sai azul.
-- Os bytes do header da Route 25 e da Route 9 só diferem em encontros, scripts, eventos e mapsec. A causa ainda não
-  foi achada.
+**Água da lagoa (resolvido):** a causa é a mesma de Serenia. Nenhum doador desenhava o mar, e o `nsbmd.compose`
+pegava um material sem textura ligada. O bloco 149 da Route 25 entrou nos doadores (header 17), e a lagoa sai azul.
+- O que não resolvia, e por quê:
+  - trocar o header (Route 9 ou Route 24): o header não entra na conta;
+  - pôr a água da Route 25 primeiro: os blocos 146-148 só listam o mar, e só o 149 o desenha.
+- Captura de conferência: o tanque e a lagoa de Serenia, a lagoa da Route 7 e a água da Route 6, todos azuis.
+- Regra para as próximas áreas: todo material de água precisa de um doador que o **desenhe**.
 
 **Teste:** `qa_route7.py` 11/11 (ROM com as provas `visual` e `porygon`):
 - a Route 7 leva a Serenia a pé;

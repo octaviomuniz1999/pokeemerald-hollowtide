@@ -166,13 +166,15 @@
     142,
     143,
     144,
-    146
+    146,
+    149
    ],
    "17": [
     137,
     138,
     139,
-    148
+    148,
+    149
    ]
   },
   "substituir": {
@@ -202,8 +204,8 @@
   "_route5_por_que": "30/11: Route 5 original (PalmRoute05) acima de Tradepost, header da Route 6 (area 11, a de Vermilion: a Route 6 fica ao norte de Vermilion no HGSS), doadores do bloco da Route 6 (130) e dos de Vermilion (126-129: flores e paredao)",
   "_pillarton_por_que": "01/12: Pillarton original (PalmPillarton) acima da Route 5, header da Route 11 (area 11, a de Vermilion: a mesma de Tradepost e da Route 5, sem emenda de textura no meio da cidade), doadores dos blocos da Route 11 (131-132) e de Vermilion (126-129). A linha de baixo de Pillarton (y 32-43 do GBA) cai nas celulas da Route 5 (linha 13), que ficam com o header dela: os eventos dessa faixa estao na zona da Route 6",
   "_route6_por_que": "01/12: Route 6 original (PalmRoute06) a direita de Pillarton, header da Route 25 (area 13, a de Cerulean: a area de Vermilion nao tem mais header livre, e a 13 tem a cidade, Cerulean, para Serenia logo a leste), doadores dos blocos da Route 25 (146-149). As primeiras 6 colunas caem na celula (3,12), que fica com o header de Pillarton",
-  "_serenia_por_que": "01/12: Serenia original (PalmSerenia) a direita da Route 6, header de Cerulean (T04, area 13: a mesma da Route 6, sem emenda de textura na divisa), doadores dos blocos de Cerulean (141-144) e o 146 da Route 25 (o mato alto da ponta leste da Route 6, na celula (5,12): Cerulean nao tem o material egrass). Construcoes da lista 12: Centro, Mart, o ginasio e a casa de Cerulean. A celula (5,12) tem metade da Route 6 e metade de Serenia (16 colunas cada): fica com Serenia (o Centro, o Mart, duas casas, a placa e a senhora estao nela); a treinadora Hana, a placa leste e o PP Up da Route 6 vao para a zona de Serenia, e o mato da ponta leste da Route 6 nessa celula fica sem encontros. PROBLEMA CONHECIDO: a agua (o tanque e a lagoa) sai branca nas celulas com o header de Cerulean, com qualquer doador ou material de agua; nas celulas da Route 25 (mesma area 13, mesmos doadores) ela sai azul, e em Tradepost (header de cidade de Vermilion) tambem. A causa esta no header de Cerulean e ainda nao foi achada",
-  "_route7_por_que": "01/12: Route 7 original (PalmRoute07) acima de Serenia, header da Route 9 (area 13, a mesma de Serenia e da Route 6), doadores dos blocos da Route 9 (137-139) e o 148 da Route 25 (a borda da lagoa, pond_line, que a Route 9 nao tem). PROBLEMA CONHECIDO: a agua da lagoa sai branca, como em Serenia. Testado: header da Route 9 e o da Route 24 (os dois da area 13) e doadores com a agua da Route 25 primeiro, sem mudanca. Na Route 6 (header da Route 25, a mesma area) a agua sai azul. A causa nao esta no cabecalho do header (os bytes da Route 25 e da Route 9 so diferem em encontros, scripts, eventos e mapsec)"
+  "_serenia_por_que": "01/12: Serenia original (PalmSerenia) a direita da Route 6, header de Cerulean (T04, area 13: a mesma da Route 6, sem emenda de textura na divisa), doadores dos blocos de Cerulean (141-144) e o 146 da Route 25 (o mato alto da ponta leste da Route 6, na celula (5,12): Cerulean nao tem o material egrass). Construcoes da lista 12: Centro, Mart, o ginasio e a casa de Cerulean. A celula (5,12) tem metade da Route 6 e metade de Serenia (16 colunas cada): fica com Serenia (o Centro, o Mart, duas casas, a placa e a senhora estao nela); a treinadora Hana, a placa leste e o PP Up da Route 6 vao para a zona de Serenia, e o mato da ponta leste da Route 6 nessa celula fica sem encontros. A agua (o tanque e a lagoa) vem do bloco 149 da Route 25, o unico da area 13 que DESENHA o mar: o nsbmd.compose pega o material de um doador que o desenha, e sem nenhum pega um que so o lista, sem textura ligada (a agua saia branca)",
+  "_route7_por_que": "01/12: Route 7 original (PalmRoute07) acima de Serenia, header da Route 9 (area 13, a mesma de Serenia e da Route 6), doadores dos blocos da Route 9 (137-139) e o 148 da Route 25 (a borda da lagoa, pond_line, que a Route 9 nao tem). A agua da lagoa vem do bloco 149 da Route 25 (o unico da area 13 que desenha o mar; sem ele a agua saia branca)"
  },
  {
   "land": 313,
