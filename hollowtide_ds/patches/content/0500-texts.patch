@@ -213,6 +213,13 @@
 +The door is locked.
 +Serenia just ahead.\nPlease walk quietly.
 \ No newline at end of file
+--- a/data/text/custom/468.txt
++++ b/data/text/custom/468.txt
+@@ -1,2 +1,2 @@
+-You’ll run into many Trainers on\nthe way to Cerulean Cape.\rThey want to see how they stack\nup against other Trainers.
+-Misty is about the only person in town\nwho can beat the Trainers at\fCerulean Cape.
++Super Repel lasts a long time,\nand it gets the job done.\rIt’s much better than an ordinary\nRepel.
++I always stock up on more items than\nI’m sure I’ll need.\rYou never know what might happen.\nBetter to be safe than sorry!
 --- a/data/text/custom/469.txt
 +++ b/data/text/custom/469.txt
 @@ -1,8 +1,8 @@
@@ -229,6 +236,27 @@
  Since Misty’s out, we’ll be away, too.\nGym Trainers
  Cerulean City Pokémon Gym
  Cerulean City Pokémon Gym\rLeader: Misty\nCertified Trainer!\f{STRVAR_1 3, 0, 0}
+--- a/data/text/custom/470.txt
++++ b/data/text/custom/470.txt
+@@ -1,2 +1,2 @@
+-For battles, I’d much rather use\nPokémon I’ve been raising, even if\rthey’re weaker than some newly\ncaught Pokémon.
+-The Magnet Train travels at over\n340 mph. It goes between Kanto and\fJohto in almost no time at all.\rIt really makes Johto accessible.
++Listen, kid, are you working on a\nPokédex?\rHmm… Try every patch of tall\ngrass, and fish in every lake\ryou find. That’s my suggestion.
++Have you done anything at\nthe Record Corner?\rIt’s pretty neat. It mixes and matches\nthe records of Trainers.\rI don’t know quite how it works,\nbut it’s cool. It’s exciting, even!
+--- a/data/text/custom/471.txt
++++ b/data/text/custom/471.txt
+@@ -1 +1 @@
+-Are you collecting\nKanto Gym Badges?
++Trading Pokémon with others…\rIt’s as if you’re trading your own\nmemories with other people.
+--- a/data/text/custom/473.txt
++++ b/data/text/custom/473.txt
+@@ -1,4 +1,4 @@
+-My husband lives happily with Pokémon\nhe got through trades.\rI live happily having such a\ngreat husband.
+-Ah... I’m so happy...
++While speaking about PoKéDEXES,\nI remembered something.\rI met a Trainer once who collected\nrare stones from the mountains.\rHoo, boy, he had some amazing\nPokémon with him.\rThey weren’t just rare, they were\ntrained to terrifying extremes!\rHe might even be stronger than the\nGym Leader in this town...
++What’s that thing you have there?\r… … … … … …\rOh, it’s called a Pokédex?\nIt’s really awesome!
+ KANGASKHAN: Garu garuu.
+ ZUBAT: Zuba zubaa.
 --- a/data/text/custom/483.txt
 +++ b/data/text/custom/483.txt
 @@ -1,24 +1,41 @@

@@ -162,6 +162,9 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
 - **Ginásio da Jade (etapa 2)** no interior do ginásio de Cerulean, com o conteúdo do GBA: a Jade, os três treinadores
   e o guia. A insígnia ocupa a vaga da Storm Badge (a 5ª). A TM29 do HGSS já é Psychic, então não houve troca. O
   quebra-cabeça dos espelhos e portas fica de fora.
+- **Interiores de Serenia (etapa 3):** os de Cerulean, com as falas de Fortree que o GBA não editou (Hoenn: Safari
+  Zone, Record Corner). Ficam de fora a troca do PLUSLE, o jogo da moeda da Hidden Power e o tutor do Sleep Talk, e a
+  casa 2 fica vazia.
 
 ## 01/12/2026 — Route 6
 - Header da Route 25, da área de Cerulean. A de Vermilion não tem mais header livre, e a de Cerulean tem a cidade

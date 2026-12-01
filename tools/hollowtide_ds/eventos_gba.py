@@ -43,6 +43,7 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0735-serenia-eventos-gba.patch    (zone_event/049_T04.json: Serenia original, header de Cerulean)
   0736-serenia-scripts.patch        (event_T04.inc: scripts 014-016 do overlay; o script de nivel de Cerulean sai)
   0737-serenia-ginasio.patch        (zone_event/382_T04GYM0101.json e o script de nivel vazio: o ginasio da Jade)
+  0738-serenia-interiores.patch     (Centro, Mart e casas de Serenia: NPCs do GBA)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -529,6 +530,31 @@ ZONAS = {
         placas={}, tirar_placas={"_EV_scr_seq_T04GYM0101_002 + 1", "_EV_scr_seq_T04GYM0101_003 + 1"},
         warps={}, coord={},
     ),
+    # interiores de Serenia (01/12, etapa 3): os de Cerulean, com as falas dos interiores de Fortree que o GBA liga as
+    # portas (bancos 470, 468, 471, 473); posicoes do HGSS. Ficam de fora o garoto do PokeNav (Centro), o da Rare Candy
+    # e o 2o balcao (Mart), a troca do PLUSLE e o ZIGZAGOON (casa 1) e a casa 2 inteira (o jogo da moeda da TM Hidden
+    # Power e o tutor do Sleep Talk)
+    "383_T04PC0101": dict(origem=(0, 0),
+                          objetos={"_EV_scr_seq_T04PC0101_001 + 1": ((11, 16), None, {"graphics_id": "SPRITE_GENTLEMAN"}),
+                                   "_EV_scr_seq_T04PC0101_002 + 1": ((4, 17), None, {"graphics_id": "SPRITE_MAN1"})},
+                          placas={}, tirar_placas=set(), warps={}, coord={}),
+    "381_T04FS0101": dict(origem=(0, 0),
+                          objetos={"_EV_scr_seq_T04FS0101_002 + 1": ((10, 9), None, {"graphics_id": "SPRITE_WOMAN2"}),
+                                   "_EV_scr_seq_T04FS0101_003 + 1": ((10, 4), None, {"graphics_id": "SPRITE_GSGIRL1"})},
+                          esconder={"_EV_scr_seq_T04FS0101_001 + 1"},
+                          placas={}, tirar_placas=set(), warps={}, coord={}),
+    "384_T04R0101": dict(origem=(0, 0),
+                         objetos={"_EV_scr_seq_T04R0101_000 + 1": ((5, 5), None, {"graphics_id": "SPRITE_GSOLDWOMAN1"})},
+                         placas={}, tirar_placas=set(), warps={}, coord={}),
+    "385_T04R0201": dict(origem=(0, 0), objetos={},
+                         esconder={"_EV_scr_seq_T04R0201_000 + 1", "_EV_scr_seq_T04R0201_001 + 1",
+                                   "_EV_scr_seq_T04R0201_002 + 1"},
+                         placas={}, tirar_placas=set(), warps={}, coord={}),
+    "386_T04R0301": dict(origem=(0, 0),
+                         objetos={"_EV_scr_seq_T04R0301_000 + 1": ((5, 6), None, {"graphics_id": "SPRITE_GSMAN2"}),
+                                  "_EV_scr_seq_T04R0301_001 + 1": ((8, 6), None, {"graphics_id": "SPRITE_GSBOY1"})},
+                         esconder={"_EV_scr_seq_T04R0301_002 + 1", "_EV_scr_seq_T04R0301_003 + 1"},
+                         placas={}, tirar_placas=set(), warps={}, coord={}),
     # interiores de Pillarton: saidas trocadas (Centro e Mart de Saffron, ginasio de Vermilion, casa de Vermilion)
     # etapa 3 (01/12): os NPCs de Saffron que tem par no interior do GBA (Lavaridge) falam a do GBA (bancos 532, 530 e
     # 489); posicoes do HGSS
@@ -923,6 +949,11 @@ def main(hg, out):
              diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n")]
     os.remove(os.path.join(out, "0737-serenia-ginasio.tmp"))
     open(os.path.join(out, "0737-serenia-ginasio.patch"), "w").write("".join(parts))
+    parts = []                                   # interiores de Serenia (etapa 3)
+    for z_ in ("383_T04PC0101", "381_T04FS0101", "384_T04R0101", "385_T04R0201", "386_T04R0301"):
+        zona(hg, out, z_, "0738.tmp"); parts.append(open(os.path.join(out, "0738.tmp")).read())
+    os.remove(os.path.join(out, "0738.tmp"))
+    open(os.path.join(out, "0738-serenia-interiores.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

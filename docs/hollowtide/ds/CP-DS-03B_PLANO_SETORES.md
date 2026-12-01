@@ -968,4 +968,22 @@ no banco 469.
 - os três treinadores lutam;
 - numa sessão só, a Jade fala, luta e dá a insígnia e a TM. A captura confirma a insígnia e a TM.
 
-**Próximo:** etapa 3, os interiores de Serenia (Centro, Mart e casas: Fortree no GBA).
+**Próximo:** etapa 3, os interiores de Serenia.
+
+## Serenia (01/12), etapa 3: interiores com os NPCs do GBA
+
+As portas de Serenia levam aos interiores de Cerulean, onde a porta da cidade já levava. No GBA elas levam aos
+interiores de Fortree. Cada NPC de Cerulean que tem par no GBA fala a fala do GBA, nas posições do HGSS. Textos nos
+bancos 470, 468, 471 e 473; zonas no `0738`.
+- **Centro:** o senhor e o homem. O garoto do PokéNav fica de fora: a sala só tem dois NPCs livres.
+- **Mart:** a moça do Super Repel e a menina. Ficam de fora o garoto da Rare Candy e o 2º balcão de Cerulean, porque
+  o GBA tem um vendedor só.
+- **Casa 1:** a especialista. Ficam de fora a troca do PLUSLE e o ZIGZAGOON.
+- **Casa 2:** fica vazia. Os dois NPCs do GBA são o jogo da moeda da TM Hidden Power e o tutor do Sleep Talk, e saem
+  os três NPCs de Cerulean.
+- **Casa 3:** o colecionador (que fala do Steven) e o garoto.
+- **Textos de Hoenn:** o GBA não editou estes interiores, e as falas citam o Safari Zone, o Record Corner, o Steven e
+  outras coisas de Hoenn. Entram como estão, pelo critério de Pillarton e Tradepost, e ficam marcados para o diretor.
+
+**Teste:** `qa_serenia_interiores.py` (o laço do `qa_tradepost_interiores`), numa ROM com as provas `visual` e
+`porygon`.

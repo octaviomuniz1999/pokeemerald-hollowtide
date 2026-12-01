@@ -1350,5 +1350,45 @@
     ]
    ]
   }
+ },
+ "470": {
+  "_": "Centro Pokemon de Serenia (T04PC0101, o de Cerulean) = FortreeCity_PokemonCenter_1F no GBA",
+  "0": {
+   "gba": "FortreeCity_PokemonCenter_1F_Text_GoToSafariZone",
+   "_por_que": "interiores de Serenia (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (o senhor) (texto de Fortree que o GBA nao editou: cita lugares e coisas de Hoenn)"
+  },
+  "1": {
+   "gba": "FortreeCity_PokemonCenter_1F_Text_RecordCornerIsNeat",
+   "_por_que": "interiores de Serenia (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (o homem) (texto de Fortree que o GBA nao editou: cita lugares e coisas de Hoenn)"
+  }
+ },
+ "468": {
+  "_": "Mart de Serenia (T04FS0101, o de Cerulean) = FortreeCity_Mart no GBA",
+  "0": {
+   "gba": "FortreeCity_Mart_Text_SuperRepelBetter",
+   "_por_que": "interiores de Serenia (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (a moca)"
+  },
+  "1": {
+   "gba": "FortreeCity_Mart_Text_StockUpOnItems",
+   "_por_que": "interiores de Serenia (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (a menina)"
+  }
+ },
+ "471": {
+  "_": "casa 1 de Serenia (T04R0101) = FortreeCity_House1 no GBA",
+  "0": {
+   "gba": "FortreeCity_House1_Text_TradingMemoriesWithOthers",
+   "_por_que": "interiores de Serenia (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (a especialista; a troca do PLUSLE e o ZIGZAGOON ficam de fora)"
+  }
+ },
+ "473": {
+  "_": "casa 3 de Serenia (T04R0301) = FortreeCity_House3 no GBA",
+  "0": {
+   "gba": "FortreeCity_House3_Text_MetStevenHadAmazingPokemon",
+   "_por_que": "interiores de Serenia (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (o colecionador)"
+  },
+  "1": {
+   "gba": "FortreeCity_House3_Text_OhYouHavePokedex",
+   "_por_que": "interiores de Serenia (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (o garoto)"
+  }
  }
 }

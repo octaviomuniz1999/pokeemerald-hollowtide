@@ -1,0 +1,176 @@
+--- a/data/eventdata/zone_event/383_T04PC0101.json
++++ b/data/eventdata/zone_event/383_T04PC0101.json
+@@ -82,7 +82,7 @@
+     },
+     {
+       "id": "obj_T04PC0101_gsman1",
+-      "graphics_id": "SPRITE_GSMAN1",
++      "graphics_id": "SPRITE_GENTLEMAN",
+       "movement_type": 5,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -99,7 +99,7 @@
+     },
+     {
+       "id": "obj_T04PC0101_gsbigman",
+-      "graphics_id": "SPRITE_GSBIGMAN",
++      "graphics_id": "SPRITE_MAN1",
+       "movement_type": 3,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -130,5 +130,6 @@
+       "dest_warp_id": 0,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/381_T04FS0101.json
++++ b/data/eventdata/zone_event/381_T04FS0101.json
+@@ -24,7 +24,7 @@
+       "graphics_id": "SPRITE_SHOPM1_2",
+       "movement_type": 17,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T04FS0101_001 + 1",
+       "initial_dir": 3,
+       "param0": 0,
+@@ -38,7 +38,7 @@
+     },
+     {
+       "id": "obj_T04FS0101_gsman3",
+-      "graphics_id": "SPRITE_GSMAN3",
++      "graphics_id": "SPRITE_WOMAN2",
+       "movement_type": 15,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -55,7 +55,7 @@
+     },
+     {
+       "id": "obj_T04FS0101_gswoman3",
+-      "graphics_id": "SPRITE_GSWOMAN3",
++      "graphics_id": "SPRITE_GSGIRL1",
+       "movement_type": 15,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -113,5 +113,7 @@
+       "dest_warp_id": 5,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/384_T04R0101.json
++++ b/data/eventdata/zone_event/384_T04R0101.json
+@@ -4,7 +4,7 @@
+   "object_events": [
+     {
+       "id": "obj_T04R0101_gsmiddleman1",
+-      "graphics_id": "SPRITE_GSMIDDLEMAN1",
++      "graphics_id": "SPRITE_GSOLDWOMAN1",
+       "movement_type": 17,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -28,5 +28,7 @@
+       "dest_warp_id": 0,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/385_T04R0201.json
++++ b/data/eventdata/zone_event/385_T04R0201.json
+@@ -7,7 +7,7 @@
+       "graphics_id": "SPRITE_FISHING_2",
+       "movement_type": 14,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T04R0201_000 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -24,7 +24,7 @@
+       "graphics_id": "SPRITE_MIDDLEWOMAN1_2",
+       "movement_type": 16,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T04R0201_001 + 1",
+       "initial_dir": 2,
+       "param0": 0,
+@@ -41,7 +41,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_DIGLETT",
+       "movement_type": 15,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T04R0201_002 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -62,5 +62,7 @@
+       "dest_warp_id": 1,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/386_T04R0301.json
++++ b/data/eventdata/zone_event/386_T04R0301.json
+@@ -4,7 +4,7 @@
+   "object_events": [
+     {
+       "id": "obj_T04R0301_gsoldwoman1",
+-      "graphics_id": "SPRITE_GSOLDWOMAN1",
++      "graphics_id": "SPRITE_GSMAN2",
+       "movement_type": 17,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -21,7 +21,7 @@
+     },
+     {
+       "id": "obj_T04R0301_gsoldman1",
+-      "graphics_id": "SPRITE_GSOLDMAN1",
++      "graphics_id": "SPRITE_GSBOY1",
+       "movement_type": 16,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -41,7 +41,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_ZUBAT",
+       "movement_type": 3,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T04R0301_003 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -58,7 +58,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_KANGASKHAN",
+       "movement_type": 5,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T04R0301_002 + 1",
+       "initial_dir": 3,
+       "param0": 0,
+@@ -79,5 +79,7 @@
+       "dest_warp_id": 2,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
