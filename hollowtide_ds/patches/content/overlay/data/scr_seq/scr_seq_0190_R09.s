@@ -30,6 +30,8 @@
 scrdef scr_seq_R09_000
 scrdef scr_seq_R09_001
 scrdef scr_seq_R09_002
+scrdef scr_seq_R09_003
+scrdef scr_seq_R09_004
 scrdef_end
 
 // Route 7: placa sul (Palm160_SignSouth)
@@ -57,6 +59,21 @@ scr_seq_R09_002:
 	play_se SEQ_SE_DP_SELECT
 	lockall
 	npc_msg 2
+	wait_button
+	closemsg
+	releaseall
+	end
+
+// Horizon: a mulher do jardim (Palm170_Woman) e a placa da cidade (Palm170_TownSign). A faixa de baixo de Horizon
+// (y 36-43 do GBA) cai nas celulas da Route 7, com o header dela
+scr_seq_R09_003:
+	simple_npc_msg 3
+	end
+
+scr_seq_R09_004:
+	play_se SEQ_SE_DP_SELECT
+	lockall
+	npc_msg 4
 	wait_button
 	closemsg
 	releaseall

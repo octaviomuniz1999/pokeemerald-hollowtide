@@ -17,6 +17,8 @@ Entrada no land.json: {"global": "lunia_cap1.txt", "matriz": 0, "celula": [21, 1
   "doadores_por_header": {"77": [58, 59, ...]}: celulas cujo header e de outra area (Breezeport = Olivine, area 7) usam
   doadores dessa area; "substituir": {"flower02": "flower01", "fence_b": null} para materiais que ela nao tem;
   "substituir_por_header": {"76": {...}} quando cada area precisa da sua troca (Ferralia = Goldenrod).
+  "texturas_area": [{"conjunto": 13, "de": 15, "nomes": [...]}]: texturas e paletas de chao de outra area copiadas
+  para o conjunto da area (a/0/4/4), quando os blocos dela sao vistos das celulas de outra area.
 """
 import json, os, struct, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -186,6 +188,18 @@ def apply_global(rom, narc, entry, base_dir):
                                                [bytes(bm.files[m]) for m in ids_m])
             rom.files[tid] = tnarc.save()
             print(f"conjunto de texturas {lst}: +{len(tn)} texturas/paletas dos modelos de fora")
+    if "texturas_area" in entry:                         # texturas de chao de outra area (conjunto a/0/4/4 da area)
+        # o HGSS carrega so o conjunto de texturas de chao da area do header em que o jogador esta: um bloco vizinho
+        # de outra area que usa uma textura que esse conjunto nao tem fica branco (Horizon visto da Route 7)
+        import nsbtx
+        gid = rom.filenames.idOf("a/0/4/4")
+        gnarc = ndspy.narc.NARC(rom.files[gid])
+        for item in entry["texturas_area"]:
+            _, src = nsbtx.parse_file(bytes(gnarc.files[item["de"]]))
+            nsbtx.prune(src, set(item["nomes"]))
+            gnarc.files[item["conjunto"]], tn = nsbtx.merge(bytes(gnarc.files[item["conjunto"]]), [nsbtx.build_btx0(src)])
+            print(f"texturas de chao {item['conjunto']}: +{len(tn)} do conjunto {item['de']} ({', '.join(tn)})")
+        rom.files[gid] = gnarc.save()
     rom.files[mid] = mnarc.save()
     print(f"desenho global {entry['global']}: {nbx}x{nby} blocos novos ({min(ids.values())}-{max(ids.values())}) "
           f"nas celulas ({cx0},{cy0})-({cx0 + nbx - 1},{cy0 + nby - 1}); headers {sorted(set(hdr.values()))}")

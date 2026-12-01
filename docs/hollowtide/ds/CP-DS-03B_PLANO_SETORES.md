@@ -1025,3 +1025,71 @@ pegava um material sem textura ligada. O bloco 149 da Route 25 entrou nos doador
 Varredura visual: 21 capturas.
 
 **Próximo:** Horizon (ao norte da Route 7) e a Route 13 (a leste).
+
+## Horizon (01/12) — etapa 1
+
+**Mapa.** PalmHorizon (56×44) acima da Route 7 (origem GBA (122,263), (184,284) no desenho), na ligação "up" do GBA
+com deslocamento −10. A estrada de baixo encaixa na de cima da Route 7.
+- **Header:** o de Celadon (T07, área 15). É uma cidade com ginásio, e a lista de construções 14 tem a Celadon Mansion
+  (o Star Pavilion). O ginásio de estufa da Erika serve à líder de Fada.
+- **Doadores:** os blocos de Celadon (170-173) e o 174, da área 15. Os de Celadon só desenham a lagoa (`pond_*`); o
+  174 é o único da área que desenha o mar, o material do lago.
+- **Células:** Horizon ocupa as células 5-7 × 8-10. A linha 10 (y 36-43 do GBA) fica com o header da Route 7 nas
+  células (6,10) e (7,10), onde a Route 7 tem mais tiles. A célula (5,10) é só de Horizon.
+- **Construções** (caixas do cabeçalho do nsbmd; portas e `dtile` medidos no Celadon do HGSS):
+  - Centro (`pc`) e Mart (`fs`);
+  - o ginásio de Celadon (`ta_gym`, 0xF5) para o da Chelsia;
+  - a casa de Kanto (`kn_h01`, 0x29) para as três casas;
+  - a Celadon Mansion (`ta_mansion`, 0xF4) para o Star Pavilion. A porta fica atrás de um patamar, como no GBA;
+  - a loja de departamentos de Celadon (`ta_depart`, 0xF2) para a estação de controle do lago. É o único prédio da
+    lista com a largura da planta do GBA (7 colunas) e a porta no meio.
+
+  A estação e o Star Pavilion ficam com a porta bloqueada até a etapa 2.
+- **Vista da Route 7:**
+  - As casas, a porta delas, o ginásio e os postes entram na lista 12 (a da Route 7), porque são vistos de lá.
+  - A calçada de Celadon entra no conjunto de texturas de chão da área 13. É a textura do material `road01` nos blocos
+    de Horizon. Sem ela, o caminho ficava branco visto da Route 7: o HGSS carrega só o conjunto de chão da área do
+    header em que o jogador está.
+  - **Ferramenta nova:** `texturas_area` no `land.json`, aplicada pelo `mapa_global.py`. Copia texturas e paletas de
+    chão de um conjunto `a/0/4/4` para outro.
+
+**Eventos** (overlay `scr_seq_0785_T07.s`, 19 scripts; zona e saídas dos interiores no `0741`; script de nível vazio
+no `0742`; textos no banco 491):
+- **A Chelsia**, na beira do lago, conta da cheia e vai para a estação. `FLAG_HT_HORIZON_CHELSIA_MET` destranca a porta
+  da estação.
+  - O PIPLUP fica de fora: o HGSS não tem sprite parado de PIPLUP. O grito e a fala dele ficam na cena.
+  - A barreira de cerca que o GBA põe na beira do lago até o fim do evento não foi portada.
+- **NPCs do GBA:** o senhor, o pescador, o astrônomo, a menina, o operário e o guarda do ginásio. Ficam nos objetos de
+  Celadon; os outros saem.
+- **Placas:** a da estação, a do Star Pavilion (muda depois do lago) e a do ginásio.
+- **Gatilhos**, que mostram a fala e devolvem o jogador um passo:
+  - a estação, trancada até a Chelsia;
+  - o portão norte (Route 8), aberto com a 6ª insígnia (a vaga da Mineral Badge);
+  - o Star Pavilion e a porta do ginásio, fechados até o lago (`FLAG_HT_HORIZON_DONE`).
+- **Na zona da Route 7** (a faixa de baixo cai nas células dela): a casa 3, a mulher do jardim e a placa da cidade.
+  Os scripts 003-004 vão para o overlay da Route 9.
+- **Warps:** os 7 de Celadon ficam, e os ids dos interiores não mudam.
+  - O Centro é o de Celadon.
+  - O Mart é o de Fuchsia, porque Celadon só tem a loja de departamentos.
+  - As casas 1 e 4 são a R0501 de Celadon e a R0601 de Fuchsia. A casa 3 é a R0401 de Fuchsia.
+  - Os warps da loja de departamentos e do cassino ficam nas portas bloqueadas da estação e do Star Pavilion.
+  - O do ginásio ainda leva ao interior do de Celadon (o do Nevard), atrás da porta fechada. A etapa 2 escolhe o
+    interior do ginásio da Chelsia.
+- **Flags:** o `flags.py` escolheu de novo as flags de certificado. Foram trocadas à mão por duas sem uso:
+  - `FLAG_GOT_TM19_FROM_ERIKA`, que só o ginásio de Celadon usava, hoje o do Nevard;
+  - `FLAG_GOT_TWISTEDSPOON_FROM_TUSCANY`, de um script de Goldenrod trocado.
+
+  O conjunto de flags livres de Kanto acabou.
+- Nome "Horizon City" (`MAPSEC_CELADON_CITY`). O GBA não tem encontros em Horizon.
+
+**Teste:** `qa_horizon.py` 23/23 (ROM com as provas `visual` e `porygon`):
+- a Route 7 leva a Horizon a pé e a volta;
+- as cinco portas (Centro, Mart e três casas);
+- os quatro gatilhos e as quatro placas;
+- os sete NPCs;
+- numa sessão só: a Chelsia fala e some, e a porta da estação deixa de devolver o jogador.
+
+Varredura visual: 16 capturas de Horizon e 12 da Route 7.
+
+**Próximo:** Horizon etapa 2 (o evento do lago: a estação, o laboratório debaixo d'água e o ginásio da Chelsia).
+

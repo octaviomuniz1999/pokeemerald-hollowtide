@@ -62,11 +62,13 @@
 \ No newline at end of file
 --- a/data/text/custom/340.txt
 +++ b/data/text/custom/340.txt
-@@ -1 +1,3 @@
+@@ -1 +1,5 @@
 -Rt. 9\nEast to Rock Tunnel
 +Route 7 · Path of Mirrors\nSouth: Serenia
 +Route 7\nNorth: Horizon City
 +Moon Circle\rPlease leave the stones as they are.\nThe Clefairy like them that way.
++My garden was by the lake.\nNow the fish live in it.
++Horizon City\n“Where the sky rests on the water.”
 \ No newline at end of file
 --- a/data/text/custom/346.txt
 +++ b/data/text/custom/346.txt
@@ -390,6 +392,50 @@
 -Do you know about the Magnet Train?\rIt’s a railway that connects\nKanto and Johto.
 +My wife’s warming an Egg in the hot\nsprings. This is what she told me.\rShe left two Pokémon with the Day Care.\nAnd they discovered that Egg!
  Saffron! Saffron!\nI want to go to Saffron City to see\fthe Magnet Train.\rMagnet Train!
+--- a/data/text/custom/491.txt
++++ b/data/text/custom/491.txt
+@@ -1,22 +1,22 @@
+-This is my trusted pal, POLIWRATH.\rI wonder if it will become a Frog\nPokémon someday.
+-POLIWRATH: Poli poli!
+-Oh, my!\nWere you staring at me?\rSeeing me come out of the Game Corner\nwith a whole pile of Coins...\fAnd grinning to myself?\fYou were, weren’t you?
+-GRIMER started to appear recently.\nYou see the pond in front of the house?\rIt has GRIMER, too.\nI wonder where they came from.\rSigh...
+-Ha ha! This Gym is great!\nIt’s full of strong Trainers!
+-I’ll tell you a secret!\rThe Celadon Condominiums have some\nplaces you can only reach by taking the\felevator on the second floor!
+-The restaurant there is having an\neating contest.\rI heard that we have a great\ncontestant from the Sinnoh region\fthis year.
+-The Celadon Department Store offers\nthe widest range of items!\fYou can buy anything you want!\r...Do I sound like their\nsales representative?
+-I love this kind of place where\nthere are many buildings!\rI heard Johto also has a city called\nGoldenrod that has many\ftall buildings.\fI would love to visit there sometime.
+-Erika: Hi, Jasmine. I heard Whitney from\nGoldenrod Gym said you were too\fplain and should look more fancy.\fIs that true?\r
+-Jasmine: Yes...\rI’m thinking maybe I should\nparticipate in this Contest in Sinnoh\fto try and be more vibrant...\r
+-Erika: How did it go?\r
+-Jasmine: I couldn’t bring myself to\ngo to the Contest.\r
+-Erika: Oh, I see...\rThen why don’t you try putting on\nsomething especially gorgeous?\r
+-Jasmine: Ah, yes!\nMaybe I can bring myself to\fenter the Contest!\r
+-Erika: How about a fancy, light blue\noutfit with a cape over it?\r
+-Jasmine: What?\nThat’s too embarrassing!\r
+-Erika: I see.\nYou think Clair from Blackthorn is a\flittle embarrassing...\fI’m just taking notes.\r
+-Jasmine: Oh, no!\nErika, that’s not what I meant!
++…Oh! Sorry, I didn’t see you there.\rI’m Chelsia, the Gym Leader here.\nAnd this is Piplup, my partner.\rI don’t understand it… Yesterday\nthe lake was below the garden steps.\rNow the water has covered the whole\ngarden. And it hasn’t rained at all!
++Piplup: Pip! Piplup!\rPiplup is pointing at the Lake\nControl Station.
++Chelsia: The station? It controls the\nfloodgates… and it goes under the lake.\rYou want us to go that way, Piplup?\nVery well! Let’s go together!\r{STRVAR_1 3, 0, 0}, would you come with us?\nI’ll open the station door for you.
++Seventy years I’ve lived by this lake.\rIt rises in the rainy season, sure.\nBut not like this. Not in clear skies.
++The water went back down overnight!\rThe lake breathes slow and calm again.\nThank you, young one.
++The fish are swimming in circles,\nall facing the same way.\rAs if something under the water was\ncalling them.
++I study the stars at the Star\nPavilion.\rOn still nights, the lake reflects\nevery constellation. This town\rwas named for that horizon.\rLately the water trembles, and the\nreflection breaks apart.
++Chelsia’s Piplup walks behind her\neverywhere she goes!\rI want a partner just like that.
++I work at the lake station, but my\nkey card stopped working yesterday.\rSome people in green uniforms said\nthey were doing “maintenance”…
++Chelsia’s Gym is closed today.\rShe’s worried about the lake. She\nwon’t battle until it’s settled.
++The lake is calm again, and Chelsia’s\nGym is open!\rShe’s waiting for you inside.
++Horizon Lake Control Station\nFloodgates · Underwater lab
++Star Pavilion\nClosed while the lake is rising.
++Star Pavilion\n“The constellations of Lunia.”
++Horizon City Pokémon Gym Leader:\nChelsia “A little light to find the way.”
++The door is locked.\rHorizon Lake Control Station\nStaff only.
++The mountain road north is closed.\rA sign reads: “Route 8 · Closed\nuntil the lake is safe again.”
++The doors are locked. A note says:\n“Closed while the lake is rising.”
++The door is locked.
+ Erika: Hi, {STRVAR_1 3, 0, 0}.\rWould you like to\nexchange numbers? {YESNO 0}
+ {STRVAR_1 3, 0, 0} registered Erika\nin the Pokégear!
+ Erika: I am often free in the morning\non Sunday.\rCall me around then.
 --- a/data/text/custom/492.txt
 +++ b/data/text/custom/492.txt
 @@ -1,7 +1,7 @@

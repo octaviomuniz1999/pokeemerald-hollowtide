@@ -1,0 +1,534 @@
+--- a/data/eventdata/zone_event/052_T07.json
++++ b/data/eventdata/zone_event/052_T07.json
+@@ -3,58 +3,26 @@
+   "eventId": "052",
+   "bg_events": [
+     {
++      "script": "_EV_scr_seq_T07_008 + 1",
++      "type": 1,
++      "x": 191,
++      "z": 303,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
+       "script": "_EV_scr_seq_T07_009 + 1",
+       "type": 1,
+-      "x": 1204,
+-      "z": 245,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "_EV_scr_seq_T07_013 + 1",
+-      "type": 1,
+-      "x": 1219,
+-      "z": 252,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "_EV_scr_seq_T07_014 + 1",
+-      "type": 1,
+-      "x": 1229,
+-      "z": 252,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "_EV_scr_seq_T07_012 + 1",
+-      "type": 1,
+-      "x": 1220,
+-      "z": 237,
++      "x": 229,
++      "z": 297,
+       "y": 0,
+       "player_facing_dir": 4
+     },
+     {
+       "script": "_EV_scr_seq_T07_010 + 1",
+       "type": 1,
+-      "x": 1204,
+-      "z": 268,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "_EV_scr_seq_T07_011 + 1",
+-      "type": 1,
+-      "x": 1203,
+-      "z": 238,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "std_hiddenitem_t07_pp_up",
+-      "type": 2,
+-      "x": 1230,
+-      "z": 272,
++      "x": 222,
++      "z": 315,
+       "y": 0,
+       "player_facing_dir": 4
+     }
+@@ -62,19 +30,19 @@
+   "object_events": [
+     {
+       "id": "obj_T07_gsbigman",
+-      "graphics_id": "SPRITE_GSBIGMAN",
+-      "movement_type": 0,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "graphics_id": "SPRITE_LADY",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_GOT_TM19_FROM_ERIKA",
+       "script": "_EV_scr_seq_T07_000 + 1",
+-      "initial_dir": 1,
+-      "param0": 0,
+-      "param1": 0,
+-      "param2": 0,
+-      "movement_range_x": 0,
+-      "movement_range_z": 0,
+-      "x": 1228,
+-      "z": 239,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 208,
++      "z": 304,
+       "y": 0
+     },
+     {
+@@ -82,7 +50,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_POLIWRATH",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T07_001 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -96,8 +64,59 @@
+     },
+     {
+       "id": "obj_T07_gsboy1",
+-      "graphics_id": "SPRITE_GSBOY1",
+-      "movement_type": 3,
++      "graphics_id": "SPRITE_GSOLDMAN1",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T07_002 + 1",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 192,
++      "z": 305,
++      "y": 0
++    },
++    {
++      "id": "obj_T07_gswoman2",
++      "graphics_id": "SPRITE_FISHING",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T07_003 + 1",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 224,
++      "z": 305,
++      "y": 0
++    },
++    {
++      "id": "obj_T07_gsgirl1",
++      "graphics_id": "SPRITE_GSMAN3",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T07_004 + 1",
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 231,
++      "z": 299,
++      "y": 0
++    },
++    {
++      "id": "obj_T07_gswoman1",
++      "graphics_id": "SPRITE_GSGIRL1",
++      "movement_type": 15,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T07_005 + 1",
+@@ -105,95 +124,44 @@
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+-      "movement_range_x": 2,
+-      "movement_range_z": 1,
+-      "x": 1219,
+-      "z": 241,
+-      "y": 0
+-    },
+-    {
+-      "id": "obj_T07_gswoman2",
+-      "graphics_id": "SPRITE_GSWOMAN2",
+-      "movement_type": 3,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 201,
++      "z": 315,
++      "y": 0
++    },
++    {
++      "id": "obj_T07_gsboy2",
++      "graphics_id": "SPRITE_WORKMAN",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T07_006 + 1",
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 190,
++      "z": 303,
++      "y": 0
++    },
++    {
++      "id": "obj_T07_gsoldman1",
++      "graphics_id": "SPRITE_GSMAN2",
++      "movement_type": 14,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T07_007 + 1",
+-      "initial_dir": 1,
+-      "param0": 0,
+-      "param1": 0,
+-      "param2": 0,
+-      "movement_range_x": 2,
+-      "movement_range_z": 1,
+-      "x": 1198,
+-      "z": 242,
+-      "y": 0
+-    },
+-    {
+-      "id": "obj_T07_gsgirl1",
+-      "graphics_id": "SPRITE_GSGIRL1",
+-      "movement_type": 2,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
+-      "script": "_EV_scr_seq_T07_008 + 1",
+-      "initial_dir": 1,
+-      "param0": 0,
+-      "param1": 0,
+-      "param2": 0,
+-      "movement_range_x": 0,
+-      "movement_range_z": 0,
+-      "x": 1207,
+-      "z": 254,
+-      "y": 0
+-    },
+-    {
+-      "id": "obj_T07_gswoman1",
+-      "graphics_id": "SPRITE_GSWOMAN1",
+-      "movement_type": 3,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
+-      "script": "_EV_scr_seq_T07_002 + 1",
+-      "initial_dir": 1,
+-      "param0": 0,
+-      "param1": 0,
+-      "param2": 0,
+-      "movement_range_x": 2,
+-      "movement_range_z": 1,
+-      "x": 1218,
+-      "z": 254,
+-      "y": 0
+-    },
+-    {
+-      "id": "obj_T07_gsboy2",
+-      "graphics_id": "SPRITE_GSBOY2",
+-      "movement_type": 2,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
+-      "script": "_EV_scr_seq_T07_006 + 1",
+-      "initial_dir": 1,
+-      "param0": 0,
+-      "param1": 0,
+-      "param2": 0,
+-      "movement_range_x": 0,
+-      "movement_range_z": 0,
+-      "x": 1223,
+-      "z": 266,
+-      "y": 0
+-    },
+-    {
+-      "id": "obj_T07_gsoldman1",
+-      "graphics_id": "SPRITE_GSOLDMAN1",
+-      "movement_type": 0,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
+-      "script": "_EV_scr_seq_T07_004 + 1",
+-      "initial_dir": 0,
+-      "param0": 0,
+-      "param1": 0,
+-      "param2": 0,
+-      "movement_range_x": 0,
+-      "movement_range_z": 0,
+-      "x": 1199,
+-      "z": 268,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 224,
++      "z": 315,
+       "y": 0
+     },
+     {
+@@ -201,7 +169,7 @@
+       "graphics_id": "SPRITE_GSOLDMAN1",
+       "movement_type": 15,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T07_003 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -218,7 +186,7 @@
+       "graphics_id": "SPRITE_GSLEADER12",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_UNK_25D",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T07_016 + 1",
+       "initial_dir": 3,
+       "param0": 0,
+@@ -235,7 +203,7 @@
+       "graphics_id": "SPRITE_GSLEADER6",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_UNK_2E1",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T07_017 + 1",
+       "initial_dir": 2,
+       "param0": 0,
+@@ -252,7 +220,7 @@
+       "graphics_id": "SPRITE_TREE",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_MAPTEMP_010",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "std_field_cut",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -269,7 +237,7 @@
+       "graphics_id": "SPRITE_MONSTARBALL",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ITEMBALL_T07_TM67",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "std_itemball_t07_tm67",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -286,7 +254,7 @@
+       "graphics_id": "SPRITE_GSMIDDLEMAN1",
+       "movement_type": 14,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_CAMERON",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T07_018 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -301,53 +269,95 @@
+   ],
+   "warp_events": [
+     {
+-      "x": 1201,
+-      "z": 237,
+-      "dest_header_id": "MAP_T07R0101",
+-      "dest_warp_id": 0,
+-      "y": 0
+-    },
+-    {
+-      "x": 1218,
+-      "z": 237,
++      "x": 198,
++      "z": 312,
++      "dest_header_id": "MAP_T08FS0101",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
++      "x": 231,
++      "z": 293,
+       "dest_header_id": "MAP_T07R0201",
+       "dest_warp_id": 0,
+       "y": 0
+     },
+     {
+-      "x": 1231,
+-      "z": 237,
++      "x": 191,
++      "z": 312,
+       "dest_header_id": "MAP_T07PC0101",
+       "dest_warp_id": 0,
+       "y": 0
+     },
+     {
+-      "x": 1218,
+-      "z": 249,
++      "x": 189,
++      "z": 299,
+       "dest_header_id": "MAP_T07SP0101",
+       "dest_warp_id": 0,
+       "y": 0
+     },
+     {
+-      "x": 1223,
+-      "z": 249,
++      "x": 190,
++      "z": 320,
+       "dest_header_id": "MAP_T07R0501",
+       "dest_warp_id": 0,
+       "y": 0
+     },
+     {
+-      "x": 1201,
+-      "z": 266,
++      "x": 223,
++      "z": 313,
+       "dest_header_id": "MAP_T07GYM0101",
+       "dest_warp_id": 0,
+       "y": 0
+     },
+     {
+-      "x": 1225,
+-      "z": 261,
+-      "dest_header_id": "MAP_T07R0701",
+-      "dest_warp_id": 0,
+-      "y": 0
++      "x": 231,
++      "z": 312,
++      "dest_header_id": "MAP_T08R0601",
++      "dest_warp_id": 0,
++      "y": 0
++    }
++  ],
++  "coord_events": [
++    {
++      "script": "_EV_scr_seq_T07_011 + 1",
++      "x": 189,
++      "z": 300,
++      "width": 1,
++      "length": 1,
++      "y": 0,
++      "value": 0,
++      "var": "VAR_TEMP_x4005"
++    },
++    {
++      "script": "_EV_scr_seq_T07_012 + 1",
++      "x": 236,
++      "z": 285,
++      "width": 2,
++      "length": 1,
++      "y": 0,
++      "value": 0,
++      "var": "VAR_TEMP_x4005"
++    },
++    {
++      "script": "_EV_scr_seq_T07_013 + 1",
++      "x": 230,
++      "z": 294,
++      "width": 2,
++      "length": 1,
++      "y": 0,
++      "value": 0,
++      "var": "VAR_TEMP_x4005"
++    },
++    {
++      "script": "_EV_scr_seq_T07_014 + 1",
++      "x": 223,
++      "z": 314,
++      "width": 1,
++      "length": 1,
++      "y": 0,
++      "value": 0,
++      "var": "VAR_TEMP_x4005"
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/431_T08FS0101.json
++++ b/data/eventdata/zone_event/431_T08FS0101.json
+@@ -109,9 +109,11 @@
+     {
+       "x": 4,
+       "z": 11,
+-      "dest_header_id": "MAP_T08",
+-      "dest_warp_id": 4,
++      "dest_header_id": "MAP_T07",
++      "dest_warp_id": 0,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/436_T08R0601.json
++++ b/data/eventdata/zone_event/436_T08R0601.json
+@@ -75,9 +75,11 @@
+     {
+       "x": 4,
+       "z": 8,
+-      "dest_header_id": "MAP_T08",
+-      "dest_warp_id": 10,
++      "dest_header_id": "MAP_T07",
++      "dest_warp_id": 6,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/434_T08R0401.json
++++ b/data/eventdata/zone_event/434_T08R0401.json
+@@ -41,9 +41,11 @@
+     {
+       "x": 4,
+       "z": 8,
+-      "dest_header_id": "MAP_T08",
+-      "dest_warp_id": 8,
++      "dest_header_id": "MAP_R09",
++      "dest_warp_id": 0,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file

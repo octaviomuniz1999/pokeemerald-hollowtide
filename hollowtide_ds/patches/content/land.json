@@ -21,7 +21,8 @@
    "Pillarton": 19,
    "Route6": 29,
    "Serenia": 52,
-   "Route7": 17
+   "Route7": 17,
+   "Horizon": 55
   },
   "padrao": 60,
   "modelos_area": [
@@ -90,6 +91,23 @@
      290
     ],
     "_por_que": "30/11: Tradepost (header de Vermilion, area 11, lista 10): entram a estacao e a casa grande de Saffron (ybc_lnr, ybc_mmc e as portas) e o poste de Goldenrod (ko_light, os lampioes do tileset de Rustboro); saem os modelos de Vermilion que Lunia nao usa (fa-clube, terminal do porto, ginasio, iate, portas e placa deles, escada do metro) para caber no conjunto de texturas; 01/12: Pillarton traz de volta o ginasio e o terminal de Vermilion (ginasio do Tchum e usina da represa) e acrescenta o predio alto de Goldenrod (ko_depart, o predio de apartamentos)"
+   },
+   {
+    "lista": 14,
+    "acrescentar": [
+     248
+    ],
+    "_por_que": "01/12: Horizon (header de Celadon, area 15, lista 14): entra o poste de Olivine (as_light, 0xF8) para os lampioes do tileset de Lilycove, como em Breezeport"
+   },
+   {
+    "lista": 12,
+    "acrescentar": [
+     41,
+     24,
+     245,
+     248
+    ],
+    "_por_que": "01/12: a faixa de baixo de Horizon cai nas celulas da Route 7 (header 17, area 13, lista 12): as casas de Kanto (kn_h01, 0x29) e a porta delas (wk_door1, 0x18), o ginasio de Celadon (ta_gym, 0xF5) e o poste de Olivine (as_light, 0xF8) sao vistos de la (check_construcoes.py)"
    }
   ],
   "nota": "CP-DS-03B: Dawnmere, Route 1, Harvestvale e Route 2 convertidos dos mapas do GBA (gba2grade.py), a partir da celula (0,0) da matriz 0 (canto superior esquerdo, vazio no HGSS). O desenho fica deslocado (30,21) para que cada celula tenha um mapa so (um header por celula). A Route 2 usa o header R30; o fim dela (linhas 32-47 do GBA) divide a linha de blocos 5 com Breezeport e fica com o header de Breezeport (T26, area 7: doadores de material de Olivine e da Route 39). A borda externa do desenho tem colisao. Os mapas do caminho A ficam nas celulas antigas, sem eventos.",
@@ -175,6 +193,13 @@
     139,
     148,
     149
+   ],
+   "55": [
+    170,
+    171,
+    172,
+    173,
+    174
    ]
   },
   "substituir": {
@@ -205,7 +230,21 @@
   "_pillarton_por_que": "01/12: Pillarton original (PalmPillarton) acima da Route 5, header da Route 11 (area 11, a de Vermilion: a mesma de Tradepost e da Route 5, sem emenda de textura no meio da cidade), doadores dos blocos da Route 11 (131-132) e de Vermilion (126-129). A linha de baixo de Pillarton (y 32-43 do GBA) cai nas celulas da Route 5 (linha 13), que ficam com o header dela: os eventos dessa faixa estao na zona da Route 6",
   "_route6_por_que": "01/12: Route 6 original (PalmRoute06) a direita de Pillarton, header da Route 25 (area 13, a de Cerulean: a area de Vermilion nao tem mais header livre, e a 13 tem a cidade, Cerulean, para Serenia logo a leste), doadores dos blocos da Route 25 (146-149). As primeiras 6 colunas caem na celula (3,12), que fica com o header de Pillarton",
   "_serenia_por_que": "01/12: Serenia original (PalmSerenia) a direita da Route 6, header de Cerulean (T04, area 13: a mesma da Route 6, sem emenda de textura na divisa), doadores dos blocos de Cerulean (141-144) e o 146 da Route 25 (o mato alto da ponta leste da Route 6, na celula (5,12): Cerulean nao tem o material egrass). Construcoes da lista 12: Centro, Mart, o ginasio e a casa de Cerulean. A celula (5,12) tem metade da Route 6 e metade de Serenia (16 colunas cada): fica com Serenia (o Centro, o Mart, duas casas, a placa e a senhora estao nela); a treinadora Hana, a placa leste e o PP Up da Route 6 vao para a zona de Serenia, e o mato da ponta leste da Route 6 nessa celula fica sem encontros. A agua (o tanque e a lagoa) vem do bloco 149 da Route 25, o unico da area 13 que DESENHA o mar: o nsbmd.compose pega o material de um doador que o desenha, e sem nenhum pega um que so o lista, sem textura ligada (a agua saia branca)",
-  "_route7_por_que": "01/12: Route 7 original (PalmRoute07) acima de Serenia, header da Route 9 (area 13, a mesma de Serenia e da Route 6), doadores dos blocos da Route 9 (137-139) e o 148 da Route 25 (a borda da lagoa, pond_line, que a Route 9 nao tem). A agua da lagoa vem do bloco 149 da Route 25 (o unico da area 13 que desenha o mar; sem ele a agua saia branca)"
+  "_route7_por_que": "01/12: Route 7 original (PalmRoute07) acima de Serenia, header da Route 9 (area 13, a mesma de Serenia e da Route 6), doadores dos blocos da Route 9 (137-139) e o 148 da Route 25 (a borda da lagoa, pond_line, que a Route 9 nao tem). A agua da lagoa vem do bloco 149 da Route 25 (o unico da area 13 que desenha o mar; sem ele a agua saia branca)",
+  "_horizon_por_que": "01/12: Horizon original (PalmHorizon) acima da Route 7, header de Celadon (T07, area 15: uma cidade com ginasio e a Celadon Mansion, que vira o Star Pavilion; o ginasio de estufa da Erika para a lider de Fada), doadores dos blocos de Celadon (170-173). A linha de baixo de Horizon (y 36-43 do GBA) cai nas celulas da Route 7 (linha 10): as celulas (6,10) e (7,10) ficam com o header da Route 7, e os eventos de Horizon nessa faixa vao para a zona da Route 7. O lago de Horizon (sea_on/sea_un) vem do bloco 174 (da area 15, ao lado de Celadon), o unico da area que desenha o mar: os de Celadon desenham so a lagoa (pond_*)",
+  "texturas_area": [
+   {
+    "conjunto": 13,
+    "de": 15,
+    "nomes": [
+     "tama_yuka2",
+     "tama_yuka2_pl",
+     "tama_fuch",
+     "tama_fuch_pl"
+    ],
+    "_por_que": "01/12: a calcada de Celadon (o material road01 dos blocos de Horizon, header de Celadon, area 15) e vista das celulas da Route 7 (header da Route 9, area 13), que carregam o conjunto de texturas de chao da area 13: sem estas duas texturas e paletas, o caminho de Horizon ficava branco visto da Route 7"
+   }
+  ]
  },
  {
   "land": 313,

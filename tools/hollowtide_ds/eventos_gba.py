@@ -45,7 +45,10 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0737-serenia-ginasio.patch        (zone_event/382_T04GYM0101.json e o script de nivel vazio: o ginasio da Jade)
   0738-serenia-interiores.patch     (Centro, Mart e casas de Serenia: NPCs do GBA)
   0739-route7-eventos-gba.patch     (zone_event/014_R09.json: Route 7 original, header da Route 9)
-  0740-route7-scripts.patch         (event_R09.inc: scripts 001-002 do overlay; scr_seq_0141.s: os itens)
+  0740-route7-scripts.patch         (event_R09.inc: scripts 001-004 do overlay; scr_seq_0141.s: os itens)
+  0741-horizon-eventos-gba.patch    (zone_event/052_T07.json: Horizon original, header de Celadon; saidas do Mart e
+                                    das casas de Fuchsia que Horizon usa)
+  0742-horizon-scripts.patch        (script de nivel de Celadon vazio)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -580,7 +583,14 @@ ZONAS = {
         tirar_placas={"std_hiddenitem_r09_ether"},
         novos_bg=[{"script": "_EV_scr_seq_R09_001 + 1", "type": 1, "gba": (18, 3), "player_facing_dir": 4},    # norte
                   {"script": "_EV_scr_seq_R09_002 + 1", "type": 1, "gba": (25, 15), "player_facing_dir": 4}],  # circulo
-        novos_obj=[{"de": "009_R04", "script": "std_itemball_r04_hp_up", "mapa": "Route7", "gba": (4, 47)}],  # Mystic Water
+        novos_obj=[{"de": "009_R04", "script": "std_itemball_r04_hp_up", "mapa": "Route7", "gba": (4, 47)},  # Mystic Water
+                   # Horizon (a faixa de baixo cai nas celulas da Route 7): a mulher do jardim (Palm170_Woman)
+                   {"de": "052_T07", "script": "_EV_scr_seq_T07_003 + 1", "mapa": "Horizon", "gba": (20, 38),
+                    "lado": "esquerda", "campos": {"script": "_EV_scr_seq_R09_003 + 1", "graphics_id": "SPRITE_GSWOMAN1",
+                                                   "hidden_flag": "FLAG_NOTHING"}}],
+        novos_bg_extra=[{"script": "_EV_scr_seq_R09_004 + 1", "type": 1, "mapa": "Horizon", "gba": (24, 41),
+                         "player_facing_dir": 4}],                                                       # placa da cidade
+        novos_warp=[((13, 36), "MAP_T08R0401", 0, "Horizon")],                                         # casa 3
         warps={}, coord={},
     ),
     # interiores de Pillarton: saidas trocadas (Centro e Mart de Saffron, ginasio de Vermilion, casa de Vermilion)
@@ -647,6 +657,59 @@ ZONAS = {
                                                                                     "graphics_id": "SPRITE_GIRL3", "param0": 2})},
         placas={}, tirar_placas=set(), warps={}, coord={}, tirar_coord={"_EV_scr_seq_T25GYM0101_001 + 1"},
     ),
+    # Horizon (PalmHorizon, 01/12, etapa 1), header de Celadon (T07, area 15). Sete NPCs de Celadon viram a Chelsia e
+    # os NPCs do GBA; os outros saem (o PIPLUP da Chelsia fica de fora: sem sprite parado no HGSS). Saem as placas de
+    # Celadon e entram as do GBA (estacao, Star Pavilion, ginasio); gatilhos novos: estacao trancada ate a Chelsia,
+    # portao norte (Route 8, 6a insignia), Star Pavilion fechado e porta do ginasio fechada ate o lago. Os 7 warps de
+    # Celadon ficam (os ids dos interiores nao mudam): o Centro e o de Celadon; o Mart e o de Fuchsia (Celadon nao tem
+    # Mart, so a loja de departamentos); as casas 1 e 4 sao a casa R0501 de Celadon e a R0601 de Fuchsia; os warps da
+    # loja de departamentos e do cassino ficam na porta da estacao e do Star Pavilion (tiles bloqueados ate a etapa 2);
+    # o do ginasio ainda leva ao interior do de Celadon (o do Nevard), atras da porta fechada: a etapa 2 escolhe o
+    # interior do ginasio da Chelsia. A faixa de baixo (y 36-43) cai nas celulas da Route 7: a casa 3, a mulher do
+    # jardim e a placa da cidade estao na zona da Route 7 (014_R09)
+    "052_T07": dict(
+        origem=ORIGENS["Horizon"],
+        objetos={"_EV_scr_seq_T07_000 + 1": ((24, 20), "cima", {"graphics_id": "SPRITE_LADY",
+                                                               "hidden_flag": _FLAGS["FLAG_HT_HORIZON_CHELSIA_MET"]}),  # Chelsia
+                 "_EV_scr_seq_T07_005 + 1": ((8, 21), "cima", {"script": "_EV_scr_seq_T07_002 + 1",
+                                                              "graphics_id": "SPRITE_GSOLDMAN1"}),        # senhor
+                 "_EV_scr_seq_T07_007 + 1": ((40, 21), "cima", {"script": "_EV_scr_seq_T07_003 + 1",
+                                                               "graphics_id": "SPRITE_FISHING"}),         # pescador
+                 "_EV_scr_seq_T07_008 + 1": ((47, 15), "baixo", {"script": "_EV_scr_seq_T07_004 + 1",
+                                                                "graphics_id": "SPRITE_GSMAN3"}),         # astronomo
+                 "_EV_scr_seq_T07_002 + 1": ((17, 31), "baixo", {"script": "_EV_scr_seq_T07_005 + 1",
+                                                                "graphics_id": "SPRITE_GSGIRL1"}),        # menina
+                 "_EV_scr_seq_T07_006 + 1": ((6, 19), "baixo", {"script": "_EV_scr_seq_T07_006 + 1",
+                                                               "graphics_id": "SPRITE_WORKMAN"}),         # operario
+                 "_EV_scr_seq_T07_004 + 1": ((40, 31), "cima", {"script": "_EV_scr_seq_T07_007 + 1",
+                                                               "graphics_id": "SPRITE_GSMAN2"})},         # guarda
+        esconder={"_EV_scr_seq_T07_001 + 1", "_EV_scr_seq_T07_003 + 1", "_EV_scr_seq_T07_016 + 1",
+                  "_EV_scr_seq_T07_017 + 1", "std_field_cut", "std_itemball_t07_tm67", "_EV_scr_seq_T07_018 + 1"},
+        placas={},
+        tirar_placas={f"_EV_scr_seq_T07_{n:03d} + 1" for n in range(9, 15)} | {"std_hiddenitem_t07_pp_up"},
+        novos_bg=[{"script": "_EV_scr_seq_T07_008 + 1", "type": 1, "gba": (7, 19), "player_facing_dir": 4},     # estacao
+                  {"script": "_EV_scr_seq_T07_009 + 1", "type": 1, "gba": (45, 13), "player_facing_dir": 4},    # pavilhao
+                  {"script": "_EV_scr_seq_T07_010 + 1", "type": 1, "gba": (38, 31), "player_facing_dir": 4}],   # ginasio
+        novos_coord=[{"script": "_EV_scr_seq_T07_011 + 1", "gba": (5, 16), "width": 1, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4005"},                                                             # estacao
+                     {"script": "_EV_scr_seq_T07_012 + 1", "gba": (52, 1), "width": 2, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4005"},                                                             # portao norte
+                     {"script": "_EV_scr_seq_T07_013 + 1", "gba": (46, 10), "width": 2, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4005"},                                                             # pavilhao
+                     {"script": "_EV_scr_seq_T07_014 + 1", "gba": (39, 30), "width": 1, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4005"}],                                                            # ginasio
+        warps={"MAP_T07R0101": (14, 28), "MAP_T07R0201": (47, 9), "MAP_T07PC0101": (7, 28), "MAP_T07SP0101": (5, 15),
+               "MAP_T07R0501": (6, 36), "MAP_T07GYM0101": (39, 29), "MAP_T07R0701": (47, 28)},
+        destinos={0: ("MAP_T08FS0101", 0), 6: ("MAP_T08R0601", 0)},
+        coord={},
+    ),
+    # interiores de Horizon (etapa 1): so as saidas; os NPCs do GBA ficam para a etapa 3
+    "431_T08FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                          destinos={0: ("MAP_T07", 0)}),                  # Mart (o de Fuchsia)
+    "436_T08R0601": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T07", 6)}),                   # casa 4 (MOSSDEEP_CITY_HOUSE4)
+    "434_T08R0401": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_R09", 0)}),                   # casa 3, porta na zona da Route 7
 }
 
 
@@ -988,7 +1051,7 @@ def main(hg, out):
     rel = "data/scr_seq/include/event_R09.inc"
     old = open(os.path.join(hg, rel)).read()
     k_ = old.index("\n.endif")
-    novos = "".join(f".equ _EV_scr_seq_R09_{n:03d}, {n}\n" for n in range(1, 3) if f"_EV_scr_seq_R09_{n:03d}," not in old)
+    novos = "".join(f".equ _EV_scr_seq_R09_{n:03d}, {n}\n" for n in range(1, 5) if f"_EV_scr_seq_R09_{n:03d}," not in old)
     parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
     rel = "data/scr_seq/scr_seq_0141.s"
     old = open(os.path.join(hg, rel)).read()
@@ -1001,6 +1064,17 @@ def main(hg, out):
         new = new[:i_] + f"{item}   // Hollowtide: {nota}" + new[j_:]
     parts.append(diff(rel, old, new))
     open(os.path.join(out, "0740-route7-scripts.patch"), "w").write("".join(parts))
+    # Horizon (etapa 1): eventos de Celadon nas posicoes do GBA; os interiores so com as saidas; o script de nivel de
+    # Celadon sai (os scripts 003-004 da Route 9, a faixa de Horizon nas celulas dela, entram no include pelo 0740)
+    parts = []
+    for z_ in ("052_T07", "431_T08FS0101", "436_T08R0601", "434_T08R0401"):
+        zona(hg, out, z_, "0741.tmp"); parts.append(open(os.path.join(out, "0741.tmp")).read())
+    os.remove(os.path.join(out, "0741.tmp"))
+    open(os.path.join(out, "0741-horizon-eventos-gba.patch"), "w").write("".join(parts))
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T07_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts = [diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n")]
+    open(os.path.join(out, "0742-horizon-scripts.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

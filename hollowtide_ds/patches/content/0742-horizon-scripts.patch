@@ -1,0 +1,13 @@
+--- a/data/scr_seq/scr_seq_0558_T07_hdr.s
++++ b/data/scr_seq/scr_seq_0558_T07_hdr.s
+@@ -23,10 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 16, 0
+ 	.byte 0
+-
+ 	.balign 4

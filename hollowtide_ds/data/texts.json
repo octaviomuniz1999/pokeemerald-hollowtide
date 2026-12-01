@@ -1404,6 +1404,93 @@
   "2": {
    "gba": "Palm160_SignCircle_Text",
    "_por_que": "Route 7 original (01/12): fala do GBA no script da Route 9 (overlay 0190) (o Moon Circle)"
+  },
+  "3": {
+   "gba": "Palm170_Woman_Text",
+   "_por_que": "Horizon original (01/12): fala do GBA no script da Route 9 (overlay 0190); a faixa de baixo de Horizon cai nas celulas da Route 7 (a mulher do jardim)"
+  },
+  "4": {
+   "gba": "Palm170_TownSign_Text",
+   "_por_que": "Horizon original (01/12): fala do GBA no script da Route 9 (overlay 0190); a faixa de baixo de Horizon cai nas celulas da Route 7 (a placa da cidade)"
+  }
+ },
+ "491": {
+  "_": "Horizon (header de Celadon, scripts 785 no overlay): a Chelsia, NPCs, placas e os gatilhos da estacao, do portao norte, do Star Pavilion e do ginasio",
+  "0": {
+   "gba": "Palm170_TextChelsia1",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "1": {
+   "gba": "Palm170_TextPiplupPoints",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785) (o PIPLUP fica de fora, sem sprite parado no HGSS: o grito e a fala dele ficam na cena)"
+  },
+  "2": {
+   "gba": "Palm170_TextChelsia2",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "3": {
+   "gba": "Palm170_OldMan_Text",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "4": {
+   "gba": "Palm170_OldMan_TextDone",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "5": {
+   "gba": "Palm170_Fisher_Text",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "6": {
+   "gba": "Palm170_Astronomer_Text",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "7": {
+   "gba": "Palm170_Girl_Text",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "8": {
+   "gba": "Palm170_Worker_Text",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "9": {
+   "gba": "Palm170_GymGuard_Text",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "10": {
+   "gba": "Palm170_GymGuard_TextDone",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "11": {
+   "gba": "Palm170_StationSign_Text",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "12": {
+   "gba": "Palm170_PavilionSign_Text",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "13": {
+   "gba": "Palm260_TextSignOpen",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "14": {
+   "gba": "Palm170_GymSign_Text",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "15": {
+   "gba": "Palm170_TextStationLocked",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "16": {
+   "gba": "Palm170_TextNorthGate",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "17": {
+   "gba": "Palm260_TextClosed",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785)"
+  },
+  "18": {
+   "gba": "Palm280_TextDoorLocked",
+   "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785) (porta do ginasio antes do lago: no GBA, metatile de porta fechada, sem fala; aqui a fala da porta trancada, como em Serenia)"
   }
  }
 }

@@ -110,6 +110,14 @@ MODELOS = {
     # dtile medidos no Cerulean do HGSS (objetos dos blocos 141-144 x warps da zona T04)
     0x114: dict(nome="hd_h01 (casa de Cerulean)", x0=-1.37, x1=1.55, z0=-1.24, porta=(0x11E, 0.19, 0.62, 0.0), dtile=(-0.5, 1.0)),
     0x11C: dict(nome="hd_gym (ginasio de Cerulean)", x0=-3.6, x1=3.76, z0=-2.5, porta=(0x10, 0.0, 1.4, 0.0), dtile=(0, 1.5)),
+    # Horizon (01/12): area 15 (Celadon; lista de construcoes 14). Caixas do cabecalho do nsbmd (escala do kbc_h01:
+    # ~505 unidades por tile); portas e dtile medidos no Celadon do HGSS (objetos dos blocos 170-173 x warps da zona
+    # 052_T07); o ginasio fica com a caixa dos outros ginasios (o cabecalho e o mesmo do de Cerulean)
+    0xF5: dict(nome="ta_gym (ginasio de Celadon)", x0=-3.6, x1=3.76, z0=-2.5, porta=(0x10, 0.0, 1.405, 0.0), dtile=(0, 1.5)),
+    0xF4: dict(nome="ta_mansion (Celadon Mansion)", x0=-4.55, x1=5.08, z0=-3.77, porta=(0x0F, 1.505, 1.258, 0.12),
+               dtile=(1.5, 1.688)),
+    0xF2: dict(nome="ta_depart (loja de departamentos de Celadon)", x0=-2.64, x1=3.11, z0=-1.97,
+               porta=(0x0F, 0.005, 1.945, 0.12), dtile=(0, 2.0)),
     0x102: dict(nome="ybc_mmc (casa grande de Saffron)", x0=-2.63, x1=3.29, z0=-2.14, porta=(0x103, 0.245, 0.594, 0.0), dtile=(-0.625, 1.0)),
 }
 # Por mapa: retangulo da construcao no GBA (x0, y0, x1, y1, inclusivo, coordenadas do mapa do GBA), modelo, tile da porta
@@ -247,6 +255,21 @@ CONSTRUCOES = {
         dict(rect=(19, 3, 22, 5), modelo=None, porta=None, warp=False, altura=1, nota="tanque de pedra -> agua",
              ajustes=[((x, y), "~", "1") for x in range(19, 23) for y in range(3, 6)]),
     ],
+    "Horizon": [
+        # estacao de controle do lago (PALM_LAKE_STATION): a loja de departamentos de Celadon, o unico predio da lista
+        # 14 com a largura da planta do GBA (7 colunas) e porta no meio; a porta e de verdade no etapa 2 (o evento do
+        # lago); por enquanto decorativa (o GBA tranca a porta ate a Chelsia)
+        dict(rect=(2, 11, 8, 15), modelo=0xF2, porta=(5, 15), warp=False, altura=1, nota="estacao do lago (trancada)"),
+        dict(rect=(6, 25, 9, 28), modelo=0x28, porta=(7, 28), warp=True, altura=1, nota="Centro Pokemon"),
+        dict(rect=(13, 26, 16, 28), modelo=0x27, porta=(14, 28), warp=True, altura=1, nota="Poke Mart"),
+        dict(rect=(36, 24, 42, 29), modelo=0xF5, porta=(39, 29), warp=True, altura=1, nota="ginasio da Chelsia"),
+        dict(rect=(5, 33, 8, 36), modelo=0x29, porta=(6, 36), warp=True, altura=1, nota="casa (MOSSDEEP_CITY_HOUSE1)"),
+        dict(rect=(12, 33, 15, 36), modelo=0x29, porta=(13, 36), warp=True, altura=1, nota="casa (MOSSDEEP_CITY_HOUSE3)"),
+        dict(rect=(46, 25, 49, 28), modelo=0x29, porta=(47, 28), warp=True, altura=1, nota="casa (MOSSDEEP_CITY_HOUSE4)"),
+        # Star Pavilion: a Celadon Mansion (a porta fica atras de um patamar, como no GBA, onde a escada desce da porta
+        # ate a linha 12); o GBA tem dois tiles de porta (46 e 47, 9): a do modelo e a 47. Fechado ate o lago
+        dict(rect=(42, 4, 51, 9), modelo=0xF4, porta=(47, 9), warp=False, altura=1, nota="Star Pavilion (fechado)"),
+    ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
@@ -346,7 +369,8 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         "Pillarton": ("PalmPillarton", 4, 363),    # acima da Route 5 (ligacao "up", deslocamento -4)
         "Route6": ("PalmRoute06", 60, 363),        # a direita de Pillarton (ligacao "right", deslocamento 0)
         "Serenia": ("PalmSerenia", 114, 363),      # a direita da Route 6 (ligacao "right", deslocamento 0)
-        "Route7": ("PalmRoute07", 132, 307)}       # acima de Serenia (ligacao "up", deslocamento 18)
+        "Route7": ("PalmRoute07", 132, 307),       # acima de Serenia (ligacao "up", deslocamento 18)
+        "Horizon": ("PalmHorizon", 122, 263)}      # acima da Route 7 (ligacao "up", deslocamento -10)
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la

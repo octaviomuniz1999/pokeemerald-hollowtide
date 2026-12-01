@@ -1090,5 +1090,138 @@
   "desconhecidos": {},
   "warps": [],
   "construcoes": []
+ },
+ "Horizon": {
+  "gba": "PalmHorizon",
+  "origem": [
+   184,
+   284
+  ],
+  "tam": [
+   56,
+   44
+  ],
+  "desconhecidos": {},
+  "warps": [
+   [
+    191,
+    312,
+    "MAP_MOSSDEEP_CITY_POKEMON_CENTER_1F"
+   ],
+   [
+    198,
+    312,
+    "MAP_MOSSDEEP_CITY_MART"
+   ],
+   [
+    190,
+    320,
+    "MAP_MOSSDEEP_CITY_HOUSE1"
+   ],
+   [
+    197,
+    320,
+    "MAP_MOSSDEEP_CITY_HOUSE3"
+   ],
+   [
+    231,
+    312,
+    "MAP_MOSSDEEP_CITY_HOUSE4"
+   ],
+   [
+    189,
+    299,
+    "MAP_PALM_LAKE_STATION"
+   ],
+   [
+    223,
+    313,
+    "MAP_SOOTOPOLIS_CITY_GYM_1F"
+   ],
+   [
+    230,
+    293,
+    "MAP_PALM_STAR_PAVILION"
+   ],
+   [
+    231,
+    293,
+    "MAP_PALM_STAR_PAVILION"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "ta_depart (loja de departamentos de Celadon)",
+    "porta_ds": [
+     189,
+     299
+    ],
+    "warp": false,
+    "nota": "estacao do lago (trancada)"
+   },
+   {
+    "modelo": "pc (Centro Pokemon)",
+    "porta_ds": [
+     191,
+     312
+    ],
+    "warp": true,
+    "nota": "Centro Pokemon"
+   },
+   {
+    "modelo": "fs (Poke Mart)",
+    "porta_ds": [
+     198,
+     312
+    ],
+    "warp": true,
+    "nota": "Poke Mart"
+   },
+   {
+    "modelo": "ta_gym (ginasio de Celadon)",
+    "porta_ds": [
+     223,
+     313
+    ],
+    "warp": true,
+    "nota": "ginasio da Chelsia"
+   },
+   {
+    "modelo": "kn_h01 (casa de Kanto)",
+    "porta_ds": [
+     190,
+     320
+    ],
+    "warp": true,
+    "nota": "casa (MOSSDEEP_CITY_HOUSE1)"
+   },
+   {
+    "modelo": "kn_h01 (casa de Kanto)",
+    "porta_ds": [
+     197,
+     320
+    ],
+    "warp": true,
+    "nota": "casa (MOSSDEEP_CITY_HOUSE3)"
+   },
+   {
+    "modelo": "kn_h01 (casa de Kanto)",
+    "porta_ds": [
+     231,
+     312
+    ],
+    "warp": true,
+    "nota": "casa (MOSSDEEP_CITY_HOUSE4)"
+   },
+   {
+    "modelo": "ta_mansion (Celadon Mansion)",
+    "porta_ds": [
+     231,
+     293
+    ],
+    "warp": false,
+    "nota": "Star Pavilion (fechado)"
+   }
+  ]
  }
 }

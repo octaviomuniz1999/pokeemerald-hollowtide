@@ -153,6 +153,18 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 01/12/2026 — Horizon (etapa 1)
+- Header de Celadon (área 15). Tem ginásio, e a Celadon Mansion vira o Star Pavilion. A estação de controle do lago é a
+  loja de departamentos de Celadon, o único prédio da lista com a largura da planta do GBA.
+- A faixa de baixo de Horizon fica com o header da Route 7. A casa 3, a mulher do jardim e a placa da cidade estão na
+  zona da Route 7.
+- O PIPLUP da Chelsia fica de fora, porque não há sprite parado dele no HGSS. A cena guarda o grito e a fala.
+- O Mart é o interior do de Fuchsia (Celadon não tem Mart). A casa 4 é uma casa de Fuchsia.
+- O caminho de Horizon visto da Route 7 ficava branco. A calçada de Celadon foi copiada para o conjunto de texturas de
+  chão da área 13 (`texturas_area`). Regra: um bloco visto de células de outra área só usa texturas que o conjunto
+  dessa área também tenha.
+- O conjunto de flags livres de Kanto acabou. As duas flags novas são de scripts já trocados e não têm mais uso.
+
 ## 01/12/2026 — Route 7
 - Header da Route 9 (área 13).
 - **Água branca resolvida (Serenia e Route 7).** Cada material vem de um doador que o desenha. Sem esse doador, o
