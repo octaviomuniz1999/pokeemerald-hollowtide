@@ -1216,13 +1216,107 @@
  },
  "363": {
   "_": "Route 6 (header da Route 25, scripts 216 no overlay)",
-  "1": {
-   "gba": "Palm140_SignEast_Text",
-   "_por_que": "Route 6 original (01/12): fala do GBA no script da Route 25 (overlay 0216)"
-  },
   "2": {
    "gba": "Palm140_Shrine_Text",
    "_por_que": "Route 6 original (01/12): fala do GBA no script da Route 25 (overlay 0216) (o santuario)"
+  }
+ },
+ "467": {
+  "_": "Serenia (header de Cerulean, scripts 758 no overlay): o evento do santuario, NPCs, placas e o EEVEE",
+  "0": {
+   "gba": "Palm141_TextJadeMeet",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "1": {
+   "gba": "Palm141_TextJadeAgain",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "2": {
+   "gba": "Palm141_TextJadeDone",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "3": {
+   "gba": "Palm141_TextIllusionSolid",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "4": {
+   "gba": "Palm141_TextIllusion",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "5": {
+   "gba": "Palm141_TextFragment",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "6": {
+   "gba": "Palm141_TextAltarEmpty",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "7": {
+   "gba": "Palm141_TextAltarPlace",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "8": {
+   "gba": "Palm141_TextInscription",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "9": {
+   "gba": "Palm141_TextGymOpens",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "10": {
+   "gba": "Palm141_Elder_Text",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "11": {
+   "gba": "Palm141_Girl_Text",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "12": {
+   "gba": "Palm141_GymGuard_Text",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "13": {
+   "gba": "Palm141_TownSign_Text",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "14": {
+   "gba": "Palm141_GymSign_Text",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "15": {
+   "gba": "Palm141_SpringSign_Text",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "16": {
+   "gba": "Palm141_TextNorthGate",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758) (portao norte, sem a 5a insignia)"
+  },
+  "17": {
+   "gba": "Palm141_Gardener_Text",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758) (o jardineiro antes do santuario)"
+  },
+  "18": {
+   "gba": "Palm260_TextEeveeOffer",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758) (presente do EEVEE depois do santuario)"
+  },
+  "19": "{STRVAR_1 3, 0, 0} received EEVEE!",
+  "_19": "Palm260_TextObtainedMon do GBA ({PLAYER} received {STR_VAR_2}!) com o nome da especie escrito",
+  "20": "Give a nickname to\\nthe EEVEE you received? {YESNO 0}",
+  "21": {
+   "gba": "gText_NoMoreRoomForPokemon",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758) (equipe cheia: o EEVEE espera)"
+  },
+  "22": {
+   "gba": "Palm260_TextEeveeAfter",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758)"
+  },
+  "23": {
+   "gba": "Palm280_TextDoorLocked",
+   "_por_que": "Serenia original (01/12): fala do GBA no script de Cerulean (overlay 0758) (porta do ginasio antes do santuario: no GBA, metatile de porta fechada, sem fala; aqui a fala da porta trancada)"
+  },
+  "24": {
+   "gba": "Palm140_SignEast_Text",
+   "_por_que": "Route 6 original (01/12): placa leste da Route 6, na zona de Serenia (a ponta leste da Route 6 cai na celula com o header de Serenia)"
   }
  }
 }

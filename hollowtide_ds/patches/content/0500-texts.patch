@@ -91,9 +91,8 @@
 +++ b/data/text/custom/363.txt
 @@ -1,6 +1,6 @@
  Misty: Aww! Why did you have to\nshow up and bug us now?\rDo you know what they call people\nlike you?\rPests! You heard me right, pest!\r...\r...Oh? Those Badges you have...\nAre they Johto Gym Badges?\rIf you have eight, you must be good.\rOK, then. Come to Cerulean Gym.\nI’ll be happy to take you on.\rI’m Misty, the Gym Leader\nin Cerulean.\r
--Misty: I love the sunset here!\nIt gives me courage to go on, you know?\rRight!\rWhy don’t we exchange numbers? {YESNO 0}
+ Misty: I love the sunset here!\nIt gives me courage to go on, you know?\rRight!\rWhy don’t we exchange numbers? {YESNO 0}
 -{STRVAR_1 3, 0, 0} registered Misty\nin the Pokégear!
-+Serenia just ahead.\nPlease walk quietly.
 +A small wayside shrine.\nSomeone left fresh flowers here.
  Misty: Give me a call on Wednesday\nmorning if you want another\fbattle with me!
  Misty: That’s a shame!
@@ -166,6 +165,54 @@
  MILTANK: Mooo!
  Baoba: ...Ohh!\nWhat you are holding is...\fwhat they call...a Pokédex!\fHaven’t seen one of those in ages.\rMy name is Baoba!\rI used to run a Safari Zone in\nFuchsia City, but it was becoming\fout of date with new entertainment\foptions coming out.\rI decided to go overseas to learn\nthe newest technology and open a\fstate-of-the-art Safari Zone\fin Cianwood.\rIt may be more than a coincidence\nthat we are chatting.\rWhy don’t we register each other’s\nnumbers in the Pokégear?\rI can give you a call once the Safari\nZone is open before I call anyone else!\r
  Do you want to register? {YESNO 0}
+--- a/data/text/custom/467.txt
++++ b/data/text/custom/467.txt
+@@ -1,19 +1,25 @@
+-Kanto’s Power Plant?\rIt’s near the end of Route 9, the road\nthat heads east from here.\rI think there was an accident of\nsome sort there.
+-You’re collecting every single kind\nof Pokémon?\rThat must be quite a challenge, but\nit sounds fun, too.
+-The cape in the north is a good\nplace for dates.\rGirls like it!\rJust between you and me...\nMisty, the Gym Leader, is sometimes\fthere at the cape.\rGuess I don’t stand a chance!
+-SLOWBRO: Yarah?
+-SLOWBRO is full of the fighting spirit!
+-My SLOWBRO and I make an\nawesome combination!\rSLOWBRO, show me your Psychic!\r...!\nSLOWBRO’s Psychic hits hard!
+-This shady character asked me just now\nhow to get to the Power Plant.\rHe said it must be kept\n“...confidential.”\rWhat does that mean?
+-A shady character sneaked into\nthe Gym! What business does\fhe have with Misty?
+-I saw this shady guy in black go\noff toward the Cape.
+-I’m a huge fan of Cerulean Gym’s Misty.
+-I heard of a cave here that had\nhorribly powerful Pokémon in it.\fThat’s why I came here.\r
+-Ayuh?\rMy Dowsing Machine is responding...
+-This is...\nThe notorious Cerulean Cave!\rHorribly powerful Pokémon live here.\nOnly those who have defeated all eight\fKanto Gym Leaders are allowed to\fchallenge it.
+-Cerulean City\nThe Floral Lagoon City
+-Cerulean City Pokémon Gym\nLeader: Misty\fThe Tomboyish Mermaid
+-Trendsetter of the Bicycle Boom\rCerulean Bike Main Shop
+-There’s a notice here...\rStamp out thievery and make the city\na friendlier, more cheerful place!\fCerulean Police
+-Rt. 24 Ahead\nEast to Cerulean Cape
+-It’s locked...
++Jade: Lau, sweetheart, come here.\nYou’re sensing it again, aren’t you?\rOh! A traveler. I’m Jade, the Gym\nLeader of Serenia. This is Lau.\rIt doesn’t feel hostile. It feels...\nlike someone’s memory, very strong.\rWhen we’re frightened, we can’t\nalways ask for help in a way that\rothers understand.\rTeam Palm took fragments from our\nshrine to “measure” something.\rSince then, illusions block the path\nto the spring. Would you help us?\rLau trusts you. The illusions should\npart for you now.
++Jade: The path to the spring is\njust north. Lau will guide you.
++Jade: Lau trusts you. So do I.\rBut there’s something we must\nunderstand before it’s too late.\rMy Gym opens soon. Rest first.
++A heavy boulder blocks the path.\nIt won’t budge.
++The boulder shimmers and fades...\nIt was only an illusion!
++{STRVAR_1 3, 0, 0} found a glowing Shrine\nFragment! Team Palm must have\rdropped it while fleeing.
++An empty niche in the stone by\nthe spring. Something is missing.
++{STRVAR_1 3, 0, 0} placed the Shrine Fragment\nin the niche. It fits perfectly!\rA soft light spreads over the\nspring...
++Words appear on the old stone:\r“When the sky forgets its rain,\na sleeping power may call the tide\rover the mountains.”
++Somewhere in the village, a door\nclicks open.\rJade must be waiting at her Gym.
++In my youth, the wind always blew\nfrom the sea. Now it can’t decide.
++I saw my grandma’s old teapot on\nthe bridge! Then it was gone...
++Jade’s Gym is closed while she\nlooks after the shrine.
++Serenia\n“A quiet place to remember.”
++Serenia Pokémon Gym\nLeader: Jade\r“The mind is a mirror.”
++Sacred Spring\nPlease return what you borrow.
++The path north climbs toward Route 7.\rSomething tells you to settle things\nwith Jade in Serenia first.
++A stone garden teaches patience.\nEvery rock has its own place.
++Since the shrine was restored, this\nEevee comes to the garden every day.\rIt keeps watching travelers pass by,\nlike Lau once did with Jade.\rI think it wants to go with you.\nWill you take care of it?
++{STRVAR_1 3, 0, 0} received EEVEE!
++Give a nickname to\nthe EEVEE you received? {YESNO 0}
++There’s no more room for Pokémon!\rThe Pokémon Boxes are full and\ncan’t accept any more!
++Eevee can become many things.\rWhatever it becomes, I’m sure it will\nremember this garden.
++The door is locked.
++Serenia just ahead.\nPlease walk quietly.
+\ No newline at end of file
 --- a/data/text/custom/483.txt
 +++ b/data/text/custom/483.txt
 @@ -1,24 +1,41 @@

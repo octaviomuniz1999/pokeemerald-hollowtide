@@ -40,6 +40,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                          GBA nos interiores, etapa 3)
   0733-route6-eventos-gba.patch     (zone_event/026_R25.json: Route 6 original, header da Route 25)
   0734-route6-scripts.patch         (script de nivel da Route 25 vazio; scr_seq_0141.s: os itens)
+  0735-serenia-eventos-gba.patch    (zone_event/049_T04.json: Serenia original, header de Cerulean)
+  0736-serenia-scripts.patch        (event_T04.inc: scripts 014-016 do overlay; o script de nivel de Cerulean sai)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -439,22 +441,69 @@ ZONAS = {
                      "script": "478 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSGIRL1", "param0": 1}),
                  "TRAINER_SCHOOL_KID_M_JOE - 1 + _std_npc_trainer": ((32, 18), "esquerda", {                # Sayo
                      "script": "502 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ITAKO", "param0": 1}),
-                 "TRAINER_LASS_LAURA - 1 + _std_npc_trainer": ((45, 19), "baixo", {                         # Hana
-                     "script": "496 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_WOMAN5", "param0": 1}),
                  "std_itemball_r25_protein": ((22, 7), None)},                                              # Twisted Spoon
         esconder={"TRAINER_LASS_SHANNON - 1 + _std_npc_trainer", "TRAINER_CAMPER_LLOYD - 1 + _std_npc_trainer",
                   "TRAINER_SUPER_NERD_PAT - 1 + _std_npc_trainer", "_EV_scr_seq_R25_001 + 1", 0, "std_field_cut",
+                  "TRAINER_LASS_LAURA - 1 + _std_npc_trainer",                  # Hana: na zona de Serenia (celula 5,12)
                   "_EV_scr_seq_R25_005 + 1", "_EV_scr_seq_R25_006 + 1", "_EV_scr_seq_R25_007 + 1",
                   "_EV_scr_seq_R25_009 + 1"},
         placas={},
         # a placa oeste (3,19) cai na celula com o header de Pillarton: fica na zona dela (script 014 do overlay 0197)
         tirar_placas={"std_hiddenitem_r25_revive", "_EV_scr_seq_R25_002 + 1"},
-        novos_bg=[{"script": "_EV_scr_seq_R25_005 + 1", "type": 1, "gba": (50, 19), "player_facing_dir": 4},   # leste
-                  {"script": "_EV_scr_seq_R25_006 + 1", "type": 1, "gba": (12, 18), "player_facing_dir": 4}],  # santuario
-        novos_obj=[{"de": "014_R09", "script": "std_itemball_r09_max_potion", "mapa": "Route6", "gba": (50, 4)},  # PP Up
-                   {"de": "014_R09", "script": "std_itemball_r09_light_clay", "mapa": "Route6", "gba": (6, 31)}],  # Revive
+        # a ponta leste da Route 6 (x 38-53, y 0-31) cai na celula (5,12), que fica com o header de Serenia: a placa
+        # leste, a Hana e o PP Up estao na zona de Serenia (049_T04)
+        novos_bg=[{"script": "_EV_scr_seq_R25_006 + 1", "type": 1, "gba": (12, 18), "player_facing_dir": 4}],  # santuario
+        novos_obj=[{"de": "014_R09", "script": "std_itemball_r09_light_clay", "mapa": "Route6", "gba": (6, 31)}],  # Revive
         tirar_warps={"MAP_R25R0101"}, tirar_coord={"_EV_scr_seq_R25_000 + 1", "_EV_scr_seq_R25_004 + 1"},
         warps={}, coord={},
+    ),
+    # Serenia (PalmSerenia, 01/12), header de Cerulean (T04, area 13). Os 6 primeiros NPCs de Cerulean viram a Jade, o
+    # fragmento (bola), a senhora, a menina, o guarda do ginasio e o jardineiro do EEVEE; os dois de evento saem. As 6
+    # pedras de ilusao entram como objetos novos (ids 8-13, os do hide_person do overlay scr_seq_0758_T04.s). As placas
+    # de Cerulean saem e entram as do GBA (cidade, ginasio, fonte e o altar em dois tiles); gatilhos novos: portao norte
+    # (Route 7, 5a insignia) e a porta do ginasio (fechada ate o santuario). Sem a casa R0401 e a caverna de Cerulean
+    # (os dois ultimos warps: os ids dos outros nao mudam). A LAU (ESPEON da Jade) fica de fora: sem sprite parado
+    "049_T04": dict(
+        origem=ORIGENS["Serenia"],
+        objetos={"_EV_scr_seq_T04_000 + 1": ((24, 19), "esquerda", {"graphics_id": "SPRITE_IDOL",
+                                                                   "hidden_flag": _FLAGS["FLAG_HT_SERENIA_DONE"]}),   # Jade
+                 "_EV_scr_seq_T04_002 + 1": ((21, 8), "baixo", {"graphics_id": "SPRITE_MONSTARBALL",
+                                                               "hidden_flag": _FLAGS["FLAG_HT_SERENIA_FRAGMENT"]}),  # fragmento
+                 "_EV_scr_seq_T04_003 + 1": ((10, 24), "baixo", {"graphics_id": "SPRITE_OLDWOMAN1"}),             # senhora
+                 "_EV_scr_seq_T04_004 + 1": ((28, 22), "baixo", {"graphics_id": "SPRITE_GSGIRL1"}),               # menina
+                 "_EV_scr_seq_T04_001 + 1": ((36, 21), "cima", {"script": "_EV_scr_seq_T04_005 + 1",
+                                                               "graphics_id": "SPRITE_GSMAN2"}),                 # guarda
+                 "_EV_scr_seq_T04_005 + 1": ((13, 33), "cima", {"script": "_EV_scr_seq_T04_006 + 1",
+                                                               "graphics_id": "SPRITE_GENTLEMAN"})},             # jardineiro
+        esconder={"_EV_scr_seq_T04_011 + 1", "_EV_scr_seq_T04_013 + 1"},
+        placas={},
+        tirar_placas={"_EV_scr_seq_T04_006 + 1", "_EV_scr_seq_T04_007 + 1", "_EV_scr_seq_T04_008 + 1",
+                      "_EV_scr_seq_T04_009 + 1", "_EV_scr_seq_T04_010 + 1", "std_hiddenitem_t04_nugget"},
+        novos_bg=[{"script": "_EV_scr_seq_T04_010 + 1", "type": 1, "gba": (3, 19), "player_facing_dir": 4},     # cidade
+                  {"script": "_EV_scr_seq_T04_011 + 1", "type": 1, "gba": (32, 19), "player_facing_dir": 4},    # ginasio
+                  {"script": "_EV_scr_seq_T04_012 + 1", "type": 1, "gba": (24, 9), "player_facing_dir": 4},     # fonte
+                  {"script": "_EV_scr_seq_T04_013 + 1", "type": 1, "gba": (20, 6), "player_facing_dir": 4},     # altar
+                  {"script": "_EV_scr_seq_T04_013 + 1", "type": 1, "gba": (21, 6), "player_facing_dir": 4},
+                  # placa leste da Route 6 (script 016): a celula (5,12) fica com o header de Serenia
+                  {"script": "_EV_scr_seq_T04_016 + 1", "type": 1, "mapa": "Route6", "gba": (50, 19), "player_facing_dir": 4}],
+        novos_obj=[{"de": "049_T04", "script": "_EV_scr_seq_T04_000 + 1", "mapa": "Serenia", "gba": pos,
+                    "lado": "baixo", "campos": {"script": f"_EV_scr_seq_T04_{scr:03d} + 1", "graphics_id": "SPRITE_ROCK",
+                                                "hidden_flag": _FLAGS[f"FLAG_HT_SERENIA_ILLUSION_{n}"]}}
+                   for n, scr, pos in ((1, 7, (20, 16)), (1, 7, (21, 16)), (2, 8, (20, 13)), (2, 8, (21, 13)),
+                                       (3, 9, (20, 10)), (3, 9, (21, 10)))] + [
+                   # da Route 6, na celula (5,12): a Hana (id 14) e o PP Up (bola da Route 9)
+                   {"de": "026_R25", "script": "TRAINER_LASS_LAURA - 1 + _std_npc_trainer", "mapa": "Route6",
+                    "gba": (45, 19), "lado": "baixo", "campos": {"script": "496 - 1 + _std_npc_trainer",
+                                                                  "graphics_id": "SPRITE_WOMAN5", "param0": 1}},
+                   {"de": "014_R09", "script": "std_itemball_r09_max_potion", "mapa": "Route6", "gba": (50, 4)}],
+        novos_coord=[{"script": "_EV_scr_seq_T04_014 + 1", "gba": (38, 1), "width": 2, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4005"},                                                             # portao norte
+                     {"script": "_EV_scr_seq_T04_015 + 1", "gba": (33, 19), "width": 1, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4006"}],                                                            # ginasio
+        warps={"MAP_T04PC0101": (6, 17), "MAP_T04FS0101": (12, 17), "MAP_T04GYM0101": (33, 18),
+               "MAP_T04R0101": (7, 30), "MAP_T04R0201": (15, 30), "MAP_T04R0301": (31, 30)},
+        tirar_warps={"MAP_T04R0401", "MAP_D03R0101"},
+        coord={},
     ),
     # interiores de Pillarton: saidas trocadas (Centro e Mart de Saffron, ginasio de Vermilion, casa de Vermilion)
     # etapa 3 (01/12): os NPCs de Saffron que tem par no interior do GBA (Lavaridge) falam a do GBA (bancos 532, 530 e
@@ -831,6 +880,17 @@ def main(hg, out):
         new = new[:i_] + f"{item}   // Hollowtide: {nota}" + new[j_:]
     parts.append(diff(rel, old, new))
     open(os.path.join(out, "0734-route6-scripts.patch"), "w").write("".join(parts))
+    # Serenia: eventos de Cerulean nas posicoes do GBA; os scripts 014-015 do overlay no include; sem script de nivel
+    zona(hg, out, "049_T04", "0735-serenia-eventos-gba.patch")
+    rel = "data/scr_seq/include/event_T04.inc"
+    old = open(os.path.join(hg, rel)).read()
+    k_ = old.index("\n.endif")
+    novos = "".join(f".equ _EV_scr_seq_T04_{n:03d}, {n}\n" for n in range(14, 17) if f"_EV_scr_seq_T04_{n:03d}," not in old)
+    parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T04_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    open(os.path.join(out, "0736-serenia-scripts.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

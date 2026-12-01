@@ -4,7 +4,8 @@ quarto; a prova da a 4a insignia, que abre o portao leste de Pillarton).
 
 Casos: Pillarton -> Route 6 pelo portao leste e a volta a pe; os quatro treinadores pela visao (Ren, Mika, Sayo,
 Hana); as placas oeste e leste e o santuario; os tres itens. As 6 primeiras colunas da Route 6 caem numa celula com o
-header de Pillarton: o lado e conferido pela coordenada, nao pelo header.
+header de Pillarton e
+as 16 ultimas (y 0-31) numa com o de Serenia: o lado e conferido pela coordenada, nao pelo header.
 Uso: qa_route6.py ROM ESTADO_DO_QUARTO PASTA
 """
 import os, sys
@@ -14,7 +15,7 @@ from qa_cap1 import walk, advance
 from qa_route3 import batalha
 import lunia_mundo as L
 
-PILLARTON, ROUTE6 = 19, 29
+PILLARTON, ROUTE6, SERENIA = 19, 29, 52
 
 
 def andar(d, passos):
@@ -73,7 +74,7 @@ def main(rom, estado, pasta):
         elif cond == "pillarton":
             ok = m == PILLARTON and w[1] < x0
         elif cond == "batalha":
-            ok = houve and m in (PILLARTON, ROUTE6)
+            ok = houve and m in (PILLARTON, ROUTE6, SERENIA)
         else:
             ok = caixa
         ok_total &= ok

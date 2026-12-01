@@ -20,8 +20,8 @@
 #include "constants/species.h"
 .include "data/scr_seq/include/event_R25.inc"
 
-// Hollowtide (01/12): header da Route 25 = Route 6 (PalmRoute06), a leste de Pillarton. Ficam a placa leste e o santuario do GBA (a
-// oeste fica na zona de Pillarton: a coluna 3 cai numa celula com o header dela); os eventos da Route 25 do HGSS (Misty, Suicune, Eusine, o gatilho da casa do Bill)
+// Hollowtide (01/12): header da Route 25 = Route 6 (PalmRoute06), a leste de Pillarton. Fica o santuario do GBA (a placa oeste esta na
+// zona de Pillarton e a leste na de Serenia: as duas pontas caem em celulas com o header delas); os eventos da Route 25 do HGSS (Misty, Suicune, Eusine, o gatilho da casa do Bill)
 // saem, e o script de nivel tambem (0734). Os treinadores lutam pela visao (std_npc_trainer, falas do 0100). Textos
 // no banco 363.
 
@@ -47,19 +47,10 @@ scr_seq_R25_001:
 scr_seq_R25_002:
 scr_seq_R25_003:
 scr_seq_R25_004:
+scr_seq_R25_005:
 scr_seq_R25_007:
 scr_seq_R25_008:
 scr_seq_R25_009:
-	end
-
-// Route 6: placa leste (Palm140_SignEast)
-scr_seq_R25_005:
-	play_se SEQ_SE_DP_SELECT
-	lockall
-	npc_msg 1
-	wait_button
-	closemsg
-	releaseall
 	end
 
 // Route 6: o santuario (Palm140_Shrine)

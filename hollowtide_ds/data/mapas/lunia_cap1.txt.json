@@ -970,5 +970,111 @@
   "desconhecidos": {},
   "warps": [],
   "construcoes": []
+ },
+ "Serenia": {
+  "gba": "PalmSerenia",
+  "origem": [
+   176,
+   384
+  ],
+  "tam": [
+   44,
+   40
+  ],
+  "desconhecidos": {},
+  "warps": [
+   [
+    182,
+    401,
+    "MAP_FORTREE_CITY_POKEMON_CENTER_1F"
+   ],
+   [
+    188,
+    401,
+    "MAP_FORTREE_CITY_MART"
+   ],
+   [
+    183,
+    414,
+    "MAP_FORTREE_CITY_HOUSE1"
+   ],
+   [
+    191,
+    414,
+    "MAP_FORTREE_CITY_HOUSE2"
+   ],
+   [
+    207,
+    414,
+    "MAP_FORTREE_CITY_HOUSE3"
+   ],
+   [
+    209,
+    402,
+    "MAP_PALM_JADE_GYM"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "pc (Centro Pokemon)",
+    "porta_ds": [
+     182,
+     401
+    ],
+    "warp": true,
+    "nota": "Centro Pokemon"
+   },
+   {
+    "modelo": "fs (Poke Mart)",
+    "porta_ds": [
+     188,
+     401
+    ],
+    "warp": true,
+    "nota": "Poke Mart"
+   },
+   {
+    "modelo": "hd_gym (ginasio de Cerulean)",
+    "porta_ds": [
+     209,
+     402
+    ],
+    "warp": true,
+    "nota": "ginasio da Jade"
+   },
+   {
+    "modelo": "hd_h01 (casa de Cerulean)",
+    "porta_ds": [
+     183,
+     414
+    ],
+    "warp": true,
+    "nota": "casa (FORTREE_CITY_HOUSE1)"
+   },
+   {
+    "modelo": "hd_h01 (casa de Cerulean)",
+    "porta_ds": [
+     191,
+     414
+    ],
+    "warp": true,
+    "nota": "casa (FORTREE_CITY_HOUSE2)"
+   },
+   {
+    "modelo": "hd_h01 (casa de Cerulean)",
+    "porta_ds": [
+     207,
+     414
+    ],
+    "warp": true,
+    "nota": "casa (FORTREE_CITY_HOUSE3)"
+   },
+   {
+    "modelo": null,
+    "porta_ds": null,
+    "warp": false,
+    "nota": "tanque de pedra -> agua"
+   }
+  ]
  }
 }

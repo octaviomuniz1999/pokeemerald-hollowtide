@@ -223,7 +223,6 @@ scr_seq_R11_012:
 _HT_GymAberto:
 	end
 
-// portao leste (Palm142_EastGate): a Route 6 (Serenia) abre com a 4a insignia (a do Tchum); a Route 6 ainda nao existe
 // Route 6: placa oeste (Palm140_SignWest). As 6 primeiras colunas da Route 6 caem na celula (3,12), com o header de
 // Pillarton: a placa fica na zona de Pillarton (016_R11)
 scr_seq_R11_014:
@@ -235,6 +234,7 @@ scr_seq_R11_014:
 	releaseall
 	end
 
+// portao leste (Palm142_EastGate): a Route 6 (Serenia) abre com a 4a insignia (a do Tchum)
 scr_seq_R11_013:
 	check_badge BADGE_FOG, VAR_SPECIAL_RESULT
 	compare VAR_SPECIAL_RESULT, 1

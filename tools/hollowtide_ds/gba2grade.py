@@ -105,6 +105,11 @@ MODELOS = {
     # T06GYM0101); o terminal do porto de Vermilion (porta 222 a 2,135 do objeto) como a usina
     0xDB: dict(nome="kbc_gym (ginasio de Vermilion)", x0=-3.6, x1=3.76, z0=-2.5, porta=(0x10, 0.0, 1.405, 0.0), dtile=(0, 1.5)),
     0xDA: dict(nome="kbc_port (terminal do porto de Vermilion)", x0=-3.0, x1=3.2, z0=-2.4, porta=None, dtile=(0, 2.6)),
+    # Serenia (01/12): area 13 (Cerulean; lista de construcoes 12). Caixas do cabecalho do nsbmd (a casa pela mesma
+    # escala do kbc_h01, que bate; o ginasio tem a caixa do de Vermilion e fica com a dos outros ginasios); portas e
+    # dtile medidos no Cerulean do HGSS (objetos dos blocos 141-144 x warps da zona T04)
+    0x114: dict(nome="hd_h01 (casa de Cerulean)", x0=-1.37, x1=1.55, z0=-1.24, porta=(0x11E, 0.19, 0.62, 0.0), dtile=(-0.5, 1.0)),
+    0x11C: dict(nome="hd_gym (ginasio de Cerulean)", x0=-3.6, x1=3.76, z0=-2.5, porta=(0x10, 0.0, 1.4, 0.0), dtile=(0, 1.5)),
     0x102: dict(nome="ybc_mmc (casa grande de Saffron)", x0=-2.63, x1=3.29, z0=-2.14, porta=(0x103, 0.245, 0.594, 0.0), dtile=(-0.625, 1.0)),
 }
 # Por mapa: retangulo da construcao no GBA (x0, y0, x1, y1, inclusivo, coordenadas do mapa do GBA), modelo, tile da porta
@@ -229,6 +234,19 @@ CONSTRUCOES = {
         # (as valvulas da represa, 16,6; 26,6; 36,6, sao placas no GBA e ganham a placa do HGSS como as outras: o
         # HGSS nao tem modelo de valvula)
     ],
+    "Serenia": [
+        dict(rect=(5, 14, 8, 17), modelo=0x28, porta=(6, 17), warp=True, altura=1, nota="Centro Pokemon"),
+        dict(rect=(11, 14, 14, 17), modelo=0x27, porta=(12, 17), warp=True, altura=1, nota="Poke Mart"),
+        # ginasio da Jade (PALM_JADE_GYM): o de Cerulean
+        dict(rect=(30, 14, 35, 18), modelo=0x11C, porta=(33, 18), warp=True, altura=1, nota="ginasio da Jade",
+             limpar=((30, 14, 35, 18), "=")),
+        dict(rect=(6, 27, 9, 30), modelo=0x114, porta=(7, 30), warp=True, altura=1, nota="casa (FORTREE_CITY_HOUSE1)"),
+        dict(rect=(14, 27, 17, 30), modelo=0x114, porta=(15, 30), warp=True, altura=1, nota="casa (FORTREE_CITY_HOUSE2)"),
+        dict(rect=(30, 27, 33, 30), modelo=0x114, porta=(31, 30), warp=True, altura=1, nota="casa (FORTREE_CITY_HOUSE3)"),
+        # tanque de pedra no alto da cidade: a borda fica bloqueada, o meio vira agua
+        dict(rect=(19, 3, 22, 5), modelo=None, porta=None, warp=False, altura=1, nota="tanque de pedra -> agua",
+             ajustes=[((x, y), "~", "1") for x in range(19, 23) for y in range(3, 6)]),
+    ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
@@ -326,7 +344,8 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         "Tradepost": ("PalmTradepost", 2, 459),    # a direita da Route 4 (ligacao "right", deslocamento 0)
         "Route5": ("PalmRoute05", 8, 407),         # acima de Tradepost (ligacao "up", deslocamento 6)
         "Pillarton": ("PalmPillarton", 4, 363),    # acima da Route 5 (ligacao "up", deslocamento -4)
-        "Route6": ("PalmRoute06", 60, 363)}        # a direita de Pillarton (ligacao "right", deslocamento 0)
+        "Route6": ("PalmRoute06", 60, 363),        # a direita de Pillarton (ligacao "right", deslocamento 0)
+        "Serenia": ("PalmSerenia", 114, 363)}      # a direita da Route 6 (ligacao "right", deslocamento 0)
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la

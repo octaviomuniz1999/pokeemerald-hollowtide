@@ -153,6 +153,13 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 01/12/2026 — Serenia
+- Header de Cerulean (área 13, a mesma da Route 6). A célula dividida meio a meio entre a Route 6 e Serenia fica com
+  Serenia, onde estão o Centro, o Mart e as casas. Três eventos da Route 6 passam para a zona de Serenia, e um pedaço
+  de mato da Route 6 fica sem encontros.
+- A LAU (ESPEON da Jade) fica de fora: o HGSS não tem sprite parado de ESPEON.
+- **Problema conhecido:** a água de Serenia sai branca no header de Cerulean. A causa ainda está sendo investigada.
+
 ## 01/12/2026 — Route 6
 - Header da Route 25, da área de Cerulean. A de Vermilion não tem mais header livre, e a de Cerulean tem a cidade
   para Serenia. Na divisa com Pillarton muda a textura do chão, como entre a Route 4 e Tradepost.

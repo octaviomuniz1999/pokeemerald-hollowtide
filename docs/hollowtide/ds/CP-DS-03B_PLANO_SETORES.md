@@ -892,4 +892,54 @@ que abre o portão leste.
 
 Varredura visual: 20 capturas.
 
-**Próximo:** Serenia (PalmSerenia, 44×40, logo a leste; header de Cerulean, T04), com o ginásio da Jade.
+**Próximo:** Serenia.
+
+## Serenia (01/12), etapa 1: mapa, santuário e portas
+
+**Mapa.** PalmSerenia (44×40) à direita da Route 6 (origem GBA (114,363), (176,384) no desenho). A estrada da Route 6
+continua na de Serenia.
+- **Header:** o de Cerulean (T04, área 13): a mesma área da Route 6, sem emenda de textura na divisa. Doadores: os
+  blocos de Cerulean (141-144) e o 146 da Route 25, para o mato alto da ponta leste da Route 6.
+- **Célula (5,12):** tem metade da Route 6 e metade de Serenia, 16 colunas cada. Fica com Serenia (`headers_celula`),
+  porque o Centro, o Mart, duas casas, a placa da cidade e a senhora estão nela.
+  - A Hana, a placa leste e o PP Up da Route 6 vão para a zona de Serenia. A placa leste é o script 016 do overlay
+    `0758`.
+  - O mato da ponta leste da Route 6 nessa célula fica sem encontros.
+- **Construções** (lista 12, a de Cerulean):
+  - Centro e Mart;
+  - o ginásio de Cerulean (`hd_gym`, 0x11C) para o da Jade;
+  - a casa de Cerulean (`hd_h01`, 0x114) para as três casas.
+
+  As caixas vêm do cabeçalho do nsbmd, e as portas foram medidas nos objetos de Cerulean contra os warps. O tanque de
+  pedra vira água por dentro.
+- **Problema conhecido:** a água (o tanque e a lagoa) sai branca nas células com o header de Cerulean, com qualquer
+  doador ou material de água. Nas células da Route 25 (mesma área, mesmos doadores) e em Tradepost ela sai azul. A
+  causa ainda não foi achada.
+
+**Eventos** (overlay `scr_seq_0758_T04.s`, 17 scripts; zona `0735`; include e script de nível no `0736`; textos no
+banco 467):
+- **O santuário, como no GBA:**
+  - a Jade (lider) conta da ilusão;
+  - depois disso, as três pedras de ilusão do corredor das sebes somem ao toque, e antes delas são firmes (objetos
+    novos 8-13);
+  - o fragmento no alto vai para o altar do tanque: o ginásio abre e a Jade sai (`FLAG_HT_SERENIA_DONE`).
+- **A porta do ginásio** fica fechada antes do santuário, com a fala da porta trancada, como em Pillarton.
+- **O portão norte (Route 7)** abre com a 5ª insígnia (`BADGE_STORM`). A Route 7 ainda não existe.
+- O jardineiro dá o EEVEE (nível 30) depois do santuário (`FLAG_HT_GIFT_EEVEE`). A senhora, a menina, o guarda do
+  ginásio e as placas (cidade, ginásio, fonte) têm as falas do GBA.
+- **Portas:** Centro, Mart, ginásio e três casas de Cerulean. Saem a quarta casa e a caverna, os dois últimos warps
+  (`tirar_warps`), e com isso os ids dos outros não mudam.
+- **Fica de fora** a LAU, o ESPEON da Jade: o HGSS não tem sprite parado de ESPEON. A fala de abertura da Jade ainda
+  fala com ela.
+- **Flags novas.** Duas são as de presente da Whitney e do Bill, cujos scripts já são overlays do Hollowtide. As outras
+  livres eram de diploma da Pokédex, que o jogo pode ligar sozinho.
+
+**Teste:** `qa_serenia.py`, numa ROM com as provas `visual` e `porygon`: 18 casos e o santuário numa sessão.
+- A Route 6 leva a Serenia e a volta.
+- As cinco portas, o ginásio fechado e o portão norte.
+- As placas, o altar vazio, os NPCs e a pedra firme.
+- Numa sessão: a Jade, as três pedras, o fragmento, o altar e o ginásio aberto.
+
+Varredura visual: 20 capturas.
+
+**Próximo:** etapa 2, o ginásio da Jade (interior T04GYM0101); etapa 3, os interiores de Serenia.
