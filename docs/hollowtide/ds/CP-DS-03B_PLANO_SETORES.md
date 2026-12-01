@@ -746,8 +746,57 @@ com Tradepost cai numa divisa de célula, e o rio continua o canal de Tradepost.
 
 Varredura visual: 21 capturas.
 
-**Próximo:** Pillarton, ao norte da Route 5 (ligação "up", deslocamento -4: origem GBA (4,363)). Depois, a Route 12
-a oeste da Route 5.
+## Pillarton (01/12), etapa 1: mapa, represa e portas
+
+**Mapa.** PalmPillarton (56×44) acima da Route 5 (origem GBA (4,363), (66,384) no desenho).
+- O GBA desenha a cidade plana, com paredões de pedra e uma escada. Como a Route 3, ela passou pelos patamares
+  (`TERRACOS`): o platô da represa fica 1 tile acima da cidade, com a escada como rampa.
+- Header da Route 11 (área 11, a de Vermilion): o mesmo texturizado de Tradepost e da Route 5, sem emenda no meio da
+  cidade. Doadores: a Route 11 (131-132) e Vermilion (126-129).
+- **Faixa sul:** as linhas 32-43 do GBA caem nas células da Route 5 (linha 13), que ficam com o header dela (a Route
+  5 ocupa a maior parte delas).
+  - Ali o nome do lugar ainda é "Route 5", até o jogador entrar no centro da cidade.
+  - Os eventos dessa faixa (o Tchum, a placa da cidade, a casa e as duas portas trancadas) estão na zona da Route 6.
+    O script dela virou overlay inteiro (`scr_seq_0184_R06.s`: as placas da Route 5 e esses eventos).
+- **Construções** (lista 10):
+  - usina: o terminal do porto de Vermilion;
+  - Centro, Mart e ginásio (o de Vermilion);
+  - prédio alto de apartamentos: a loja de departamentos de Goldenrod, 5 das 8 linhas do GBA;
+  - casas: a de Vermilion.
+
+  O carimbo ganhou `limpar`: o que sobra da planta do GBA além do modelo vira calçada. O ginásio e o terminal de
+  Vermilion voltam à lista; o prédio de Goldenrod entra.
+- As três válvulas da represa ficam como placas: o HGSS não tem modelo de válvula.
+
+**Eventos** (overlay `scr_seq_0197_R11.s`, 14 scripts; zona `0730`; include e script de carga `0731`; textos no banco
+346 e no 334):
+- **A represa, como no GBA:**
+  - as três válvulas (`FLAG_HT_PILLARTON_VALVE_1-3`);
+  - os dois recrutas da Team Palm, que lutam pela visão;
+  - a admin Lela, que provoca até as válvulas abertas e depois luta (treinador 500);
+  - ao vencer, a Lela sai, a água volta (`FLAG_HT_PILLARTON_WATER`), o Tchum deixa a rua e a porta do ginásio abre.
+- **A porta do ginásio** fica fechada antes disso. Gatilho no tile da frente: no GBA é um metatile de porta fechada,
+  sem fala; aqui vale a fala da porta trancada.
+- **O portão leste (Route 6, Serenia)** abre com a 4ª insígnia, como no GBA. A Route 6 ainda não existe.
+- NPCs (senhor do canal, moça do jardim, menina, fã do ginásio), placas (cidade, ginásio, usina, represa) e as portas
+  trancadas, com as falas do GBA. O script de carga da Route 11 sai, porque o número dele agora é de um NPC.
+- **Portas:** o Centro e o Mart de Saffron, o ginásio de Vermilion e a casa de Vermilion (T06R0401). As saídas foram
+  trocadas no `0732`. Os interiores ainda são os do HGSS (etapas 2 e 3).
+- Nome do lugar "Pillarton City". Flags novas do HT nas de TM de Kanto (as do diploma da Pokédex o jogo pode ligar
+  sozinho).
+
+**Teste:** `qa_pillarton.py` 24/24:
+- A Route 5 leva a Pillarton e a volta.
+- As três portas.
+- O ginásio fechado e o portão leste.
+- Placas, portas trancadas, NPCs, a válvula 1 e a Lela provocando.
+- Os dois recrutas.
+- Numa sessão só: as três válvulas, a Lela, a água e o ginásio aberto.
+
+Varredura visual: 30 capturas.
+
+**Próximo:** etapa 2, o ginásio do Tchum (no interior do ginásio de Vermilion); etapa 3, os interiores de Pillarton.
+Depois, a Route 6 e Serenia a leste, e a Route 12 a oeste da Route 5.
 
 **Validação:**
 - Varredura visual de Ferralia (48 capturas).

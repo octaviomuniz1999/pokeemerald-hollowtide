@@ -1,0 +1,74 @@
+--- a/data/eventdata/zone_event/363_T11PC0101.json
++++ b/data/eventdata/zone_event/363_T11PC0101.json
+@@ -136,8 +136,8 @@
+     {
+       "x": 8,
+       "z": 19,
+-      "dest_header_id": "MAP_T11",
+-      "dest_warp_id": 13,
++      "dest_header_id": "MAP_R11",
++      "dest_warp_id": 0,
+       "y": 0
+     },
+     {
+@@ -147,5 +147,6 @@
+       "dest_warp_id": 0,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/365_T11FS0101.json
++++ b/data/eventdata/zone_event/365_T11FS0101.json
+@@ -109,9 +109,11 @@
+     {
+       "x": 4,
+       "z": 11,
+-      "dest_header_id": "MAP_T11",
+-      "dest_warp_id": 12,
++      "dest_header_id": "MAP_R11",
++      "dest_warp_id": 1,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/322_T06GYM0101.json
++++ b/data/eventdata/zone_event/322_T06GYM0101.json
+@@ -332,9 +332,10 @@
+     {
+       "x": 6,
+       "z": 22,
+-      "dest_header_id": "MAP_T06",
+-      "dest_warp_id": 6,
++      "dest_header_id": "MAP_R11",
++      "dest_warp_id": 2,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/320_T06R0401.json
++++ b/data/eventdata/zone_event/320_T06R0401.json
+@@ -41,9 +41,11 @@
+     {
+       "x": 4,
+       "z": 8,
+-      "dest_header_id": "MAP_T06",
++      "dest_header_id": "MAP_R06",
+       "dest_warp_id": 3,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file

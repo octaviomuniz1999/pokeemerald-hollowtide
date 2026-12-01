@@ -32,7 +32,10 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                     do HGSS que saem delas)
   0727-tradepost-interiores.patch   (Centro, Mart e casa de Tradepost: NPCs do GBA)
   0728-route5-eventos-gba.patch     (zone_event/011_R06.json: Route 5 original, header da Route 6)
-  0729-route5-scripts.patch         (scr_seq_0184_R06.s e scr_seq_0141.s: as duas placas e os tres itens)
+  0729-route5-scripts.patch         (event_R06.inc: scripts 002-004 do overlay da Route 6; scr_seq_0141.s: os itens)
+  0730-pillarton-eventos-gba.patch  (zone_event/016_R11.json: Pillarton original, header da Route 11)
+  0731-pillarton-scripts.patch      (event_R11.inc: scripts 004-013 do overlay; o script de carga da Route 11 sai)
+  0732-pillarton-interiores-portas.patch (saidas do Centro e do Mart de Saffron, do ginasio e da casa de Vermilion)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -43,6 +46,7 @@ HG = None
 _FLAGS = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "hollowtide_ds/data/flags.json")))
 CARGO = _FLAGS["FLAG_HT_FERRALIA_CARGO_DONE"]           # flag do HGSS por tras da do Hollowtide (para o JSON de zona)
 TRADEPOST = _FLAGS["FLAG_HT_TRADEPOST_DONE"]
+AGUA = _FLAGS["FLAG_HT_PILLARTON_WATER"]
 OLHA = {"cima": (14, 0), "baixo": (15, 1), "esquerda": (16, 2), "direita": (17, 3)}
 
 ZONAS = {
@@ -362,8 +366,68 @@ ZONAS = {
         warps={"MAP_R06R0201": (2, 2), "MAP_R06R0101": (3, 2)},
         coord={},
         novos_obj=[{"de": "016_R11", "script": "std_itemball_r11_tm86", "mapa": "Route5", "gba": (37, 22)},  # Soft Sand
-                   {"de": "036_R35", "script": "std_itemball_r35_tm66", "mapa": "Route5", "gba": (6, 11)}],  # Ether
+                   {"de": "036_R35", "script": "std_itemball_r35_tm66", "mapa": "Route5", "gba": (6, 11)},   # Ether
+                   # Pillarton, faixa sul (y 32-43 do GBA, nas celulas da Route 5): o Tchum na rua antes da agua
+                   {"de": "011_R06", "script": "_EV_scr_seq_R06_000 + 1", "mapa": "Pillarton", "gba": (23, 36),
+                    "lado": "baixo", "campos": {"script": "_EV_scr_seq_R06_002 + 1", "graphics_id": "SPRITE_GSMIDDLEMAN1",
+                                                "hidden_flag": AGUA, "trainer_type": 0}}],
+        # (01/12) Pillarton, faixa sul: placa da cidade, duas portas trancadas e a porta da casa (LAVARIDGE_TOWN_HOUSE no
+        # GBA; o interior e a casa de Vermilion T06R0401, com a saida trocada no 0732)
+        novos_bg_extra=[{"script": "_EV_scr_seq_R06_003 + 1", "type": 1, "mapa": "Pillarton", "gba": (18, 37), "player_facing_dir": 4},
+                        {"script": "_EV_scr_seq_R06_004 + 1", "type": 1, "mapa": "Pillarton", "gba": (35, 34), "player_facing_dir": 4},
+                        {"script": "_EV_scr_seq_R06_004 + 1", "type": 1, "mapa": "Pillarton", "gba": (46, 34), "player_facing_dir": 4}],
+        novos_warp=[((14, 34), "MAP_T06R0401", 0, "Pillarton")],
     ),
+    # Pillarton (PalmPillarton), header da Route 11 (area 11), linhas 0-31 do GBA (a faixa sul esta na zona da Route 6).
+    # Script novo inteiro no overlay (scr_seq_0197_R11.s, 14 scripts). Os treinadores da Route 11 viram os dois recrutas
+    # da represa e a admin Lela (por script); o Snorlax e os meninos dele viram a moca do jardim, a menina e o fa do
+    # ginasio; o senhor do canal num treinador; a arvore de Apricorn e a bola de item saem. Portas: Centro e Mart de
+    # Saffron, ginasio de Vermilion (saidas trocadas no 0732)
+    "016_R11": dict(
+        origem=ORIGENS["Pillarton"],
+        objetos={"TRAINER_YOUNGSTER_OWEN - 1 + _std_npc_trainer": ((22, 7), "esquerda", {                    # recruta 1
+                     "script": "451 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETM", "param0": 3}),
+                 "TRAINER_YOUNGSTER_JASON - 1 + _std_npc_trainer": ((33, 8), "esquerda", {                    # recruta 2
+                     "script": "452 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETW", "param0": 3}),
+                 "TRAINER_PSYCHIC_M_FIDEL - 1 + _std_npc_trainer": ((48, 8), "esquerda", {                    # Lela
+                     "script": "_EV_scr_seq_R11_000 + 1", "graphics_id": "SPRITE_ROCKETW", "trainer_type": 0,
+                     "param0": 0, "hidden_flag": AGUA}),
+                 "TRAINER_PSYCHIC_M_HERMAN - 1 + _std_npc_trainer": ((18, 21), "direita", {                   # canal
+                     "script": "_EV_scr_seq_R11_001 + 1", "graphics_id": "SPRITE_GSOLDMAN1", "trainer_type": 0, "param0": 0}),
+                 "_EV_scr_seq_R11_000 + 1": [
+                     ((34, 26), "cima", {"script": "_EV_scr_seq_R11_002 + 1", "graphics_id": "SPRITE_WOMAN2",
+                                         "hidden_flag": "FLAG_NOTHING"}),                                   # jardim
+                     ((13, 19), "baixo", {"script": "_EV_scr_seq_R11_003 + 1", "graphics_id": "SPRITE_GSGIRL1",
+                                          "hidden_flag": "FLAG_NOTHING"}),                                  # menina
+                     ((48, 21), "baixo", {"script": "_EV_scr_seq_R11_004 + 1", "graphics_id": "SPRITE_MAN1",
+                                          "hidden_flag": "FLAG_NOTHING"}),                                  # fa do ginasio
+                     None]},
+        esconder={"std_apricorn_tree", "std_itemball_r11_tm86"},
+        placas={"_EV_scr_seq_R11_003 + 1": (39, 17),                 # Palm130_GymSign
+                "_EV_scr_seq_R11_002 + 1": (41, 6)},                 # Palm130_PlantSign
+        tirar_placas={"std_hiddenitem_r11_revive"},
+        novos_bg=[{"script": "_EV_scr_seq_R11_007 + 1", "type": 1, "gba": (12, 11), "player_facing_dir": 4},   # represa
+                  {"script": "_EV_scr_seq_R11_008 + 1", "type": 1, "gba": (16, 6), "player_facing_dir": 4},    # valvulas
+                  {"script": "_EV_scr_seq_R11_009 + 1", "type": 1, "gba": (26, 6), "player_facing_dir": 4},
+                  {"script": "_EV_scr_seq_R11_010 + 1", "type": 1, "gba": (36, 6), "player_facing_dir": 4},
+                  {"script": "_EV_scr_seq_R11_011 + 1", "type": 1, "gba": (47, 7), "player_facing_dir": 4}],   # usina
+        novos_coord=[{"script": "_EV_scr_seq_R11_012 + 1", "gba": (43, 19), "width": 1, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4005"},                                                             # ginasio
+                     {"script": "_EV_scr_seq_R11_013 + 1", "gba": (54, 20), "width": 1, "length": 2, "value": 0,
+                      "var": "VAR_TEMP_x4006"}],                                                            # portao leste
+        warps={"MAP_R11R0101": [(10, 16), (17, 16)], "MAP_D01R0101": (43, 18)},
+        destinos={0: ("MAP_T11PC0101", 0), 1: ("MAP_T11FS0101", 0), 2: ("MAP_T06GYM0101", 0)},
+        coord={},
+    ),
+    # interiores de Pillarton: saidas trocadas (Centro e Mart de Saffron, ginasio de Vermilion, casa de Vermilion)
+    "363_T11PC0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                          destinos={0: ("MAP_R11", 0)}),
+    "365_T11FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                          destinos={0: ("MAP_R11", 1)}),
+    "322_T06GYM0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                           destinos={0: ("MAP_R11", 2)}),
+    "320_T06R0401": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_R06", 3)}),
     # Ginasio de Ferralia (GBA MauvilleCity_Gym do Hollowtide: Vessel e treinadores) no interior do ginasio de Goldenrod;
     # posicoes do HGSS (origem 0,0: interior). Os 4 treinadores de Goldenrod viram Kirk, Shawn, Ben e Vivian; o 5o do
     # GBA (Angelo) fica de fora: o ginasio de Goldenrod nao tem um tile livre que nao feche o caminho. O quebra-cabeca de
@@ -416,13 +480,19 @@ def mover(j, z):
                 k = usados.get(b["script"], 0); usados[b["script"]] = k + 1
                 pos = pos[min(k, len(pos) - 1)]
             b["x"], b["z"] = w(*pos)
+    usados_w = {}
     for wp in j["warp_events"]:
         if wp["dest_header_id"] in z["warps"]:
-            wp["x"], wp["z"] = w(*z["warps"][wp["dest_header_id"]])
+            pos = z["warps"][wp["dest_header_id"]]
+            if isinstance(pos, list):                    # varios warps com o mesmo destino: na ordem do arquivo
+                k = usados_w.get(wp["dest_header_id"], 0); usados_w[wp["dest_header_id"]] = k + 1
+                pos = pos[min(k, len(pos) - 1)]
+            wp["x"], wp["z"] = w(*pos)
     for i, (dest, did) in z.get("destinos", {}).items():   # porta que leva a outro mapa (casa de portao)
         j["warp_events"][i]["dest_header_id"], j["warp_events"][i]["dest_warp_id"] = dest, did
-    for (x, y), dest, did in z.get("novos_warp", []):      # seta de warp no fim de uma estrada (portao)
-        wx, wz = w(x, y)
+    for nw in z.get("novos_warp", []):                     # seta de warp no fim de uma estrada (portao), porta nova
+        (x, y), dest, did = nw[:3]
+        wx, wz = gba(nw[3], x, y) if len(nw) > 3 else w(x, y)   # 4o campo: o mapa do GBA das coordenadas
         j["warp_events"].append({"x": wx, "z": wz, "dest_header_id": dest, "dest_warp_id": did, "y": 0})
     for o in z.get("novos_obj", []):
         src = json.load(open(os.path.join(HG, f"data/eventdata/zone_event/{o['de']}.json")))
@@ -435,7 +505,7 @@ def mover(j, z):
         for k, v in o.get("campos", {}).items():
             n[k] = v
         j["object_events"].append(n)
-    for b in z.get("novos_bg", []):
+    for b in z.get("novos_bg", []) + z.get("novos_bg_extra", []):
         x, zz = gba(b["mapa"], *b["gba"]) if "mapa" in b else w(*b["gba"])
         j.setdefault("bg_events", []).append({"script": b["script"], "type": b["type"], "x": x, "z": zz, "y": 0,
                                               "player_facing_dir": b["player_facing_dir"]})
@@ -632,13 +702,13 @@ def main(hg, out):
     open(os.path.join(out, "0725-tradepost-scripts.patch"), "w").write("".join(parts))
     # Route 5: eventos da Route 6 nas posicoes do GBA; as duas placas (banco 334) e os itens
     zona(hg, out, "011_R06", "0728-route5-eventos-gba.patch")
-    rel = "data/scr_seq/scr_seq_0184_R06.s"
+    # (01/12: o script da Route 6 virou overlay, scr_seq_0184_R06.s, com a faixa sul de Pillarton; os 002-004 entram
+    # no include)
+    rel = "data/scr_seq/include/event_R06.inc"
     old = open(os.path.join(hg, rel)).read()
-    a_ = old.index("scr_seq_R06_000:\n"); b_ = old.index("\t.balign 4", a_)
-    placa_ = lambda n, k, nota: (f"scr_seq_R06_{n}:   // Route 5: {nota}\n\tplay_se SEQ_SE_DP_SELECT\n\tlockall\n"
-                                 f"\tnpc_msg {k}\n\twait_button\n\tclosemsg\n\treleaseall\n\tend\n\n")
-    new = old[:a_] + placa_("000", 0, "placa norte (Palm120_SignNorth)") + placa_("001", 1, "placa sul (Palm120_SignSouth)") + old[b_:]
-    parts = [diff(rel, old, new)]
+    k_ = old.index("\n.endif")
+    novos = "".join(f".equ _EV_scr_seq_R06_{n:03d}, {n}\n" for n in range(2, 5) if f"_EV_scr_seq_R06_{n:03d}," not in old)
+    parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
     rel = "data/scr_seq/scr_seq_0141.s"
     old = open(os.path.join(hg, rel)).read()
     new = old
@@ -650,6 +720,23 @@ def main(hg, out):
         new = new[:i_] + f"{item}   // Hollowtide: {nota}" + new[j_:]
     parts.append(diff(rel, old, new))
     open(os.path.join(out, "0729-route5-scripts.patch"), "w").write("".join(parts))
+    # Pillarton: eventos da Route 11 nas posicoes do GBA; os scripts 004-013 do overlay no include; sem script de carga
+    # (o da Route 11 rodava o script 2, que no overlay e um NPC); as saidas dos interiores
+    zona(hg, out, "016_R11", "0730-pillarton-eventos-gba.patch")
+    rel = "data/scr_seq/include/event_R11.inc"
+    old = open(os.path.join(hg, rel)).read()
+    k_ = old.index("\n.endif")
+    novos = "".join(f".equ _EV_scr_seq_R11_{n:03d}, {n}\n" for n in range(4, 14) if f"_EV_scr_seq_R11_{n:03d}," not in old)
+    parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_R11_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    open(os.path.join(out, "0731-pillarton-scripts.patch"), "w").write("".join(parts))
+    parts = []
+    for z_ in ("363_T11PC0101", "365_T11FS0101", "322_T06GYM0101", "320_T06R0401"):
+        zona(hg, out, z_, "0732.tmp"); parts.append(open(os.path.join(out, "0732.tmp")).read())
+    os.remove(os.path.join(out, "0732.tmp"))
+    open(os.path.join(out, "0732-pillarton-interiores-portas.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

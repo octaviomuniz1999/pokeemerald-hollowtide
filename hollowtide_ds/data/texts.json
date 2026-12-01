@@ -1032,7 +1032,7 @@
   }
  },
  "334": {
-  "_": "Route 5 (header da Route 6, scripts 184)",
+  "_": "Route 5 (header da Route 6, scripts 184 no overlay) e a faixa sul de Pillarton",
   "0": {
    "gba": "Palm120_SignNorth_Text",
    "_por_que": "Route 5 original (30/11): fala do GBA no script da Route 6 reaproveitado (0729) (era o guarda da estrada fechada)"
@@ -1040,6 +1040,97 @@
   "1": {
    "gba": "Palm120_SignSouth_Text",
    "_por_que": "Route 5 original (30/11): fala do GBA no script da Route 6 reaproveitado (0729) (era a placa do caminho subterraneo)"
+  },
+  "2": {
+   "gba": "Palm130_Tchum_Text",
+   "_por_que": "Pillarton original (01/12): faixa sul da cidade nas celulas da Route 5 (overlay 0184 da Route 6) (Tchum na rua)"
+  },
+  "3": {
+   "gba": "Palm130_TchumAfter_Text",
+   "_por_que": "Pillarton original (01/12): faixa sul da cidade nas celulas da Route 5 (overlay 0184 da Route 6) (Tchum depois da agua: so com o mapa recarregado ele ja sumiu)"
+  },
+  "4": {
+   "gba": "Palm130_CitySign_Text",
+   "_por_que": "Pillarton original (01/12): faixa sul da cidade nas celulas da Route 5 (overlay 0184 da Route 6)"
+  },
+  "5": {
+   "gba": "Palm280_TextDoorLocked",
+   "_por_que": "Pillarton original (01/12): faixa sul da cidade nas celulas da Route 5 (overlay 0184 da Route 6) (portas das casas)"
+  }
+ },
+ "346": {
+  "_": "Pillarton (header da Route 11, scripts 197 no overlay), linhas 0-31 do GBA",
+  "0": {
+   "gba": "Palm131_TextLelaTaunt",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "1": {
+   "gba": "Palm131_TextLelaIntro",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "2": {
+   "gba": "Palm131_TextLelaAfter",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "3": {
+   "gba": "Palm131_TextWaterBack",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "4": {
+   "gba": "Palm130_OldCanal_Text",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "5": {
+   "gba": "Palm130_GardenLady_Text",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "6": {
+   "gba": "Palm130_Kid_Text",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "7": {
+   "gba": "Palm130_GymFan_Text",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "8": {
+   "gba": "Palm130_GymSign_Text",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "9": {
+   "gba": "Palm130_PlantSign_Text",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "10": {
+   "gba": "Palm130_DamSign_Text",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "11": {
+   "gba": "Palm131_TextValveTurn",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "12": {
+   "gba": "Palm131_TextValveOpen",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "13": {
+   "gba": "Palm131_TextValveMore",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "14": {
+   "gba": "Palm131_TextValvesAll",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "15": {
+   "gba": "Palm280_TextDoorLocked",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
+  },
+  "16": {
+   "gba": "Palm280_TextDoorLocked",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197) (porta do ginasio antes da agua: no GBA um metatile de porta fechada, sem fala; aqui a fala da porta trancada)"
+  },
+  "17": {
+   "gba": "Palm142_TextEastGate",
+   "_por_que": "Pillarton original (01/12): fala do GBA no script novo da Route 11 (overlay 0197)"
   }
  }
 }

@@ -1,0 +1,30 @@
+--- a/data/scr_seq/include/event_R11.inc
++++ b/data/scr_seq/include/event_R11.inc
+@@ -17,4 +17,14 @@
+ .equ obj_R11_gsbabyboy1_2, 8
+ .equ obj_R11_gsbabyboy1_3, 9
+ 
++.equ _EV_scr_seq_R11_004, 4
++.equ _EV_scr_seq_R11_005, 5
++.equ _EV_scr_seq_R11_006, 6
++.equ _EV_scr_seq_R11_007, 7
++.equ _EV_scr_seq_R11_008, 8
++.equ _EV_scr_seq_R11_009, 9
++.equ _EV_scr_seq_R11_010, 10
++.equ _EV_scr_seq_R11_011, 11
++.equ _EV_scr_seq_R11_012, 12
++.equ _EV_scr_seq_R11_013, 13
+ .endif //SCR_SEQ_R11_H_
+--- a/data/scr_seq/scr_seq_0442_R11_hdr.s
++++ b/data/scr_seq/scr_seq_0442_R11_hdr.s
+@@ -23,10 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 4
+-	.hword 2, 0
+ 	.byte 0
+-
+ 	.balign 4

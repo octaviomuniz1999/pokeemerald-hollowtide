@@ -848,5 +848,113 @@
   "desconhecidos": {},
   "warps": [],
   "construcoes": []
+ },
+ "Pillarton": {
+  "gba": "PalmPillarton",
+  "origem": [
+   66,
+   384
+  ],
+  "tam": [
+   56,
+   44
+  ],
+  "desconhecidos": {},
+  "warps": [
+   [
+    76,
+    400,
+    "MAP_LAVARIDGE_TOWN_POKEMON_CENTER_1F"
+   ],
+   [
+    83,
+    400,
+    "MAP_LAVARIDGE_TOWN_MART"
+   ],
+   [
+    80,
+    418,
+    "MAP_LAVARIDGE_TOWN_HOUSE"
+   ],
+   [
+    109,
+    402,
+    "MAP_FORTREE_CITY_GYM"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "kbc_port (terminal do porto de Vermilion)",
+    "porta_ds": [
+     113,
+     391
+    ],
+    "warp": false,
+    "nota": "usina, porta trancada"
+   },
+   {
+    "modelo": "pc (Centro Pokemon)",
+    "porta_ds": [
+     76,
+     400
+    ],
+    "warp": true,
+    "nota": "Centro Pokemon"
+   },
+   {
+    "modelo": "fs (Poke Mart)",
+    "porta_ds": [
+     83,
+     400
+    ],
+    "warp": true,
+    "nota": "Poke Mart"
+   },
+   {
+    "modelo": "kbc_gym (ginasio de Vermilion)",
+    "porta_ds": [
+     109,
+     402
+    ],
+    "warp": true,
+    "nota": "ginasio do Tchum"
+   },
+   {
+    "modelo": "ko_depart (loja de departamentos de Goldenrod)",
+    "porta_ds": [
+     70,
+     412
+    ],
+    "warp": false,
+    "nota": "predio alto, porta trancada"
+   },
+   {
+    "modelo": "kbc_h01 (casa de Vermilion)",
+    "porta_ds": [
+     80,
+     418
+    ],
+    "warp": true,
+    "nota": "casa (LAVARIDGE_TOWN_HOUSE)"
+   },
+   {
+    "modelo": "kbc_h01 (casa de Vermilion)",
+    "porta_ds": [
+     101,
+     418
+    ],
+    "warp": false,
+    "nota": "casa de porta trancada"
+   },
+   {
+    "modelo": "kbc_h01 (casa de Vermilion)",
+    "porta_ds": [
+     112,
+     418
+    ],
+    "warp": false,
+    "nota": "casa de porta trancada"
+   }
+  ]
  }
 }

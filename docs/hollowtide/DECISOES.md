@@ -153,6 +153,15 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 01/12/2026 — Pillarton
+- Header da Route 11, o último da área de Vermilion: com outro, a textura do chão mudaria no meio da cidade (a faixa sul
+  cai nas células da Route 5).
+- A faixa sul da cidade (12 linhas) fica com o header da Route 5; o nome "Pillarton" aparece ao entrar no centro. A
+  alternativa (as células com o header de Pillarton) levaria o nome da cidade e a falta de encontros para o mato do alto
+  da Route 5.
+- As válvulas da represa são placas (o HGSS não tem modelo de válvula). A porta do ginásio fechada tem a fala da porta
+  trancada.
+
 ## 30/11/2026 — Route 5
 - Header da Route 6 (área de Vermilion), para a Route 5 ter o mesmo chão de Tradepost. As pontes de madeira do GBA
   viram caminho sobre o rio, e as pedras do areal viram blocos de rocha.

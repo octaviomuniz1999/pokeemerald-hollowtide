@@ -101,6 +101,10 @@ MODELOS = {
     # dos blocos 126-129 e 133-136 x warps das zonas 051_T06 e 056_T11)
     0xD7: dict(nome="kbc_h01 (casa de Vermilion)", x0=-1.41, x1=1.77, z0=-1.15, porta=(0xDD, 0.125, 0.781, 0.0), dtile=(-0.5, 1.1875)),
     0x100: dict(nome="ybc_lnr (estacao do Magnet Train de Saffron)", x0=-6.43, x1=3.21, z0=-2.87, porta=(0x104, 0.625, 2.004, 0.0), dtile=(0.0625, 2.25)),
+    # Pillarton (01/12): o ginasio de Vermilion como os outros ginasios do HGSS (porta medida: objeto 219 x warp
+    # T06GYM0101); o terminal do porto de Vermilion (porta 222 a 2,135 do objeto) como a usina
+    0xDB: dict(nome="kbc_gym (ginasio de Vermilion)", x0=-3.6, x1=3.76, z0=-2.5, porta=(0x10, 0.0, 1.405, 0.0), dtile=(0, 1.5)),
+    0xDA: dict(nome="kbc_port (terminal do porto de Vermilion)", x0=-3.0, x1=3.2, z0=-2.4, porta=None, dtile=(0, 2.6)),
     0x102: dict(nome="ybc_mmc (casa grande de Saffron)", x0=-2.63, x1=3.29, z0=-2.14, porta=(0x103, 0.245, 0.594, 0.0), dtile=(-0.625, 1.0)),
 }
 # Por mapa: retangulo da construcao no GBA (x0, y0, x1, y1, inclusivo, coordenadas do mapa do GBA), modelo, tile da porta
@@ -205,6 +209,26 @@ CONSTRUCOES = {
         dict(rect=(22, 19, 24, 21), modelo=None, porta=None, warp=False, altura=1, nota="fonte -> espelho d'agua",
              ajustes=[((x, y), "~", "1") for x in range(22, 25) for y in range(19, 22)]),
     ],
+    "Pillarton": [
+        # usina da represa (porta trancada, Palm280_DoorLocked em 47,7): o terminal do porto de Vermilion
+        dict(rect=(44, 3, 50, 7), modelo=0xDA, porta=(47, 7), warp=False, altura=2, nota="usina, porta trancada",
+             limpar=((43, 3, 51, 7), "=")),
+        dict(rect=(9, 14, 12, 16), modelo=0x28, porta=(10, 16), warp=True, altura=1, nota="Centro Pokemon"),
+        dict(rect=(16, 14, 19, 16), modelo=0x27, porta=(17, 16), warp=True, altura=1, nota="Poke Mart"),
+        # ginasio (FORTREE_CITY_GYM): fechado ate a agua voltar (a porta 43,18 e um gatilho na etapa 2)
+        dict(rect=(40, 14, 45, 18), modelo=0xDB, porta=(43, 18), warp=True, altura=1, nota="ginasio do Tchum"),
+        # predio alto de apartamentos (porta trancada em 4,28): a loja de departamentos de Goldenrod (5 das 8 linhas)
+        dict(rect=(2, 24, 7, 28), modelo=0x4C, porta=(4, 28), warp=False, altura=1, nota="predio alto, porta trancada",
+             limpar=((2, 21, 8, 28), "=")),
+        dict(rect=(13, 32, 16, 34), modelo=0xD7, porta=(14, 34), warp=True, altura=1, nota="casa (LAVARIDGE_TOWN_HOUSE)",
+             limpar=((12, 31, 16, 34), "=")),
+        dict(rect=(34, 32, 37, 34), modelo=0xD7, porta=(35, 34), warp=False, altura=1, nota="casa de porta trancada",
+             limpar=((33, 31, 37, 34), "=")),
+        dict(rect=(45, 32, 48, 34), modelo=0xD7, porta=(46, 34), warp=False, altura=1, nota="casa de porta trancada",
+             limpar=((44, 31, 48, 34), "=")),
+        # (as valvulas da represa, 16,6; 26,6; 36,6, sao placas no GBA e ganham a placa do HGSS como as outras: o
+        # HGSS nao tem modelo de valvula)
+    ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
@@ -270,6 +294,12 @@ def construcoes(key, gx, gy, grid, alt):
             grid[gy + y][gx + x] = "B"; alt[gy + y][gx + x] = h
         if pz is not None:
             grid[gy + pz][gx + px] = "D" if c["warp"] else "B"
+        if c.get("limpar"):                              # planta do GBA maior que o modelo: o resto vira chao
+            (lx0, ly0, lx1, ly1), ch = c["limpar"]
+            for y in range(ly0, ly1 + 1):
+                for x in range(lx0, lx1 + 1):
+                    if (x, y) not in cells and grid[gy + y][gx + x] == "B":
+                        grid[gy + y][gx + x] = ch; alt[gy + y][gx + x] = h
         for (x, y), ch, a in c.get("ajustes", []):
             grid[gy + y][gx + x] = ch; alt[gy + y][gx + x] = a
         X, Z = gx + ox - 0.5, gy + oz - 0.5             # [objetos] usa indice de tile (o Land.obj soma 0,5)
@@ -294,7 +324,8 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # Route 4 por uma casa de portao (warp), como os portoes do HGSS.
         "Route4": ("PalmRoute04", -50, 459),
         "Tradepost": ("PalmTradepost", 2, 459),    # a direita da Route 4 (ligacao "right", deslocamento 0)
-        "Route5": ("PalmRoute05", 8, 407)}         # acima de Tradepost (ligacao "up", deslocamento 6)
+        "Route5": ("PalmRoute05", 8, 407),         # acima de Tradepost (ligacao "up", deslocamento 6)
+        "Pillarton": ("PalmPillarton", 4, 363)}    # acima da Route 5 (ligacao "up", deslocamento -4)
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
@@ -510,7 +541,7 @@ def terracos(tiles, hh, w, h):
             hh[i] = H[i]
 
 
-TERRACOS = {"Route3"}
+TERRACOS = {"Route3", "Pillarton"}
 # Altura somada ao mapa inteiro, para casar com o vizinho na divisa: Ferralia fica no plato da Route 3 (a placa do GBA:
 # "up the SERRA trail to the plateau and FERRALIA"), no nivel 4 do alto da Route 3; no nivel 1 a divisa virava um degrau
 # de 3 tiles que o jogador nao descia (teste dirigido de 25/11)

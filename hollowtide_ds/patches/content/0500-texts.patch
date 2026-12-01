@@ -50,11 +50,42 @@
  NO INFO NEEDED
 --- a/data/text/custom/334.txt
 +++ b/data/text/custom/334.txt
-@@ -1,2 +1,2 @@
+@@ -1,2 +1,6 @@
 -The road is closed until the problem at\nthe Power Plant is solved.
 -Underground Path\rYou can go from Vermilion City to\nCerulean City through this path under\fSaffron City.
 +North: Pillarton City\n“The city of pillars and dams.”
 +Route 5 - River Delta\nSouth: Tradepost
++Welcome to Pillarton! Everyone here\nstands on a solid foundation.\rGet it? Foundation? Ground? Ha!\n...Nobody laughs anymore.\rSeriously, though: the water is\nvanishing. Half the city is stalled.\rNevard told me about a trainer who\nhelped his fields. Was that you?\rTeam Palm built a power plant on\nthe dam. Go see for yourself.
++You opened the valves and beat\nLela? You really rock!\r...Rock. Ground. Never mind.\nMy Gym opens soon. Be ready!
++Pillarton City\n“The city of pillars and dams.”
++The door is locked.
+\ No newline at end of file
+--- a/data/text/custom/346.txt
++++ b/data/text/custom/346.txt
+@@ -1,4 +1,18 @@
+-Rt. 11\nWest to DIGLETT’s Cave
+-DIGLETT’s Cave
+-There is a large Pokémon\nsleeping peacefully.\fIt looks so content!
+-...!\rThe SNORLAX opened its eyes wide!\r
++I’m Lela, Team Palm Admin.\nContracts and operations.\rThose valves are company property,\nchild. Run along.
++You’re confusing scarcity with\nopportunity.\rOur technology turns water\ninto energy, energy into coins,\rand coins into prosperity!
++You think you won because you\nopened three valves?\rThis isn’t the first obstacle we’ve\nfaced. Nor will it be the last.
++Lela and her crew left the dam.\nWater flows freely to the city!\rTchum headed back to his Gym.
++That dry ditch was a canal once.\nBoats used to sail right here.\rNow you can see the bare rock.
++Team Palm planted these “contract\ngardens.” Lovely flowers...\r...watered with Our water, while\nthe city goes dry.
++The fountain at school stopped\nworking. Can you fix the river?
++Tchum is a therapist and a Gym\nLeader. He says Ground-types teach\ryou to stay grounded. Then he\nlaughs at his own joke.
++Pillarton City Pokémon Gym\nLeader: Tchum\r“Keep your feet on the ground!”
++Team Palm Power Plant “Water\ninto energy, energy into\rcoins, coins into prosperity.”
++Pillarton Dam\nService walkway. Watch your step.
++It’s a big valve wheel.\n{STRVAR_1 3, 0, 0} turned it with all their might!
++The valve is already open. You can\nhear water rushing below.
++Water trickles through the dam.\nThere must be more valves.
++All three valves are open!\nThe river roars back to life!
++The door is locked.
++The door is locked.
++East: Route 6 - Serenia\rThe garden path is closed until the\ncity’s Gym Leader gives the word.
+\ No newline at end of file
 --- a/data/text/custom/373.txt
 +++ b/data/text/custom/373.txt
 @@ -1,6 +1,6 @@

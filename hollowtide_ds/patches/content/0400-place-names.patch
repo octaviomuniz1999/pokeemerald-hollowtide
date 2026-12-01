@@ -27,7 +27,7 @@
  Celadon City
  Fuchsia City
  Cinnabar Island
-@@ -152,7 +152,7 @@
+@@ -152,12 +152,12 @@
  Route 3
  Route 4
  Route 5
@@ -36,6 +36,12 @@
  Route 7
  Route 8
  Route 9
+ Route 10
+-Route 11
++Pillarton City
+ Route 12
+ Route 13
+ Route 14
 @@ -175,17 +175,17 @@
  Route 26
  Route 27
