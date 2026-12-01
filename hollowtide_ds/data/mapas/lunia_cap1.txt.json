@@ -1076,5 +1076,19 @@
     "nota": "tanque de pedra -> agua"
    }
   ]
+ },
+ "Route7": {
+  "gba": "PalmRoute07",
+  "origem": [
+   194,
+   328
+  ],
+  "tam": [
+   36,
+   56
+  ],
+  "desconhecidos": {},
+  "warps": [],
+  "construcoes": []
  }
 }

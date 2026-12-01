@@ -1390,5 +1390,20 @@
    "gba": "FortreeCity_House3_Text_OhYouHavePokedex",
    "_por_que": "interiores de Serenia (01/12, etapa 3): fala do HGSS troca pela do interior que o GBA liga a esta porta (o garoto)"
   }
+ },
+ "340": {
+  "_": "Route 7 (header da Route 9, scripts 190 no overlay)",
+  "0": {
+   "gba": "Palm160_SignSouth_Text",
+   "_por_que": "Route 7 original (01/12): fala do GBA no script da Route 9 (overlay 0190)"
+  },
+  "1": {
+   "gba": "Palm160_SignNorth_Text",
+   "_por_que": "Route 7 original (01/12): fala do GBA no script da Route 9 (overlay 0190)"
+  },
+  "2": {
+   "gba": "Palm160_SignCircle_Text",
+   "_por_que": "Route 7 original (01/12): fala do GBA no script da Route 9 (overlay 0190) (o Moon Circle)"
+  }
  }
 }

@@ -153,6 +153,10 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 01/12/2026 — Route 7
+- Header da Route 9 (área 13). A lagoa sai com a água branca, o mesmo problema de Serenia; a investigação continua.
+- Duas bolas da Route 9 ficam escondidas porque o script delas já é usado na Route 6 e em Serenia.
+
 ## 01/12/2026 — Serenia
 - Header de Cerulean (área 13, a mesma da Route 6). A célula dividida meio a meio entre a Route 6 e Serenia fica com
   Serenia, onde estão o Centro, o Mart e as casas. Três eventos da Route 6 passam para a zona de Serenia, e um pedaço

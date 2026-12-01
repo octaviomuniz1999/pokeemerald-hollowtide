@@ -1,0 +1,36 @@
+--- a/data/scr_seq/include/event_R09.inc
++++ b/data/scr_seq/include/event_R09.inc
+@@ -21,4 +21,6 @@
+ .equ obj_R09_monstarball_3, 15
+ .equ obj_R09_monstarball_4, 16
+ 
++.equ _EV_scr_seq_R09_001, 1
++.equ _EV_scr_seq_R09_002, 2
+ .endif //SCR_SEQ_R09_H_
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -1484,13 +1484,13 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_200:
+-	setvar VAR_SPECIAL_x8008, 418
++	setvar VAR_SPECIAL_x8008, 81   // Hollowtide: Moon Stone (PalmRoute07 29,11); era a TM91 da Route 9
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_201:
+-	setvar VAR_SPECIAL_x8008, 23
++	setvar VAR_SPECIAL_x8008, 644   // Hollowtide: Pixie Plate (PalmRoute07 32,30); era o Full Restore da Route 9
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+@@ -1604,7 +1604,7 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_220:
+-	setvar VAR_SPECIAL_x8008, 45
++	setvar VAR_SPECIAL_x8008, 243   // Hollowtide: Mystic Water (PalmRoute07 4,47); era o HP Up da Route 4
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 

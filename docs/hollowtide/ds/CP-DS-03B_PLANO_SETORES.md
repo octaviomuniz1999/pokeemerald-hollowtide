@@ -987,3 +987,40 @@ bancos 470, 468, 471 e 473; zonas no `0738`.
 
 **Teste:** `qa_serenia_interiores.py` (o laço do `qa_tradepost_interiores`), numa ROM com as provas `visual` e
 `porygon`.
+
+## Route 7 (01/12)
+
+**Mapa.** PalmRoute07 (36×56) acima de Serenia (origem GBA (132,307), (194,328) no desenho), na ligação "up" do GBA
+com deslocamento 18. A estrada de baixo encaixa no portão norte de Serenia.
+- **Header:** o da Route 9 (área 13). Doadores: os blocos da Route 9 (137-139) e o 148 da Route 25, que tem a borda
+  da lagoa (`pond_line`).
+- O círculo de pedra (o Moon Circle) vem do GBA com a elevação dele: paredes e a escada.
+
+**Eventos** (zona `0739`; include e itens no `0740`; overlay `scr_seq_0190_R09.s`; textos no banco 340):
+- Henry, Connie, Celia e Colin lutam pela visão (456, 419, 415, 418), nos treinadores da Route 9. Os outros dois e as
+  árvores de corte saem.
+- Placas: a sul, a norte e a do Moon Circle.
+- Itens: a Moon Stone, a Pixie Plate e a Mystic Water. Vêm das bolas da TM91 e do Full Restore da Route 9 e do HP Up da
+  Route 4 do HGSS.
+  - As bolas da Max Potion e da Light Clay da Route 9 já são o PP Up e o Revive da Route 6 e de Serenia: mesmo script,
+    mesma flag. Aqui ficam escondidas.
+- Nome "Route 7" e os encontros do GBA (`ENCDATA_R09_ROUTE_9`).
+- **Ferramenta:** o `mover` aceita zona sem `warp_events`.
+
+**Problema conhecido:** a água da lagoa sai branca, como em Serenia.
+- Testado sem mudança:
+  - o header da Route 9 e o da Route 24;
+  - doadores com a água da Route 25 primeiro.
+- Na Route 6 (header da Route 25, mesma área) e nos mapas da área de Vermilion a água sai azul.
+- Os bytes do header da Route 25 e da Route 9 só diferem em encontros, scripts, eventos e mapsec. A causa ainda não
+  foi achada.
+
+**Teste:** `qa_route7.py` 11/11 (ROM com as provas `visual` e `porygon`):
+- a Route 7 leva a Serenia a pé;
+- os quatro treinadores. O `andar` espera mais, porque a Celia anda 4 tiles antes de falar;
+- as três placas;
+- os três itens.
+
+Varredura visual: 21 capturas.
+
+**Próximo:** Horizon (ao norte da Route 7) e a Route 13 (a leste).

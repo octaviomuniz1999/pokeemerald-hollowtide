@@ -44,6 +44,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0736-serenia-scripts.patch        (event_T04.inc: scripts 014-016 do overlay; o script de nivel de Cerulean sai)
   0737-serenia-ginasio.patch        (zone_event/382_T04GYM0101.json e o script de nivel vazio: o ginasio da Jade)
   0738-serenia-interiores.patch     (Centro, Mart e casas de Serenia: NPCs do GBA)
+  0739-route7-eventos-gba.patch     (zone_event/014_R09.json: Route 7 original, header da Route 9)
+  0740-route7-scripts.patch         (event_R09.inc: scripts 001-002 do overlay; scr_seq_0141.s: os itens)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -555,6 +557,32 @@ ZONAS = {
                                   "_EV_scr_seq_T04R0301_001 + 1": ((8, 6), None, {"graphics_id": "SPRITE_GSBOY1"})},
                          esconder={"_EV_scr_seq_T04R0301_002 + 1", "_EV_scr_seq_T04R0301_003 + 1"},
                          placas={}, tirar_placas=set(), warps={}, coord={}),
+    # Route 7 (PalmRoute07, 01/12), header da Route 9 (area 13). Quatro treinadores da Route 9 viram Henry, Connie,
+    # Celia e Colin (ids ja convertidos no 0100); os outros dois e as arvores de corte saem. As bolas da Route 9 da Max
+    # Potion e da Light Clay ja sao o PP Up e o Revive da Route 6 e de Serenia (o mesmo script e a mesma flag): aqui
+    # ficam escondidas. A TM91 e o Full Restore da Route 9 e o HP Up da Route 4 do HGSS viram a Moon Stone, a Pixie
+    # Plate e a Mystic Water (0740). Placas: a da Route 9 e duas novas (scripts 001/002 do overlay scr_seq_0190_R09.s)
+    "014_R09": dict(
+        origem=ORIGENS["Route7"],
+        objetos={"TRAINER_CAMPER_SID - 1 + _std_npc_trainer": ((15, 22), "direita", {                   # Henry
+                     "script": "456 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_FISHING_2", "param0": 1}),
+                 "TRAINER_PICNICKER_EDNA - 1 + _std_npc_trainer": ((19, 30), "esquerda", {              # Connie
+                     "script": "419 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSWOMAN2", "param0": 2}),
+                 "TRAINER_CAMPER_DEAN - 1 + _std_npc_trainer": ((26, 45), "esquerda", {                 # Celia
+                     "script": "415 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_PICNICGIRL_2", "param0": 5}),
+                 "TRAINER_HIKER_CLARKE - 1 + _std_npc_trainer": ((31, 14), "esquerda", {                # Colin
+                     "script": "418 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_MAN5", "param0": 4}),
+                 "std_itemball_r09_tm91": ((29, 11), None),                                             # Moon Stone
+                 "std_itemball_r09_full_restore": ((32, 30), None)},                                    # Pixie Plate
+        esconder={"TRAINER_HIKER_EOIN - 1 + _std_npc_trainer", "TRAINER_PICNICKER_HEIDI - 1 + _std_npc_trainer",
+                  "std_field_cut", "std_itemball_r09_max_potion", "std_itemball_r09_light_clay"},
+        placas={"_EV_scr_seq_R09_000 + 1": (22, 52)},                # Palm160_SignSouth
+        tirar_placas={"std_hiddenitem_r09_ether"},
+        novos_bg=[{"script": "_EV_scr_seq_R09_001 + 1", "type": 1, "gba": (18, 3), "player_facing_dir": 4},    # norte
+                  {"script": "_EV_scr_seq_R09_002 + 1", "type": 1, "gba": (25, 15), "player_facing_dir": 4}],  # circulo
+        novos_obj=[{"de": "009_R04", "script": "std_itemball_r04_hp_up", "mapa": "Route7", "gba": (4, 47)}],  # Mystic Water
+        warps={}, coord={},
+    ),
     # interiores de Pillarton: saidas trocadas (Centro e Mart de Saffron, ginasio de Vermilion, casa de Vermilion)
     # etapa 3 (01/12): os NPCs de Saffron que tem par no interior do GBA (Lavaridge) falam a do GBA (bancos 532, 530 e
     # 489); posicoes do HGSS
@@ -656,9 +684,10 @@ def mover(j, z):
             b["x"], b["z"] = w(*pos)
     # warps que saem (porta de um interior do HGSS que o mapa do GBA nao tem); os ids dos outros warps mudam, entao so
     # serve para um mapa cujos warps ninguem mais usa
-    j["warp_events"] = [wp for wp in j["warp_events"] if wp["dest_header_id"] not in z.get("tirar_warps", ())]
+    if "warp_events" in j or z.get("novos_warp"):
+        j["warp_events"] = [wp for wp in j.get("warp_events", []) if wp["dest_header_id"] not in z.get("tirar_warps", ())]
     usados_w = {}
-    for wp in j["warp_events"]:
+    for wp in j.get("warp_events", []):
         if wp["dest_header_id"] in z["warps"]:
             pos = z["warps"][wp["dest_header_id"]]
             if isinstance(pos, list):                    # varios warps com o mesmo destino: na ordem do arquivo
@@ -954,6 +983,24 @@ def main(hg, out):
         zona(hg, out, z_, "0738.tmp"); parts.append(open(os.path.join(out, "0738.tmp")).read())
     os.remove(os.path.join(out, "0738.tmp"))
     open(os.path.join(out, "0738-serenia-interiores.patch"), "w").write("".join(parts))
+    # Route 7: eventos da Route 9 nas posicoes do GBA; os scripts 001-002 do overlay no include; os itens (0141)
+    zona(hg, out, "014_R09", "0739-route7-eventos-gba.patch")
+    rel = "data/scr_seq/include/event_R09.inc"
+    old = open(os.path.join(hg, rel)).read()
+    k_ = old.index("\n.endif")
+    novos = "".join(f".equ _EV_scr_seq_R09_{n:03d}, {n}\n" for n in range(1, 3) if f"_EV_scr_seq_R09_{n:03d}," not in old)
+    parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
+    rel = "data/scr_seq/scr_seq_0141.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for scr, item, nota in (("200", 81, "Moon Stone (PalmRoute07 29,11); era a TM91 da Route 9"),
+                            ("201", 644, "Pixie Plate (PalmRoute07 32,30); era o Full Restore da Route 9"),
+                            ("220", 243, "Mystic Water (PalmRoute07 4,47); era o HP Up da Route 4")):
+        a_ = f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, "
+        i_ = new.index(a_) + len(a_); j_ = new.index("\n", i_)
+        new = new[:i_] + f"{item}   // Hollowtide: {nota}" + new[j_:]
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0740-route7-scripts.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

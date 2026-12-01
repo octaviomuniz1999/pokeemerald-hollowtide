@@ -60,6 +60,14 @@
 +Pillarton City\n“The city of pillars and dams.”
 +The door is locked.
 \ No newline at end of file
+--- a/data/text/custom/340.txt
++++ b/data/text/custom/340.txt
+@@ -1 +1,3 @@
+-Rt. 9\nEast to Rock Tunnel
++Route 7 · Path of Mirrors\nSouth: Serenia
++Route 7\nNorth: Horizon City
++Moon Circle\rPlease leave the stones as they are.\nThe Clefairy like them that way.
+\ No newline at end of file
 --- a/data/text/custom/346.txt
 +++ b/data/text/custom/346.txt
 @@ -1,4 +1,19 @@
