@@ -1292,7 +1292,7 @@ casa de Kanto) e as mesmas texturas da Route 8, sem emenda na divisa.
 - Os interiores são os de Lavender:
   - Centro → `T05PC0101`;
   - Mart → `T05FS0101`;
-  - casas 1, 2 e 3 → `T05R0201`, `T05R0301` e `T05R0401`.
+  - casas 1, 2 e 3 → `T05R0201`, `T05R0301` e `T05R0401` (a casa 3 passou para `T03R0601` na etapa 2).
 - Cada saída volta para a porta certa da vila.
 
 **Células:** as linhas de baixo da vila (y 20-31 do GBA) caem na linha 7 de células, que é da Route 8. Por isso ficam na
@@ -1314,7 +1314,8 @@ zona 012_R07: as casas 2 e 3, a placa da cidade e o menino. A placa da cidade e 
 - Os warps para os portões da Route 16 saem.
 - Nome do lugar: `MAPSEC_ROUTE_16` → "Passway Village". A Route 16 de Kanto, que divide esse mapsec, não é alcançável.
 
-**Fica para a etapa 2:** os NPCs dos interiores do GBA (`Palm182_*`). Os interiores ainda têm os NPCs de Lavender.
+~~**Fica para a etapa 2:** os NPCs dos interiores do GBA (`Palm182_*`). Os interiores ainda têm os NPCs de Lavender.~~
+Feito na etapa 2 (abaixo).
 
 **Teste:** `qa_passway.py`, com 20 casos:
 - a ida e a volta a pé com a Route 8;
@@ -1353,3 +1354,52 @@ insígnia, o item e a fala da TM).
 
 **Regressão 56 (27/27).** Os ginásios do Tchum e da Chelsia passam com a TM e a fala. As caixas foram revisadas nas
 capturas. A regressão foi interrompida uma vez pelo limite de 2 horas e retomada pelos marcadores.
+
+## Passway Village (02/12) — etapa 2: interiores com os NPCs do GBA
+
+**Qual porta leva a qual sala** (conferido nos `map.json` do GBA):
+
+| Porta | Interior do GBA | Interior do DS |
+|---|---|---|
+| Centro (5,16) | `FallarborTown_PokemonCenter_1F` | `T05PC0101`, o de Lavender |
+| Mart (11,16) | `FallarborTown_Mart` | `T05FS0101`, o de Lavender |
+| casa 1 (23,15) | `PacifidlogTown_House1`, a pousada | `T05R0201`, a casa 1 de Lavender |
+| casa 2 (23,24) | `SootopolisCity_House7`, a casa da anciã | `T05R0301`, a casa 2 de Lavender |
+| casa 3 (5,23) | `PacifidlogTown_House4`, a casa da família | `T03R0601`, uma casa simples de Pewter |
+
+**Por que a casa 3 mudou:** na etapa 1 ela era o teatro do Name Rater de Lavender (`T05R0401`), que não combina com a
+casa de uma família. `T03R0601` é uma casa comum de Pewter, com cozinha e mesa, e nenhum patch a usava. A porta da vila
+(zona 012_R07) e a saída da casa foram trocadas. O teatro volta a ser o original de Lavender, que não é alcançável.
+
+**Eventos (patch 0754, gerado por `eventos_gba.py`):** as cinco zonas dos interiores saíram do 0751, que agora só tem
+a vila. Os NPCs ficam nos lugares dos NPCs do HGSS, porque as salas são outras, e olham para o lado do GBA:
+- **Centro:** a menina (`SPRITE_GSGIRL1`), a mulher (`SPRITE_WOMAN2`) e o alpinista (`SPRITE_GSOLDMAN1`), no lugar
+  dos três NPCs de Lavender. Banco 477, mensagens 0-2.
+- **Mart:** o homem (`SPRITE_GSMIDDLEMAN1`) e a mulher (`SPRITE_WOMAN2`). Banco 476, mensagens 0-1. O balcão especial
+  sai, porque no GBA há um atendente só.
+- **Pousada:** o estalajadeiro (`SPRITE_GSMAN1`) e a hóspede (`SPRITE_WOMAN3`); saem o PSYDUCK, o NIDORINO e o PIDGEY
+  da casa de Lavender. Overlay `scr_seq_0771_T05R0201.s`: o estalajadeiro se apresenta e pergunta se o jogador quer
+  descansar. Se ele aceitar, a tela escurece, toca a fanfarra da manhã, o time é curado e ele diz bom dia. Se recusar,
+  ele diz que a porta está sempre aberta. Banco 478: mensagens 0 e 1, e as novas 5, 6 e 7.
+- **Casa da anciã:** a anciã (`SPRITE_GSOLDWOMAN1`, no lugar da senhora) e a neta (`SPRITE_GSWOMAN1`, objeto novo com
+  o script novo 001). Overlay `scr_seq_0772_T05R0301.s`, banco 479.
+- **Casa da família:** a menina (`SPRITE_GSGIRL1`, no lugar do velho de Pewter), e o menino (`SPRITE_GSBOY1`) e a mãe
+  (`SPRITE_WOMAN2`), objetos novos com os scripts novos 001 e 002. Overlay `scr_seq_0757_T03R0601.s`, banco 466.
+
+**Ficam de fora:**
+- O SKITTY do Mart, porque o HGSS não tem sprite parado dele (como o da casa 4 de Horizon).
+- A tutora do Metronome do Mart, um tutor do Emerald (como os do Mimic e do Sleep Talk).
+- As duas variantes da fala da hóspede, depois de Voltara e no pós-jogo, porque as flags dessas partes ainda não
+  existem no DS. Por enquanto ela diz a fala base, que é a do momento da história em que o jogador chega.
+- Os NPCs que andam no GBA (a mulher do Mart, a neta, a menina e o menino da família) ficam parados.
+
+**Testes:**
+- `qa_passway_interiores.py` (novo), com 14 casos: os 12 NPCs, o descanso da pousada (a pergunta, a tela escura e a
+  fala da manhã) e a saída da casa da família, que volta para a porta da vila.
+- `qa_passway.py` agora confere que cada porta leva ao interior certo, e não só a algum interior. Também ganhou a volta
+  da casa 3. São 22 casos.
+- As caixas de fala foram revisadas nas capturas.
+
+**Regressão 57 (28/28).** Nesta rodada, a regressão:
+- passou a incluir o `qa_passway_interiores`;
+- foi interrompida uma vez pelo limite de 2 horas e retomada pelos marcadores.

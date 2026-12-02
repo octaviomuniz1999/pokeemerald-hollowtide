@@ -260,6 +260,14 @@
 +Horizon City Pokémon Gym\rChelsia’s Certified Trainers:\n{STRVAR_1 3, 0, 0}
  Pewter City Pokémon Gym
  Pewter City Pokémon Gym\rLeader: Brock\nCertified Trainer!\f{STRVAR_1 3, 0, 0}
+--- a/data/text/custom/466.txt
++++ b/data/text/custom/466.txt
+@@ -1 +1,3 @@
+-I used to enjoy snoozing\nwith the radio on...\rIt’s broken and is being fixed now.\r...\n...\f...\f...\rIt’s too quiet to fall asleep!
++When the clouds get dark, we stay\ninside and play cards.
++I want to climb the summit someday.\nThe Guardian never lets anyone pass!
++My husband works on the rockslide.\nHe comes home covered in dust!
+\ No newline at end of file
 --- a/data/text/custom/467.txt
 +++ b/data/text/custom/467.txt
 @@ -1,19 +1,25 @@
@@ -352,6 +360,44 @@
 +What’s that thing you have there?\r… … … … … …\rOh, it’s called a Pokédex?\nIt’s really awesome!
  KANGASKHAN: Garu garuu.
  ZUBAT: Zuba zubaa.
+--- a/data/text/custom/476.txt
++++ b/data/text/custom/476.txt
+@@ -1,2 +1,2 @@
+-Repel is a necessity if you are\ngoing to explore a cave.\rEven though I like exploring, I still\nhaven’t made it to all the caves.
+-I heard about a craftsman who\nmakes custom Poké Balls in the\fJohto town of Azalea.\rI wish I had some.
++Full Heals sell out every winter.\nThe mountain wind is no joke.
++Buy warm clothes before going north!\nOh, you don’t need them? Lucky you.
+--- a/data/text/custom/477.txt
++++ b/data/text/custom/477.txt
+@@ -1,4 +1,4 @@
+-To the north of Lavender is\nthe Rock Tunnel.\rGo through it to get to the\nPower Plant.
+-There’s a radio show that plays\nPoké Flute music.\rOh? Ah, your radio needs an EXPN Card\nto tune in to it.
+-If the Power Plant isn’t running, the\nMagnet Train won’t run either...\rIt also means the Radio Station\ncan’t broadcast...
++The nurse here makes tea with herbs\nfrom the mountain. It smells so good!
++In Passway, everyone helps travelers.\nThat’s our oldest tradition.
++I came to climb the summit, but the\ntrail is closed. I’ll wait. Mountains\rare patient, and so am I.
+ The Director of the Radio Station\nsure was happy.\rHe said they’re back on the air,\nbecause the Power Plant is running\fsmoothly again.
+--- a/data/text/custom/478.txt
++++ b/data/text/custom/478.txt
+@@ -1,5 +1,8 @@
+-Mr. Fuji does live here, but he’s\naway now.\rHe should be at the House of Memories.
+-Can you believe it?\rSome people get bored with taking\ncare of Pokémon.\rGrandpa takes in such poor homeless\nPokémon and takes care of them.
++Welcome to the Passway Inn!\rTravelers have slept under this roof\nsince before the roads were paved.
++The road to Voltara is open again,\nbut I hear the whole city is dark.\rI’ll wait here until the power comes\nback.
+ PSYDUCK: Gu-guwa?
+ NIDORINO: Gyun!
+ PIDGEY: Pijji!
++Would you like to rest for the night?\nIt’s on the house for young trainers.
++Good morning! You and your Pokémon\nlook well rested.\rSafe travels!
++The door is always open. Come back\nwhenever you’re tired.
+\ No newline at end of file
+--- a/data/text/custom/479.txt
++++ b/data/text/custom/479.txt
+@@ -1 +1,2 @@
+-Lavender is a tiny, quiet town\nat the foot of the mountains.\rIt’s gotten a bit busier since the\nRadio Tower was built.
++Elder: Ah, a young traveler.\nSit, sit.\rThey say that, long ago, someone left\nhere the sign of a faithful guardian.\rA circle as pale as the moon, on the\nchest of a black dog.\rSome people believe that carrying the\nworld means not letting anyone help.\rBut even guardians need to rest.
++Grandma tells that story to everyone\nwho passes through the village.\rI think she’s waiting for someone.
+\ No newline at end of file
 --- a/data/text/custom/483.txt
 +++ b/data/text/custom/483.txt
 @@ -1,24 +1,41 @@

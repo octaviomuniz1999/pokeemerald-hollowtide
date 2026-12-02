@@ -1806,5 +1806,80 @@
    "gba": "Palm181_TextStairGate",
    "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750) (a escada do guardiao, fechada)"
   }
+ },
+ "477": {
+  "_": "Centro de Passway (T05PC0101, o de Lavender) = FallarborTown_PokemonCenter_1F no GBA",
+  "0": {
+   "gba": "Palm182_PcGirl_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA"
+  },
+  "1": {
+   "gba": "Palm182_PcWoman_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA"
+  },
+  "2": {
+   "gba": "Palm182_PcExpert_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA"
+  }
+ },
+ "476": {
+  "_": "Mart de Passway (T05FS0101, o de Lavender) = FallarborTown_Mart no GBA",
+  "0": {
+   "gba": "Palm182_MartMan_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA"
+  },
+  "1": {
+   "gba": "Palm182_MartWoman_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA"
+  }
+ },
+ "478": {
+  "_": "pousada de Passway (T05R0201, casa 1 de Lavender) = PacifidlogTown_House1 no GBA",
+  "0": {
+   "gba": "Palm182_Innkeeper_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA (o estalajadeiro: overlay 0771, descanso que cura o time)"
+  },
+  "1": {
+   "gba": "Palm182_InnGuest_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA (a fala base da hospede; as variantes esperam as flags de Voltara e do pos-jogo)"
+  },
+  "5": {
+   "gba": "Palm182_InnRest_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA (o estalajadeiro: overlay 0771, descanso que cura o time)"
+  },
+  "6": {
+   "gba": "Palm182_InnMorning_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA (o estalajadeiro: overlay 0771, descanso que cura o time)"
+  },
+  "7": {
+   "gba": "Palm182_InnNo_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA (o estalajadeiro: overlay 0771, descanso que cura o time)"
+  }
+ },
+ "479": {
+  "_": "casa da ancia de Passway (T05R0301, casa 2 de Lavender) = SootopolisCity_House7 no GBA",
+  "0": {
+   "gba": "Palm182_Elder_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA"
+  },
+  "1": {
+   "gba": "Palm182_ElderGrandkid_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA (a neta, script novo 001 do overlay 0772)"
+  }
+ },
+ "466": {
+  "_": "casa da familia de Passway (T03R0601, uma casa simples de Pewter) = PacifidlogTown_House4 no GBA",
+  "0": {
+   "gba": "Palm182_HouseGirl_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA"
+  },
+  "1": {
+   "gba": "Palm182_HouseBoy_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA (script novo 001 do overlay 0757)"
+  },
+  "2": {
+   "gba": "Palm182_HouseWoman_Text",
+   "_por_que": "Passway etapa 2 (02/12): fala do GBA (script novo 002 do overlay 0757)"
+  }
  }
 }

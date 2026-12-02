@@ -2,9 +2,9 @@
 """Teste dirigido da Passway Village original (02/12, etapa 1), na ROM de conteudo + provas/visual + provas/porygon
 (warp pelo PC do quarto).
 
-Casos: Route 8 -> Passway a pe e a volta; as cinco portas levam a um interior (Centro, Mart e casa 1 na zona da vila;
-casas 2 e 3 na zona da Route 8, onde caem as linhas de baixo da vila); a saida do Centro e a da casa 2 voltam para a
-porta certa; a escada do guardiao fechada (o jogador volta); placas (mural, trilha, fonte termal, cidade) e NPCs.
+Casos: Route 8 -> Passway a pe e a volta; as cinco portas levam ao interior certo (Centro, Mart e pousada na zona da
+vila; casa da ancia e casa da familia na zona da Route 8, onde caem as linhas de baixo da vila; a da familia e uma casa
+de Pewter desde a etapa 2); as saidas do Centro e das casas 2 e 3 voltam para a porta certa; a escada do guardiao fechada (o jogador volta); placas (mural, trilha, fonte termal, cidade) e NPCs.
 Uso: qa_passway.py ROM ESTADO_DO_QUARTO PASTA
 """
 import os, sys
@@ -19,13 +19,14 @@ CASOS = [
     # nome, mapa de inicio, (x, y) do GBA, passos, lado para ler ou None, condicao
     ("route8_para_passway", "Route8", (18, 6), ["UP"] * 20, None, "passway"),
     ("passway_para_route8", "Passway", (16, 18), ["DOWN"] * 16, None, "route8"),
-    ("porta_do_centro", "Passway", (5, 18), ["UP"] * 2, None, "interior"),
-    ("porta_do_mart", "Passway", (11, 18), ["UP"] * 2, None, "interior"),
-    ("porta_casa_1", "Passway", (23, 17), ["UP"] * 2, None, "interior"),
-    ("porta_casa_2", "Passway", (23, 26), ["UP"] * 2, None, "interior"),
-    ("porta_casa_3", "Passway", (5, 25), ["UP"] * 2, None, "interior"),
+    ("porta_do_centro", "Passway", (5, 18), ["UP"] * 2, None, ("interior", 434)),
+    ("porta_do_mart", "Passway", (11, 18), ["UP"] * 2, None, ("interior", 433)),
+    ("porta_casa_1", "Passway", (23, 17), ["UP"] * 2, None, ("interior", 435)),
+    ("porta_casa_2", "Passway", (23, 26), ["UP"] * 2, None, ("interior", 436)),
+    ("porta_casa_3", "Passway", (5, 25), ["UP"] * 2, None, ("interior", 477)),
     ("volta_do_centro", "Passway", (5, 18), ["UP"] * 2 + ["ESPERA"] + ["DOWN"] * 2, None, ("volta", PASSWAY, 5, 16)),
     ("volta_da_casa_2", "Passway", (23, 26), ["UP"] * 2 + ["ESPERA"] + ["DOWN"] * 2, None, ("volta", ROUTE8, 23, 24)),
+    ("volta_da_casa_3", "Passway", (5, 25), ["UP"] * 2 + ["ESPERA"] + ["DOWN"] * 2, None, ("volta", ROUTE8, 5, 23)),
     ("escada_fechada", "Passway", (17, 11), ["UP"] * 3, None, "escada"),
     ("placa_mural", "Passway", (14, 9), [], "UP", "caixa"),
     ("placa_trilha", "Passway", (16, 10), [], "UP", "caixa"),
@@ -72,10 +73,10 @@ def main(rom, estado, pasta):
             ok = m == PASSWAY and gy is not None and gy <= 19
         elif cond == "route8":
             ok = m == ROUTE8 and gy is not None and gy >= 34       # Route 8 (y 2 ou mais)
-        elif cond == "interior":
-            ok = m not in (None, PASSWAY, ROUTE8)
         elif cond == "escada":
             ok = caixa_passo and m == PASSWAY and gy is not None and gy >= 9
+        elif isinstance(cond, tuple) and cond[0] == "interior":     # a porta leva ao interior certo
+            ok = m == cond[1]
         elif isinstance(cond, tuple):                               # saida do interior: de volta, na frente da porta
             _, mm, px, py = cond
             ok = m == mm and gx == px and gy is not None and py <= gy <= py + 2

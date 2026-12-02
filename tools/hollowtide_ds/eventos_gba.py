@@ -57,8 +57,10 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0747-route13-scripts.patch        (script de nivel da Route 24 vazio; scr_seq_0141.s: os itens)
   0748-route8-eventos-gba.patch     (zone_event/012_R07.json: Route 8 original, header da Route 7 de Kanto)
   0749-route8-scripts.patch         (event_R07.inc: scripts 002-005 do overlay; scr_seq_0141.s: os itens)
-  0751-passway-eventos-gba.patch    (zone_event/377_R16R0301.json: Passway Village; saidas dos interiores de Lavender)
+  0751-passway-eventos-gba.patch    (zone_event/377_R16R0301.json: Passway Village)
   0752-passway-scripts.patch        (event_R16R0301.inc: scripts 001-008 do overlay; script de nivel vazio)
+  0754-passway-interiores.patch     (Centro, Mart e casa 1 de Lavender, casa 2 de Lavender e casa simples de Pewter:
+                                     saidas e NPCs do GBA; scripts novos das casas 2 e 3 no include)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -890,7 +892,7 @@ ZONAS = {
         # casas 2 e 3 (warps 0 e 1 desta zona: os interiores voltam para ca)
         novos_bg_extra=[{"script": "_EV_scr_seq_R07_004 + 1", "type": 1, "mapa": "Passway", "gba": (15, 20),
                          "player_facing_dir": 4}],
-        novos_warp=[((23, 24), "MAP_T05R0301", 0, "Passway"), ((5, 23), "MAP_T05R0401", 0, "Passway")]),
+        novos_warp=[((23, 24), "MAP_T05R0301", 0, "Passway"), ((5, 23), "MAP_T03R0601", 0, "Passway")]),
     # Passway Village (PalmPassway, 02/12, etapa 1), header MAP_R16R0301 (area 15; banco de textos e musica ajustados
     # no arm9, 0750). A arvore de Cut do HGSS vira o guardiao; os outros quatro NPCs sao copias dela. Os tres warps da
     # Route 16 saem; entram as portas do Centro, do Mart e da casa 1 (interiores de Lavender: Centro, Mart e a casa
@@ -915,17 +917,52 @@ ZONAS = {
                       "var": "VAR_TEMP_x4005"}],                                                   # escada do guardiao
         warps={}, coord={}, tirar_warps={"MAP_R16R0201", "MAP_R16R0101"},
         novos_warp=[((5, 16), "MAP_T05PC0101", 0), ((11, 16), "MAP_T05FS0101", 0), ((23, 15), "MAP_T05R0201", 0)]),
-    # interiores de Passway (etapa 1): so as saidas (os NPCs do GBA ficam para a etapa 2)
-    "389_T05PC0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                          destinos={0: ("MAP_R16R0301", 0)}),                                      # Centro
-    "388_T05FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                          destinos={0: ("MAP_R16R0301", 1)}),                                      # Mart
-    "390_T05R0201": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                         destinos={0: ("MAP_R16R0301", 2)}),                                       # casa 1
-    "391_T05R0301": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                         destinos={0: ("MAP_R07", 0)}),                                            # casa 2
-    "392_T05R0401": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                         destinos={0: ("MAP_R07", 1)}),                                            # casa 3
+    # interiores de Passway: as saidas (etapa 1) e os NPCs do GBA (etapa 2, 02/12). Os NPCs ficam nos lugares dos do
+    # HGSS (as salas sao outras) olhando para o lado do GBA; os que andam no GBA ficam parados
+    # Centro (o de Lavender) = FallarborTown_PokemonCenter_1F: a menina, a mulher e o alpinista
+    "389_T05PC0101": dict(origem=(0, 0),
+                          objetos={"_EV_scr_seq_T05PC0101_001 + 1": ((11, 16), "direita", {"graphics_id": "SPRITE_GSGIRL1"}),
+                                   "_EV_scr_seq_T05PC0101_002 + 1": ((12, 11), "cima", {"graphics_id": "SPRITE_WOMAN2"}),
+                                   "_EV_scr_seq_T05PC0101_003 + 1": ((4, 17), "baixo", {"graphics_id": "SPRITE_GSOLDMAN1"})},
+                          placas={}, tirar_placas=set(), warps={}, coord={},
+                          destinos={0: ("MAP_R16R0301", 0)}),
+    # Mart = FallarborTown_Mart: o homem e a mulher; saem o balcao especial (um clerk so no GBA), o SKITTY (o HGSS nao
+    # tem o sprite parado dele) e a tutora do Metronome (tutores do Emerald ficam de fora, como o do Mimic e o do Sleep Talk)
+    "388_T05FS0101": dict(origem=(0, 0),
+                          objetos={"_EV_scr_seq_T05FS0101_002 + 1": ((8, 7), "baixo", {"graphics_id": "SPRITE_GSMIDDLEMAN1"}),
+                                   "_EV_scr_seq_T05FS0101_003 + 1": ((10, 3), None, {"graphics_id": "SPRITE_WOMAN2"})},
+                          esconder={"_EV_scr_seq_T05FS0101_001 + 1"},
+                          placas={}, tirar_placas=set(), warps={}, coord={},
+                          destinos={0: ("MAP_R16R0301", 1)}),
+    # casa 1 = a pousada (PacifidlogTown_House1): o estalajadeiro (descanso que cura o time, overlay 0771) e a hospede;
+    # saem o PSYDUCK, o NIDORINO e o PIDGEY da casa de Lavender
+    "390_T05R0201": dict(origem=(0, 0),
+                         objetos={"_EV_scr_seq_T05R0201_000 + 1": ((7, 7), "baixo", {"graphics_id": "SPRITE_GSMAN1"}),
+                                  "_EV_scr_seq_T05R0201_001 + 1": ((5, 5), "esquerda", {"graphics_id": "SPRITE_WOMAN3"})},
+                         esconder={"_EV_scr_seq_T05R0201_002 + 1", "_EV_scr_seq_T05R0201_003 + 1",
+                                   "_EV_scr_seq_T05R0201_004 + 1"},
+                         placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_R16R0301", 2)}),
+    # casa 2 = a casa da anciã (SootopolisCity_House7): a anciã no lugar da senhora; a neta entra (script novo 001)
+    "391_T05R0301": dict(origem=(0, 0),
+                         objetos={"_EV_scr_seq_T05R0301_000 + 1": ((5, 5), "esquerda", {"graphics_id": "SPRITE_GSOLDWOMAN1"})},
+                         novos_obj=[{"de": "391_T05R0301", "script": "_EV_scr_seq_T05R0301_000 + 1", "pos": (2, 5),
+                                     "lado": "direita", "campos": {"script": "_EV_scr_seq_T05R0301_001 + 1",
+                                                                   "graphics_id": "SPRITE_GSWOMAN1",
+                                                                   "hidden_flag": "FLAG_NOTHING"}}],
+                         placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_R07", 0)}),
+    # casa 3 = a casa da familia (PacifidlogTown_House4) numa casa simples de Pewter (T03R0601; o teatro do Name Rater
+    # de Lavender, usado na etapa 1, nao combina): a menina no lugar do velho; o menino e a mae entram (scripts 001/002)
+    "430_T03R0601": dict(origem=(0, 0),
+                         objetos={"_EV_scr_seq_T03R0601_000 + 1": ((8, 5), "esquerda", {"graphics_id": "SPRITE_GSGIRL1"})},
+                         novos_obj=[{"de": "430_T03R0601", "script": "_EV_scr_seq_T03R0601_000 + 1", "pos": p_,
+                                     "lado": lado, "campos": {"script": f"_EV_scr_seq_T03R0601_{n:03d} + 1",
+                                                              "graphics_id": spr, "hidden_flag": "FLAG_NOTHING"}}
+                                    for p_, lado, n, spr in (((5, 5), "direita", 1, "SPRITE_GSBOY1"),
+                                                             ((3, 5), "baixo", 2, "SPRITE_WOMAN2"))],
+                         placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_R07", 1)}),
 }
 
 
@@ -1358,10 +1395,7 @@ def main(hg, out):
     # (0751); os scripts 001-008 do overlay no include e o script de nivel da Route 16 vazio (0752). O cabecalho (banco
     # de textos e musica) e o 0750, feito a mao (armips)
     parts = []
-    for z_ in ("377_R16R0301", "389_T05PC0101", "388_T05FS0101", "390_T05R0201", "391_T05R0301", "392_T05R0401"):
-        zona(hg, out, z_, "0751.tmp"); parts.append(open(os.path.join(out, "0751.tmp")).read())
-    os.remove(os.path.join(out, "0751.tmp"))
-    open(os.path.join(out, "0751-passway-eventos-gba.patch"), "w").write("".join(parts))
+    zona(hg, out, "377_R16R0301", "0751-passway-eventos-gba.patch")
     rel = "data/scr_seq/include/event_R16R0301.inc"
     old = open(os.path.join(hg, rel)).read()
     k_ = old.index("\n.endif")
@@ -1371,6 +1405,18 @@ def main(hg, out):
     old = open(os.path.join(hg, rel)).read()
     parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
     open(os.path.join(out, "0752-passway-scripts.patch"), "w").write("".join(parts))
+    # Passway etapa 2: os interiores (saidas e NPCs do GBA); os scripts novos dos overlays no include
+    parts = []
+    for z_ in ("389_T05PC0101", "388_T05FS0101", "390_T05R0201", "391_T05R0301", "430_T03R0601"):
+        zona(hg, out, z_, "0754.tmp"); parts.append(open(os.path.join(out, "0754.tmp")).read())
+    os.remove(os.path.join(out, "0754.tmp"))
+    for mapa_, novos_n in (("T05R0301", range(1, 2)), ("T03R0601", range(1, 3))):
+        rel = f"data/scr_seq/include/event_{mapa_}.inc"
+        old = open(os.path.join(hg, rel)).read()
+        k_ = old.index("\n.endif")
+        novos = "".join(f".equ _EV_scr_seq_{mapa_}_{n:03d}, {n}\n" for n in novos_n if f"_EV_scr_seq_{mapa_}_{n:03d}," not in old)
+        parts.append(diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:]))
+    open(os.path.join(out, "0754-passway-interiores.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

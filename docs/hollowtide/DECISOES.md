@@ -170,12 +170,23 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
     no pós-jogo, e Lunia tem fonte termal, na Passway.
   - Reescrever seria inventar texto que o GBA não tem.
 
+## 02/12/2026 — Passway Village (etapa 2)
+- A casa da família (casa 3) passa a usar uma casa simples de Pewter (`T03R0601`), no lugar do teatro do Name Rater de
+  Lavender, que não combina com uma casa de família.
+- Os NPCs do GBA ficam nos lugares dos NPCs do HGSS, porque as salas são outras, e olham para o lado do GBA. Os que
+  andam no GBA ficam parados.
+- A pousada cura o time como no GBA: o estalajadeiro pergunta, a tela escurece e toca a fanfarra da manhã.
+- Ficam de fora o SKITTY do Mart (sem sprite parado no HGSS), a tutora do Metronome (tutor do Emerald, como os do Mimic
+  e do Sleep Talk) e o 2º balcão do Mart.
+- A hóspede da pousada diz a fala base. As variantes dela, depois de Voltara e no pós-jogo, entram quando essas flags
+  existirem no DS.
+
 ## 02/12/2026 — Passway Village (etapa 1)
 - A vila usa o header da Route 16 de Kanto (trecho R16R0301), o único header livre da área da Route 8. Um patch no arm9
   troca o banco de textos e a música desse header. A música é a de Azalea.
 - A fonte termal do GBA vira água no DS. Falar com ela cura o time, porque no HGSS não há como andar dentro de uma fonte.
 - A escada do guardião fica fechada até existir no DS a flag do pós-jogo.
-- Os interiores são os de Lavender até a etapa 2, que traz os NPCs dos interiores do GBA.
+- Os interiores são os de Lavender até a etapa 2, que traz os NPCs dos interiores do GBA (feito; ver abaixo).
 - O menino, que no GBA anda pela praça, fica parado e virado para baixo no DS. O objeto dele é copiado de um NPC de
   Celadon.
 - Sprites: o Guardian usa `SPRITE_GSMAN2`, o Watcher `SPRITE_GSOLDMAN1`, o Traveler `SPRITE_CAMPBOY`, o Worker
