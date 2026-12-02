@@ -1261,3 +1261,71 @@ Route 8. A leste, ele agora vai só até uma célula além do mapa. O resto do d
 **Regressão 54 (26/26).** Dois testes de Horizon foram ajustados, sem mudança no jogo:
 - `qa_horizon`, portão norte: o gatilho agora fica na zona da Route 8, então o jogador é devolvido no header 15 (Route 8), não mais no 55 (Horizon). O teste aceita os dois, com a fala e o jogador ao sul do portão.
 - `qa_horizon_ginasio`, Chelsia: o time do save de teste é fraco, e o resultado da luta muda com o estado do emulador, que muda a cada ROM nova. Nesta ROM ele perdeu e voltou para casa (mapa 63). Se o jogador desmaiar, o teste repete a luta até 3 vezes, esperando um número diferente de quadros antes de falar com ela.
+
+## Passway Village (02/12) — etapa 1
+
+**Mapa:** o GBA `PalmPassway` (36×32) fica acima da Route 8, numa ligação "up" com deslocamento 2. A origem é
+(160,183) no GBA e (222,204) no desenho.
+
+**Header:** `MAP_R16R0301`, o trecho da Route 16 a oeste do portão. Ele é da área 15, a mesma da Route 8 e de Horizon.
+A área 15 só tem três headers no mundo: R07, T07 e este. Com ele, a vila usa a lista de construções 14 (Centro, Mart e a
+casa de Kanto) e as mesmas texturas da Route 8, sem emenda na divisa.
+
+**Ajuste no arm9 (patch 0750, `armips/asm/hollowtide_cabecalhos.s`):**
+- O header original aponta para o banco de textos 3, que guarda as falas de golpes das batalhas. Ele passa a apontar
+  para o banco 354, o da Route 16, que o jogador não alcança.
+- A música de dia e de noite vira `SEQ_GS_T_HIWADA` (1021), a de Azalea.
+- O script de nível do header foi esvaziado (0752). Sem isso, ele rodaria o script 000, que agora é o do guardião.
+- O 0750 cria um arquivo novo no hg-engine. O `build.sh` agora também limpa `armips/asm`; sem isso, a build seguinte
+  achava o arquivo da anterior e o patch falhava.
+
+**Níveis:**
+- A vila fica no nível 4 (`ALTURA_BASE`), o mesmo do patamar de cima da Route 8.
+- O largo de cima, atrás do paredão com a escada do guardião, fica no nível 5 (`TERRACOS`). A escada vira rampa.
+- A fonte termal do GBA (25-30, 4-8) vira água no nível 4.
+
+**Construções:**
+- Centro (4,13), com porta em (5,16).
+- Mart (10,13), com porta em (11,16).
+- Três casas de Kanto, com portas em (23,15), (23,24) e (5,23).
+- Os interiores são os de Lavender:
+  - Centro → `T05PC0101`;
+  - Mart → `T05FS0101`;
+  - casas 1, 2 e 3 → `T05R0201`, `T05R0301` e `T05R0401`.
+- Cada saída volta para a porta certa da vila.
+
+**Células:** as linhas de baixo da vila (y 20-31 do GBA) caem na linha 7 de células, que é da Route 8. Por isso ficam na
+zona 012_R07: as casas 2 e 3, a placa da cidade e o menino. A placa da cidade e o menino são os scripts 004 e 005 do
+`scr_seq_0186_R07.s`.
+
+**Eventos (zona 377_R16R0301, patches 0751 e 0752, overlay `scr_seq_0208_R16R0301.s`, banco 354):**
+- NPCs do GBA:
+  - o guardião da escada (`SPRITE_GSMAN2`, no lugar do Cut da zona);
+  - o observador (`SPRITE_GSOLDMAN1`);
+  - o viajante (`SPRITE_CAMPBOY`);
+  - o operário (`SPRITE_MOUNT_2`);
+  - a banhista (`SPRITE_WOMAN2`).
+- Placas: o mural e a placa da trilha.
+- Fonte termal: falar com a água pergunta se o jogador quer descansar. Se ele aceitar, a tela escurece, o time é curado
+  e toca a fanfarra.
+- Escada do guardião: fica sempre fechada. Um gatilho em (17,9) mostra a fala e devolve o jogador um passo. No GBA ela
+  abre no pós-jogo, mas a flag desse pós-jogo ainda não existe no DS.
+- Os warps para os portões da Route 16 saem.
+- Nome do lugar: `MAPSEC_ROUTE_16` → "Passway Village". A Route 16 de Kanto, que divide esse mapsec, não é alcançável.
+
+**Fica para a etapa 2:** os NPCs dos interiores do GBA (`Palm182_*`). Os interiores ainda têm os NPCs de Lavender.
+
+**Teste:** `qa_passway.py`, com 20 casos:
+- a ida e a volta a pé com a Route 8;
+- as cinco portas;
+- a saída do Centro e a da casa 2, que voltam para a porta certa;
+- a escada fechada;
+- as quatro placas;
+- os seis NPCs.
+
+**Regressão 55 (27/27).** Nesta rodada, a regressão:
+- passou a incluir o `qa_passway`;
+- foi interrompida uma vez pelo limite de 2 horas e retomada pelos marcadores.
+
+O `qa_pillarton` saiu sem imprimir resultado, uma falha de execução do emulador, já que as capturas saíram e o teste
+parou no meio. Rodado sozinho na mesma ROM, ele passou em todos os casos.

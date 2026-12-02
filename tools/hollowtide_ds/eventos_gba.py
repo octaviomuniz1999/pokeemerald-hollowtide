@@ -56,7 +56,9 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0746-route13-eventos-gba.patch    (zone_event/025_R24.json: Route 13 original, header da Route 24)
   0747-route13-scripts.patch        (script de nivel da Route 24 vazio; scr_seq_0141.s: os itens)
   0748-route8-eventos-gba.patch     (zone_event/012_R07.json: Route 8 original, header da Route 7 de Kanto)
-  0749-route8-scripts.patch         (event_R07.inc: scripts 002-003 do overlay; scr_seq_0141.s: os itens)
+  0749-route8-scripts.patch         (event_R07.inc: scripts 002-005 do overlay; scr_seq_0141.s: os itens)
+  0751-passway-eventos-gba.patch    (zone_event/377_R16R0301.json: Passway Village; saidas dos interiores de Lavender)
+  0752-passway-scripts.patch        (event_R16R0301.inc: scripts 001-008 do overlay; script de nivel vazio)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -875,10 +877,55 @@ ZONAS = {
                                            ((18, 17), "baixo", 421, "SPRITE_GSWOMAN3"),        # Cora
                                            ((22, 5), "baixo", 408, "SPRITE_GSMAN3"))] +        # Auron
                   [{"de": "044_R45", "script": "std_itemball_r45_elixir", "mapa": "Route8", "gba": (3, 20)},       # Never-Melt Ice
-                   {"de": "044_R45", "script": "std_itemball_r45_max_potion", "mapa": "Route8", "gba": (29, 15)}],  # Hyper Potion
+                   {"de": "044_R45", "script": "std_itemball_r45_max_potion", "mapa": "Route8", "gba": (29, 15)},   # Hyper Potion
+                   # (02/12) Passway Village: o menino (copia de um NPC de Celadon)
+                   {"de": "052_T07", "script": "_EV_scr_seq_T07_005 + 1", "mapa": "Passway", "gba": (14, 21),
+                    "lado": "baixo", "campos": {"script": "_EV_scr_seq_R07_005 + 1", "graphics_id": "SPRITE_GSBOY1",
+                                                "hidden_flag": "FLAG_NOTHING"}}],
         novos_coord=[{"script": "_EV_scr_seq_R07_003 + 1", "gba": (16, 49), "width": 2, "length": 1, "value": 0,
                       "var": "VAR_TEMP_x4005"}],                       # portao norte de Horizon (Horizon 52,1)
-        warps={}, coord={}, tirar_warps={"MAP_R07R0101"}),
+        warps={}, coord={}, tirar_warps={"MAP_R07R0101"},
+        # (02/12) Passway Village: as linhas de baixo da vila (y 20-31 do GBA) caem nas celulas da Route 8. Aqui ficam
+        # a placa da cidade (script 004), o menino (005; copia de um NPC de Celadon) e as portas das
+        # casas 2 e 3 (warps 0 e 1 desta zona: os interiores voltam para ca)
+        novos_bg_extra=[{"script": "_EV_scr_seq_R07_004 + 1", "type": 1, "mapa": "Passway", "gba": (15, 20),
+                         "player_facing_dir": 4}],
+        novos_warp=[((23, 24), "MAP_T05R0301", 0, "Passway"), ((5, 23), "MAP_T05R0401", 0, "Passway")]),
+    # Passway Village (PalmPassway, 02/12, etapa 1), header MAP_R16R0301 (area 15; banco de textos e musica ajustados
+    # no arm9, 0750). A arvore de Cut do HGSS vira o guardiao; os outros quatro NPCs sao copias dela. Os tres warps da
+    # Route 16 saem; entram as portas do Centro, do Mart e da casa 1 (interiores de Lavender: Centro, Mart e a casa
+    # R0201). Placas: o mural, a da trilha e as duas da fonte termal; o gatilho da escada do guardiao (fechada)
+    "377_R16R0301": dict(
+        origem=ORIGENS["Passway"],
+        objetos={"std_field_cut": ((19, 9), "esquerda", {"script": "_EV_scr_seq_R16R0301_000 + 1",
+                                                          "graphics_id": "SPRITE_GSMAN2", "hidden_flag": "FLAG_NOTHING"})},
+        placas={}, tirar_placas=set(),
+        novos_obj=[{"de": "377_R16R0301", "script": "std_field_cut", "mapa": "Passway", "gba": p_, "lado": lado,
+                    "campos": {"script": f"_EV_scr_seq_R16R0301_{n:03d} + 1", "graphics_id": spr,
+                               "hidden_flag": "FLAG_NOTHING"}}
+                   for p_, lado, n, spr in (((3, 9), "cima", 1, "SPRITE_GSOLDMAN1"),       # o velho que olha o cume
+                                            ((21, 19), "baixo", 2, "SPRITE_CAMPBOY"),      # viajante
+                                            ((30, 19), "direita", 3, "SPRITE_MOUNT_2"),    # operario
+                                            ((29, 10), "cima", 4, "SPRITE_WOMAN2"))],      # banhista
+        novos_bg=[{"script": "_EV_scr_seq_R16R0301_005 + 1", "type": 1, "gba": (14, 8), "player_facing_dir": 4},   # mural
+                  {"script": "_EV_scr_seq_R16R0301_006 + 1", "type": 1, "gba": (16, 9), "player_facing_dir": 4},   # trilha
+                  {"script": "_EV_scr_seq_R16R0301_007 + 1", "type": 0, "gba": (27, 8), "player_facing_dir": 4},   # fonte
+                  {"script": "_EV_scr_seq_R16R0301_007 + 1", "type": 0, "gba": (28, 8), "player_facing_dir": 4}],
+        novos_coord=[{"script": "_EV_scr_seq_R16R0301_008 + 1", "gba": (17, 9), "width": 2, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4005"}],                                                   # escada do guardiao
+        warps={}, coord={}, tirar_warps={"MAP_R16R0201", "MAP_R16R0101"},
+        novos_warp=[((5, 16), "MAP_T05PC0101", 0), ((11, 16), "MAP_T05FS0101", 0), ((23, 15), "MAP_T05R0201", 0)]),
+    # interiores de Passway (etapa 1): so as saidas (os NPCs do GBA ficam para a etapa 2)
+    "389_T05PC0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                          destinos={0: ("MAP_R16R0301", 0)}),                                      # Centro
+    "388_T05FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                          destinos={0: ("MAP_R16R0301", 1)}),                                      # Mart
+    "390_T05R0201": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_R16R0301", 2)}),                                       # casa 1
+    "391_T05R0301": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_R07", 0)}),                                            # casa 2
+    "392_T05R0401": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_R07", 1)}),                                            # casa 3
 }
 
 
@@ -1294,7 +1341,7 @@ def main(hg, out):
     rel = "data/scr_seq/include/event_R07.inc"
     old = open(os.path.join(hg, rel)).read()
     k_ = old.index("\n.endif")
-    novos = "".join(f".equ _EV_scr_seq_R07_{n:03d}, {n}\n" for n in range(2, 4) if f"_EV_scr_seq_R07_{n:03d}," not in old)
+    novos = "".join(f".equ _EV_scr_seq_R07_{n:03d}, {n}\n" for n in range(2, 6) if f"_EV_scr_seq_R07_{n:03d}," not in old)
     parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
     rel = "data/scr_seq/scr_seq_0141.s"
     old = open(os.path.join(hg, rel)).read()
@@ -1307,6 +1354,23 @@ def main(hg, out):
         new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
     parts.append(diff(rel, old, new))
     open(os.path.join(out, "0749-route8-scripts.patch"), "w").write("".join(parts))
+    # Passway Village (etapa 1): eventos da zona MAP_R16R0301 nas posicoes do GBA e as saidas dos interiores de Lavender
+    # (0751); os scripts 001-008 do overlay no include e o script de nivel da Route 16 vazio (0752). O cabecalho (banco
+    # de textos e musica) e o 0750, feito a mao (armips)
+    parts = []
+    for z_ in ("377_R16R0301", "389_T05PC0101", "388_T05FS0101", "390_T05R0201", "391_T05R0301", "392_T05R0401"):
+        zona(hg, out, z_, "0751.tmp"); parts.append(open(os.path.join(out, "0751.tmp")).read())
+    os.remove(os.path.join(out, "0751.tmp"))
+    open(os.path.join(out, "0751-passway-eventos-gba.patch"), "w").write("".join(parts))
+    rel = "data/scr_seq/include/event_R16R0301.inc"
+    old = open(os.path.join(hg, rel)).read()
+    k_ = old.index("\n.endif")
+    novos = "".join(f".equ _EV_scr_seq_R16R0301_{n:03d}, {n}\n" for n in range(1, 9))
+    parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_R16R0301_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    open(os.path.join(out, "0752-passway-scripts.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

@@ -23,7 +23,8 @@
 // Hollowtide (02/12): header da Route 7 de Kanto = Route 8 (PalmRoute08), ao norte de Horizon. Os quatro treinadores
 // lutam pela visao (std_npc_trainer, falas do 0100). As tres placas do GBA e o portao norte de Horizon: as 4 linhas de
 // cima de Horizon caem nas celulas da Route 8 (header R07), entao o gatilho do portao (Palm170_NorthGate) fica aqui.
-// Textos no banco 336.
+// Passway Village (02/12): as linhas de baixo da vila tambem caem nas celulas da Route 8, entao a placa da cidade
+// e o menino ficam aqui (scripts 004-005). Textos no banco 336.
 
 // text archive to grab from: 336.txt
 
@@ -33,6 +34,8 @@ scrdef scr_seq_R07_000
 scrdef scr_seq_R07_001
 scrdef scr_seq_R07_002
 scrdef scr_seq_R07_003
+scrdef scr_seq_R07_004
+scrdef scr_seq_R07_005
 scrdef_end
 
 // Route 8: placa sul (Palm180_SignSouth)
@@ -87,3 +90,24 @@ _HT_StepDown:
 	step MOVEMENT_STEP_DOWN, 1
 	step_end
 	.balign 4
+
+// Passway Village: placa da cidade (Palm181_TownSign)
+scr_seq_R07_004:
+	play_se SEQ_SE_DP_SELECT
+	lockall
+	npc_msg 4
+	wait_button
+	closemsg
+	releaseall
+	end
+
+// Passway Village: o menino (Palm181_Kid)
+scr_seq_R07_005:
+	play_se SEQ_SE_DP_SELECT
+	lockall
+	faceplayer
+	npc_msg 5
+	wait_button
+	closemsg
+	releaseall
+	end

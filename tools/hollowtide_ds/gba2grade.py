@@ -271,6 +271,19 @@ CONSTRUCOES = {
         # devolve o jogador ate o lago (etapa 3: a porta leva a Celadon Mansion 1F)
         dict(rect=(42, 4, 51, 9), modelo=0xF4, porta=(47, 9), warp=True, altura=1, nota="Star Pavilion"),
     ],
+    "Passway": [
+        # (02/12) os modelos da lista 14 (Celadon, area 15), como em Horizon: Centro, Mart e a casa de Kanto
+        dict(rect=(4, 13, 7, 16), modelo=0x28, porta=(5, 16), warp=True, altura=1, nota="Centro Pokemon"),
+        dict(rect=(10, 13, 13, 16), modelo=0x27, porta=(11, 16), warp=True, altura=1, nota="Poke Mart"),
+        dict(rect=(22, 12, 25, 15), modelo=0x29, porta=(23, 15), warp=True, altura=1, nota="casa (PACIFIDLOG_TOWN_HOUSE1)"),
+        dict(rect=(22, 21, 25, 24), modelo=0x29, porta=(23, 24), warp=True, altura=1, nota="casa (SOOTOPOLIS_CITY_HOUSE7)"),
+        dict(rect=(4, 20, 7, 23), modelo=0x29, porta=(5, 23), warp=True, altura=1, nota="casa (PACIFIDLOG_TOWN_HOUSE4)"),
+        # a fonte termal (tanque de pedra do tileset de Lavaridge): o HGSS nao tem modelo de fonte; vira agua, como o
+        # tanque de Serenia. As placas da fonte (27,8; 28,8) ficam na borda de baixo. Os ajustes sao alturas absolutas:
+        # 4, a do chao da vila (ALTURA_BASE)
+        dict(rect=(25, 4, 30, 8), modelo=None, porta=None, warp=False, altura=4, nota="fonte termal -> agua",
+             ajustes=[((x, y), "~", "4") for x in range(25, 31) for y in range(4, 9)]),
+    ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
@@ -373,7 +386,8 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         "Route7": ("PalmRoute07", 132, 307),       # acima de Serenia (ligacao "up", deslocamento 18)
         "Horizon": ("PalmHorizon", 122, 263),      # acima da Route 7 (ligacao "up", deslocamento -10)
         "Route13": ("PalmRoute13", 168, 315),      # a direita da Route 7 (ligacao "right", deslocamento 8)
-        "Route8": ("PalmRoute08", 158, 215)}       # acima de Horizon (ligacao "up", deslocamento 36)
+        "Route8": ("PalmRoute08", 158, 215),       # acima de Horizon (ligacao "up", deslocamento 36)
+        "Passway": ("PalmPassway", 160, 183)}      # acima da Route 8 (ligacao "up", deslocamento 2)
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
@@ -589,11 +603,12 @@ def terracos(tiles, hh, w, h):
             hh[i] = H[i]
 
 
-TERRACOS = {"Route3", "Pillarton", "Route8"}   # Route 8 (02/12): tres paredoes de montanha, cada um com escada
+TERRACOS = {"Route3", "Pillarton", "Route8", "Passway"}   # Route 8 (02/12): tres paredoes de montanha, cada um com escada
+# Passway (02/12): o largo de cima (a trilha da Storm Trail) atras do paredao com a escada do guardiao
 # Altura somada ao mapa inteiro, para casar com o vizinho na divisa: Ferralia fica no plato da Route 3 (a placa do GBA:
 # "up the SERRA trail to the plateau and FERRALIA"), no nivel 4 do alto da Route 3; no nivel 1 a divisa virava um degrau
 # de 3 tiles que o jogador nao descia (teste dirigido de 25/11)
-ALTURA_BASE = {"Ferralia": 3}
+ALTURA_BASE = {"Ferralia": 3, "Passway": 3}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
 
 
 def heights(w, h, elev, tiles=None):

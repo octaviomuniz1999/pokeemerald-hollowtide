@@ -24,7 +24,8 @@
    "Route7": 17,
    "Horizon": 55,
    "Route13": 28,
-   "Route8": 15
+   "Route8": 15,
+   "Passway": 422
   },
   "padrao": 60,
   "modelos_area": [
@@ -218,6 +219,14 @@
     171,
     172,
     173
+   ],
+   "422": [
+    169,
+    170,
+    171,
+    172,
+    173,
+    174
    ]
   },
   "substituir": {
@@ -264,7 +273,8 @@
    }
   ],
   "_route13_por_que": "02/12: Route 13 original (PalmRoute13) a direita da Route 7 (ligacao \"right\", deslocamento 8), header da Route 24 (R24, area 13, a mesma da Route 7), doadores dos blocos da Route 9 e da Route 25 como a Route 7 (137-139, 148 e o 149, que desenha o mar das lagoas). A Route 13 comeca na coluna 230 do desenho: 26 das 40 colunas caem na coluna de celulas 7, que tambem tem as 6 ultimas colunas da Route 7. A celula (7,10) fica com o header da Route 7 (o Colin, treinador da Route 7, esta nela) e os eventos da Route 13 nessa faixa (a placa e a Spell Tag) vao para a zona da Route 7; a celula (7,11) fica com o header da Route 13 e a bola da Pixie Plate da Route 7 (que cai nela) vai para a zona da Route 24",
-  "_route8_por_que": "02/12: Route 8 original (PalmRoute08) acima de Horizon (ligacao \"up\", deslocamento 36), header da Route 7 de Kanto (R07, area 15, a mesma de Horizon), doadores do bloco 169 da Route 7 de Kanto (penhasco, rampa, mato, arvores) e dos blocos de Celadon (170-173). Mapa de montanha que o GBA desenha plano: tres paredoes, cada um com escada, viram patamares (TERRACOS). A celula (6,8) tem mais tiles de Horizon (as 4 linhas de arvores do topo) que da Route 8 e fica com o header da Route 8 (headers_celula): a Never-Melt Ice da Route 8 esta nela. As 4 linhas de cima de Horizon nas celulas (6,8) e (7,8) ficam com o header da Route 8; o gatilho do portao norte de Horizon vai para a zona da Route 8"
+  "_route8_por_que": "02/12: Route 8 original (PalmRoute08) acima de Horizon (ligacao \"up\", deslocamento 36), header da Route 7 de Kanto (R07, area 15, a mesma de Horizon), doadores do bloco 169 da Route 7 de Kanto (penhasco, rampa, mato, arvores) e dos blocos de Celadon (170-173). Mapa de montanha que o GBA desenha plano: tres paredoes, cada um com escada, viram patamares (TERRACOS). A celula (6,8) tem mais tiles de Horizon (as 4 linhas de arvores do topo) que da Route 8 e fica com o header da Route 8 (headers_celula): a Never-Melt Ice da Route 8 esta nela. As 4 linhas de cima de Horizon nas celulas (6,8) e (7,8) ficam com o header da Route 8; o gatilho do portao norte de Horizon vai para a zona da Route 8",
+  "_passway_por_que": "02/12: Passway Village original (PalmPassway) acima da Route 8 (ligacao \"up\", deslocamento 2), header MAP_R16R0301 (o trecho da Route 16 a oeste do portao, area 15, a mesma da Route 8 e de Horizon: a area 15 so tem tres headers no mundo, R07, T07 e este). Assim a vila usa a lista de construcoes 14 (Centro, Mart e a casa de Kanto, como Horizon) e as texturas da area, sem emenda na divisa com a Route 8. O cabecalho e ajustado no arm9 (0750): o banco de textos 3 (as falas de golpes das batalhas) vira o 354, o da Route 16 (inalcancavel), e a musica de rota vira a de Azalea. Doadores: o bloco 169 da Route 7 de Kanto (penhasco do largo de cima) e os de Celadon (170-173) e o 174 (agua da fonte). A vila fica no nivel 4 (ALTURA_BASE), o do patamar de cima da Route 8; o largo de cima, atras do paredao com a escada do guardiao, no 5 (TERRACOS). As linhas de baixo da vila (y 20-31 do GBA) caem nas celulas da Route 8 (linha 7): as casas 2 e 3, a placa da cidade e o menino ficam na zona da Route 8."
  },
  {
   "land": 313,

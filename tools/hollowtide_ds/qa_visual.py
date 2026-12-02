@@ -14,7 +14,7 @@ from ds_driver import DS
 import lunia_mundo as L
 
 TAM = {"Dawnmere": (34, 29), "Route1": (40, 53), "Harvestvale": (39, 37), "Route2": (40, 48), "Brisa": (72, 60), "Route3": (56, 80), "Ferralia": (72, 64),
-       "Route4": (52, 32), "Tradepost": (40, 32), "Route5": (42, 52), "Pillarton": (56, 44), "Route6": (54, 36), "Serenia": (44, 40), "Route7": (36, 56), "Horizon": (56, 44), "Route13": (40, 32), "Route8": (34, 48)}
+       "Route4": (52, 32), "Tradepost": (40, 32), "Route5": (42, 52), "Pillarton": (56, 44), "Route6": (54, 36), "Serenia": (44, 40), "Route7": (36, 56), "Horizon": (56, 44), "Route13": (40, 32), "Route8": (34, 48), "Passway": (36, 32)}
 PADRAO = struct.pack("<5H", 176, 60, 0, 1111, 2222)   # warp MAP_T20, 0, 1111, 2222 (provas/visual)
 
 

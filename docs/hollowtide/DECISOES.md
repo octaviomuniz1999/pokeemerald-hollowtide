@@ -153,6 +153,17 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 02/12/2026 — Passway Village (etapa 1)
+- A vila usa o header da Route 16 de Kanto (trecho R16R0301), o único header livre da área da Route 8. Um patch no arm9
+  troca o banco de textos e a música desse header. A música é a de Azalea.
+- A fonte termal do GBA vira água no DS. Falar com ela cura o time, porque no HGSS não há como andar dentro de uma fonte.
+- A escada do guardião fica fechada até existir no DS a flag do pós-jogo.
+- Os interiores são os de Lavender até a etapa 2, que traz os NPCs dos interiores do GBA.
+- O menino, que no GBA anda pela praça, fica parado e virado para baixo no DS. O objeto dele é copiado de um NPC de
+  Celadon.
+- Sprites: o Guardian usa `SPRITE_GSMAN2`, o Watcher `SPRITE_GSOLDMAN1`, o Traveler `SPRITE_CAMPBOY`, o Worker
+  `SPRITE_MOUNT_2` e a Bather `SPRITE_WOMAN2`.
+
 ## 02/12/2026 — Route 8
 - A Route 8 usa o header da Route 7 de Kanto, da mesma área de Horizon.
 - Os três paredões da montanha viram patamares, um nível por escada, como na Route 3 e em Pillarton.

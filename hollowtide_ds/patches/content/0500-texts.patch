@@ -90,13 +90,15 @@
 \ No newline at end of file
 --- a/data/text/custom/336.txt
 +++ b/data/text/custom/336.txt
-@@ -1,2 +1,4 @@
+@@ -1,2 +1,6 @@
 -There is a notice!\r...Uncouth Trainers have been holding\nbattles in the Underground Path.\rBecause of rising complaints by local\nresidents, the Underground Path has\fbeen sealed indefinitely.\f           Signed, the Celadon Police
 -It won’t open!\rIt’s locked...
 +Route 8 · Old Slopes\nSouth: Horizon City
 +Lake Viewpoint\rOn clear nights, the lake below\nholds every star in the sky.
 +Route 8\nNorth: Passway Village
 +The mountain road north is closed.\rA sign reads: “Route 8 · Closed\nuntil the lake is safe again.”
++Passway Village\n“Rest here before the mountain.”
++Grandma says a black dog once\nguarded our village!\rI’ve never seen it, though.
 \ No newline at end of file
 --- a/data/text/custom/340.txt
 +++ b/data/text/custom/340.txt
@@ -135,6 +137,21 @@
 +The door is locked.
 +East: Route 6 - Serenia\rThe garden path is closed until the\ncity’s Gym Leader gives the word.
 +Route 6 - Garden Path West:\nPillarton City East: Serenia
+\ No newline at end of file
+--- a/data/text/custom/354.txt
++++ b/data/text/custom/354.txt
+@@ -1 +1,10 @@
+-The Cycling Road starts here!\rEnjoy coasting downhill on\nyour Bicycle!
++Guardian: I’ve guarded these stairs\nfor twenty years.\rI’ve never seen the sky above the\nsummit this dark. Nobody goes up.
++Look up there, past the stairs.\rThe clouds over the summit turn\ndarker every evening.\rOld travelers say the mountain is\nwaiting for something.
++I came all the way from Ferralia.\nEvery traveler rests in Passway\rbefore crossing to the other side.
++We cleared the rockslide! The road to\nVoltara is open again.\rWatch out, though. They say the city\nkeeps losing power.
++Aaah… This spring has warmed tired\ntravelers for hundreds of years.
++An old mural is carved into the rock.\rIt shows travelers climbing a\nmountain under a dark sky.\rAt the center, someone holds up a\nround emblem…\rIt looks a lot like your Atlas\nMedallion.
++Summit Trail\nClosed by order of the Pokémon League.
++Steam rises from the hot spring.\nWould you like to rest a while?
++You and your Pokémon feel completely\nrefreshed!
++Guardian: Hold it right there!\rThis trail is not a tourist route.\nThe winds up there are too strong,\rand the League has closed the way.
 \ No newline at end of file
 --- a/data/text/custom/362.txt
 +++ b/data/text/custom/362.txt

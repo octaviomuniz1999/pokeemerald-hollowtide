@@ -1251,5 +1251,97 @@
   "desconhecidos": {},
   "warps": [],
   "construcoes": []
+ },
+ "Passway": {
+  "gba": "PalmPassway",
+  "origem": [
+   222,
+   204
+  ],
+  "tam": [
+   36,
+   32
+  ],
+  "desconhecidos": {},
+  "warps": [
+   [
+    227,
+    220,
+    "MAP_FALLARBOR_TOWN_POKEMON_CENTER_1F"
+   ],
+   [
+    233,
+    220,
+    "MAP_FALLARBOR_TOWN_MART"
+   ],
+   [
+    245,
+    219,
+    "MAP_PACIFIDLOG_TOWN_HOUSE1"
+   ],
+   [
+    245,
+    228,
+    "MAP_SOOTOPOLIS_CITY_HOUSE7"
+   ],
+   [
+    227,
+    227,
+    "MAP_PACIFIDLOG_TOWN_HOUSE4"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "pc (Centro Pokemon)",
+    "porta_ds": [
+     227,
+     220
+    ],
+    "warp": true,
+    "nota": "Centro Pokemon"
+   },
+   {
+    "modelo": "fs (Poke Mart)",
+    "porta_ds": [
+     233,
+     220
+    ],
+    "warp": true,
+    "nota": "Poke Mart"
+   },
+   {
+    "modelo": "kn_h01 (casa de Kanto)",
+    "porta_ds": [
+     245,
+     219
+    ],
+    "warp": true,
+    "nota": "casa (PACIFIDLOG_TOWN_HOUSE1)"
+   },
+   {
+    "modelo": "kn_h01 (casa de Kanto)",
+    "porta_ds": [
+     245,
+     228
+    ],
+    "warp": true,
+    "nota": "casa (SOOTOPOLIS_CITY_HOUSE7)"
+   },
+   {
+    "modelo": "kn_h01 (casa de Kanto)",
+    "porta_ds": [
+     227,
+     227
+    ],
+    "warp": true,
+    "nota": "casa (PACIFIDLOG_TOWN_HOUSE4)"
+   },
+   {
+    "modelo": null,
+    "porta_ds": null,
+    "warp": false,
+    "nota": "fonte termal -> agua"
+   }
+  ]
  }
 }

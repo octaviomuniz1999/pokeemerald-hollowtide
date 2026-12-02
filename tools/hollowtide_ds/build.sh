@@ -28,7 +28,7 @@ git checkout -q -f "$COMMIT"
 git submodule update --init --recursive -q
 # limpa edicoes e despejos de builds anteriores (build/ fica, para recompilar so o que mudou)
 git checkout -q -- .
-git clean -q -fd data/scr_seq data/eventdata data/text
+git clean -q -fd data/scr_seq data/eventdata data/text armips/asm   # armips/asm: arquivos novos dos patches (0750)
 cp "$ROM" rom.nds
 [ -d .venv ] || { python3 -m venv .venv; .venv/bin/pip install -q -r requirements.txt; }
 . .venv/bin/activate

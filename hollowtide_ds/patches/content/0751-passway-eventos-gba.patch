@@ -1,0 +1,268 @@
+--- a/data/eventdata/zone_event/377_R16R0301.json
++++ b/data/eventdata/zone_event/377_R16R0301.json
+@@ -4,43 +4,157 @@
+   "object_events": [
+     {
+       "id": "obj_R16R0301_tree",
+-      "graphics_id": "SPRITE_TREE",
+-      "movement_type": 0,
++      "graphics_id": "SPRITE_GSMAN2",
++      "movement_type": 16,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_MAPTEMP_010",
+-      "script": "std_field_cut",
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_R16R0301_000 + 1",
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 241,
++      "z": 213,
++      "y": 0
++    },
++    {
++      "id": 1,
++      "graphics_id": "SPRITE_GSOLDMAN1",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_R16R0301_001 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 1167,
+-      "z": 264,
++      "x": 225,
++      "z": 213,
++      "y": 0
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_CAMPBOY",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_R16R0301_002 + 1",
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 243,
++      "z": 223,
++      "y": 0
++    },
++    {
++      "id": 3,
++      "graphics_id": "SPRITE_MOUNT_2",
++      "movement_type": 17,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_R16R0301_003 + 1",
++      "initial_dir": 3,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 252,
++      "z": 223,
++      "y": 0
++    },
++    {
++      "id": 4,
++      "graphics_id": "SPRITE_WOMAN2",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_R16R0301_004 + 1",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 251,
++      "z": 214,
+       "y": 0
+     }
+   ],
+   "warp_events": [
+     {
+-      "x": 1158,
+-      "z": 276,
+-      "dest_header_id": "MAP_R16R0201",
++      "x": 227,
++      "z": 220,
++      "dest_header_id": "MAP_T05PC0101",
+       "dest_warp_id": 0,
+       "y": 0
+     },
+     {
+-      "x": 1158,
+-      "z": 277,
+-      "dest_header_id": "MAP_R16R0201",
++      "x": 233,
++      "z": 220,
++      "dest_header_id": "MAP_T05FS0101",
+       "dest_warp_id": 0,
+       "y": 0
+     },
+     {
+-      "x": 1153,
+-      "z": 258,
+-      "dest_header_id": "MAP_R16R0101",
++      "x": 245,
++      "z": 219,
++      "dest_header_id": "MAP_T05R0201",
+       "dest_warp_id": 0,
+       "y": 0
+     }
++  ],
++  "coord_events": [
++    {
++      "script": "_EV_scr_seq_R16R0301_008 + 1",
++      "x": 239,
++      "z": 213,
++      "width": 2,
++      "length": 1,
++      "y": 0,
++      "value": 0,
++      "var": "VAR_TEMP_x4005"
++    }
++  ],
++  "bg_events": [
++    {
++      "script": "_EV_scr_seq_R16R0301_005 + 1",
++      "type": 1,
++      "x": 236,
++      "z": 212,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_R16R0301_006 + 1",
++      "type": 1,
++      "x": 238,
++      "z": 213,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_R16R0301_007 + 1",
++      "type": 0,
++      "x": 249,
++      "z": 212,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_R16R0301_007 + 1",
++      "type": 0,
++      "x": 250,
++      "z": 212,
++      "y": 0,
++      "player_facing_dir": 4
++    }
+   ]
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/389_T05PC0101.json
++++ b/data/eventdata/zone_event/389_T05PC0101.json
+@@ -136,7 +136,7 @@
+     {
+       "x": 8,
+       "z": 19,
+-      "dest_header_id": "MAP_T05",
++      "dest_header_id": "MAP_R16R0301",
+       "dest_warp_id": 0,
+       "y": 0
+     },
+@@ -147,5 +147,6 @@
+       "dest_warp_id": 0,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/388_T05FS0101.json
++++ b/data/eventdata/zone_event/388_T05FS0101.json
+@@ -109,9 +109,11 @@
+     {
+       "x": 4,
+       "z": 11,
+-      "dest_header_id": "MAP_T05",
+-      "dest_warp_id": 4,
++      "dest_header_id": "MAP_R16R0301",
++      "dest_warp_id": 1,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/390_T05R0201.json
++++ b/data/eventdata/zone_event/390_T05R0201.json
+@@ -92,9 +92,11 @@
+     {
+       "x": 5,
+       "z": 12,
+-      "dest_header_id": "MAP_T05",
+-      "dest_warp_id": 1,
++      "dest_header_id": "MAP_R16R0301",
++      "dest_warp_id": 2,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/391_T05R0301.json
++++ b/data/eventdata/zone_event/391_T05R0301.json
+@@ -24,9 +24,11 @@
+     {
+       "x": 4,
+       "z": 8,
+-      "dest_header_id": "MAP_T05",
+-      "dest_warp_id": 2,
++      "dest_header_id": "MAP_R07",
++      "dest_warp_id": 0,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/392_T05R0401.json
++++ b/data/eventdata/zone_event/392_T05R0401.json
+@@ -24,9 +24,11 @@
+     {
+       "x": 5,
+       "z": 8,
+-      "dest_header_id": "MAP_T05",
+-      "dest_warp_id": 3,
++      "dest_header_id": "MAP_R07",
++      "dest_warp_id": 1,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file

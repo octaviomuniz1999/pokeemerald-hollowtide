@@ -1,0 +1,28 @@
+--- a/data/scr_seq/include/event_R16R0301.inc
++++ b/data/scr_seq/include/event_R16R0301.inc
+@@ -5,4 +5,12 @@
+ 
+ .equ obj_R16R0301_tree, 0
+ 
++.equ _EV_scr_seq_R16R0301_001, 1
++.equ _EV_scr_seq_R16R0301_002, 2
++.equ _EV_scr_seq_R16R0301_003, 3
++.equ _EV_scr_seq_R16R0301_004, 4
++.equ _EV_scr_seq_R16R0301_005, 5
++.equ _EV_scr_seq_R16R0301_006, 6
++.equ _EV_scr_seq_R16R0301_007, 7
++.equ _EV_scr_seq_R16R0301_008, 8
+ .endif //SCR_SEQ_R16R0301_H_
+--- a/data/scr_seq/scr_seq_0453_R16R0301_hdr.s
++++ b/data/scr_seq/scr_seq_0453_R16R0301_hdr.s
+@@ -23,10 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 1, 0
+ 	.byte 0
+-
+ 	.balign 4

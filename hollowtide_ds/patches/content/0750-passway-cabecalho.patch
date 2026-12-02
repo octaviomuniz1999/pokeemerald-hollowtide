@@ -1,0 +1,35 @@
+--- a/armips/global.s
++++ b/armips/global.s
+@@ -15,6 +15,7 @@
+ .include "armips/asm/overworlds.s" // code for overworlds, specifically repointing gOWTagToFileNum and making dimorphism a byte instead of a halfword.
+ 
+ .include "armips/asm/no_partner_double_battles.s" // allows no partner double battles
++.include "armips/asm/hollowtide_cabecalhos.s" // Hollowtide: campos de map headers (banco de textos, musica)
+ 
+ .if FAIRY_TYPE_IMPLEMENTED == 1
+ 
+--- /dev/null
++++ b/armips/asm/hollowtide_cabecalhos.s
+@@ -0,0 +1,22 @@
++.nds
++.thumb
++
++// Hollowtide (02/12): campos da tabela de map headers do arm9 (0x020F6BE0, 24 bytes por mapa:
++// +10 banco de textos, +12 musica de dia, +14 musica de noite).
++
++MAP_HEADERS equ 0x020F6BE0
++MAP_HEADER_SIZE equ 24
++MAP_R16R0301 equ 422
++
++.open "base/arm9.bin", 0x02000000
++
++// Passway Village (PalmPassway) usa o header MAP_R16R0301 (area 15, a da Route 8 e de Horizon). O banco de textos
++// dele era o 3 (as falas de golpes das batalhas, compartilhado): passa a ser o 354, o da Route 16 (inalcancavel).
++// A musica de rota (1055) vira a de Azalea (1021): uma vila de montanha, como a do GBA (MUS_FALLARBOR).
++.org MAP_HEADERS + MAP_R16R0301 * MAP_HEADER_SIZE + 10
++.halfword 354
++.org MAP_HEADERS + MAP_R16R0301 * MAP_HEADER_SIZE + 12
++.halfword 1021
++.halfword 1021
++
++.close

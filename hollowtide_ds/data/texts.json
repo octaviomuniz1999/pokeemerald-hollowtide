@@ -1762,6 +1762,57 @@
   "3": {
    "gba": "Palm170_TextNorthGate",
    "_por_que": "Horizon original (02/12): o portao norte; as 4 linhas de cima de Horizon caem nas celulas da Route 8 (header R07)"
+  },
+  "4": {
+   "gba": "Palm181_TownSign_Text",
+   "_por_que": "Passway Village original (02/12): as linhas de baixo da vila caem nas celulas da Route 8 (header R07); fala do GBA no overlay 0186 (a placa da cidade)"
+  },
+  "5": {
+   "gba": "Palm181_Kid_Text",
+   "_por_que": "Passway Village original (02/12): as linhas de baixo da vila caem nas celulas da Route 8 (header R07); fala do GBA no overlay 0186 (o menino)"
+  }
+ },
+ "354": {
+  "_": "Passway Village (header MAP_R16R0301, scripts 208 no overlay; banco 354, o da Route 16, pelo 0750)",
+  "0": {
+   "gba": "Palm181_Guardian_Text",
+   "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750)"
+  },
+  "1": {
+   "gba": "Palm181_Watcher_Text",
+   "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750)"
+  },
+  "2": {
+   "gba": "Palm181_Traveler_Text",
+   "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750)"
+  },
+  "3": {
+   "gba": "Palm181_Worker_Text",
+   "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750)"
+  },
+  "4": {
+   "gba": "Palm181_Bather_Text",
+   "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750)"
+  },
+  "5": {
+   "gba": "Palm181_Mural_Text",
+   "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750) (o mural na rocha)"
+  },
+  "6": {
+   "gba": "Palm181_StairSign_Text",
+   "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750) (a placa da trilha do cume)"
+  },
+  "7": {
+   "gba": "Palm181_TextSpring",
+   "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750) (a fonte termal; pergunta sim/nao)"
+  },
+  "8": {
+   "gba": "Palm181_TextSpringDone",
+   "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750)"
+  },
+  "9": {
+   "gba": "Palm181_TextStairGate",
+   "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750) (a escada do guardiao, fechada)"
   }
  }
 }

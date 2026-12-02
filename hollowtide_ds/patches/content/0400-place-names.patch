@@ -32,7 +32,7 @@
  Fuchsia City
  Cinnabar Island
  Indigo Plateau
-@@ -152,12 +152,12 @@
+@@ -152,17 +152,17 @@
  Route 3
  Route 4
  Route 5
@@ -49,6 +49,12 @@
  Route 12
  Route 13
  Route 14
+ Route 15
+-Route 16
++Passway Village
+ Route 17
+ Route 18
+ Route 19
 @@ -170,22 +170,22 @@
  Route 21
  Route 22
