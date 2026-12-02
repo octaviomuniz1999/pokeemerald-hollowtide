@@ -153,6 +153,20 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 01/12/2026 — Horizon (etapa 2)
+- A estação do lago é o Rocket Hideout B1F de Mahogany. Os amplificadores ficam nos armários e numa máquina; o
+  terminal é o computador do HGSS.
+- O LOTAD e o PIPLUP ficam de fora: o HGSS não tem sprite parado deles, e o de Pokémon que segue trava o mapa. O
+  terminal pede o MARILL e o PSYDUCK.
+- O ginásio da Chelsia é o interior do de Pewter. A 6ª insígnia ocupa a vaga da Mineral Badge.
+- **Pendente do diretor:** a TM Dazzling Gleam não existe em nenhuma TM do hg-engine. A Chelsia só dá a insígnia,
+  como na Bulldoze do Tchum.
+- Sem flags livres em Kanto, as cinco flags novas vêm de scripts de Johto já trocados e sem uso. "Venceu a Chelsia"
+  usa a própria insígnia.
+- Os NPCs dos interiores que andavam pela sala ficam parados, como no GBA: dois de Tradepost, três das casas de
+  Ferralia, mais o garoto do Mart de Tradepost, três de Pillarton e dois do Centro de Serenia. Andando pela sala,
+  como no HGSS, a viajante não atendia de baixo. Regra: um NPC que fica parado no GBA fica parado no DS.
+
 ## 01/12/2026 — Horizon (etapa 1)
 - Header de Celadon (área 15). Tem ginásio, e a Celadon Mansion vira o Star Pavilion. A estação de controle do lago é a
   loja de departamentos de Celadon, o único prédio da lista com a largura da planta do GBA.

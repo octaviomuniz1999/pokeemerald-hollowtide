@@ -1156,8 +1156,8 @@
      189,
      299
     ],
-    "warp": false,
-    "nota": "estacao do lago (trancada)"
+    "warp": true,
+    "nota": "estacao do lago"
    },
    {
     "modelo": "pc (Centro Pokemon)",

@@ -257,9 +257,9 @@ CONSTRUCOES = {
     ],
     "Horizon": [
         # estacao de controle do lago (PALM_LAKE_STATION): a loja de departamentos de Celadon, o unico predio da lista
-        # 14 com a largura da planta do GBA (7 colunas) e porta no meio; a porta e de verdade no etapa 2 (o evento do
-        # lago); por enquanto decorativa (o GBA tranca a porta ate a Chelsia)
-        dict(rect=(2, 11, 8, 15), modelo=0xF2, porta=(5, 15), warp=False, altura=1, nota="estacao do lago (trancada)"),
+        # 14 com a largura da planta do GBA (7 colunas) e porta no meio; a porta leva ao Rocket Hideout B1F (etapa 2);
+        # o gatilho na frente dela devolve o jogador ate a Chelsia
+        dict(rect=(2, 11, 8, 15), modelo=0xF2, porta=(5, 15), warp=True, altura=1, nota="estacao do lago"),
         dict(rect=(6, 25, 9, 28), modelo=0x28, porta=(7, 28), warp=True, altura=1, nota="Centro Pokemon"),
         dict(rect=(13, 26, 16, 28), modelo=0x27, porta=(14, 28), warp=True, altura=1, nota="Poke Mart"),
         dict(rect=(36, 24, 42, 29), modelo=0xF5, porta=(39, 29), warp=True, altura=1, nota="ginasio da Chelsia"),

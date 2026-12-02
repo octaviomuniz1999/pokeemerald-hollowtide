@@ -1,5 +1,23 @@
 --- a/data/eventdata/zone_event/363_T11PC0101.json
 +++ b/data/eventdata/zone_event/363_T11PC0101.json
+@@ -83,7 +83,7 @@
+     {
+       "id": "obj_T11PC0101_gswoman1",
+       "graphics_id": "SPRITE_GSWOMAN1",
+-      "movement_type": 5,
++      "movement_type": 16,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T11PC0101_001 + 1",
+@@ -91,7 +91,7 @@
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+-      "movement_range_x": 1,
++      "movement_range_x": 0,
+       "movement_range_z": 0,
+       "x": 14,
+       "z": 13,
 @@ -99,7 +99,7 @@
      },
      {
@@ -9,6 +27,26 @@
        "movement_type": 17,
        "trainer_type": 0,
        "hidden_flag": "FLAG_NOTHING",
+@@ -117,7 +117,7 @@
+     {
+       "id": "obj_T11PC0101_gsboy1",
+       "graphics_id": "SPRITE_GSBOY1",
+-      "movement_type": 3,
++      "movement_type": 14,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T11PC0101_003 + 1",
+@@ -125,8 +125,8 @@
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+-      "movement_range_x": 1,
+-      "movement_range_z": 1,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
+       "x": 3,
+       "z": 18,
+       "y": 0
 @@ -136,8 +136,8 @@
      {
        "x": 8,
@@ -31,15 +69,27 @@
 \ No newline at end of file
 --- a/data/eventdata/zone_event/365_T11FS0101.json
 +++ b/data/eventdata/zone_event/365_T11FS0101.json
-@@ -21,7 +21,7 @@
+@@ -21,16 +21,16 @@
      },
      {
        "id": "obj_T11FS0101_gsman3",
 -      "graphics_id": "SPRITE_GSMAN3",
+-      "movement_type": 5,
 +      "graphics_id": "SPRITE_GSOLDMAN1",
-       "movement_type": 5,
++      "movement_type": 15,
        "trainer_type": 0,
        "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T11FS0101_002 + 1",
+-      "initial_dir": 2,
++      "initial_dir": 1,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+-      "movement_range_x": 1,
++      "movement_range_x": 0,
+       "movement_range_z": 0,
+       "x": 10,
+       "z": 4,
 @@ -38,7 +38,7 @@
      },
      {

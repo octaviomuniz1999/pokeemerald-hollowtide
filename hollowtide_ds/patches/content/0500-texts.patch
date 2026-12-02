@@ -1,3 +1,31 @@
+--- a/data/text/custom/112.txt
++++ b/data/text/custom/112.txt
+@@ -1,11 +1,13 @@
+-Hey!\nIntruder alert!\r
+-It’s my turn!\nThere’s no escape!\r
+-It’s a PERSIAN statue...\nIts eyes are glowing red...\rYou feel that somebody may be\nwatching...
+-It’s a PERSIAN statue...\nIts eyes are glowing blue...\rYou don’t feel anyone watching you...
+-The eyes of the PERSIAN statue\nare no longer glowing...
+-A secret switch!\rThe red switch is flashing in a\nsuspicious manner.\fWill you press it? {YESNO 0}
+-A secret switch!\rThe blue switch is lit.\fWill you press it? {YESNO 0}
+-Better press it.\r
+-The secret switch is not lit anymore...
+-The surveillance system is off!
+-The surveillance system is on!
++Chelsia: The hum is coming from those\nbig tanks. Amplifiers? Here?\rAnd there are Pokémon caught in nets\nover there!\rPlease shut down the machines and\nfree the Pokémon. I’ll watch the exit.
++Chelsia: The lake is breathing again.\nThank you, {STRVAR_1 3, 0, 0}.\rEven when everything seems confusing,\na little light helps you find the way.\rI’ll be waiting at my Gym.\nCome and see me there!
++A Marill is tangled in a Team Palm\nnet!
++You untangled the net.\nMarill dove happily into the pool!
++A Psyduck is stuck in a net, holding\nits head in pain.
++You freed Psyduck!\nIt waddled off toward the water.
++A machine is humming loudly.\nA label reads “Amplifier · Palm”.\rShut it down?
++The amplifier powered down.\nThe humming fades away…
++The amplifier is silent.
++All the warning lights are off.\nOne file was left on the screen.
++Unidentified Record Source: External\nDirection: North Signal: Irregular\rThere is nothing else in the file.
++Chelsia: “External… north…”\nWhat does that mean?\rWhatever Team Palm was measuring,\nthe lake was only an echo of it.\rLook, the water is already going\ndown! Thank you, {STRVAR_1 3, 0, 0}!\rI’ll open my Gym right away.\nCome and challenge me there!
++The terminal shows three wave graphs\nand three warning lights.\rSomething here is still running, and\nPokémon are still trapped.
+\ No newline at end of file
 --- a/data/text/custom/190.txt
 +++ b/data/text/custom/190.txt
 @@ -1,9 +1,9 @@
@@ -175,6 +203,27 @@
  MILTANK: Mooo!
  Baoba: ...Ohh!\nWhat you are holding is...\fwhat they call...a Pokédex!\fHaven’t seen one of those in ages.\rMy name is Baoba!\rI used to run a Safari Zone in\nFuchsia City, but it was becoming\fout of date with new entertainment\foptions coming out.\rI decided to go overseas to learn\nthe newest technology and open a\fstate-of-the-art Safari Zone\fin Cianwood.\rIt may be more than a coincidence\nthat we are chatting.\rWhy don’t we register each other’s\nnumbers in the Pokégear?\rI can give you a call once the Safari\nZone is open before I call anyone else!\r
  Do you want to register? {YESNO 0}
+--- a/data/text/custom/462.txt
++++ b/data/text/custom/462.txt
+@@ -1,10 +1,10 @@
+-Brock: Wow, it’s not often that we\nget a challenger from Johto.\rI’m Brock, the Pewter Gym Leader.\fI’m an expert on Rock-type Pokémon.\rMy Pokémon are impervious to most\nphysical attacks.\rYou’ll have a hard time inflicting\nany damage.\rCome on!\r
+-Brock: Your Pokémon’s powerful\nattacks overcame my\frock-hard resistance...\rYou’re stronger than\nI expected...\fGo ahead--take this Badge.\r
+-{STRVAR_1 3, 0, 0} received\nthe Boulder Badge from Brock!
+-Brock: I really enjoyed the battle\nwith you, {STRVAR_1 3, 0, 0}!\fI’ll give you the move Rock Slide, too.\rIt can sometimes cause your foe\nto flinch.\r
+-Brock: I really enjoyed the battle\nwith you, {STRVAR_1 3, 0, 0}!\fI’ll give you the move Rock Slide, too.\rIt can sometimes cause your foe\nto flinch.\r
+-Brock: The world is huge. There are\nstill many strong Trainers like you.\rJust wait and see.\rI’m going to become a lot\nstronger, too.
+-Yo! Legend in the making! You look...\freally rocking.\rAre you battling the Gym Leaders\nof Kanto?\rThey’re strong and dedicated people,\njust like Johto’s Gym Leaders.
+-Yo! Legend in the making! That Gym\ndidn’t give you much trouble.\rThe way you took charge was\nreally inspiring.\fI mean that seriously.
++Chelsia: You came! And the lake is\ncalm again, thanks to you.\rEvery night, the stars shine on this\nlake. Even when the water trembles,\rthey’re still up there, waiting.\rI’d like to show you the light my\nPokémon carry. Ready?
++{STRVAR_1 3, 0, 0} received the Horizon Badge\nfrom Chelsia.\rThe Horizon Badge shows you can find\nyour way, even in the dark.
++That signal Team Palm\nrecorded… “external, north”.\rI keep thinking about it.\rTake care out there, {STRVAR_1 3, 0, 0}. Even\nwhen everything seems confusing, a\rlittle light helps you find the way.
++Chelsia: Piplup and I watch the stars\nover the lake every night.\rLately they look a little clearer.\nI think that’s thanks to you.
++Hey, future Champion {STRVAR_1 3, 0, 0}!\rThis is the Lake of Stars. Chelsia\nuses Fairy-type Pokémon.\rSteel and Poison moves work well!
++You lit up every constellation!\nNow that’s what I call a bright future!
++Horizon City Pokémon Gym\rChelsia’s Certified Trainers:\n{STRVAR_1 3, 0, 0}?
++Horizon City Pokémon Gym\rChelsia’s Certified Trainers:\n{STRVAR_1 3, 0, 0}
+ Pewter City Pokémon Gym
+ Pewter City Pokémon Gym\rLeader: Brock\nCertified Trainer!\f{STRVAR_1 3, 0, 0}
 --- a/data/text/custom/467.txt
 +++ b/data/text/custom/467.txt
 @@ -1,19 +1,25 @@

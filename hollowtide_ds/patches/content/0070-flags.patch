@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/data/scr_seq/include/hollowtide_flags.inc
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,38 @@
 +// gerado por tools/hollowtide_ds/flags.py — flags de Lunia em flags de eventos de Kanto que saem do jogo
 +
 +.equ FLAG_HT_IRRIGATION_RESTORED, 233  // FLAG_GOT_TM37_FROM_ROUTE_27_WOMAN (scr_seq_0222_R27R0101.s)
@@ -34,3 +34,8 @@
 +.equ FLAG_HT_DEFEATED_JADE, 194  // FLAG_GOT_TM23_FROM_JASMINE (sem uso no HGSS)
 +.equ FLAG_HT_HORIZON_CHELSIA_MET, 292  // FLAG_GOT_TM19_FROM_ERIKA (sem uso no HGSS)
 +.equ FLAG_HT_HORIZON_DONE, 216  // FLAG_GOT_TWISTEDSPOON_FROM_TUSCANY (sem uso no HGSS)
++.equ FLAG_HT_HORIZON_AMP_1, 153  // FLAG_MET_PASSERBY_BOY (sem uso no HGSS)
++.equ FLAG_HT_HORIZON_AMP_2, 238  // FLAG_GOT_ELMS_PANIC_CALL (sem uso no HGSS)
++.equ FLAG_HT_HORIZON_AMP_3, 243  // FLAG_GOT_MYSTIC_WATER_FROM_CHERRYGROVE_CITY_MAN (sem uso no HGSS)
++.equ FLAG_HT_HORIZON_PKMN_1, 282  // FLAG_GOT_EVERSTONE_FROM_ELM (sem uso no HGSS)
++.equ FLAG_HT_HORIZON_PKMN_2, 352  // FLAG_ELMS_LAB_PREVENT_PLAYER_ESCAPE (sem uso no HGSS)

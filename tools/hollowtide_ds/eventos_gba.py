@@ -49,6 +49,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0741-horizon-eventos-gba.patch    (zone_event/052_T07.json: Horizon original, header de Celadon; saidas do Mart e
                                     das casas de Fuchsia que Horizon usa)
   0742-horizon-scripts.patch        (script de nivel de Celadon vazio)
+  0743-horizon-estacao.patch        (zone_event/233_D35R0102.json e o script de nivel vazio: a estacao do lago)
+  0744-horizon-ginasio.patch        (zone_event/426_T03GYM0101.json e o script de nivel vazio: o ginasio da Chelsia)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -338,7 +340,10 @@ ZONAS = {
     ),
     # estacao de Tradepost: o interior da estacao do Magnet Train de Saffron (a saida volta ao warp 7 de Vermilion)
     # (etapa 2, 30/11: o Lt. Surge sai; a menina do passe vira o funcionario do GBA, Palm250_Staff)
-    "357_T11R0601": dict(origem=(0, 0), objetos={"_EV_scr_seq_T11R0601_003 + 1": ((12, 13), None, {"graphics_id": "SPRITE_ASSISTANTM"})},
+    # (01/12: a viajante 2 fica parada olhando para a esquerda, como no GBA (Palm250_TradTraveler2, FACE_LEFT); andando
+    # pela sala, como no HGSS, ela nao atendia de baixo e o teste dependia do passeio dela)
+    "357_T11R0601": dict(origem=(0, 0), objetos={"_EV_scr_seq_T11R0601_003 + 1": ((12, 13), None, {"graphics_id": "SPRITE_ASSISTANTM"}),
+                                                 "_EV_scr_seq_T11R0601_002 + 1": ((8, 18), "esquerda")},
                          esconder={"_EV_scr_seq_T11R0601_007 + 1"}, placas={}, tirar_placas=set(), warps={}, coord={},
                          destinos={0: ("MAP_T06", 7)}),
     # casa do relembrador de golpes de Tradepost: a de Blackthorn (a saida volta ao warp 6 de Vermilion)
@@ -348,11 +353,16 @@ ZONAS = {
                          esconder={"_EV_scr_seq_T30R0601_000 + 1", "_EV_scr_seq_T30R0601_002 + 1",
                                    "_EV_scr_seq_T30R0601_003 + 1", "_EV_scr_seq_T30R0601_004 + 1"},
                          destinos={0: ("MAP_T06", 6)}),
+    # (02/12) NPCs que andam pela sala no HGSS e ficam parados no GBA ficam parados nos interiores (o garoto do Mart de
+    # Tradepost, os do Centro e do Mart de Pillarton, os dois do Centro de Serenia, LOOK_AROUND no GBA): o passeio deles
+    # mudava a cada ROM e os testes nao os achavam. Regra: um NPC que fica parado no GBA fica parado no DS
     # interiores de Tradepost (etapa 2): Centro (sai o garoto das insignias de Johto), Mart (o garoto do X Special) e a
     # casa do FURFROU (overlay 0781; a dona do salao e a moradora do GBA)
     "315_T06PC0101": dict(origem=(0, 0), objetos={}, esconder={"_EV_scr_seq_T06PC0101_003 + 1"}, placas={},
                           tirar_placas=set(), warps={}, coord={}),
-    "317_T06FS0101": dict(origem=(0, 0), objetos={"_EV_scr_seq_T06FS0101_003 + 1": ((6, 9), None, {"graphics_id": "SPRITE_BOY1"})},
+    # (01/12: a artesa fica parada olhando para a esquerda, como no GBA: VerdanturfTown_Mart ExpertF, FACE_LEFT)
+    "317_T06FS0101": dict(origem=(0, 0), objetos={"_EV_scr_seq_T06FS0101_003 + 1": ((6, 9), "direita", {"graphics_id": "SPRITE_BOY1"}),
+                                                  "_EV_scr_seq_T06FS0101_002 + 1": ((9, 4), "esquerda")},
                           placas={}, tirar_placas=set(), warps={}, coord={}),
     "318_T06R0101": dict(origem=(0, 0), objetos={"_EV_scr_seq_T06R0101_000 + 1": ((5, 5), "baixo", {"graphics_id": "SPRITE_WOMAN3"}),
                                                  "_EV_scr_seq_T06R0101_001 + 1": ((7, 5), "baixo", {"graphics_id": "SPRITE_WOMAN2"})},
@@ -540,8 +550,8 @@ ZONAS = {
     # e o 2o balcao (Mart), a troca do PLUSLE e o ZIGZAGOON (casa 1) e a casa 2 inteira (o jogo da moeda da TM Hidden
     # Power e o tutor do Sleep Talk)
     "383_T04PC0101": dict(origem=(0, 0),
-                          objetos={"_EV_scr_seq_T04PC0101_001 + 1": ((11, 16), None, {"graphics_id": "SPRITE_GENTLEMAN"}),
-                                   "_EV_scr_seq_T04PC0101_002 + 1": ((4, 17), None, {"graphics_id": "SPRITE_MAN1"})},
+                          objetos={"_EV_scr_seq_T04PC0101_001 + 1": ((11, 16), "baixo", {"graphics_id": "SPRITE_GENTLEMAN"}),
+                                   "_EV_scr_seq_T04PC0101_002 + 1": ((4, 17), "baixo", {"graphics_id": "SPRITE_MAN1"})},
                           placas={}, tirar_placas=set(), warps={}, coord={}),
     "381_T04FS0101": dict(origem=(0, 0),
                           objetos={"_EV_scr_seq_T04FS0101_002 + 1": ((10, 9), None, {"graphics_id": "SPRITE_WOMAN2"}),
@@ -597,12 +607,15 @@ ZONAS = {
     # etapa 3 (01/12): os NPCs de Saffron que tem par no interior do GBA (Lavaridge) falam a do GBA (bancos 532, 530 e
     # 489); posicoes do HGSS
     "363_T11PC0101": dict(origem=(0, 0),
-                          objetos={"_EV_scr_seq_T11PC0101_002 + 1": ((5, 14), None, {"graphics_id": "SPRITE_GENTLEMAN"})},
+                          objetos={"_EV_scr_seq_T11PC0101_002 + 1": ((5, 14), None, {"graphics_id": "SPRITE_GENTLEMAN"}),
+                                   # (02/12) parados como no GBA (Lavaridge: Youngster FACE_UP, Woman FACE_LEFT)
+                                   "_EV_scr_seq_T11PC0101_003 + 1": ((3, 18), "cima"),
+                                   "_EV_scr_seq_T11PC0101_001 + 1": ((14, 13), "esquerda")},
                           placas={}, tirar_placas=set(), warps={}, coord={},
                           destinos={0: ("MAP_R11", 0)}),
     # Mart: o GBA tem um vendedor so; sai o 2o balcao de Saffron (std_special_mart)
     "365_T11FS0101": dict(origem=(0, 0),
-                          objetos={"_EV_scr_seq_T11FS0101_002 + 1": ((10, 4), None, {"graphics_id": "SPRITE_GSOLDMAN1"}),
+                          objetos={"_EV_scr_seq_T11FS0101_002 + 1": ((10, 4), "baixo", {"graphics_id": "SPRITE_GSOLDMAN1"}),
                                    "_EV_scr_seq_T11FS0101_003 + 1": ((7, 9), None, {"graphics_id": "SPRITE_OLDWOMAN1"})},
                           esconder={"_EV_scr_seq_T11FS0101_001 + 1"},
                           placas={}, tirar_placas=set(), warps={}, coord={},
@@ -662,10 +675,10 @@ ZONAS = {
     # Celadon e entram as do GBA (estacao, Star Pavilion, ginasio); gatilhos novos: estacao trancada ate a Chelsia,
     # portao norte (Route 8, 6a insignia), Star Pavilion fechado e porta do ginasio fechada ate o lago. Os 7 warps de
     # Celadon ficam (os ids dos interiores nao mudam): o Centro e o de Celadon; o Mart e o de Fuchsia (Celadon nao tem
-    # Mart, so a loja de departamentos); as casas 1 e 4 sao a casa R0501 de Celadon e a R0601 de Fuchsia; os warps da
-    # loja de departamentos e do cassino ficam na porta da estacao e do Star Pavilion (tiles bloqueados ate a etapa 2);
-    # o do ginasio ainda leva ao interior do de Celadon (o do Nevard), atras da porta fechada: a etapa 2 escolhe o
-    # interior do ginasio da Chelsia. A faixa de baixo (y 36-43) cai nas celulas da Route 7: a casa 3, a mulher do
+    # Mart, so a loja de departamentos); as casas 1 e 4 sao a casa R0501 de Celadon e a R0601 de Fuchsia; o warp do
+    # cassino e a porta da estacao (etapa 2: o Rocket Hideout B1F); o da loja de departamentos fica na porta do Star
+    # Pavilion (tile bloqueado);
+    # o do ginasio leva ao interior do de Pewter (etapa 2: o ginasio da Chelsia). A faixa de baixo (y 36-43) cai nas celulas da Route 7: a casa 3, a mulher do
     # jardim e a placa da cidade estao na zona da Route 7 (014_R09)
     "052_T07": dict(
         origem=ORIGENS["Horizon"],
@@ -700,9 +713,60 @@ ZONAS = {
                       "var": "VAR_TEMP_x4005"}],                                                            # ginasio
         warps={"MAP_T07R0101": (14, 28), "MAP_T07R0201": (47, 9), "MAP_T07PC0101": (7, 28), "MAP_T07SP0101": (5, 15),
                "MAP_T07R0501": (6, 36), "MAP_T07GYM0101": (39, 29), "MAP_T07R0701": (47, 28)},
-        destinos={0: ("MAP_T08FS0101", 0), 6: ("MAP_T08R0601", 0)},
+        destinos={0: ("MAP_T08FS0101", 0), 3: ("MAP_D35R0102", 0), 5: ("MAP_T03GYM0101", 0), 6: ("MAP_T08R0601", 0)},
         coord={},
     ),
+    # estacao de controle do lago de Horizon (01/12, etapa 2: GBA PalmLakeStation) no Rocket Hideout B1F de Mahogany.
+    # A Chelsia perto da entrada, os tres recrutas da Team Palm (441-443), o MARILL e o PSYDUCK presos em redes; os
+    # tres amplificadores sao placas novas nos armarios e na maquina da sala do meio; o terminal e o computador do
+    # HGSS (script 004). Saem as estatuas de Persian, o alarme e o piso eletrico (gatilhos), os itens e a escada para
+    # o B2F (o ultimo warp); a escada de entrada leva a porta da estacao em Horizon. Overlay scr_seq_0089_D35R0102.s
+    "233_D35R0102": dict(
+        origem=(0, 0),
+        objetos={"_EV_scr_seq_D35R0102_001 + 1": ((48, 3), "baixo", {"script": "_EV_scr_seq_D35R0102_000 + 1",
+                     "graphics_id": "SPRITE_LADY", "hidden_flag": _FLAGS["FLAG_HT_HORIZON_DONE"]}),          # Chelsia
+                 "_EV_scr_seq_D35R0102_009 + 1": ((24, 23), "baixo", {"script": "_EV_scr_seq_D35R0102_001 + 1",
+                     "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_MARILL",
+                     "hidden_flag": _FLAGS["FLAG_HT_HORIZON_PKMN_1"]}),                                      # MARILL
+                 "_EV_scr_seq_D35R0102_010 + 1": ((26, 22), "baixo", {"script": "_EV_scr_seq_D35R0102_002 + 1",
+                     "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_PSYDUCK",
+                     "hidden_flag": _FLAGS["FLAG_HT_HORIZON_PKMN_2"]}),                                      # PSYDUCK
+                 "TRAINER_TEAM_ROCKET_GRUNT_15 - 1 + _std_npc_trainer": ((32, 3), "baixo", {                  # recruta 1
+                     "script": "441 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETM", "param0": 2,
+                     "hidden_flag": "FLAG_NOTHING"}),
+                 "TRAINER_SCIENTIST_GS_GREGG - 1 + _std_npc_trainer": ((39, 16), "cima", {                    # recruta 2
+                     "script": "442 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETW", "param0": 3,
+                     "hidden_flag": "FLAG_NOTHING"}),
+                 "_EV_scr_seq_D35R0102_002 + 1": ((22, 22), "direita", {                                      # recruta 3
+                     "script": "443 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETM", "param0": 3,
+                     "trainer_type": 1, "hidden_flag": "FLAG_NOTHING"})},
+        esconder={"_EV_scr_seq_D35R0102_011 + 1", "_EV_scr_seq_D35R0102_012 + 1", "std_itemball_d35r0102_hyper_potion",
+                  "std_itemball_d35r0102_guard_spec_", "std_itemball_d35r0102_nugget"},
+        placas={}, tirar_placas={"std_hiddenitem_d35r0102_revive"},
+        novos_bg=[{"script": "_EV_scr_seq_D35R0102_003 + 1", "type": 0, "gba": (19, 9), "player_facing_dir": 4},   # amp 1
+                  {"script": "_EV_scr_seq_D35R0102_005 + 1", "type": 0, "gba": (50, 20), "player_facing_dir": 4},  # amp 2
+                  {"script": "_EV_scr_seq_D35R0102_006 + 1", "type": 0, "gba": (41, 21), "player_facing_dir": 4}], # amp 3
+        tirar_coord={f"_EV_scr_seq_D35R0102_{n:03d} + 1" for n in [0, 5, 6, 7, 8] + list(range(13, 30))},
+        warps={}, coord={}, tirar_warps={"MAP_D35R0103"},
+        destinos={0: ("MAP_T07", 3)}),
+    # ginasio de Horizon (01/12, etapa 2: GBA SootopolisCity_Gym do Hollowtide, Chelsia e tres treinadores) no interior
+    # do ginasio de Pewter (o de Celadon ja e o do Nevard): a Chelsia no lugar do Brock, o guia, os dois treinadores
+    # de Pewter viram A e B; o C entra como objeto novo, na linha 10 (o corredor da Chelsia). Overlay
+    # scr_seq_0752_T03GYM0101.s; o script de nivel sai (0744)
+    "426_T03GYM0101": dict(
+        origem=(0, 0),
+        objetos={"_EV_scr_seq_T03GYM0101_000 + 1": ((7, 4), "baixo", {"graphics_id": "SPRITE_LADY",
+                                                                      "hidden_flag": "FLAG_NOTHING"}),   # Chelsia
+                 "_EV_scr_seq_T03GYM0101_001 + 1": ((11, 25), "baixo"),                                    # guia
+                 "TRAINER_CAMPER_JERRY - 1 + _std_npc_trainer": ((6, 20), "direita", {                   # A (Andrea)
+                     "script": "403 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GIRL1", "param0": 2}),
+                 "TRAINER_HIKER_EDWIN - 1 + _std_npc_trainer": ((8, 14), "esquerda", {                   # B (Daphne)
+                     "script": "423 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSWOMAN2", "param0": 2})},
+        placas={}, tirar_placas=set(), warps={}, coord={},
+        novos_obj=[{"de": "426_T03GYM0101", "script": "TRAINER_HIKER_EDWIN - 1 + _std_npc_trainer", "pos": (10, 10),
+                    "lado": "esquerda", "campos": {"script": "414 - 1 + _std_npc_trainer",              # C (Bridget)
+                                                   "graphics_id": "SPRITE_LADY", "param0": 3}}],
+        destinos={0: ("MAP_T07", 5)}),
     # interiores de Horizon (etapa 1): so as saidas; os NPCs do GBA ficam para a etapa 3
     "431_T08FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
                           destinos={0: ("MAP_T07", 0)}),                  # Mart (o de Fuchsia)
@@ -1075,6 +1139,21 @@ def main(hg, out):
     old = open(os.path.join(hg, rel)).read()
     parts = [diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n")]
     open(os.path.join(out, "0742-horizon-scripts.patch"), "w").write("".join(parts))
+    # Horizon etapa 2: a estacao do lago no Rocket Hideout B1F; o script de nivel dele (alarme) sai
+    zona(hg, out, "233_D35R0102", "0743.tmp")
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_D35R0102_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts = [open(os.path.join(out, "0743.tmp")).read(),
+             diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n")]
+    os.remove(os.path.join(out, "0743.tmp"))
+    open(os.path.join(out, "0743-horizon-estacao.patch"), "w").write("".join(parts))
+    zona(hg, out, "426_T03GYM0101", "0744.tmp")             # ginasio da Chelsia no de Pewter; script de nivel vazio
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T03GYM0101_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts = [open(os.path.join(out, "0744.tmp")).read(),
+             diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n")]
+    os.remove(os.path.join(out, "0744.tmp"))
+    open(os.path.join(out, "0744-horizon-ginasio.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

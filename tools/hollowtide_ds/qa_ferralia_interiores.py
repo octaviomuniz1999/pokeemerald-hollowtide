@@ -69,15 +69,17 @@ def main(rom, estado, pasta, porygon=False):
     ok_total = True
     for nome, mapa, x, z, lado in CASOS:
         caixa = None
-        # alguns NPCs andam pela sala (raio de 1 tile): sem fala, espera ele voltar e tenta de novo (ate 8 vezes)
+        # alguns NPCs andam pela sala (raio de 1 tile): sem fala, espera ele voltar e tenta de novo (ate 12 vezes)
         # casa do NPC = o tile para onde o jogador olha; nas tentativas seguintes fala de cada lado dela
         dx, dz = {"UP": (0, -1), "DOWN": (0, 1), "LEFT": (-1, 0), "RIGHT": (1, 0)}.get(lado, (0, 0))
         nx, nz = x + dx, z + dz
-        lados = [(x, z, lado), (nx - 1, nz, "RIGHT"), (nx + 1, nz, "LEFT"), (nx, nz - 1, "DOWN")] * 2
-        for tentativa in range(8 if lado else 1):
+        lados = [(x, z, lado), (nx - 1, nz, "RIGHT"), (nx + 1, nz, "LEFT"), (nx, nz - 1, "DOWN")] * 3
+        for tentativa in range(12 if lado else 1):
             px, pz, pl = lados[tentativa] if lado else (x, z, None)
             w = v.ir(px, pz, espera=40, mapa=mapa)
-            advance(d, 3); d.wait(20)
+            # 3 rodadas dos 4 lados, cada uma com outra espera: o estado salvo e o mesmo, entao a mesma espera repetiria
+            # o mesmo passeio do NPC
+            advance(d, 3); d.wait(20 + 90 * (tentativa // 4))
             if not lado:
                 break
             d.press(pl, 4, 20); d.press("A", 4, 60); d.wait(50)

@@ -1492,5 +1492,116 @@
    "gba": "Palm280_TextDoorLocked",
    "_por_que": "Horizon original (01/12): fala do GBA no script de Celadon (overlay 0785) (porta do ginasio antes do lago: no GBA, metatile de porta fechada, sem fala; aqui a fala da porta trancada, como em Serenia)"
   }
+ },
+ "112": {
+  "_": "Estacao do lago de Horizon (Rocket Hideout B1F, scripts 089 no overlay): a Chelsia, as redes, os amplificadores e o terminal",
+  "0": {
+   "gba": "Palm172_TextChelsia",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "1": {
+   "gba": "Palm172_TextChelsiaDone",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "2": {
+   "gba": "Palm172_TextNetMARILL",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "3": {
+   "gba": "Palm172_TextFreedMARILL",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "4": {
+   "gba": "Palm172_TextNetPSYDUCK",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "5": {
+   "gba": "Palm172_TextFreedPSYDUCK",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "6": {
+   "gba": "Palm172_TextAmp",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "7": {
+   "gba": "Palm172_TextAmpDown",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "8": {
+   "gba": "Palm172_TextAmpIsOff",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "9": {
+   "gba": "Palm172_TextTerminal",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "10": {
+   "gba": "Palm172_TextRecord",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "11": {
+   "gba": "Palm172_TextChelsiaRecord",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  },
+  "12": {
+   "gba": "Palm172_TextTerminalBusy",
+   "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
+  }
+ },
+ "462": {
+  "_": "ginasio de Horizon (interior do ginasio de Pewter, scripts 752 no overlay)",
+  "0": {
+   "gba": "Palm173_TextChelsiaIntro",
+   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter"
+  },
+  "1": {
+   "gba": [
+    "Palm173_TextBadge",
+    "Palm173_TextBadgeExplain"
+   ],
+   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter. Sem \"Please take this too.\": o GBA da a TM Dazzling Gleam, que nenhuma TM do hg-engine tem (pendente do diretor, como a Bulldoze do Tchum)",
+   "replace": [
+    [
+     "\\rPlease take this too.",
+     ""
+    ]
+   ]
+  },
+  "2": {
+   "gba": "Palm173_TextTM",
+   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter. Sem a frase da TM Dazzling Gleam; fica o resto da fala (o registro da Team Palm)",
+   "replace": [
+    [
+     "That TM is Dazzling Gleam. It hits\\nevery foe with a powerful flash.\\r",
+     ""
+    ]
+   ]
+  },
+  "3": {
+   "gba": "Palm173_TextChelsiaAfter",
+   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter"
+  },
+  "4": {
+   "gba": "Palm173_TextGuide",
+   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter. Sem as frases das estrelas de gelo: o quebra-cabeca do GBA nao foi portado",
+   "replace": [
+    [
+     "\\rEach ice tile is a star. Step on it\\nonce and it lights up. Light every\\fstar in a field and stairs appear!\\rBut step on a lit star again and the\\nice breaks. Splash! Down you go!\\rPlan your path before you walk.\\nSteel",
+     "\\rSteel"
+    ]
+   ]
+  },
+  "5": {
+   "gba": "Palm173_TextGuideAfter",
+   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter"
+  },
+  "6": {
+   "gba": "Palm173_TextStatue",
+   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter"
+  },
+  "7": {
+   "gba": "Palm173_TextStatueWon",
+   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter"
+  }
  }
 }

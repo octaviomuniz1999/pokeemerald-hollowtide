@@ -397,15 +397,20 @@
      {
 -      "x": 1218,
 -      "z": 249,
-+      "x": 189,
-+      "z": 299,
-       "dest_header_id": "MAP_T07SP0101",
-       "dest_warp_id": 0,
-       "y": 0
-     },
-     {
+-      "dest_header_id": "MAP_T07SP0101",
+-      "dest_warp_id": 0,
+-      "y": 0
+-    },
+-    {
 -      "x": 1223,
 -      "z": 249,
++      "x": 189,
++      "z": 299,
++      "dest_header_id": "MAP_D35R0102",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
 +      "x": 190,
 +      "z": 320,
        "dest_header_id": "MAP_T07R0501",
@@ -415,18 +420,23 @@
      {
 -      "x": 1201,
 -      "z": 266,
-+      "x": 223,
-+      "z": 313,
-       "dest_header_id": "MAP_T07GYM0101",
-       "dest_warp_id": 0,
-       "y": 0
-     },
-     {
+-      "dest_header_id": "MAP_T07GYM0101",
+-      "dest_warp_id": 0,
+-      "y": 0
+-    },
+-    {
 -      "x": 1225,
 -      "z": 261,
 -      "dest_header_id": "MAP_T07R0701",
 -      "dest_warp_id": 0,
 -      "y": 0
++      "x": 223,
++      "z": 313,
++      "dest_header_id": "MAP_T03GYM0101",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
 +      "x": 231,
 +      "z": 312,
 +      "dest_header_id": "MAP_T08R0601",

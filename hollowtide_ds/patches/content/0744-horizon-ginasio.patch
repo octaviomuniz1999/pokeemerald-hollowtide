@@ -1,0 +1,94 @@
+--- a/data/eventdata/zone_event/426_T03GYM0101.json
++++ b/data/eventdata/zone_event/426_T03GYM0101.json
+@@ -39,10 +39,10 @@
+     },
+     {
+       "id": "obj_T03GYM0101_gsleader14",
+-      "graphics_id": "SPRITE_GSLEADER14",
++      "graphics_id": "SPRITE_LADY",
+       "movement_type": 15,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_UNK_2F4",
++      "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T03GYM0101_000 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -56,11 +56,11 @@
+     },
+     {
+       "id": "obj_T03GYM0101_campboy_2",
+-      "graphics_id": "SPRITE_CAMPBOY_2",
++      "graphics_id": "SPRITE_GIRL1",
+       "movement_type": 17,
+       "trainer_type": 1,
+       "hidden_flag": "FLAG_NOTHING",
+-      "script": "TRAINER_CAMPER_JERRY - 1 + _std_npc_trainer",
++      "script": "403 - 1 + _std_npc_trainer",
+       "initial_dir": 3,
+       "param0": 2,
+       "param1": 0,
+@@ -73,11 +73,11 @@
+     },
+     {
+       "id": "obj_T03GYM0101_mount_2",
+-      "graphics_id": "SPRITE_MOUNT_2",
++      "graphics_id": "SPRITE_GSWOMAN2",
+       "movement_type": 16,
+       "trainer_type": 1,
+       "hidden_flag": "FLAG_NOTHING",
+-      "script": "TRAINER_HIKER_EDWIN - 1 + _std_npc_trainer",
++      "script": "423 - 1 + _std_npc_trainer",
+       "initial_dir": 2,
+       "param0": 2,
+       "param1": 0,
+@@ -87,15 +87,33 @@
+       "x": 8,
+       "z": 14,
+       "y": 0
++    },
++    {
++      "id": 4,
++      "graphics_id": "SPRITE_LADY",
++      "movement_type": 16,
++      "trainer_type": 1,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "414 - 1 + _std_npc_trainer",
++      "initial_dir": 2,
++      "param0": 3,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 10,
++      "z": 10,
++      "y": 0
+     }
+   ],
+   "warp_events": [
+     {
+       "x": 7,
+       "z": 27,
+-      "dest_header_id": "MAP_T03",
+-      "dest_warp_id": 2,
++      "dest_header_id": "MAP_T07",
++      "dest_warp_id": 5,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/scr_seq/scr_seq_0525_T03GYM0101_hdr.s
++++ b/data/scr_seq/scr_seq_0525_T03GYM0101_hdr.s
+@@ -23,10 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 4, 0
+ 	.byte 0
+-
+ 	.balign 4

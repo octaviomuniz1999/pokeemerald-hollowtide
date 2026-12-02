@@ -124,3 +124,69 @@
        "script": "_EV_scr_seq_T25R0401_000 + 1",
        "initial_dir": 2,
        "param0": 0,
+@@ -39,16 +39,16 @@
+     {
+       "id": "obj_T25R0401_gsbabygirl1",
+       "graphics_id": "SPRITE_GSBABYGIRL1",
+-      "movement_type": 3,
++      "movement_type": 14,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T25R0401_002 + 1",
+-      "initial_dir": 3,
++      "initial_dir": 0,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+-      "movement_range_x": 1,
+-      "movement_range_z": 1,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
+       "x": 2,
+       "z": 6,
+       "y": 0
+--- a/data/eventdata/zone_event/197_T25R0301.json
++++ b/data/eventdata/zone_event/197_T25R0301.json
+@@ -22,7 +22,7 @@
+     {
+       "id": "obj_T25R0301_gsbabygirl1",
+       "graphics_id": "SPRITE_GSBABYGIRL1",
+-      "movement_type": 3,
++      "movement_type": 15,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T25R0301_002 + 1",
+@@ -30,8 +30,8 @@
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+-      "movement_range_x": 1,
+-      "movement_range_z": 1,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
+       "x": 2,
+       "z": 6,
+       "y": 0
+--- a/data/eventdata/zone_event/198_T25R0801.json
++++ b/data/eventdata/zone_event/198_T25R0801.json
+@@ -22,16 +22,16 @@
+     {
+       "id": "obj_T25R0801_gsgirl1",
+       "graphics_id": "SPRITE_GSGIRL1",
+-      "movement_type": 3,
++      "movement_type": 16,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T25R0801_001 + 1",
+-      "initial_dir": 1,
++      "initial_dir": 2,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+-      "movement_range_x": 1,
+-      "movement_range_z": 1,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
+       "x": 2,
+       "z": 5,
+       "y": 0

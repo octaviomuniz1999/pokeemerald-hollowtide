@@ -1093,3 +1093,55 @@ Varredura visual: 16 capturas de Horizon e 12 da Route 7.
 
 **Próximo:** Horizon etapa 2 (o evento do lago: a estação, o laboratório debaixo d'água e o ginásio da Chelsia).
 
+## Horizon (01/12) — etapa 2: o evento do lago e o ginásio da Chelsia
+
+**Estação do lago** (GBA `PalmLakeStation`) no Rocket Hideout B1F de Mahogany (`MAP_D35R0102`). A planta do GBA é a
+do Aqua Hideout; o B1F é a base do HGSS com corredores e máquinas.
+- A porta da estação em Horizon passou a ser de verdade: o warp do cassino de Celadon (id 3) leva ao B1F. A escada de
+  entrada do B1F leva de volta à porta.
+  - A escada do HGSS dá um passo na direção dela ao chegar, então o jogador sai no degrau ao lado da porta (6,15).
+- **Eventos** (overlay `scr_seq_0089_D35R0102.s`; zona e script de nível vazio no `0743`; textos no banco 112):
+  - a Chelsia perto da entrada, escondida depois do lago;
+  - os três recrutas da Team Palm (441-443) lutam pela visão;
+  - os amplificadores (Sim/Não) são placas novas nos armários e numa máquina da sala do meio;
+  - o MARILL e o PSYDUCK presos em redes (sprites parados do HGSS);
+  - o terminal é o computador do HGSS. Com os amplificadores desligados e os POKéMON soltos, ele mostra o registro e
+    liga `FLAG_HT_HORIZON_DONE`: o lago volta, o ginásio e o Star Pavilion abrem.
+- **Fica de fora:** o LOTAD, porque o HGSS não tem sprite parado dele (o terminal pede os dois que ficam), e o PIPLUP.
+- **Sai do HGSS:** as estátuas de Persian, o alarme, o piso elétrico (22 gatilhos), os itens e a escada para o B2F
+  (o último warp).
+- **Flags:** cinco flags sem uso, de scripts de Johto já trocados (Dawnmere e Harvestvale). O conjunto de Kanto acabou.
+
+**Ginásio da Chelsia** (GBA `SootopolisCity_Gym`) no interior do ginásio de Pewter (`MAP_T03GYM0101`), porque o de
+Celadon já é o do Nevard. O warp do ginásio em Horizon (id 5) leva até lá.
+- A Chelsia (464) dá a 6ª insígnia, na vaga da Mineral Badge, a mesma que o portão norte de Horizon confere.
+- **TM pendente do diretor:** o GBA dá a TM Dazzling Gleam, que nenhuma TM do hg-engine tem. Fica só a insígnia,
+  como a Bulldoze do Tchum. A fala dela depois fica, só sem a frase da TM.
+- Os treinadores A, B e C (403, 423, 414) lutam pela visão. Dois estão nos objetos de Pewter e o C é objeto novo.
+- O guia, sem as frases das estrelas de gelo: o quebra-cabeça do GBA não foi portado. As estátuas falam com o nome do
+  jogador depois da insígnia.
+- "Venceu a Chelsia" é a própria insígnia (`check_badge`): sem flag nova.
+
+**Teste:**
+- `qa_horizon_estacao.py` 7/7: a saída, a Chelsia, o terminal antes, os três recrutas, e o evento inteiro numa sessão
+  (amplificadores, redes e terminal, depois de volta a Horizon).
+- `qa_horizon_ginasio.py` 7/7: a saída, a estátua, o guia, os três treinadores e a Chelsia (luta, insígnia e a fala
+  de depois).
+
+**Correção na regressão (Tradepost):** a artesa do Mart e a viajante 2 da estação andavam pela sala, como os NPCs
+do HGSS. Com a ROM nova, o passeio delas mudou e o teste não as achava. A viajante também não atendia de baixo.
+- No GBA as duas ficam paradas olhando para a esquerda (ExpertF do Mart de Verdanturf e `Palm250_TradTraveler2`).
+  Agora ficam assim também (zonas `317_T06FS0101` e `357_T11R0601`).
+- O mesmo nos interiores de Ferralia: a menina da casa 2, o andarilho da casa 1 e a senhora da casa 3 andavam pela
+  sala e ficam parados como no GBA (casas de Rustboro: FACE_UP, FACE_DOWN, FACE_LEFT). Ferramenta: `PARADOS` no
+  `ferralia_interiores.py` (`0720`).
+- Varredura dos outros interiores com NPCs que ainda andavam (faixa de movimento > 0): o garoto do Mart de Tradepost,
+  o garoto e a mulher do Centro de Pillarton, o senhor do Mart de Pillarton e os dois do Centro de Serenia
+  (`LOOK_AROUND` no GBA, que só vira no lugar). Todos ficam parados, virados como no GBA.
+- O teste espera um tempo diferente em cada tentativa: o estado salvo é o mesmo, então a mesma espera repetia o mesmo
+  passeio.
+
+**Fica para a etapa 3:**
+- o Star Pavilion: abre com o lago, mas a porta ainda é bloqueada;
+- os NPCs do GBA nos interiores (Centro, Mart e casas).
+
