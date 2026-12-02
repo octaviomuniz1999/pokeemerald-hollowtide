@@ -251,8 +251,8 @@
 -Yo! Legend in the making! You look...\freally rocking.\rAre you battling the Gym Leaders\nof Kanto?\rThey’re strong and dedicated people,\njust like Johto’s Gym Leaders.
 -Yo! Legend in the making! That Gym\ndidn’t give you much trouble.\rThe way you took charge was\nreally inspiring.\fI mean that seriously.
 +Chelsia: You came! And the lake is\ncalm again, thanks to you.\rEvery night, the stars shine on this\nlake. Even when the water trembles,\rthey’re still up there, waiting.\rI’d like to show you the light my\nPokémon carry. Ready?
-+{STRVAR_1 3, 0, 0} received the Horizon Badge\nfrom Chelsia.\rThe Horizon Badge shows you can find\nyour way, even in the dark.
-+That signal Team Palm\nrecorded… “external, north”.\rI keep thinking about it.\rTake care out there, {STRVAR_1 3, 0, 0}. Even\nwhen everything seems confusing, a\rlittle light helps you find the way.
++{STRVAR_1 3, 0, 0} received the Horizon Badge\nfrom Chelsia.\rThe Horizon Badge shows you can find\nyour way, even in the dark.\rPlease take this too.
++That TM is Dazzling Gleam. It hits\nevery foe with a powerful flash.\rThat signal Team Palm\nrecorded… “external, north”.\rI keep thinking about it.\rTake care out there, {STRVAR_1 3, 0, 0}. Even\nwhen everything seems confusing, a\rlittle light helps you find the way.
 +Chelsia: Piplup and I watch the stars\nover the lake every night.\rLately they look a little clearer.\nI think that’s thanks to you.
 +Hey, future Champion {STRVAR_1 3, 0, 0}!\rThis is the Lake of Stars. Chelsia\nuses Fairy-type Pokémon.\rSteel and Poison moves work well!
 +You lit up every constellation!\nNow that’s what I call a bright future!
@@ -430,7 +430,7 @@
 +For any Pokémon match, X Special\nis crucial.\rIt jacks up the power of some moves\neven though it’s only for one battle.
 --- a/data/text/custom/485.txt
 +++ b/data/text/custom/485.txt
-@@ -1,10 +1,10 @@
+@@ -1,11 +1,11 @@
 -Lt. Surge: Hey, you little tyke!\rIt may not be very smart to\nchallenge me, but it takes guts!\rWhen it comes to Electric-type Pokémon,\nI’m number one!\rI’ve never lost on the battlefield.\rI’ll zap you just like I do all my\nenemies in battle!\r
 -Lt. Surge: Arrrgh!\nYou are strong!\rOK, kid.\nYou get the Thunder Badge!\r
 -{STRVAR_1 3, 0, 0} received\nthe Thunder Badge from Lt. Surge!
@@ -438,6 +438,7 @@
 -Lt. Surge: That TM contains\nShock Wave... Zzzap!\rUse it to go like lightning!\rWhen you go north, you will see\na big city called Saffron!
 -Lt. Surge: Hey, kid!\nStill slugging and chugging away?\rWhen you go north, you will see a\nbig city called Saffron!
 -Yo! Legend in the making!\nYou lucked out this time.\rThe traps at this Gym have been out\nof order for a while.\rBut the traps are back up and\nrunning now!\fWhy lucky, you may ask...\rBecause you can train yourself better\nthat way!\rMake up your mind and go for Lt. Surge!
+-Whew! That was an electrifying bout!\nIt sure made my nerves tingle.
 +So the hero of the dam made it\nthrough my floodgates!\rIt’s time for some TeRapy.\rPromise me one thing: whatever\nhappens, don’t lose your footing!\r...Okay, that one was awful.\nI know. Let’s battle!
 +{STRVAR_1 3, 0, 0} received the Pillar Badge\nfrom Tchum.\rThe Pillar Badge shows you can\nstand firm when the ground shakes.\rWear it well, and stay grounded!
 +Nevard was right about you.\rA city stands on its pillars, and\npeople stand on each other.\rRemember that out there.
@@ -445,9 +446,10 @@
 +You beat Tchum! Now that’s what I\ncall breaking new ground!
 +Pillarton City Pokémon Gym
 +Pillarton City Pokémon Gym\rTchum’s Certified Trainers:\n{STRVAR_1 3, 0, 0}
- Whew! That was an electrifying bout!\nIt sure made my nerves tingle.
++That’s Bulldoze! Stomp the ground\nand slow down everyone you hit.\rSolid, simple, effective. Like a\ngood foundation!
  Nope! Nothing here but trash.
  ...\nOh, you found a secret switch at the\fbottom of the trash can!\fBetter press it.
+ Nope! Nothing here but trash.\nOh no, the electric fence is\flocked again!
 --- a/data/text/custom/486.txt
 +++ b/data/text/custom/486.txt
 @@ -1,4 +1,4 @@

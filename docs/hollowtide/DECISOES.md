@@ -153,6 +153,23 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 02/12/2026 — TMs do Tchum e da Chelsia e falas de Hoenn (decididas por delegação do diretor)
+O diretor pediu: "Decida por mim". As três pendências ficaram assim.
+- **TM Bulldoze do Tchum e TM Dazzling Gleam da Chelsia:** os dois líderes dão os golpes exatos do GBA.
+  - O hg-engine tem TMs extras (TM100 a TM229) que nenhum mapa do HGSS ou de Lunia entrega. A lista de quem aprende
+    cada TM é gerada pelo golpe na build.
+  - Por isso, trocar o golpe de uma vaga basta para a TM ensinar o golpe certo aos Pokémon certos.
+  - A TM106 (era Drill Run) vira Bulldoze e a TM127 (era Play Rough) vira Dazzling Gleam (patch 0753).
+  - As falas da TM voltam inteiras, como no GBA.
+  - Por que não uma TM parecida, como na Jay: o golpe exato existe no hg-engine, então seguir o GBA não exige
+    adaptação. O TR92 (Dazzling Gleam) foi descartado, porque se gasta ao usar e a TM do GBA não.
+  - A TM65 da Jay continua como o diretor decidiu em 24/11.
+- **Falas de Hoenn nos interiores de Pillarton e de Serenia:** ficam como no GBA, que é o cânone e está congelado.
+  - O GBA já editou parte delas: o Safari Zone virou uma dica de Pokédex, e o Steven não é citado pelo nome.
+  - O que sobrou (fontes termais, Mt. Chimney, Day Care, Record Corner) não contradiz Lunia: Hoenn existe no cânone,
+    no pós-jogo, e Lunia tem fonte termal, na Passway.
+  - Reescrever seria inventar texto que o GBA não tem.
+
 ## 02/12/2026 — Passway Village (etapa 1)
 - A vila usa o header da Route 16 de Kanto (trecho R16R0301), o único header livre da área da Route 8. Um patch no arm9
   troca o banco de textos e a música desse header. A música é a de Azalea.
@@ -191,8 +208,7 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
 - O LOTAD e o PIPLUP ficam de fora: o HGSS não tem sprite parado deles, e o de Pokémon que segue trava o mapa. O
   terminal pede o MARILL e o PSYDUCK.
 - O ginásio da Chelsia é o interior do de Pewter. A 6ª insígnia ocupa a vaga da Mineral Badge.
-- **Pendente do diretor:** a TM Dazzling Gleam não existe em nenhuma TM do hg-engine. A Chelsia só dá a insígnia,
-  como na Bulldoze do Tchum.
+- ~~Pendente do diretor~~ (decidido em 02/12, ver acima): a Chelsia dá a TM127, trocada para Dazzling Gleam.
 - Sem flags livres em Kanto, as cinco flags novas vêm de scripts de Johto já trocados e sem uso. "Venceu a Chelsia"
   usa a própria insígnia.
 - Os NPCs dos interiores que andavam pela sala ficam parados, como no GBA: dois de Tradepost, três das casas de
@@ -228,7 +244,7 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   e o guia. A insígnia ocupa a vaga da Storm Badge (a 5ª). A TM29 do HGSS já é Psychic, então não houve troca. O
   quebra-cabeça dos espelhos e portas fica de fora.
 - **Interiores de Serenia (etapa 3):** os de Cerulean, com as falas de Fortree que o GBA não editou (Hoenn: Safari
-  Zone, Record Corner). Ficam de fora a troca do PLUSLE, o jogo da moeda da Hidden Power e o tutor do Sleep Talk, e a
+  Zone, Record Corner). (Decidido em 02/12: ficam.) Ficam de fora a troca do PLUSLE, o jogo da moeda da Hidden Power e o tutor do Sleep Talk, e a
   casa 2 fica vazia.
 
 ## 01/12/2026 — Route 6
@@ -252,10 +268,10 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
     guia sobre os portões também sai.
   - A barreira elétrica de Vermilion sai inteira, objetos e feixes. As latas ficam como cenário, sem fala.
   - As falas dos treinadores ficam como no GBA, mesmo as duas que citam os portões. É o mesmo critério de Ferralia.
-  - **Pendente do diretor:** o GBA dá a TM Bulldoze, mas o hg-engine não tem Bulldoze em nenhuma TM. Por ora o Tchum
-    só dá a insígnia, sem TM e sem a fala da TM. É o caso da TM Hex da Jay, que o diretor trocou pela TM65.
+  - ~~Pendente do diretor~~ (decidido em 02/12, ver acima): o Tchum dá a TM106, trocada para Bulldoze, com a fala da
+    TM do GBA.
 - **Interiores (etapa 3):** o GBA deixou os interiores de Lavaridge sem editar, com falas sobre fontes termais, o
-  Mt. Chimney e a Day Care. Elas entram como estão, por fidelidade ao GBA, e ficam como ponto para o diretor revisar.
+  Mt. Chimney e a Day Care. Elas entram como estão, por fidelidade ao GBA, e ficam como ponto para o diretor revisar. (Decidido em 02/12: ficam.)
   Ficam de fora o tutor do Mimic, o ZIGZAGOON da casa e o 2º balcão do Mart de Saffron. O ZIGZAGOON sai porque o
   HGSS não tem sprite parado dele, e o sprite de Pokémon que segue trava o mapa.
 

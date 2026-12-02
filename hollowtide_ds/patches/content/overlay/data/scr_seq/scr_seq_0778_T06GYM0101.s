@@ -25,8 +25,8 @@
 // text archive to grab from: 485.txt
 // Hollowtide: ginasio de Pillarton (GBA FortreeCity_Gym do Hollowtide, lider Tchum, tipo Terra) no interior do
 // ginasio de Vermilion. Tchum (treinador 515) da a 4a insignia (Pillar Badge, no lugar da Fog Badge: o portao leste
-// de Pillarton confere BADGE_FOG). O GBA da a TM Bulldoze, que o hg-engine nao tem como TM: a troca fica para o
-// diretor, e por ora o Tchum so da a insignia. O quebra-cabeca dos portoes giratorios do GBA fica de fora (o HGSS
+// de Pillarton confere BADGE_FOG). Depois da insignia ele da a TM Bulldoze do GBA (02/12: a TM106 do
+// hg-engine, trocada para Bulldoze no 0753) e a fala da TM (mensagem 7). O quebra-cabeca dos portoes giratorios do GBA fica de fora (o HGSS
 // nao tem portao giratorio); a barreira eletrica (objetos na zona 0732, feixes no land.json) e as latas de
 // lixo (zona 0732) de Vermilion saem. Os seis
 // treinadores lutam pela visao (std_npc_trainer, falas do 0100).
@@ -110,6 +110,13 @@ scr_seq_T06GYM0101_023:
 	play_fanfare SEQ_ME_BADGE
 	npc_msg 1
 	wait_fanfare
+	wait_button
+	closemsg
+	setvar VAR_SPECIAL_x8004, ITEM_TM106
+	setvar VAR_SPECIAL_x8005, 1
+	callstd std_obtain_item_verbose
+	closemsg
+	npc_msg 7
 	wait_button
 	closemsg
 	releaseall

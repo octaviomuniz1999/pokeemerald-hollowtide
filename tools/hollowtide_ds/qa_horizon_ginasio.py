@@ -93,11 +93,12 @@ def main(rom, estado, pasta):
         print(f"{'chelsia':16} tentativa {tentativa + 1}: o time do save de teste perdeu (volta para casa); de novo")
         insignia = False
         advance(d, 10); d.wait(60)
-    for _ in range(60):                                              # a insignia e a fala do registro: ate fechar
+    for i in range(60):                                  # a insignia, a TM127 Dazzling Gleam (02/12) e a fala da TM
         if not d.box_visible():
             d.wait(60)
             if not d.box_visible():
                 break
+        v.foto(f"{pasta}/chelsia_2_caixa_{i:02d}.png")
         d.press("A", 4, 50)
     d.wait(120)
     d.press("UP", 4, 20); d.press("A", 4, 60); d.wait(150)

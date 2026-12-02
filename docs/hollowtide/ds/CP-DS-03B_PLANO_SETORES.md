@@ -816,7 +816,7 @@ Varredura visual: 30 capturas.
     `InitVermilionGym`) só abre os feixes se o jogador tiver a Thunder Badge, e o `vermilion_gym_lock_action` anima a
     trava e trava o jogo num script de nível. Os scripts de nível ficam vazios;
   - as latas de lixo continuam como cenário, mas sem as placas.
-- **Pendente do diretor:** a TM Bulldoze do GBA não existe como TM no hg-engine. Por ora o Tchum só dá a insígnia.
+- ~~Pendente do diretor~~ (decidido em 02/12, ver "TMs do GBA" no fim): o Tchum dá a TM106, trocada para Bulldoze.
 
 **Teste:** `qa_pillarton_ginasio.py`, numa ROM com as provas `visual` e `porygon`. A `porygon` liga
 `FLAG_GOT_TRAINER_CARD`, que no jogo vem da cena da mãe, e com isso esconde a barreira.
@@ -849,7 +849,7 @@ Textos nos bancos 532, 530 e 489; zonas no `0732`.
     entrar. Foi conferido no teste.
 - **Textos de Hoenn:** o GBA não editou estes interiores. As falas citam fontes termais, o Mt. Chimney e a Day Care,
   que Lunia não tem. Entram como estão, pelo critério de seguir o GBA (como as de Verdanturf em Tradepost), e ficam
-  marcadas para o diretor.
+  marcadas para o diretor Decidido em 02/12: ficam como no GBA.
 
 **Teste:** `qa_pillarton_interiores.py` (o laço do `qa_tradepost_interiores`, que ganhou os parâmetros `casos` e
 `rotulo`), numa ROM com as provas `visual` e `porygon`: 8/8, com cada NPC trocado falando a fala do GBA e as salas sem
@@ -985,6 +985,7 @@ bancos 470, 468, 471 e 473; zonas no `0738`.
 - **Casa 3:** o colecionador (que fala do Steven) e o garoto.
 - **Textos de Hoenn:** o GBA não editou estes interiores, e as falas citam o Safari Zone, o Record Corner, o Steven e
   outras coisas de Hoenn. Entram como estão, pelo critério de Pillarton e Tradepost, e ficam marcados para o diretor.
+  Decidido em 02/12: ficam como no GBA.
 
 **Teste:** `qa_serenia_interiores.py` (o laço do `qa_tradepost_interiores`), numa ROM com as provas `visual` e
 `porygon`.
@@ -1115,8 +1116,8 @@ do Aqua Hideout; o B1F é a base do HGSS com corredores e máquinas.
 **Ginásio da Chelsia** (GBA `SootopolisCity_Gym`) no interior do ginásio de Pewter (`MAP_T03GYM0101`), porque o de
 Celadon já é o do Nevard. O warp do ginásio em Horizon (id 5) leva até lá.
 - A Chelsia (464) dá a 6ª insígnia, na vaga da Mineral Badge, a mesma que o portão norte de Horizon confere.
-- **TM pendente do diretor:** o GBA dá a TM Dazzling Gleam, que nenhuma TM do hg-engine tem. Fica só a insígnia,
-  como a Bulldoze do Tchum. A fala dela depois fica, só sem a frase da TM.
+- ~~TM pendente do diretor~~ (decidido em 02/12, ver "TMs do GBA" no fim): a Chelsia dá a TM127, trocada para Dazzling
+  Gleam, com a fala inteira do GBA.
 - Os treinadores A, B e C (403, 423, 414) lutam pela visão. Dois estão nos objetos de Pewter e o C é objeto novo.
 - O guia, sem as frases das estrelas de gelo: o quebra-cabeça do GBA não foi portado. As estátuas falam com o nome do
   jogador depois da insígnia.
@@ -1329,3 +1330,26 @@ zona 012_R07: as casas 2 e 3, a placa da cidade e o menino. A placa da cidade e 
 
 O `qa_pillarton` saiu sem imprimir resultado, uma falha de execução do emulador, já que as capturas saíram e o teste
 parou no meio. Rodado sozinho na mesma ROM, ele passou em todos os casos.
+
+## TMs do GBA no Tchum e na Chelsia (02/12)
+
+Foi decidido por delegação do diretor (ver `DECISOES.md`).
+
+**Patch 0753 (`data/MachineMoves.c` do hg-engine):**
+- a TM106 (Drill Run) vira Bulldoze;
+- a TM127 (Play Rough) vira Dazzling Gleam.
+
+Essas TMs extras não aparecem em nenhum mapa. A lista de quem aprende cada TM é refeita na build pelo golpe
+(`build_learnsets.py`), então a compatibilidade sai certa.
+
+**Scripts:**
+- O Tchum (`scr_seq_0778`) dá a TM106 depois da insígnia e diz a fala da TM do GBA (banco 485, mensagem 7).
+- A Chelsia (`scr_seq_0752`) dá a TM127 entre a fala da insígnia e a fala da TM. As duas falas voltam inteiras.
+
+**Testes:** `qa_pillarton_ginasio` e `qa_horizon_ginasio` agora guardam uma captura de cada caixa depois da luta (a
+insígnia, o item e a fala da TM).
+
+**Falas de Hoenn nos interiores de Pillarton e Serenia:** ficam como no GBA. Não há mais pendência.
+
+**Regressão 56 (27/27).** Os ginásios do Tchum e da Chelsia passam com a TM e a fala. As caixas foram revisadas nas
+capturas. A regressão foi interrompida uma vez pelo limite de 2 horas e retomada pelos marcadores.

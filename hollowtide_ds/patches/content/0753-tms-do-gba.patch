@@ -1,0 +1,20 @@
+--- a/data/MachineMoves.c
++++ b/data/MachineMoves.c
+@@ -128,7 +128,7 @@
+     MOVE_SUBSTITUTE, // TM103
+     MOVE_IRON_DEFENSE, // TM104
+     MOVE_X_SCISSOR, // TM105
+-    MOVE_DRILL_RUN, // TM106
++    MOVE_BULLDOZE, // TM106 (Hollowtide: TM do Tchum, como no GBA; era MOVE_DRILL_RUN)
+     MOVE_WILL_O_WISP, // TM107
+     MOVE_CRUNCH, // TM108
+     MOVE_TRICK, // TM109
+@@ -149,7 +149,7 @@
+     MOVE_ICE_SPINNER, // TM124
+     MOVE_FLAMETHROWER, // TM125
+     MOVE_THUNDERBOLT, // TM126
+-    MOVE_PLAY_ROUGH, // TM127
++    MOVE_DAZZLING_GLEAM, // TM127 (Hollowtide: TM da Chelsia, como no GBA; era MOVE_PLAY_ROUGH)
+     MOVE_AMNESIA, // TM128
+     MOVE_CALM_MIND, // TM129
+     MOVE_HELPING_HAND, // TM130

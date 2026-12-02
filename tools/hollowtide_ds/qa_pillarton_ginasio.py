@@ -92,7 +92,11 @@ def main(rom, estado, pasta):
             d.wait(60); v.foto(f"{pasta}/tchum_2_insignia.png")
             insignia = True
             break
-    advance(d, 16, key="A"); d.wait(120)
+    for i in range(16):                                         # insignia, TM106 Bulldoze (02/12) e a fala da TM
+        d.press("A", 4, 40); d.wait(20)
+        if d.box_visible():
+            v.foto(f"{pasta}/tchum_2_caixa_{i:02d}.png")
+    d.wait(120)
     d.press("UP", 4, 20); d.press("A", 4, 60); d.wait(150)
     depois = d.box_visible()
     v.foto(f"{pasta}/tchum_3_depois.png")

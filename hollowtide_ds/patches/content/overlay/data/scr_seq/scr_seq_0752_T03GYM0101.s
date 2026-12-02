@@ -23,9 +23,8 @@
 
 // Hollowtide (01/12, Horizon etapa 2): ginasio de Horizon (GBA SootopolisCity_Gym do Hollowtide, lider Chelsia, tipo
 // Fada) no interior do ginasio de Pewter. A Chelsia (treinador 464) da a 6a insignia (Horizon Badge, no lugar da
-// Mineral Badge: o portao norte de Horizon confere BADGE_MINERAL). O GBA da a TM Dazzling Gleam, que nenhuma TM do
-// hg-engine tem: so a insignia, como a TM Bulldoze do Tchum (pendente do diretor); a fala da Chelsia depois fica, sem
-// a frase da TM. O quebra-cabeca das estrelas de gelo fica de fora (o ginasio de Pewter nao tem gelo); os tres
+// Mineral Badge: o portao norte de Horizon confere BADGE_MINERAL). Depois da insignia ela da a TM Dazzling Gleam do GBA
+// (02/12: a TM127 do hg-engine, trocada para Dazzling Gleam no 0753) e a fala da TM, como no GBA. O quebra-cabeca das estrelas de gelo fica de fora (o ginasio de Pewter nao tem gelo); os tres
 // treinadores lutam pela visao (std_npc_trainer, falas do 0100). O PIPLUP fica de fora: sem sprite parado. Textos no
 // banco 462.
 
@@ -60,6 +59,10 @@ scr_seq_T03GYM0101_000:
 	npc_msg 1
 	wait_fanfare
 	wait_button
+	closemsg
+	setvar VAR_SPECIAL_x8004, ITEM_TM127
+	setvar VAR_SPECIAL_x8005, 1
+	callstd std_obtain_item_verbose
 	closemsg
 	buffer_players_name 0
 	npc_msg 2

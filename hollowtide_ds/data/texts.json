@@ -1175,6 +1175,10 @@
   "6": {
    "gba": "FortreeCity_Gym_Text_GymStatueCertified",
    "_por_que": "Pillarton etapa 2 (01/12): ginasio do Tchum (GBA FortreeCity_Gym do Hollowtide) no interior do ginasio de Vermilion"
+  },
+  "7": {
+   "gba": "FortreeCity_Gym_Text_ExplainAerialAce",
+   "_por_que": "02/12 (decisao delegada pelo diretor): o Tchum da a TM Bulldoze do GBA (TM106, 0753); esta e a fala da TM, que o GBA mostra depois de dar o item"
   }
  },
  "532": {
@@ -1563,23 +1567,11 @@
     "Palm173_TextBadge",
     "Palm173_TextBadgeExplain"
    ],
-   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter. Sem \"Please take this too.\": o GBA da a TM Dazzling Gleam, que nenhuma TM do hg-engine tem (pendente do diretor, como a Bulldoze do Tchum)",
-   "replace": [
-    [
-     "\\rPlease take this too.",
-     ""
-    ]
-   ]
+   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter. 02/12: com \"Please take this too.\" de novo, porque a Chelsia volta a dar a TM Dazzling Gleam (TM127, 0753)"
   },
   "2": {
    "gba": "Palm173_TextTM",
-   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter. Sem a frase da TM Dazzling Gleam; fica o resto da fala (o registro da Team Palm)",
-   "replace": [
-    [
-     "That TM is Dazzling Gleam. It hits\\nevery foe with a powerful flash.\\r",
-     ""
-    ]
-   ]
+   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia. 02/12: a fala inteira do GBA, com a frase da TM Dazzling Gleam (TM127, 0753)"
   },
   "3": {
    "gba": "Palm173_TextChelsiaAfter",
