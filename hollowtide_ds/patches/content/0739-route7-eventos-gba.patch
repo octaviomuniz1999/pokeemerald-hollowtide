@@ -1,21 +1,25 @@
 --- a/data/eventdata/zone_event/014_R09.json
 +++ b/data/eventdata/zone_event/014_R09.json
-@@ -5,16 +5,32 @@
+@@ -5,16 +5,40 @@
      {
        "script": "_EV_scr_seq_R09_000 + 1",
        "type": 1,
 -      "x": 1367,
 -      "z": 143,
-+      "x": 216,
-+      "z": 380,
-       "y": 0,
-       "player_facing_dir": 4
-     },
-     {
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
 -      "script": "std_hiddenitem_r09_ether",
 -      "type": 2,
 -      "x": 1422,
 -      "z": 140,
++      "x": 216,
++      "z": 380,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
 +      "script": "_EV_scr_seq_R09_001 + 1",
 +      "type": 1,
 +      "x": 212,
@@ -36,10 +40,18 @@
 +      "type": 1,
 +      "x": 208,
 +      "z": 325,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_R09_005 + 1",
++      "type": 1,
++      "x": 232,
++      "z": 351,
        "y": 0,
        "player_facing_dir": 4
      }
-@@ -22,70 +38,70 @@
+@@ -22,70 +46,70 @@
    "object_events": [
      {
        "id": "obj_R09_campboy_2",
@@ -158,7 +170,7 @@
        "y": 0
      },
      {
-@@ -93,7 +109,7 @@
+@@ -93,7 +117,7 @@
        "graphics_id": "SPRITE_MOUNT_2",
        "movement_type": 5,
        "trainer_type": 1,
@@ -167,7 +179,7 @@
        "script": "TRAINER_HIKER_EOIN - 1 + _std_npc_trainer",
        "initial_dir": 2,
        "param0": 5,
-@@ -110,7 +126,7 @@
+@@ -110,7 +134,7 @@
        "graphics_id": "SPRITE_PICNICGIRL_2",
        "movement_type": 0,
        "trainer_type": 1,
@@ -176,7 +188,7 @@
        "script": "TRAINER_PICNICKER_HEIDI - 1 + _std_npc_trainer",
        "initial_dir": 3,
        "param0": 4,
-@@ -127,7 +143,7 @@
+@@ -127,7 +151,7 @@
        "graphics_id": "SPRITE_TREE",
        "movement_type": 0,
        "trainer_type": 0,
@@ -185,7 +197,7 @@
        "script": "std_field_cut",
        "initial_dir": 0,
        "param0": 0,
-@@ -144,7 +160,7 @@
+@@ -144,7 +168,7 @@
        "graphics_id": "SPRITE_TREE",
        "movement_type": 0,
        "trainer_type": 0,
@@ -194,7 +206,7 @@
        "script": "std_field_cut",
        "initial_dir": 0,
        "param0": 0,
-@@ -161,7 +177,7 @@
+@@ -161,7 +185,7 @@
        "graphics_id": "SPRITE_TREE",
        "movement_type": 0,
        "trainer_type": 0,
@@ -203,7 +215,7 @@
        "script": "std_field_cut",
        "initial_dir": 0,
        "param0": 0,
-@@ -178,7 +194,7 @@
+@@ -178,7 +202,7 @@
        "graphics_id": "SPRITE_TREE",
        "movement_type": 0,
        "trainer_type": 0,
@@ -212,7 +224,7 @@
        "script": "std_field_cut",
        "initial_dir": 0,
        "param0": 0,
-@@ -195,7 +211,7 @@
+@@ -195,7 +219,7 @@
        "graphics_id": "SPRITE_TREE",
        "movement_type": 0,
        "trainer_type": 0,
@@ -221,7 +233,7 @@
        "script": "std_field_cut",
        "initial_dir": 0,
        "param0": 0,
-@@ -212,7 +228,7 @@
+@@ -212,7 +236,7 @@
        "graphics_id": "SPRITE_TREE",
        "movement_type": 0,
        "trainer_type": 0,
@@ -230,7 +242,7 @@
        "script": "std_field_cut",
        "initial_dir": 0,
        "param0": 0,
-@@ -229,7 +245,7 @@
+@@ -229,7 +253,7 @@
        "graphics_id": "SPRITE_TREE",
        "movement_type": 0,
        "trainer_type": 0,
@@ -239,7 +251,7 @@
        "script": "std_field_cut",
        "initial_dir": 0,
        "param0": 0,
-@@ -254,8 +270,8 @@
+@@ -254,8 +278,8 @@
        "param2": 0,
        "movement_range_x": 0,
        "movement_range_z": 0,
@@ -250,18 +262,16 @@
        "y": 0
      },
      {
-@@ -271,8 +287,8 @@
-       "param2": 0,
-       "movement_range_x": 0,
-       "movement_range_z": 0,
--      "x": 1413,
--      "z": 154,
-+      "x": 226,
-+      "z": 358,
-       "y": 0
-     },
-     {
-@@ -280,7 +296,7 @@
+@@ -263,7 +287,7 @@
+       "graphics_id": "SPRITE_MONSTARBALL",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ITEMBALL_R09_FULL_RESTORE",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "std_itemball_r09_full_restore",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -280,7 +304,7 @@
        "graphics_id": "SPRITE_MONSTARBALL",
        "movement_type": 0,
        "trainer_type": 0,
@@ -270,7 +280,7 @@
        "script": "std_itemball_r09_light_clay",
        "initial_dir": 0,
        "param0": 0,
-@@ -297,7 +313,7 @@
+@@ -297,7 +321,7 @@
        "graphics_id": "SPRITE_MONSTARBALL",
        "movement_type": 0,
        "trainer_type": 0,
@@ -279,7 +289,7 @@
        "script": "std_itemball_r09_max_potion",
        "initial_dir": 0,
        "param0": 0,
-@@ -307,6 +323,50 @@
+@@ -307,6 +331,67 @@
        "movement_range_z": 0,
        "x": 1356,
        "z": 154,
@@ -317,6 +327,23 @@
 +      "movement_range_z": 0,
 +      "x": 204,
 +      "z": 322,
++      "y": 0
++    },
++    {
++      "id": 19,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_R44_MAX_REPEL",
++      "script": "std_itemball_r44_max_repel",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 249,
++      "z": 350,
 +      "y": 0
 +    }
 +  ],

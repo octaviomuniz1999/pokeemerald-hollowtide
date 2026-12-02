@@ -371,7 +371,8 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         "Route6": ("PalmRoute06", 60, 363),        # a direita de Pillarton (ligacao "right", deslocamento 0)
         "Serenia": ("PalmSerenia", 114, 363),      # a direita da Route 6 (ligacao "right", deslocamento 0)
         "Route7": ("PalmRoute07", 132, 307),       # acima de Serenia (ligacao "up", deslocamento 18)
-        "Horizon": ("PalmHorizon", 122, 263)}      # acima da Route 7 (ligacao "up", deslocamento -10)
+        "Horizon": ("PalmHorizon", 122, 263),      # acima da Route 7 (ligacao "up", deslocamento -10)
+        "Route13": ("PalmRoute13", 168, 315)}      # a direita da Route 7 (ligacao "right", deslocamento 8)
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
@@ -657,7 +658,7 @@ def heights(w, h, elev, tiles=None):
 def rochas_soltas(tiles, hh, w, h):
     """Pedra solta do GBA (rocha bloqueada no meio da areia ou do mar, ate 12 tiles): vira 'R', um bloco de rocha 1
     tile acima do chao em volta. Como '#', ela tinha chao de grama e saia como ilhas de grama no mar e quadrados
-    verdes na praia de Breezeport (auditoria de 25/11)."""
+    verdes na praia de Breezeport (auditoria de 25/11). Tambem a pedra de um tile so no meio da grama (02/12)."""
     vistos = set()
     for i in range(w * h):
         if tiles[i] != "#" or i in vistos:
@@ -676,7 +677,10 @@ def rochas_soltas(tiles, hh, w, h):
                         vistos.add(j); pilha.append(j)
                 else:
                     viz.append(j)
-        if len(comp) <= 12 and viz and all(tiles[j] in "~=" for j in viz):
+        # (02/12) a pedra solta de um tile no meio da grama (metatile 0x0E2: o anel do Moon Circle da Route 7, as
+        # pedras da Route 13, de Serenia e de Pillarton) era uma parede invisivel: vira rocha tambem
+        if len(comp) <= 12 and viz and (all(tiles[j] in "~=" for j in viz) or
+                                        (len(comp) == 1 and all(tiles[j] in ".=ef~" for j in viz))):
             base = max(int(hh[j]) for j in viz if hh[j] != "r")
             for k in comp:
                 tiles[k], hh[k] = "R", base + 1

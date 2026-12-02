@@ -32,6 +32,7 @@ scrdef scr_seq_R09_001
 scrdef scr_seq_R09_002
 scrdef scr_seq_R09_003
 scrdef scr_seq_R09_004
+scrdef scr_seq_R09_005
 scrdef_end
 
 // Route 7: placa sul (Palm160_SignSouth)
@@ -74,6 +75,17 @@ scr_seq_R09_004:
 	play_se SEQ_SE_DP_SELECT
 	lockall
 	npc_msg 4
+	wait_button
+	closemsg
+	releaseall
+	end
+
+// Route 13 (02/12): a placa oeste (Palm251_SignWest). A faixa de cima-esquerda da Route 13 cai na celula (7,10),
+// que fica com o header da Route 7
+scr_seq_R09_005:
+	play_se SEQ_SE_DP_SELECT
+	lockall
+	npc_msg 5
 	wait_button
 	closemsg
 	releaseall

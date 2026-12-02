@@ -1,0 +1,153 @@
+--- a/data/eventdata/zone_event/025_R24.json
++++ b/data/eventdata/zone_event/025_R24.json
+@@ -4,66 +4,116 @@
+   "object_events": [
+     {
+       "id": "obj_R24_gsman1",
+-      "graphics_id": "SPRITE_GSMAN1",
++      "graphics_id": "SPRITE_ITAKO",
++      "movement_type": 14,
++      "trainer_type": 1,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "479 - 1 + _std_npc_trainer",
++      "initial_dir": 0,
++      "param0": 1,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 256,
++      "z": 345,
++      "y": 196608
++    },
++    {
++      "id": "obj_R24_gswoman2",
++      "graphics_id": "SPRITE_MYSTERY_2",
+       "movement_type": 16,
++      "trainer_type": 1,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "425 - 1 + _std_npc_trainer",
++      "initial_dir": 2,
++      "param0": 1,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 240,
++      "z": 354,
++      "y": 196608
++    },
++    {
++      "id": "obj_R24_rocketm",
++      "graphics_id": "SPRITE_MOUNT_2",
++      "movement_type": 15,
++      "trainer_type": 1,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "434 - 1 + _std_npc_trainer",
++      "initial_dir": 1,
++      "param0": 1,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 255,
++      "z": 358,
++      "y": 196608
++    },
++    {
++      "id": 3,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
+-      "script": "_EV_scr_seq_R24_000 + 1",
+-      "initial_dir": 2,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_R44_MAX_REVIVE",
++      "script": "std_itemball_r44_max_revive",
++      "initial_dir": 0,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 1325,
+-      "z": 80,
+-      "y": 196608
++      "x": 266,
++      "z": 351,
++      "y": 0
+     },
+     {
+-      "id": "obj_R24_gswoman2",
+-      "graphics_id": "SPRITE_GSWOMAN2",
+-      "movement_type": 16,
++      "id": 4,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
+-      "script": "_EV_scr_seq_R24_001 + 1",
+-      "initial_dir": 2,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_R44_ULTRA_BALL",
++      "script": "std_itemball_r44_ultra_ball",
++      "initial_dir": 0,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 1325,
+-      "z": 81,
+-      "y": 196608
++      "x": 237,
++      "z": 359,
++      "y": 0
+     },
+     {
+-      "id": "obj_R24_rocketm",
+-      "graphics_id": "SPRITE_ROCKETM",
+-      "movement_type": 15,
++      "id": 5,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROUTE_24_ROCKET",
+-      "script": "_EV_scr_seq_R24_002 + 1",
+-      "initial_dir": 1,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_R09_FULL_RESTORE",
++      "script": "std_itemball_r09_full_restore",
++      "initial_dir": 0,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 1328,
+-      "z": 81,
+-      "y": 196608
++      "x": 226,
++      "z": 358,
++      "y": 0
+     }
+   ],
+-  "coord_events": [
++  "coord_events": [],
++  "bg_events": [
+     {
+-      "script": "_EV_scr_seq_R24_003 + 1",
+-      "x": 1325,
+-      "z": 76,
+-      "width": 4,
+-      "length": 10,
++      "script": "_EV_scr_seq_R24_000 + 1",
++      "type": 1,
++      "x": 232,
++      "z": 351,
+       "y": 0,
+-      "value": 1,
+-      "var": "VAR_SCENE_ROUTE_24_ROCKET"
++      "player_facing_dir": 4
+     }
+   ]
+ }
+\ No newline at end of file

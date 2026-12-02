@@ -90,13 +90,14 @@
 \ No newline at end of file
 --- a/data/text/custom/340.txt
 +++ b/data/text/custom/340.txt
-@@ -1 +1,5 @@
+@@ -1 +1,6 @@
 -Rt. 9\nEast to Rock Tunnel
 +Route 7 · Path of Mirrors\nSouth: Serenia
 +Route 7\nNorth: Horizon City
 +Moon Circle\rPlease leave the stones as they are.\nThe Clefairy like them that way.
 +My garden was by the lake.\nNow the fish live in it.
 +Horizon City\n“Where the sky rests on the water.”
++Route 13 - Mirror Grove\nWest: Route 7
 \ No newline at end of file
 --- a/data/text/custom/346.txt
 +++ b/data/text/custom/346.txt
@@ -125,6 +126,14 @@
 +East: Route 6 - Serenia\rThe garden path is closed until the\ncity’s Gym Leader gives the word.
 +Route 6 - Garden Path West:\nPillarton City East: Serenia
 \ No newline at end of file
+--- a/data/text/custom/362.txt
++++ b/data/text/custom/362.txt
+@@ -1,4 +1,4 @@
+-Oh no!\rHiding I was, but you did\nme found in no time!\r...\nMe only one from another country.\rYet! No big business, OK?\rThink I did, if stop the energy,\nbe big panic and unlucky\ffor here people!\rSecret it is my mission,\nso tell you I not!\rBut! If win you do versus me,\na man I be and mine secret\fto you tell. You understand?\fBattle begin we do!\r
++Route 13 - Mirror Grove\nWest: Route 7
+                                                                                               
+ OK. Tell you mine secret will I.\rMachine Part steal by me. Hide it\nI did in Gym of the Cerulean.\rNear inflatable tube put it I did.\nLook for Gym at.\rBut you forget me not!\nBeat you for sure will Team Rocket.\rCome from Johto will they, mine\nallies, yes. Will revenge they are.\r
+ ...\rYou say what? Team Rocket bye-bye\na go-go? Broken up it is says you?\rOh, no! Should I do what now on\nfrom, me?\r...OK.\rI my country go home.\rMake Team Rocket I will.\nGood-bye! So long!\r
 --- a/data/text/custom/363.txt
 +++ b/data/text/custom/363.txt
 @@ -1,6 +1,6 @@

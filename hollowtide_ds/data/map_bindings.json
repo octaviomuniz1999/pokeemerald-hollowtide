@@ -44,5 +44,10 @@
   "hgss_map": "MAP_R09",
   "encdata": "ENCDATA_R09_ROUTE_9",
   "lunia": "Route 7"
+ },
+ "MAP_PALM_ROUTE13": {
+  "hgss_map": "MAP_R24",
+  "encdata": "ENCDATA_R24_ROUTE_24",
+  "lunia": "Route 13"
  }
 }

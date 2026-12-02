@@ -1173,3 +1173,45 @@ de verdade (o warp 1 de Celadon); o gatilho na frente dela segue devolvendo o jo
 
 **Próximo:** a Route 13 (a leste da Route 7) e a Route 8 (ao norte de Horizon).
 
+## Route 13 (02/12)
+
+**Mapa:** GBA `PalmRoute13` (40×32), à direita da Route 7 (ligação "right", deslocamento 8): origem (168,315) do GBA,
+(230,336) no desenho. Header da Route 24 (R24, área 13, a mesma da Route 7); doadores iguais aos da Route 7 (137-139
+da Route 9, 148 e o 149 da Route 25, que desenha a água das lagoas).
+
+**Células:** 26 das 40 colunas caem na coluna de células 7, que também tem as 6 últimas colunas da Route 7.
+- A célula (7,10) fica com o header da Route 7 (`headers_celula`): o Colin, treinador da Route 7, está nela. A placa
+  oeste e a Spell Tag da Route 13, que caem nessa faixa, ficam na zona da Route 7 (script 005 novo no overlay 0190,
+  texto 340/5). A placa é lida de baixo, da estrada na célula (7,11), e o HGSS só carrega os eventos do header em
+  que o jogador está. Por isso ela entra também na zona da Route 24, com o script 000 do overlay novo
+  `scr_seq_0215_R24.s` e o texto 362/0.
+- A célula (7,11) fica com o header da Route 13. A bola da Pixie Plate da Route 7 (32,30) cai nela e vai para a zona
+  da Route 24.
+- Na faixa de grama da Route 13 que fica na célula (7,10), os encontros são os da Route 7.
+
+**Eventos (zona 025_R24, patch 0746):**
+- Os três NPCs da Route 24 (os dois da ponte e o Rocket) viram a Luna, o Kaio e o Raul, que lutam pela visão
+  (`TRAINER_PALM_ROUTE13_*`, ids 479, 425 e 434 do 0100).
+- Sprites das classes mais próximas do HGSS: Medium (`SPRITE_ITAKO`) para a Hex Maniac, Psychic (`SPRITE_MYSTERY_2`)
+  e Hiker (`SPRITE_MOUNT_2`).
+- Sai o gatilho do Rocket e o script de nível da Route 24 (0747).
+- Itens nos scripts de bola da Route 44, fora de Lunia (0747 troca os itens): Spell Tag, Dusk Stone e Big Mushroom.
+- Encontros: tabela do GBA na `ENCDATA_R24_ROUTE_24` (`map_bindings.json`). Nome do lugar: `MAPSEC_ROUTE_24` →
+  "Route 13".
+
+**Teste:** `qa_route13.py`:
+- a ida a pé até a Route 7;
+- os três treinadores: o caso passa quando a batalha começa. O time do save de teste perde para a Luna e para o Raul;
+  o teste do ginásio de Horizon usa o mesmo critério;
+- a placa oeste;
+- os três itens.
+
+O `qa_route7.py` continua lendo a Pixie Plate da mesma posição.
+
+**Pedras soltas na grama (correção no gerador):**
+- A pedra de um tile do GBA (metatile 0x0E2) no meio da grama virava parede invisível sem modelo: 4 tiles na Route 13,
+  8 na Route 7 (inclusive o anel do Moon Circle), 2 em Serenia e 2 em Pillarton.
+- Agora ela vira um bloco de rocha um tile acima do chão, como as pedras de Breezeport (`rochas_soltas` em
+  `gba2grade.py`).
+- A colisão não muda: o tile já era bloqueado.
+

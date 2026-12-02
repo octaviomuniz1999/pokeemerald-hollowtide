@@ -53,6 +53,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0744-horizon-ginasio.patch        (zone_event/426_T03GYM0101.json e o script de nivel vazio: o ginasio da Chelsia)
   0745-horizon-pavilhao-interiores.patch (o Star Pavilion na Celadon Mansion 1F, o Centro e a casa 1 de Horizon;
                                     event_T07R0201.inc e event_T08FS0101.inc: os scripts novos dos overlays)
+  0746-route13-eventos-gba.patch    (zone_event/025_R24.json: Route 13 original, header da Route 24)
+  0747-route13-scripts.patch        (script de nivel da Route 24 vazio; scr_seq_0141.s: os itens)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -587,10 +589,11 @@ ZONAS = {
                      "script": "415 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_PICNICGIRL_2", "param0": 5}),
                  "TRAINER_HIKER_CLARKE - 1 + _std_npc_trainer": ((31, 14), "esquerda", {                # Colin
                      "script": "418 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_MAN5", "param0": 4}),
-                 "std_itemball_r09_tm91": ((29, 11), None),                                             # Moon Stone
-                 "std_itemball_r09_full_restore": ((32, 30), None)},                                    # Pixie Plate
+                 "std_itemball_r09_tm91": ((29, 11), None)},                                            # Moon Stone
+        # (02/12) a bola da Pixie Plate (32,30) cai na celula (7,11), que e da Route 13: vai para a zona da Route 24
         esconder={"TRAINER_HIKER_EOIN - 1 + _std_npc_trainer", "TRAINER_PICNICKER_HEIDI - 1 + _std_npc_trainer",
-                  "std_field_cut", "std_itemball_r09_max_potion", "std_itemball_r09_light_clay"},
+                  "std_field_cut", "std_itemball_r09_max_potion", "std_itemball_r09_light_clay",
+                  "std_itemball_r09_full_restore"},
         placas={"_EV_scr_seq_R09_000 + 1": (22, 52)},                # Palm160_SignSouth
         tirar_placas={"std_hiddenitem_r09_ether"},
         novos_bg=[{"script": "_EV_scr_seq_R09_001 + 1", "type": 1, "gba": (18, 3), "player_facing_dir": 4},    # norte
@@ -599,9 +602,13 @@ ZONAS = {
                    # Horizon (a faixa de baixo cai nas celulas da Route 7): a mulher do jardim (Palm170_Woman)
                    {"de": "052_T07", "script": "_EV_scr_seq_T07_003 + 1", "mapa": "Horizon", "gba": (20, 38),
                     "lado": "esquerda", "campos": {"script": "_EV_scr_seq_R09_003 + 1", "graphics_id": "SPRITE_GSWOMAN1",
-                                                   "hidden_flag": "FLAG_NOTHING"}}],
+                                                   "hidden_flag": "FLAG_NOTHING"}},
+                   # Route 13 (02/12): a faixa de cima-esquerda cai na celula (7,10), com o header da Route 7: a Spell Tag
+                   {"de": "043_R44", "script": "std_itemball_r44_max_repel", "mapa": "Route13", "gba": (19, 14)}],
         novos_bg_extra=[{"script": "_EV_scr_seq_R09_004 + 1", "type": 1, "mapa": "Horizon", "gba": (24, 41),
-                         "player_facing_dir": 4}],                                                       # placa da cidade
+                         "player_facing_dir": 4},                                                        # placa da cidade
+                        {"script": "_EV_scr_seq_R09_005 + 1", "type": 1, "mapa": "Route13", "gba": (2, 15),
+                         "player_facing_dir": 4}],                                                       # placa oeste R13
         novos_warp=[((13, 36), "MAP_T08R0401", 0, "Horizon")],                                         # casa 3
         warps={}, coord={},
     ),
@@ -821,6 +828,30 @@ ZONAS = {
                                  (12, (9, 7)), (13, (9, 8)), (14, (9, 9)))],
         # lanterna, coroa, PIPLUP, gemeas, espelho do lago, andarilho; luneta, tabua, Moon Stone
         warps={}, coord={}, tirar_warps={"MAP_T07R0202", "MAP_T07R0206"}),
+    # Route 13 (PalmRoute13, 02/12), header da Route 24 (R24, area 13). Os tres NPCs da Route 24 (os dois do Rocket da
+    # ponte e o Rocket) viram a Luna, o Kaio e o Raul (TRAINER_PALM_ROUTE13_*: os ids do HGSS 479, 425 e 434). Sprites
+    # do HGSS das classes mais proximas: Medium (SPRITE_ITAKO) para a Hex Maniac, Psychic (SPRITE_MYSTERY_2) e Hiker
+    # (SPRITE_MOUNT_2). Sai o gatilho do Rocket (VAR_SCENE_ROUTE_24_ROCKET). Os itens usam os scripts de bola da Route 44
+    # (fora de Lunia; 0747 troca os itens): Dusk Stone e Big Mushroom; a Spell Tag (19,14) e a placa oeste (2,15) caem na
+    # celula (7,10), da Route 7, e ficam na zona dela. A bola da Pixie Plate da Route 7 (32,30) cai na celula (7,11), da
+    # Route 13, e vem para ca
+    "025_R24": dict(
+        origem=ORIGENS["Route13"],
+        objetos={"_EV_scr_seq_R24_000 + 1": ((26, 9), "cima", {                                       # Luna
+                     "script": "479 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ITAKO", "trainer_type": 1, "param0": 1}),
+                 "_EV_scr_seq_R24_001 + 1": ((10, 18), "esquerda", {                                  # Kaio
+                     "script": "425 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_MYSTERY_2", "trainer_type": 1,
+                     "param0": 1}),
+                 "_EV_scr_seq_R24_002 + 1": ((25, 22), "baixo", {                                     # Raul
+                     "script": "434 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_MOUNT_2", "trainer_type": 1,
+                     "param0": 1, "hidden_flag": "FLAG_NOTHING"})},
+        placas={}, tirar_placas=set(), warps={}, coord={}, tirar_coord={"_EV_scr_seq_R24_003 + 1"},
+        # a placa oeste (2,15) e da zona da Route 7, mas e lida de baixo, da celula (7,11): entra tambem aqui (overlay
+        # scr_seq_0215_R24.s, script 000)
+        novos_bg=[{"script": "_EV_scr_seq_R24_000 + 1", "type": 1, "gba": (2, 15), "player_facing_dir": 4}],
+        novos_obj=[{"de": "043_R44", "script": "std_itemball_r44_max_revive", "mapa": "Route13", "gba": (36, 15)},   # Dusk Stone
+                   {"de": "043_R44", "script": "std_itemball_r44_ultra_ball", "mapa": "Route13", "gba": (7, 23)},    # Big Mushroom
+                   {"de": "014_R09", "script": "std_itemball_r09_full_restore", "mapa": "Route7", "gba": (32, 30)}]),  # Pixie Plate
 }
 
 
@@ -1162,7 +1193,7 @@ def main(hg, out):
     rel = "data/scr_seq/include/event_R09.inc"
     old = open(os.path.join(hg, rel)).read()
     k_ = old.index("\n.endif")
-    novos = "".join(f".equ _EV_scr_seq_R09_{n:03d}, {n}\n" for n in range(1, 5) if f"_EV_scr_seq_R09_{n:03d}," not in old)
+    novos = "".join(f".equ _EV_scr_seq_R09_{n:03d}, {n}\n" for n in range(1, 6) if f"_EV_scr_seq_R09_{n:03d}," not in old)
     parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
     rel = "data/scr_seq/scr_seq_0141.s"
     old = open(os.path.join(hg, rel)).read()
@@ -1214,6 +1245,23 @@ def main(hg, out):
         novos = "".join(f".equ _EV_scr_seq_{mapa_}_{n:03d}, {n}\n" for n in novos_n if f"_EV_scr_seq_{mapa_}_{n:03d}," not in old)
         parts.append(diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:]))
     open(os.path.join(out, "0745-horizon-pavilhao-interiores.patch"), "w").write("".join(parts))
+    # Route 13: eventos da Route 24 nas posicoes do GBA; o script de nivel da Route 24 (gatilho do Rocket) sai; os itens
+    # nos scripts de bola da Route 44 (0141)
+    zona(hg, out, "025_R24", "0746-route13-eventos-gba.patch")
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_R24_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts = [diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n")]
+    rel = "data/scr_seq/scr_seq_0141.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for scr, era, item, nota in (("146", 77, 247, "Spell Tag (PalmRoute13 19,14); era o Max Repel da Route 44"),
+                                 ("147", 29, 108, "Dusk Stone (PalmRoute13 36,15); era o Max Revive da Route 44"),
+                                 ("148", 2, 87, "Big Mushroom (PalmRoute13 7,23); era a Ultra Ball da Route 44")):
+        a_ = f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {era}\n"
+        assert a_ in new, scr
+        new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0747-route13-scripts.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

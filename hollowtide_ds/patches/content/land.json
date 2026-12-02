@@ -22,7 +22,8 @@
    "Route6": 29,
    "Serenia": 52,
    "Route7": 17,
-   "Horizon": 55
+   "Horizon": 55,
+   "Route13": 28
   },
   "padrao": 60,
   "modelos_area": [
@@ -114,7 +115,8 @@
   "headers_celula": {
    "3,5": 77,
    "4,5": 77,
-   "5,12": 52
+   "5,12": 52,
+   "7,10": 17
   },
   "doadores_por_header": {
    "77": [
@@ -200,6 +202,13 @@
     172,
     173,
     174
+   ],
+   "28": [
+    137,
+    138,
+    139,
+    148,
+    149
    ]
   },
   "substituir": {
@@ -244,7 +253,8 @@
     ],
     "_por_que": "01/12: a calcada de Celadon (o material road01 dos blocos de Horizon, header de Celadon, area 15) e vista das celulas da Route 7 (header da Route 9, area 13), que carregam o conjunto de texturas de chao da area 13: sem estas duas texturas e paletas, o caminho de Horizon ficava branco visto da Route 7"
    }
-  ]
+  ],
+  "_route13_por_que": "02/12: Route 13 original (PalmRoute13) a direita da Route 7 (ligacao \"right\", deslocamento 8), header da Route 24 (R24, area 13, a mesma da Route 7), doadores dos blocos da Route 9 e da Route 25 como a Route 7 (137-139, 148 e o 149, que desenha o mar das lagoas). A Route 13 comeca na coluna 230 do desenho: 26 das 40 colunas caem na coluna de celulas 7, que tambem tem as 6 ultimas colunas da Route 7. A celula (7,10) fica com o header da Route 7 (o Colin, treinador da Route 7, esta nela) e os eventos da Route 13 nessa faixa (a placa e a Spell Tag) vao para a zona da Route 7; a celula (7,11) fica com o header da Route 13 e a bola da Pixie Plate da Route 7 (que cai nela) vai para a zona da Route 24"
  },
  {
   "land": 313,

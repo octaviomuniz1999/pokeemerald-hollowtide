@@ -1223,5 +1223,19 @@
     "nota": "Star Pavilion"
    }
   ]
+ },
+ "Route13": {
+  "gba": "PalmRoute13",
+  "origem": [
+   230,
+   336
+  ],
+  "tam": [
+   40,
+   32
+  ],
+  "desconhecidos": {},
+  "warps": [],
+  "construcoes": []
  }
 }

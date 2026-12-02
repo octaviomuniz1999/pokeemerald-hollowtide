@@ -153,6 +153,13 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 02/12/2026 — Route 13
+- A Route 13 usa o header da Route 24, da mesma área da Route 7.
+- A coluna de células que a Route 13 divide com a Route 7 segue a regra de Horizon. Cada célula fica com o header de
+  um mapa, e os eventos do outro mapa naquela célula vão para a zona desse header.
+- Uma placa que fica numa célula e é lida da célula vizinha entra nas zonas das duas células.
+- A Hex Maniac não tem classe no HGSS e usa o sprite da Medium. O Psychic e o Hiker usam os sprites das classes deles.
+
 ## 02/12/2026 — Horizon (etapa 3)
 - O Star Pavilion é a Celadon Mansion 1F. Os quadros da parede são as exposições do GBA; a escada para o 2º andar sai.
 - Os interiores de Horizon recebem as falas do GBA. Na casa 3 fica o pescador da SUPER ROD do Emerald; sem flag

@@ -1,0 +1,38 @@
+--- a/data/scr_seq/scr_seq_0460_R24_hdr.s
++++ b/data/scr_seq/scr_seq_0460_R24_hdr.s
+@@ -23,10 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 5, 0
+ 	.byte 0
+-
+ 	.balign 4
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -1160,19 +1160,19 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_146:
+-	setvar VAR_SPECIAL_x8008, 77
++	setvar VAR_SPECIAL_x8008, 247   // Hollowtide: Spell Tag (PalmRoute13 19,14); era o Max Repel da Route 44
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_147:
+-	setvar VAR_SPECIAL_x8008, 29
++	setvar VAR_SPECIAL_x8008, 108   // Hollowtide: Dusk Stone (PalmRoute13 36,15); era o Max Revive da Route 44
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_148:
+-	setvar VAR_SPECIAL_x8008, 2
++	setvar VAR_SPECIAL_x8008, 87   // Hollowtide: Big Mushroom (PalmRoute13 7,23); era a Ultra Ball da Route 44
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 

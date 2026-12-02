@@ -1,6 +1,6 @@
 --- a/data/scr_seq/include/event_R09.inc
 +++ b/data/scr_seq/include/event_R09.inc
-@@ -21,4 +21,8 @@
+@@ -21,4 +21,9 @@
  .equ obj_R09_monstarball_3, 15
  .equ obj_R09_monstarball_4, 16
  
@@ -8,6 +8,7 @@
 +.equ _EV_scr_seq_R09_002, 2
 +.equ _EV_scr_seq_R09_003, 3
 +.equ _EV_scr_seq_R09_004, 4
++.equ _EV_scr_seq_R09_005, 5
  .endif //SCR_SEQ_R09_H_
 --- a/data/scr_seq/scr_seq_0141.s
 +++ b/data/scr_seq/scr_seq_0141.s

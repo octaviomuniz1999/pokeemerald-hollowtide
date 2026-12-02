@@ -1412,6 +1412,10 @@
   "4": {
    "gba": "Palm170_TownSign_Text",
    "_por_que": "Horizon original (01/12): fala do GBA no script da Route 9 (overlay 0190); a faixa de baixo de Horizon cai nas celulas da Route 7 (a placa da cidade)"
+  },
+  "5": {
+   "gba": "Palm251_SignWest_Text",
+   "_por_que": "Route 13 original (02/12): fala do GBA no script da Route 9 (overlay 0190); a placa oeste da Route 13 cai na celula (7,10), com o header da Route 7"
   }
  },
  "491": {
@@ -1732,6 +1736,13 @@
   "1": {
    "gba": "Palm171_House3Boy_Text",
    "_por_que": "Horizon etapa 3 (02/12): fala do GBA na casa 4 (o garoto no objeto do 1o AIPOM, overlay 0814)"
+  }
+ },
+ "362": {
+  "_": "Route 13 (header da Route 24, scripts 215 no overlay)",
+  "0": {
+   "gba": "Palm251_SignWest_Text",
+   "_por_que": "Route 13 original (02/12): a placa oeste, lida da estrada abaixo dela (celula 7,11, header da Route 24); a mesma fala do 340/5"
   }
  }
 }
