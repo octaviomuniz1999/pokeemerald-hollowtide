@@ -1603,5 +1603,135 @@
    "gba": "Palm173_TextStatueWon",
    "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia (GBA SootopolisCity_Gym do Hollowtide) no interior do ginasio de Pewter"
   }
+ },
+ "501": {
+  "_": "Star Pavilion de Horizon (Celadon Mansion 1F, scripts 796 no overlay) = PalmStarPavilion no GBA",
+  "0": {
+   "gba": "Palm261_TextAttendant",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "1": {
+   "gba": "Palm261_TextGuide",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "2": {
+   "gba": "Palm261_TextStargazer",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "3": {
+   "gba": "Palm261_TextKid",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "4": {
+   "gba": "Palm261_TextVisitor",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "5": {
+   "gba": "Palm261_TextExLantern",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "6": {
+   "gba": "Palm261_TextExCrown",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "7": {
+   "gba": "Palm261_TextExPiplup",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "8": {
+   "gba": "Palm261_TextExTwins",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "9": {
+   "gba": "Palm261_TextExMirror",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "10": {
+   "gba": "Palm261_TextExWayfarer",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "11": {
+   "gba": "Palm261_TextExTelescope",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "12": {
+   "gba": "Palm261_TextExTablet",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  },
+  "13": {
+   "gba": "Palm261_TextExMoonStone",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
+  }
+ },
+ "493": {
+  "_": "Centro Pokemon de Horizon (T07PC0101, o de Celadon) = MossdeepCity_PokemonCenter_1F no GBA",
+  "0": {
+   "gba": "Palm171_PcWoman_Text",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Centro (a fala do HGSS troca pela do interior que o GBA liga a esta porta)"
+  },
+  "1": {
+   "gba": "Palm171_PcGirl_Text",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Centro (a fala do HGSS troca pela do interior que o GBA liga a esta porta)"
+  }
+ },
+ "513": {
+  "_": "Mart de Horizon (T08FS0101, o de Fuchsia) = MossdeepCity_Mart no GBA",
+  "0": {
+   "gba": "Palm171_MartWoman_Text",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Mart (o marinheiro e o script novo 004 do overlay 0808)"
+  },
+  "2": {
+   "gba": "Palm171_MartBoy_Text",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Mart (o marinheiro e o script novo 004 do overlay 0808)"
+  },
+  "4": {
+   "gba": "Palm171_MartSailor_Text",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Mart (o marinheiro e o script novo 004 do overlay 0808)"
+  }
+ },
+ "509": {
+  "_": "casa 1 de Horizon (T07R0501, a de Celadon) = MossdeepCity_House1 no GBA",
+  "0": {
+   "gba": "Palm171_House1Man_Text",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA na casa 1"
+  },
+  "1": {
+   "gba": "Palm171_House1Woman_Text",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA na casa 1"
+  }
+ },
+ "517": {
+  "_": "casa 3 de Horizon (T08R0401, a de Fuchsia) = MossdeepCity_House3 no GBA (o pescador da Super Rod)",
+  "0": {
+   "gba": "MossdeepCity_House3_Text_YouWantSuperRod",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA na casa 3 (o pescador da SUPER ROD, overlay 0813; o texto e o do Emerald, que o GBA nao editou)"
+  },
+  "1": {
+   "gba": "MossdeepCity_House3_Text_SuperRodIsSuper",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA na casa 3 (o pescador da SUPER ROD, overlay 0813; o texto e o do Emerald, que o GBA nao editou)"
+  },
+  "2": {
+   "gba": "MossdeepCity_House3_Text_TryDroppingRodInWater",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA na casa 3 (o pescador da SUPER ROD, overlay 0813; o texto e o do Emerald, que o GBA nao editou)"
+  },
+  "3": {
+   "gba": "MossdeepCity_House3_Text_DontYouLikeToFish",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA na casa 3 (o pescador da SUPER ROD, overlay 0813; o texto e o do Emerald, que o GBA nao editou)"
+  },
+  "4": {
+   "gba": "MossdeepCity_House3_Text_GoAfterSeafloorPokemon",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA na casa 3 (o pescador da SUPER ROD, overlay 0813; o texto e o do Emerald, que o GBA nao editou)"
+  }
+ },
+ "518": {
+  "_": "casa 4 de Horizon (T08R0601, a de Fuchsia) = MossdeepCity_House4 no GBA",
+  "0": {
+   "gba": "Palm171_House3Woman_Text",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA na casa 4 (o garoto no objeto do 1o AIPOM, overlay 0814)"
+  },
+  "1": {
+   "gba": "Palm171_House3Boy_Text",
+   "_por_que": "Horizon etapa 3 (02/12): fala do GBA na casa 4 (o garoto no objeto do 1o AIPOM, overlay 0814)"
+  }
  }
 }

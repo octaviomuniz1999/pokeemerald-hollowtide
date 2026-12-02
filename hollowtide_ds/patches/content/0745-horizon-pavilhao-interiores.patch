@@ -1,0 +1,348 @@
+--- a/data/eventdata/zone_event/333_T07R0201.json
++++ b/data/eventdata/zone_event/333_T07R0201.json
+@@ -3,10 +3,74 @@
+   "eventId": "333",
+   "bg_events": [
+     {
+-      "script": "_EV_scr_seq_T07R0201_004 + 1",
++      "script": "_EV_scr_seq_T07R0201_006 + 1",
+       "type": 0,
+-      "x": 5,
++      "x": 2,
+       "z": 2,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T07R0201_007 + 1",
++      "type": 0,
++      "x": 4,
++      "z": 2,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T07R0201_008 + 1",
++      "type": 0,
++      "x": 6,
++      "z": 2,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T07R0201_009 + 1",
++      "type": 0,
++      "x": 8,
++      "z": 2,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T07R0201_010 + 1",
++      "type": 0,
++      "x": 12,
++      "z": 2,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T07R0201_011 + 1",
++      "type": 0,
++      "x": 14,
++      "z": 2,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T07R0201_012 + 1",
++      "type": 0,
++      "x": 9,
++      "z": 7,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T07R0201_013 + 1",
++      "type": 0,
++      "x": 9,
++      "z": 8,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T07R0201_014 + 1",
++      "type": 0,
++      "x": 9,
++      "z": 9,
+       "y": 0,
+       "player_facing_dir": 4
+     }
+@@ -14,8 +78,8 @@
+   "object_events": [
+     {
+       "id": "obj_T07R0201_gsoldwoman1",
+-      "graphics_id": "SPRITE_GSOLDWOMAN1",
+-      "movement_type": 8,
++      "graphics_id": "SPRITE_GENTLEMAN",
++      "movement_type": 16,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T07R0201_000 + 1",
+@@ -25,14 +89,14 @@
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 13,
+-      "z": 4,
++      "x": 14,
++      "z": 10,
+       "y": 0
+     },
+     {
+       "id": "obj_T07R0201_follower_mon_static_meowth",
+-      "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_MEOWTH",
+-      "movement_type": 2,
++      "graphics_id": "SPRITE_LADY",
++      "movement_type": 17,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T07R0201_001 + 1",
+@@ -42,42 +106,59 @@
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 11,
+-      "z": 6,
++      "x": 5,
++      "z": 12,
+       "y": 0
+     },
+     {
+       "id": "obj_T07R0201_follower_mon_static_clefairy",
+-      "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_CLEFAIRY",
+-      "movement_type": 15,
++      "graphics_id": "SPRITE_GSMAN1",
++      "movement_type": 14,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T07R0201_002 + 1",
+-      "initial_dir": 1,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 6,
++      "z": 4,
++      "y": 0
++    },
++    {
++      "id": "obj_T07R0201_follower_mon_static_nidoran_f",
++      "graphics_id": "SPRITE_GSBOY1",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T07R0201_003 + 1",
++      "initial_dir": 0,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+       "x": 12,
+-      "z": 3,
++      "z": 4,
+       "y": 0
+     },
+     {
+-      "id": "obj_T07R0201_follower_mon_static_nidoran_f",
+-      "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_NIDORAN_F",
+-      "movement_type": 3,
++      "id": 4,
++      "graphics_id": "SPRITE_GSWOMAN2",
++      "movement_type": 14,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+-      "script": "_EV_scr_seq_T07R0201_003 + 1",
+-      "initial_dir": 1,
++      "script": "_EV_scr_seq_T07R0201_004 + 1",
++      "initial_dir": 0,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+-      "movement_range_x": 1,
+-      "movement_range_z": 1,
+-      "x": 7,
+-      "z": 4,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 3,
++      "z": 8,
+       "y": 0
+     }
+   ],
+@@ -88,20 +169,7 @@
+       "dest_header_id": "MAP_T07",
+       "dest_warp_id": 1,
+       "y": 0
+-    },
+-    {
+-      "x": 13,
+-      "z": 10,
+-      "dest_header_id": "MAP_T07R0202",
+-      "dest_warp_id": 0,
+-      "y": 0
+-    },
+-    {
+-      "x": 3,
+-      "z": 2,
+-      "dest_header_id": "MAP_T07R0206",
+-      "dest_warp_id": 0,
+-      "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/350_T07PC0101.json
++++ b/data/eventdata/zone_event/350_T07PC0101.json
+@@ -82,16 +82,16 @@
+     },
+     {
+       "id": "obj_T07PC0101_gsgentleman",
+-      "graphics_id": "SPRITE_GSGENTLEMAN",
+-      "movement_type": 5,
++      "graphics_id": "SPRITE_WOMAN2",
++      "movement_type": 14,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T07PC0101_001 + 1",
+-      "initial_dir": 1,
++      "initial_dir": 0,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+-      "movement_range_x": 2,
++      "movement_range_x": 0,
+       "movement_range_z": 0,
+       "x": 5,
+       "z": 17,
+@@ -102,7 +102,7 @@
+       "graphics_id": "SPRITE_SUNGLASSES",
+       "movement_type": 15,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T07PC0101_003 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -116,17 +116,17 @@
+     },
+     {
+       "id": "obj_T07PC0101_gswoman3",
+-      "graphics_id": "SPRITE_GSWOMAN3",
+-      "movement_type": 3,
++      "graphics_id": "SPRITE_GSGIRL1",
++      "movement_type": 15,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T07PC0101_002 + 1",
+-      "initial_dir": 2,
++      "initial_dir": 1,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+-      "movement_range_x": 1,
+-      "movement_range_z": 1,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
+       "x": 12,
+       "z": 15,
+       "y": 0
+@@ -147,5 +147,6 @@
+       "dest_warp_id": 0,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/339_T07R0501.json
++++ b/data/eventdata/zone_event/339_T07R0501.json
+@@ -22,25 +22,25 @@
+   "object_events": [
+     {
+       "id": "obj_T07R0501_gsgentleman",
+-      "graphics_id": "SPRITE_GSGENTLEMAN",
+-      "movement_type": 4,
++      "graphics_id": "SPRITE_GSFIGHTER",
++      "movement_type": 17,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T07R0501_000 + 1",
+-      "initial_dir": 1,
++      "initial_dir": 3,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+-      "movement_range_z": 1,
++      "movement_range_z": 0,
+       "x": 1,
+       "z": 4,
+       "y": 0
+     },
+     {
+       "id": "obj_T07R0501_sunglasses",
+-      "graphics_id": "SPRITE_SUNGLASSES",
+-      "movement_type": 8,
++      "graphics_id": "SPRITE_WOMAN2",
++      "movement_type": 16,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T07R0501_001 + 1",
+@@ -59,7 +59,7 @@
+       "graphics_id": "SPRITE_GSMAN2",
+       "movement_type": 16,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T07R0501_002 + 1",
+       "initial_dir": 2,
+       "param0": 0,
+@@ -80,5 +80,6 @@
+       "dest_warp_id": 4,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/scr_seq/include/event_T07R0201.inc
++++ b/data/scr_seq/include/event_T07R0201.inc
+@@ -13,4 +13,13 @@
+ .equ obj_T07R0201_follower_mon_static_clefairy, 2
+ .equ obj_T07R0201_follower_mon_static_nidoran_f, 3
+ 
++.equ _EV_scr_seq_T07R0201_006, 6
++.equ _EV_scr_seq_T07R0201_007, 7
++.equ _EV_scr_seq_T07R0201_008, 8
++.equ _EV_scr_seq_T07R0201_009, 9
++.equ _EV_scr_seq_T07R0201_010, 10
++.equ _EV_scr_seq_T07R0201_011, 11
++.equ _EV_scr_seq_T07R0201_012, 12
++.equ _EV_scr_seq_T07R0201_013, 13
++.equ _EV_scr_seq_T07R0201_014, 14
+ .endif //SCR_SEQ_T07R0201_H_
+--- a/data/scr_seq/include/event_T08FS0101.inc
++++ b/data/scr_seq/include/event_T08FS0101.inc
+@@ -13,4 +13,5 @@
+ .equ obj_T08FS0101_delivery2, 4
+ .equ obj_T08FS0101_delivery, 5
+ 
++.equ _EV_scr_seq_T08FS0101_004, 4
+ .endif //SCR_SEQ_T08FS0101_H_

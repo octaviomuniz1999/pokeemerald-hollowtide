@@ -1141,7 +1141,35 @@ do HGSS. Com a ROM nova, o passeio delas mudou e o teste não as achava. A viaja
 - O teste espera um tempo diferente em cada tentativa: o estado salvo é o mesmo, então a mesma espera repetia o mesmo
   passeio.
 
-**Fica para a etapa 3:**
-- o Star Pavilion: abre com o lago, mas a porta ainda é bloqueada;
-- os NPCs do GBA nos interiores (Centro, Mart e casas).
+**Ficou para a etapa 3:** o Star Pavilion e os NPCs do GBA nos interiores (Centro, Mart e casas).
+
+## Horizon (02/12) — etapa 3: o Star Pavilion e os interiores
+
+**Star Pavilion** (GBA `PalmStarPavilion`) na Celadon Mansion 1F (`MAP_T07R0201`). A porta de Horizon passou a ser
+de verdade (o warp 1 de Celadon); o gatilho na frente dela segue devolvendo o jogador até o lago.
+- **NPCs:** os cinco do GBA. Os 4 objetos de Celadon (a senhora e três Pokémon) viram o atendente perto da escada, a
+  guia na entrada, o astrônomo e o garoto diante dos quadros. A visitante entra como objeto novo.
+- **Exposições:** placas novas. Os quadros da parede de cima são a Lanterna, a Coroa, o PIPLUP, as Gêmeas, o Espelho
+  do lago e o Andarilho. Na lateral do bloco da escada ficam a luneta, a tábua de pedra e a Moon Stone.
+- **Sai do HGSS:** a placa de Celadon, a escada para o 2º andar e a porta dos fundos. O GBA não tem andar de cima.
+- Overlay `scr_seq_0796_T07R0201.s` (15 scripts), zona no `0745`, textos no banco 501.
+
+**Interiores** (falas do GBA nos interiores que as portas de Horizon já usavam):
+- **Centro** (o de Celadon): a mulher e a menina. O homem de óculos sai.
+- **Mart** (o de Fuchsia): a mulher, o rapaz e o marinheiro. O marinheiro ocupa o balcão especial, porque o GBA tem
+  um balcão só; ganha um script novo no overlay `0808`.
+- **Casa 1** (a R0501 de Celadon): o homem e a mulher. O terceiro sai.
+- **Casa 3** (a R0401 de Fuchsia): o pescador da SUPER ROD do Emerald, com as falas do GBA (o GBA não editou esta
+  casa). Sem flag nova: ele confere se a vara já está na bolsa (`hasitem`). Overlay `0813`.
+- **Casa 4** (a R0601 de Fuchsia): a mulher e o garoto. O garoto fica no objeto do 1º AIPOM, sem o grito (overlay
+  `0814`); os outros AIPOM saem. O SKITTY fica de fora: o HGSS não tem sprite parado dele.
+- **NPCs que andam no GBA ficam parados:** o garoto do pavilhão, o rapaz e o marinheiro do Mart, o homem da casa 1 e
+  o garoto da casa 4. O objeto do HGSS no lugar deles não anda, e o teste fica determinístico.
+
+**Teste:** `qa_horizon_interiores.py` 20/20:
+- os 18 casos de fala (pavilhão, Centro, Mart e casas 1 e 4);
+- a saída do pavilhão;
+- o pescador: a oferta e, falando de novo, a fala de quem já tem a vara.
+
+**Próximo:** a Route 13 (a leste da Route 7) e a Route 8 (ao norte de Horizon).
 

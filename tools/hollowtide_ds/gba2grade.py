@@ -267,8 +267,9 @@ CONSTRUCOES = {
         dict(rect=(12, 33, 15, 36), modelo=0x29, porta=(13, 36), warp=True, altura=1, nota="casa (MOSSDEEP_CITY_HOUSE3)"),
         dict(rect=(46, 25, 49, 28), modelo=0x29, porta=(47, 28), warp=True, altura=1, nota="casa (MOSSDEEP_CITY_HOUSE4)"),
         # Star Pavilion: a Celadon Mansion (a porta fica atras de um patamar, como no GBA, onde a escada desce da porta
-        # ate a linha 12); o GBA tem dois tiles de porta (46 e 47, 9): a do modelo e a 47. Fechado ate o lago
-        dict(rect=(42, 4, 51, 9), modelo=0xF4, porta=(47, 9), warp=False, altura=1, nota="Star Pavilion (fechado)"),
+        # ate a linha 12); o GBA tem dois tiles de porta (46 e 47, 9): a do modelo e a 47. O gatilho na frente
+        # devolve o jogador ate o lago (etapa 3: a porta leva a Celadon Mansion 1F)
+        dict(rect=(42, 4, 51, 9), modelo=0xF4, porta=(47, 9), warp=True, altura=1, nota="Star Pavilion"),
     ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)

@@ -153,6 +153,13 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 02/12/2026 — Horizon (etapa 3)
+- O Star Pavilion é a Celadon Mansion 1F. Os quadros da parede são as exposições do GBA; a escada para o 2º andar sai.
+- Os interiores de Horizon recebem as falas do GBA. Na casa 3 fica o pescador da SUPER ROD do Emerald; sem flag
+  nova, ele confere a vara na bolsa.
+- O SKITTY da casa 4 fica de fora, porque não há sprite parado dele no HGSS.
+- Os NPCs que andam no GBA ficam parados nestes interiores: o objeto do HGSS no lugar deles não anda.
+
 ## 01/12/2026 — Horizon (etapa 2)
 - A estação do lago é o Rocket Hideout B1F de Mahogany. Os amplificadores ficam nos armários e numa máquina; o
   terminal é o computador do HGSS.

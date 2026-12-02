@@ -501,6 +501,78 @@
 +Nevard: That TM teaches Bullet\nSeed.\rIt fires a burst of seeds, two to\nfive times in a row!
 +Nevard: The fields change every\nseason, and so will you.\rKeep looking after your Pokémon.\nThey’ll look after you.
 +Harvestvale Pokémon Gym\nLeader: Nevard
+--- a/data/text/custom/493.txt
++++ b/data/text/custom/493.txt
+@@ -1,3 +1,3 @@
+-That Pokégear you have--\nit’s way too cool!\rIs that the...latest model?
+-Erika is a master of Grass-type\nPokémon.\rShe’ll make you pay if you don’t\nwatch yourself.
++Travelers from Serenia always stop\nhere to watch the sunset on the lake.
++My Marill won’t go near the water.\nIt keeps hiding under my bed!
+ The Game Corner in this city used\nto be run by Team Rocket...\rBut when Team Rocket was removed,\nthis rich, game-loving man renovated\fthe Game Corner for the fun of it.
+--- a/data/text/custom/501.txt
++++ b/data/text/custom/501.txt
+@@ -1,5 +1,14 @@
+-Do you need anything?\nI am the manager of the condominiums.\rIt’s pretty safe around here, so I\ndon’t have much to do.\rI like to take my Pokémon out to\noccupy myself.\r...By the way, we have two\nelevators here.\fDon’t get confused.
+-MEOWTH: Meow!
+-CLEFAIRY: Clef cleff!
+-NIDORAN♀: Kya kyaoo!
+-Please take this elevator\nto go to the third floor.
++The observation deck upstairs only\nopens at night, when the sky is clear.
++Welcome to the Star Pavilion!\rOn still nights, the lake reflects\nevery constellation in this hall.
++Chelsia comes here a lot. She says\nthe stars help her think.
++I found the Piplup constellation!\nIt’s tiny, but it’s my favorite!
++When the lake flooded, the staff\ncarried every star chart upstairs.
++The Lantern Four stars around a bright\none. Sailors on the lake steered by it.
++The Crown A ring of seven stars that\nrises in spring, over the eastern hills.
++The Piplup A small, faint group of blue\nstars. Easy to miss, hard to forget.
++The Twin Lights Two bright\nstars that cross the summer\rsky together, side by side.
++The Lake Mirror A painting of\nHorizon’s lake at night,\rholding every star of the sky.
++The Wayfarer Travelers\nfollowed its brightest star\rnorth, toward the mountains.
++A model of the pavilion’s old\ntelescope, made of brass and glass.
++A stone tablet carved by\nHorizon’s first settlers: a map of\rthe sky as they saw it, long ago.
++A replica of a Moon Stone.\r“Found at the Moon Circle on Route 7,\nwhere the stars seem closest.”
+\ No newline at end of file
+--- a/data/text/custom/509.txt
++++ b/data/text/custom/509.txt
+@@ -1,5 +1,5 @@
+-I wanted PORYGON, but I was short\nby 100 Coins...
+-Whew...\rI’ve got to stay calm and collected...\rI can’t lose my cool.\nIf I spend all my time playing here,\fI could get in trouble at home.
++The lake has ups and downs, like the\nmoon has phases. That’s normal.\rBut now it rises without the moon,\nwithout the rain. That’s not normal.
++We moved our things upstairs, just\nin case. I hope we never need to.
+ I woke up and realized my potential!\rSo, what potential was woken in me?\nWhat’s my hidden power, you ask?\rIt’s a power that lets me see the\nHidden Power of a Pokémon.\rWhen they learn that move, I can tell\nwhat type the move will be.\rSo, want me to use my hidden power?\rI’ll tell you what type your\nPokémon’s Hidden Power will be. {YESNO 0}
+ I’ll tell you what type your Pokémon’s\nHidden Power will be.\rMy own hidden power lets me\ndo that. {YESNO 0}
+ If this Pokémon were to learn\nHidden Power, the move’s type\fwould be {STRVAR_1 15, 0, 0}.
+--- a/data/text/custom/513.txt
++++ b/data/text/custom/513.txt
+@@ -1,3 +1,5 @@
+-I was hoping to buy some Safari Zone\nsouvenirs, but it’s not open!\rI thought it was closed today,\nbut actually it’s gone!\rI never saw it coming.
++Everyone’s buying Repels and Ropes.\nThey say the lake might flood the town.
+ The Safari Zone has been moved\nto Johto...\rI hear that now the son of the Warden\nis going to run Pal Park!
+-Have you been to the Pal Park?\rThe Safari Zone Warden’s son is\nrunning it with his wife.\rIt must run in their family to\nmanage parks.
++I’m saving up for a fishing rod.\nFeebas live in this lake, you know!
++
++I sail the lake ferry. Well… I did,\nuntil the water got this strange.
+\ No newline at end of file
+--- a/data/text/custom/517.txt
++++ b/data/text/custom/517.txt
+@@ -1,2 +1,5 @@
+-My grandpa is at my brother Bill’s\non Cerulean Cape.
+-I saw these weird, slow Pokémon on\nCycling Road.
++Hey there, Trainer!\nA Super Rod really is super!\rSay all you want, but this baby can\ncatch Pokémon off the seafloor!\rWhat do you think?\nYou want it, don’t you?
++You bet, you bet!\nAfter all, a Super Rod is really super!
++If there’s any water, try dropping in\nyour Rod and see what bites!
++Hunh?\nDon’t you like to fish?
++Go after the seafloor Pokémon with\nyour Super Rod.
+\ No newline at end of file
+--- a/data/text/custom/518.txt
++++ b/data/text/custom/518.txt
+@@ -1,4 +1,4 @@
+-My grandpa closed the Safari Zone\nand now that we have an empty lot,\fmy dad decided to run the Pal Park!\rIt seems that catching and releasing\nPokémon runs in my family.
+-AIPOM: Pom Pom...?
++My brother says the lake is angry.\nI think it’s just… scared.
++I saw lights under the water at night!\nBlue blinking lights. Like machines!
+ AIPOM: Pom Pom!
+ AIPOM: Pommm...
 --- a/data/text/custom/530.txt
 +++ b/data/text/custom/530.txt
 @@ -1,2 +1,2 @@

@@ -51,6 +51,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0742-horizon-scripts.patch        (script de nivel de Celadon vazio)
   0743-horizon-estacao.patch        (zone_event/233_D35R0102.json e o script de nivel vazio: a estacao do lago)
   0744-horizon-ginasio.patch        (zone_event/426_T03GYM0101.json e o script de nivel vazio: o ginasio da Chelsia)
+  0745-horizon-pavilhao-interiores.patch (o Star Pavilion na Celadon Mansion 1F, o Centro e a casa 1 de Horizon;
+                                    event_T07R0201.inc e event_T08FS0101.inc: os scripts novos dos overlays)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -768,12 +770,57 @@ ZONAS = {
                                                    "graphics_id": "SPRITE_LADY", "param0": 3}}],
         destinos={0: ("MAP_T07", 5)}),
     # interiores de Horizon (etapa 1): so as saidas; os NPCs do GBA ficam para a etapa 3
-    "431_T08FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                          destinos={0: ("MAP_T07", 0)}),                  # Mart (o de Fuchsia)
-    "436_T08R0601": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                         destinos={0: ("MAP_T07", 6)}),                   # casa 4 (MOSSDEEP_CITY_HOUSE4)
-    "434_T08R0401": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                         destinos={0: ("MAP_R09", 0)}),                   # casa 3, porta na zona da Route 7
+    "431_T08FS0101": dict(origem=(0, 0),                                  # Mart (o de Fuchsia) = MossdeepCity_Mart
+                          objetos={"_EV_scr_seq_T08FS0101_002 + 1": ((8, 6), "cima", {"graphics_id": "SPRITE_WOMAN5"}),
+                                   "_EV_scr_seq_T08FS0101_003 + 1": ((7, 9), "baixo", {"graphics_id": "SPRITE_GSBOY2"}),
+                                   # o balcao especial (um clerk so no GBA) vira o marinheiro (script novo 004)
+                                   "_EV_scr_seq_T08FS0101_000 + 1": ((11, 9), "esquerda", {
+                                       "script": "_EV_scr_seq_T08FS0101_004 + 1", "graphics_id": "SPRITE_SEAMAN"})},
+                          placas={}, tirar_placas=set(), warps={}, coord={},
+                          destinos={0: ("MAP_T07", 0)}),
+    "436_T08R0601": dict(origem=(0, 0),                                   # casa 4 (MOSSDEEP_CITY_HOUSE4)
+                         objetos={"_EV_scr_seq_T08R0601_000 + 1": ((5, 5), "esquerda", {"graphics_id": "SPRITE_WOMAN2"}),
+                                  "_EV_scr_seq_T08R0601_001 + 1": ((2, 5), "baixo", {"graphics_id": "SPRITE_GSBOY1"})},
+                         esconder={"_EV_scr_seq_T08R0601_002 + 1", "_EV_scr_seq_T08R0601_003 + 1"},
+                         placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T07", 6)}),
+    "434_T08R0401": dict(origem=(0, 0),                                   # casa 3, porta na zona da Route 7
+                         objetos={"_EV_scr_seq_T08R0401_000 + 1": ((5, 5), "direita", {"graphics_id": "SPRITE_FISHING"})},
+                         esconder={"_EV_scr_seq_T08R0401_001 + 1"},
+                         placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_R09", 0)}),
+    # (02/12, etapa 3) Centro de Horizon (o de Celadon) = MossdeepCity_PokemonCenter_1F: a mulher e a menina do GBA
+    "350_T07PC0101": dict(origem=(0, 0),
+                          objetos={"_EV_scr_seq_T07PC0101_001 + 1": ((5, 17), "cima", {"graphics_id": "SPRITE_WOMAN2"}),
+                                   "_EV_scr_seq_T07PC0101_002 + 1": ((12, 15), "baixo", {"graphics_id": "SPRITE_GSGIRL1"})},
+                          esconder={"_EV_scr_seq_T07PC0101_003 + 1"},
+                          placas={}, tirar_placas=set(), warps={}, coord={}),
+    # casa 1 de Horizon (R0501 de Celadon) = MossdeepCity_House1: o homem e a mulher do GBA; sai o terceiro
+    "339_T07R0501": dict(origem=(0, 0),
+                         objetos={"_EV_scr_seq_T07R0501_000 + 1": ((1, 4), "direita", {"graphics_id": "SPRITE_GSFIGHTER"}),
+                                  "_EV_scr_seq_T07R0501_001 + 1": ((6, 6), "esquerda", {"graphics_id": "SPRITE_WOMAN2"})},
+                         esconder={"_EV_scr_seq_T07R0501_002 + 1"},
+                         placas={}, tirar_placas=set(), warps={}, coord={}),
+    # Star Pavilion de Horizon (02/12, etapa 3: GBA PalmStarPavilion) na Celadon Mansion 1F: os 4 objetos de Celadon
+    # viram o atendente, a guia, o astronomo e o garoto; a visitante entra como objeto novo; as exposicoes sao placas
+    # novas (os quadros da parede de cima e tres pecas na lateral do bloco da escada); saem a placa de Celadon, a
+    # escada para o 2o andar e a porta dos fundos (o GBA nao tem andar de cima). Overlay scr_seq_0796_T07R0201.s.
+    # Os NPCs que andam no GBA (o garoto daqui, o rapaz e o marinheiro do Mart, o homem da casa 1, o garoto da casa 4)
+    # ficam parados: o objeto do HGSS no lugar dele nao anda, e o teste fica deterministico
+    "333_T07R0201": dict(
+        origem=(0, 0),
+        objetos={"_EV_scr_seq_T07R0201_000 + 1": ((14, 10), "esquerda", {"graphics_id": "SPRITE_GENTLEMAN"}),   # atendente
+                 "_EV_scr_seq_T07R0201_001 + 1": ((5, 12), "direita", {"graphics_id": "SPRITE_LADY"}),         # guia
+                 "_EV_scr_seq_T07R0201_002 + 1": ((6, 4), "cima", {"graphics_id": "SPRITE_GSMAN1"}),           # astronomo
+                 "_EV_scr_seq_T07R0201_003 + 1": ((12, 4), "cima", {"graphics_id": "SPRITE_GSBOY1"})},         # garoto
+        placas={}, tirar_placas={"_EV_scr_seq_T07R0201_004 + 1"},
+        novos_obj=[{"de": "333_T07R0201", "script": "_EV_scr_seq_T07R0201_000 + 1", "pos": (3, 8), "lado": "cima",
+                    "campos": {"script": "_EV_scr_seq_T07R0201_004 + 1", "graphics_id": "SPRITE_GSWOMAN2"}}],  # visitante
+        novos_bg=[{"script": f"_EV_scr_seq_T07R0201_{n:03d} + 1", "type": 0, "gba": pos, "player_facing_dir": 4}
+                  for n, pos in ((6, (2, 2)), (7, (4, 2)), (8, (6, 2)), (9, (8, 2)), (10, (12, 2)), (11, (14, 2)),
+                                 (12, (9, 7)), (13, (9, 8)), (14, (9, 9)))],
+        # lanterna, coroa, PIPLUP, gemeas, espelho do lago, andarilho; luneta, tabua, Moon Stone
+        warps={}, coord={}, tirar_warps={"MAP_T07R0202", "MAP_T07R0206"}),
 }
 
 
@@ -1154,6 +1201,19 @@ def main(hg, out):
              diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n")]
     os.remove(os.path.join(out, "0744.tmp"))
     open(os.path.join(out, "0744-horizon-ginasio.patch"), "w").write("".join(parts))
+    # Horizon etapa 3: o Star Pavilion e os NPCs do GBA nos interiores (zonas novas; as do Mart e das casas 3 e 4
+    # continuam no 0741); os scripts novos dos overlays no include
+    parts = []
+    for z_ in ("333_T07R0201", "350_T07PC0101", "339_T07R0501"):
+        zona(hg, out, z_, "0745.tmp"); parts.append(open(os.path.join(out, "0745.tmp")).read())
+    os.remove(os.path.join(out, "0745.tmp"))
+    for mapa_, novos_n in (("T07R0201", range(6, 15)), ("T08FS0101", range(4, 5))):
+        rel = f"data/scr_seq/include/event_{mapa_}.inc"
+        old = open(os.path.join(hg, rel)).read()
+        k_ = old.index("\n.endif")
+        novos = "".join(f".equ _EV_scr_seq_{mapa_}_{n:03d}, {n}\n" for n in novos_n if f"_EV_scr_seq_{mapa_}_{n:03d}," not in old)
+        parts.append(diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:]))
+    open(os.path.join(out, "0745-horizon-pavilhao-interiores.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())
