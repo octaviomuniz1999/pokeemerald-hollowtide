@@ -1744,5 +1744,24 @@
    "gba": "Palm251_SignWest_Text",
    "_por_que": "Route 13 original (02/12): a placa oeste, lida da estrada abaixo dela (celula 7,11, header da Route 24); a mesma fala do 340/5"
   }
+ },
+ "336": {
+  "_": "Route 8 (header da Route 7 de Kanto, scripts 186 no overlay)",
+  "0": {
+   "gba": "Palm180_SignSouth_Text",
+   "_por_que": "Route 8 original (02/12): fala do GBA no script da Route 7 de Kanto (overlay 0186)"
+  },
+  "1": {
+   "gba": "Palm180_SignView_Text",
+   "_por_que": "Route 8 original (02/12): fala do GBA no script da Route 7 de Kanto (overlay 0186) (o mirante do lago)"
+  },
+  "2": {
+   "gba": "Palm180_SignNorth_Text",
+   "_por_que": "Route 8 original (02/12): fala do GBA no script da Route 7 de Kanto (overlay 0186)"
+  },
+  "3": {
+   "gba": "Palm170_TextNorthGate",
+   "_por_que": "Horizon original (02/12): o portao norte; as 4 linhas de cima de Horizon caem nas celulas da Route 8 (header R07)"
+  }
  }
 }

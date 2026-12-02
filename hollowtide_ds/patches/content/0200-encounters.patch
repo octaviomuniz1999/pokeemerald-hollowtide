@@ -929,7 +929,7 @@
      },
  
      [ENCDATA_W40_ROUTE_40] = {
-@@ -11606,104 +11570,98 @@
+@@ -11606,107 +11570,101 @@
          .fishSwarm = SPECIES_NONE,
      },
  
@@ -1101,8 +1101,120 @@
 +        .fishSwarm = SPECIES_NONE,
      },
  
-     [ENCDATA_R07_ROUTE_7] = {
-@@ -11906,104 +11864,98 @@
+-    [ENCDATA_R07_ROUTE_7] = {
++    [ENCDATA_R07_ROUTE_7] = {  // Hollowtide: MAP_PALM_ROUTE08
+         .rateWalk = 20,
+         .rateSurf = 0,
+         .rateRockSmash = 0,
+@@ -11715,59 +11673,53 @@
+         .rateSuperRod = 0,
+         .landSlots = {
+             .levels = {
+-                17, 17, 17, 17, 18, 18, 19, 19, 19, 15, 19, 15
++                41, 41, 41, 41, 41, 42, 42, 42, 42, 42, 42, 41
+             },
+             .speciesMorning = {
+-                SPECIES_RATTATA,
+-                SPECIES_SPEAROW,
+-                SPECIES_RATTATA,
+-                SPECIES_SPEAROW,
+-                SPECIES_GROWLITHE,
+-                SPECIES_GROWLITHE,
+-                SPECIES_RATICATE,
+-                SPECIES_RATICATE,
+-                SPECIES_RATTATA,
+-                SPECIES_RATTATA,
+-                SPECIES_RATTATA,
+-                SPECIES_RATTATA,
++                SPECIES_SNORUNT,
++                SPECIES_SWINUB,
++                SPECIES_TEDDIURSA,
++                SPECIES_STANTLER,
++                SPECIES_SNOVER,
++                SPECIES_SNORUNT,
++                SPECIES_SWINUB,
++                SPECIES_TEDDIURSA,
++                SPECIES_STANTLER,
++                SPECIES_SNOVER,
++                SPECIES_SNEASEL,
++                SPECIES_RIOLU,
+             },
+             .speciesDay = {
+-                SPECIES_RATTATA,
+-                SPECIES_SPEAROW,
+-                SPECIES_RATTATA,
+-                SPECIES_SPEAROW,
+-                SPECIES_GROWLITHE,
+-                SPECIES_GROWLITHE,
+-                SPECIES_RATICATE,
+-                SPECIES_RATICATE,
+-                SPECIES_RATTATA,
+-                SPECIES_GROWLITHE,
+-                SPECIES_RATTATA,
+-                SPECIES_GROWLITHE,
++                SPECIES_SNORUNT,
++                SPECIES_SWINUB,
++                SPECIES_TEDDIURSA,
++                SPECIES_STANTLER,
++                SPECIES_SNOVER,
++                SPECIES_SNORUNT,
++                SPECIES_SWINUB,
++                SPECIES_TEDDIURSA,
++                SPECIES_STANTLER,
++                SPECIES_SNOVER,
++                SPECIES_SNEASEL,
++                SPECIES_RIOLU,
+             },
+             .speciesNight = {
+-                SPECIES_RATTATA,
+-                SPECIES_MURKROW,
+-                SPECIES_RATTATA,
+-                SPECIES_MURKROW,
+-                SPECIES_GROWLITHE,
+-                SPECIES_GROWLITHE,
+-                SPECIES_RATICATE,
+-                SPECIES_RATICATE,
+-                SPECIES_MURKROW,
+-                SPECIES_HOUNDOUR,
+-                SPECIES_MURKROW,
+-                SPECIES_HOUNDOUR,
++                SPECIES_SNORUNT,
++                SPECIES_SWINUB,
++                SPECIES_TEDDIURSA,
++                SPECIES_STANTLER,
++                SPECIES_SNOVER,
++                SPECIES_SNORUNT,
++                SPECIES_SWINUB,
++                SPECIES_TEDDIURSA,
++                SPECIES_STANTLER,
++                SPECIES_SNOVER,
++                SPECIES_SNEASEL,
++                SPECIES_RIOLU,
+             },
+         },
+-        .hoennSoundSpecies = {
+-            SPECIES_PLUSLE,
+-            SPECIES_MINUN,
+-        },
+-        .sinnohSoundSpecies = {
+-            SPECIES_SHINX,
+-            SPECIES_SHINX,
+-        },
++        .hoennSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
++        .sinnohSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
+         .surfSlots = {
+             { 0, 0, SPECIES_NONE },
+             { 0, 0, SPECIES_NONE },
+@@ -11800,7 +11752,7 @@
+             { 0, 0, SPECIES_NONE },
+             { 0, 0, SPECIES_NONE },
+         },
+-        .landSwarm = SPECIES_RATTATA,
++        .landSwarm = SPECIES_NONE,
+         .surfSwarm = SPECIES_NONE,
+         .nightFish = SPECIES_NONE,
+         .fishSwarm = SPECIES_NONE,
+@@ -11906,104 +11858,98 @@
          .fishSwarm = SPECIES_NONE,
      },
  
@@ -1275,7 +1387,7 @@
      },
  
      [ENCDATA_R10_ROUTE_10] = {
-@@ -13006,204 +12958,192 @@
+@@ -13006,204 +12952,192 @@
          .fishSwarm = SPECIES_MAGIKARP,
      },
  
@@ -1308,20 +1420,6 @@
 -                SPECIES_VENONAT,
 -                SPECIES_WEEPINBELL,
 -                SPECIES_VENONAT,
--                SPECIES_WEEPINBELL,
--            },
--            .speciesDay = {
--                SPECIES_BELLSPROUT,
--                SPECIES_SUNKERN,
--                SPECIES_BELLSPROUT,
--                SPECIES_SUNKERN,
--                SPECIES_ABRA,
--                SPECIES_ABRA,
--                SPECIES_WEEPINBELL,
--                SPECIES_WEEPINBELL,
--                SPECIES_BELLSPROUT,
--                SPECIES_WEEPINBELL,
--                SPECIES_BELLSPROUT,
 -                SPECIES_WEEPINBELL,
 +                SPECIES_SHUPPET,
 +                SPECIES_LITWICK,
@@ -1364,6 +1462,20 @@
 +                SPECIES_ZORUA_HISUIAN,
 +                SPECIES_ZORUA_HISUIAN,
              },
+-            .speciesDay = {
+-                SPECIES_BELLSPROUT,
+-                SPECIES_SUNKERN,
+-                SPECIES_BELLSPROUT,
+-                SPECIES_SUNKERN,
+-                SPECIES_ABRA,
+-                SPECIES_ABRA,
+-                SPECIES_WEEPINBELL,
+-                SPECIES_WEEPINBELL,
+-                SPECIES_BELLSPROUT,
+-                SPECIES_WEEPINBELL,
+-                SPECIES_BELLSPROUT,
+-                SPECIES_WEEPINBELL,
+-            },
 -            .speciesNight = {
 -                SPECIES_VENONAT,
 -                SPECIES_ODDISH,

@@ -1237,5 +1237,19 @@
   "desconhecidos": {},
   "warps": [],
   "construcoes": []
+ },
+ "Route8": {
+  "gba": "PalmRoute08",
+  "origem": [
+   220,
+   236
+  ],
+  "tam": [
+   34,
+   48
+  ],
+  "desconhecidos": {},
+  "warps": [],
+  "construcoes": []
  }
 }

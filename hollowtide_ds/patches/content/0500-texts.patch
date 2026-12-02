@@ -88,6 +88,16 @@
 +Pillarton City\n“The city of pillars and dams.”
 +The door is locked.
 \ No newline at end of file
+--- a/data/text/custom/336.txt
++++ b/data/text/custom/336.txt
+@@ -1,2 +1,4 @@
+-There is a notice!\r...Uncouth Trainers have been holding\nbattles in the Underground Path.\rBecause of rising complaints by local\nresidents, the Underground Path has\fbeen sealed indefinitely.\f           Signed, the Celadon Police
+-It won’t open!\rIt’s locked...
++Route 8 · Old Slopes\nSouth: Horizon City
++Lake Viewpoint\rOn clear nights, the lake below\nholds every star in the sky.
++Route 8\nNorth: Passway Village
++The mountain road north is closed.\rA sign reads: “Route 8 · Closed\nuntil the lake is safe again.”
+\ No newline at end of file
 --- a/data/text/custom/340.txt
 +++ b/data/text/custom/340.txt
 @@ -1 +1,6 @@

@@ -1,0 +1,176 @@
+--- a/data/eventdata/zone_event/012_R07.json
++++ b/data/eventdata/zone_event/012_R07.json
+@@ -5,18 +5,26 @@
+     {
+       "script": "_EV_scr_seq_R07_000 + 1",
+       "type": 1,
+-      "x": 1260,
+-      "z": 248,
++      "x": 238,
++      "z": 280,
+       "y": 0,
+       "player_facing_dir": 4
+     },
+     {
+       "script": "_EV_scr_seq_R07_001 + 1",
+-      "type": 0,
+-      "x": 1261,
+-      "z": 247,
++      "type": 1,
++      "x": 228,
++      "z": 257,
+       "y": 0,
+-      "player_facing_dir": 0
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_R07_002 + 1",
++      "type": 1,
++      "x": 240,
++      "z": 238,
++      "y": 0,
++      "player_facing_dir": 4
+     }
+   ],
+   "object_events": [
+@@ -33,25 +41,124 @@
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 1263,
+-      "z": 226,
++      "x": 234,
++      "z": 245,
++      "y": 0
++    },
++    {
++      "id": 1,
++      "graphics_id": "SPRITE_MOUNT_2",
++      "movement_type": 16,
++      "trainer_type": 1,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "400 - 1 + _std_npc_trainer",
++      "initial_dir": 2,
++      "param0": 2,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 245,
++      "z": 277,
++      "y": 0
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_GSFIGHTER",
++      "movement_type": 15,
++      "trainer_type": 1,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "468 - 1 + _std_npc_trainer",
++      "initial_dir": 1,
++      "param0": 2,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 236,
++      "z": 265,
++      "y": 0
++    },
++    {
++      "id": 3,
++      "graphics_id": "SPRITE_GSWOMAN3",
++      "movement_type": 15,
++      "trainer_type": 1,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "421 - 1 + _std_npc_trainer",
++      "initial_dir": 1,
++      "param0": 2,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 238,
++      "z": 253,
++      "y": 0
++    },
++    {
++      "id": 4,
++      "graphics_id": "SPRITE_GSMAN3",
++      "movement_type": 15,
++      "trainer_type": 1,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "408 - 1 + _std_npc_trainer",
++      "initial_dir": 1,
++      "param0": 2,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 242,
++      "z": 241,
++      "y": 0
++    },
++    {
++      "id": 5,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_R45_ELIXIR",
++      "script": "std_itemball_r45_elixir",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 223,
++      "z": 256,
++      "y": 0
++    },
++    {
++      "id": 6,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_R45_MAX_POTION",
++      "script": "std_itemball_r45_max_potion",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 249,
++      "z": 251,
+       "y": 0
+     }
+   ],
+-  "warp_events": [
++  "warp_events": [],
++  "coord_events": [
+     {
+-      "x": 1273,
+-      "z": 240,
+-      "dest_header_id": "MAP_R07R0101",
+-      "dest_warp_id": 1,
+-      "y": 0
+-    },
+-    {
+-      "x": 1273,
+-      "z": 241,
+-      "dest_header_id": "MAP_R07R0101",
+-      "dest_warp_id": 1,
+-      "y": 0
++      "script": "_EV_scr_seq_R07_003 + 1",
++      "x": 236,
++      "z": 285,
++      "width": 2,
++      "length": 1,
++      "y": 0,
++      "value": 0,
++      "var": "VAR_TEMP_x4005"
+     }
+   ]
+ }
+\ No newline at end of file

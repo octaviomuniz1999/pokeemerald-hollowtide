@@ -1,0 +1,36 @@
+--- a/data/scr_seq/include/event_R07.inc
++++ b/data/scr_seq/include/event_R07.inc
+@@ -6,4 +6,6 @@
+ 
+ .equ obj_R07_monstarball, 0
+ 
++.equ _EV_scr_seq_R07_002, 2
++.equ _EV_scr_seq_R07_003, 3
+ .endif //SCR_SEQ_R07_H_
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -1244,13 +1244,13 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_160:
+-	setvar VAR_SPECIAL_x8008, 40
++	setvar VAR_SPECIAL_x8008, 246   // Hollowtide: Never-Melt Ice (PalmRoute08 3,20); era o Elixir da Route 45
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_161:
+-	setvar VAR_SPECIAL_x8008, 24
++	setvar VAR_SPECIAL_x8008, 25   // Hollowtide: Hyper Potion (PalmRoute08 29,15); era a Max Potion da Route 45
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+@@ -1514,7 +1514,7 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_205:
+-	setvar VAR_SPECIAL_x8008, 219
++	setvar VAR_SPECIAL_x8008, 849   // Hollowtide: Ice Stone (PalmRoute08 14,9); era a Mental Herb da Route 7 de Kanto
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 

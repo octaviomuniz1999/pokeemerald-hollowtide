@@ -14,7 +14,7 @@ from qa_visual import Visita
 from qa_cap1 import walk, advance
 import lunia_mundo as L
 
-HORIZON, ROUTE7 = 55, 17
+HORIZON, ROUTE7, ROUTE8 = 55, 17, 15
 CASOS_TODOS = [
     # nome, mapa de inicio, (x, y) do GBA, passos, lado para ler ou None, condicao
     ("route7_para_horizon", "Route7", (16, 2), ["UP"] * 7, None, "horizon"),
@@ -27,7 +27,7 @@ CASOS_TODOS = [
     ("ginasio_fechado", "Horizon", (39, 32), ["UP"] * 2, None, "devolvido"),
     ("estacao_trancada", "Horizon", (5, 18), ["UP"] * 2, None, "devolvido"),
     ("pavilhao_fechado", "Horizon", (46, 13), ["UP"] * 3, None, "devolvido"),
-    ("portao_norte", "Horizon", (52, 5), ["UP"] * 4, None, "devolvido"),
+    ("portao_norte", "Horizon", (52, 5), ["UP"] * 4, None, "devolvido_r8"),
     ("placa_da_estacao", "Horizon", (7, 20), [], "UP", "caixa"),
     ("placa_do_pavilhao", "Horizon", (45, 14), [], "UP", "caixa"),
     ("placa_do_ginasio", "Horizon", (38, 32), [], "UP", "caixa"),
@@ -76,6 +76,8 @@ def main(rom, estado, pasta):
             ok = m not in (None, HORIZON, ROUTE7)
         elif cond == "devolvido":
             ok = m == HORIZON and caixa
+        elif cond == "devolvido_r8":                                  # 02/12: o gatilho do portao norte esta na zona
+            ok = m in (HORIZON, ROUTE8) and caixa and w[2] - oy >= 1  # da Route 8 (celula do header 15)
         else:
             ok = caixa
         ok_total &= ok

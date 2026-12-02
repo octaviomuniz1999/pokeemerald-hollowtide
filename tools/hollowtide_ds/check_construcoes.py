@@ -17,7 +17,7 @@ from land_data import Land
 import lunia_mundo as L
 
 # header -> lista de construcoes da area (tabela de headers do ARM9: byte 1 = area; a/0/4/2: area -> lista)
-LISTA_DO_HEADER = {60: 0, 33: 0, 67: 0, 34: 0, 35: 0, 77: 6, 43: 6, 76: 4, 38: 4, 54: 10, 14: 10, 19: 10, 29: 12, 52: 12, 17: 12, 55: 14, 28: 12}   # 38: Route 4 (R34, area 5); 54: Tradepost (T06, area 11); 14: Route 5 (R06); 19: Pillarton (R11)
+LISTA_DO_HEADER = {60: 0, 33: 0, 67: 0, 34: 0, 35: 0, 77: 6, 43: 6, 76: 4, 38: 4, 54: 10, 14: 10, 19: 10, 29: 12, 52: 12, 17: 12, 55: 14, 28: 12, 15: 14}   # 38: Route 4 (R34, area 5); 54: Tradepost (T06, area 11); 14: Route 5 (R06); 19: Pillarton (R11)
 
 
 def main(rom_path):

@@ -14,7 +14,7 @@ from qa_cap1 import walk, advance
 from qa_route3 import batalha
 import lunia_mundo as L
 
-GINASIO, HORIZON = 473, 55
+GINASIO, HORIZON, CASA = 473, 55, 63
 CASOS = [
     # nome, (x, y) no interior, passos, lado para ler ou None, condicao
     ("saida", (7, 26), ["DOWN"] * 2, None, "horizon"),
@@ -63,27 +63,36 @@ def main(rom, estado, pasta):
             ok = caixa
         ok_total &= ok
         print(f"{nome:16} {w} {'caixa' if caixa else ''}{'batalha' if houve else ''} {'ok' if ok else 'FALHOU'}")
-    # a Chelsia, numa sessao so
-    v.ir(7, 5, espera=40, mapa=GINASIO); advance(d, 3)
-    d.press("UP", 4, 20); d.press("A", 4, 60); d.wait(120)
-    fala = d.box_visible()
-    v.foto(f"{pasta}/chelsia_1_fala.png")
-    luta = insignia = False
-    for _ in range(40):
-        d.press("A", 4, 40)
-        if not d.top_is_field():
-            luta = True
+    # a Chelsia, numa sessao so. 02/12: o time do save de teste e fraco e o resultado da luta muda com o estado do
+    # emulador (que muda a cada ROM nova); se o jogador desmaiar (volta para casa, mapa 63), a luta e repetida (ate 3x)
+    fala = luta = insignia = False
+    for tentativa in range(3):
+        v.ir(7, 5, espera=40 + 97 * tentativa, mapa=GINASIO); advance(d, 3)  # v.ir volta ao mesmo estado: esperar
+        d.press("UP", 4, 20); d.press("A", 4, 60); d.wait(120)              # outro tanto muda o sorteio da luta
+        fala = d.box_visible()
+        v.foto(f"{pasta}/chelsia_1_fala.png")
+        luta = insignia = False
+        for _ in range(40):
+            d.press("A", 4, 40)
+            if not d.top_is_field():
+                luta = True
+                break
+        for _ in range(1500):                                        # a batalha ate a volta ao campo
+            if d.top_is_field():
+                break
+            d.press("A", 4, 20)
+        for _ in range(80):                                          # a 1a caixa depois e a da insignia (foto)
+            d.wait(15)
+            if d.top_is_field() and d.box_visible():
+                d.wait(60); v.foto(f"{pasta}/chelsia_2_insignia.png")
+                insignia = True
+                break
+        w = d.where()
+        if not (luta and w is not None and w[0] == CASA):
             break
-    for _ in range(1500):                                            # a batalha ate a volta ao campo
-        if d.top_is_field():
-            break
-        d.press("A", 4, 20)
-    for _ in range(80):                                              # a 1a caixa depois e a da insignia (foto)
-        d.wait(15)
-        if d.top_is_field() and d.box_visible():
-            d.wait(60); v.foto(f"{pasta}/chelsia_2_insignia.png")
-            insignia = True
-            break
+        print(f"{'chelsia':16} tentativa {tentativa + 1}: o time do save de teste perdeu (volta para casa); de novo")
+        insignia = False
+        advance(d, 10); d.wait(60)
     for _ in range(60):                                              # a insignia e a fala do registro: ate fechar
         if not d.box_visible():
             d.wait(60)

@@ -372,7 +372,8 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         "Serenia": ("PalmSerenia", 114, 363),      # a direita da Route 6 (ligacao "right", deslocamento 0)
         "Route7": ("PalmRoute07", 132, 307),       # acima de Serenia (ligacao "up", deslocamento 18)
         "Horizon": ("PalmHorizon", 122, 263),      # acima da Route 7 (ligacao "up", deslocamento -10)
-        "Route13": ("PalmRoute13", 168, 315)}      # a direita da Route 7 (ligacao "right", deslocamento 8)
+        "Route13": ("PalmRoute13", 168, 315),      # a direita da Route 7 (ligacao "right", deslocamento 8)
+        "Route8": ("PalmRoute08", 158, 215)}       # acima de Horizon (ligacao "up", deslocamento 36)
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
@@ -588,7 +589,7 @@ def terracos(tiles, hh, w, h):
             hh[i] = H[i]
 
 
-TERRACOS = {"Route3", "Pillarton"}
+TERRACOS = {"Route3", "Pillarton", "Route8"}   # Route 8 (02/12): tres paredoes de montanha, cada um com escada
 # Altura somada ao mapa inteiro, para casar com o vizinho na divisa: Ferralia fica no plato da Route 3 (a placa do GBA:
 # "up the SERRA trail to the plateau and FERRALIA"), no nivel 4 do alto da Route 3; no nivel 1 a divisa virava um degrau
 # de 3 tiles que o jogador nao descia (teste dirigido de 25/11)
@@ -770,9 +771,28 @@ def build_global():
                 sx, sy = min(max(x, gx), gx + w - 1), min(max(y, gy), gy + h - 1)
                 # ate uma celula alem do mapa: com o desenho maior (30/11, Route 4 no fundo), o mar de Breezeport
                 # descia ate o fim do desenho e cobria a Route 4
-                if owner[sy][sx] == key and grid[sy][sx] == "~" and (y >= gy + h or abs(x - sx) <= 32) and \
-                        y - sy <= 32:
+                # (02/12) a leste, ate uma celula tambem abaixo do mapa: o mar de Breezeport descia pela quina sudeste
+                # ate a coluna 287 e saia nas laterais da Route 8 (a oeste fica como estava, abaixo da Route 3)
+                if owner[sy][sx] == key and grid[sy][sx] == "~" and (abs(x - sx) <= 32 or (y >= gy + h and x < gx)) \
+                        and y - sy <= 32:
                     grid[y][x], alt[y][x] = "~", alt[sy][sx]
+    # (02/12) arvores fora dos mapas com a altura do mapa mais perto (ate 8 tiles): ficavam no nivel 1 e, ao lado de um
+    # mapa alto (o patamar de cima da Route 8, nivel 4), saiam como uma faixa vazia la embaixo, com as copas soltas
+    import collections
+    fila = collections.deque()
+    dist = {}
+    for y in range(H):
+        for x in range(W):
+            if owner[y][x] is not None and alt[y][x] != "r":
+                dist[(x, y)] = 0; fila.append((x, y))
+    while fila:
+        x, y = fila.popleft()
+        if dist[(x, y)] >= 8:
+            continue
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nx, ny = x + dx, y + dy
+            if 0 <= nx < W and 0 <= ny < H and (nx, ny) not in dist and owner[ny][nx] is None and grid[ny][nx] == "T":
+                dist[(nx, ny)] = dist[(x, y)] + 1; alt[ny][nx] = alt[y][x]; fila.append((nx, ny))
     return grid, alt, owner, report, objetos
 
 

@@ -1215,3 +1215,49 @@ O `qa_route7.py` continua lendo a Pixie Plate da mesma posição.
   `gba2grade.py`).
 - A colisão não muda: o tile já era bloqueado.
 
+## Route 8 (02/12)
+
+**Mapa:** GBA `PalmRoute08` (34×48), acima de Horizon (ligação "up", deslocamento 36): origem (158,215) do GBA,
+(220,236) no desenho. Header da Route 7 de Kanto (R07, área 15, a mesma de Horizon). Doadores: o bloco 169 da Route 7
+de Kanto (penhasco, rampa, mato e árvores) e os de Celadon (170-173).
+
+**Patamares:** o GBA desenha a rota plana, com três paredões de montanha e uma escada em cada. No DS cada escada sobe um
+nível (`TERRACOS`): a rota vai do nível 1, na divisa com Horizon, ao 4, no alto. A Passway Village, quando entrar, vai
+precisar ficar no nível 4.
+
+**Células:**
+- A célula (6,8) tem mais tiles de Horizon (as 4 linhas de árvores do topo) do que da Route 8. Ela fica com o header da
+  Route 8 (`headers_celula`), porque a Never-Melt Ice da Route 8 está nela.
+- As 4 linhas de cima de Horizon nas células (6,8) e (7,8) ficam com o header da Route 8. O gatilho do portão norte de
+  Horizon (Horizon 52,1) saiu da zona de Celadon e foi para a da Route 7 de Kanto (script 003 do overlay novo).
+
+**Mar além dos mapas:** o mar de Breezeport descia pela quina sudeste até a coluna 287 e aparecia nas laterais da
+Route 8. A leste, ele agora vai só até uma célula além do mapa. O resto do desenho não mudou.
+
+**Árvores fora dos mapas (correção no gerador):**
+- As árvores sem mapa ficavam no nível 1. Ao lado de um mapa alto, como o patamar de cima da Route 8, saíam como uma
+  faixa vazia lá embaixo, com as copas soltas.
+- Agora elas pegam a altura do mapa mais perto, até 8 tiles. A mesma borda melhora em volta de Ferralia, do alto da
+  Route 3 e de Pillarton.
+- Só mudam as alturas, nenhum tile.
+
+**Eventos (zona 012_R07, patch 0748):**
+- Os quatro treinadores do GBA entram como objetos novos: o Alan, o Kiyo, a Cora e o Auron (ids 400, 468, 421 e 408 do
+  0100). Sprites: Hiker (`SPRITE_MOUNT_2`), Black Belt (`SPRITE_GSFIGHTER`) e, para os Expert, os Ace Trainer
+  (`SPRITE_GSWOMAN3`, `SPRITE_GSMAN3`).
+- Itens: a bola da Route 7 de Kanto e duas da Route 45 (0749 troca os itens): Ice Stone, Never-Melt Ice e Hyper Potion.
+- Placas: a da Route 7 de Kanto vira a placa sul; o mirante do lago e a placa norte são novas. Overlay
+  `scr_seq_0186_R07.s`, textos no banco 336.
+- Os warps para a casa de portão de Saffron saem.
+- Encontros: tabela do GBA na `ENCDATA_R07_ROUTE_7`. Nome do lugar: `MAPSEC_ROUTE_7` → "Route 8".
+
+**Teste:** `qa_route8.py`:
+- a ida a pé até Horizon e o portão fechado visto de Horizon;
+- uma escada entre patamares;
+- os quatro treinadores: vale a batalha começar;
+- as três placas e os três itens.
+
+
+**Regressão 54 (26/26).** Dois testes de Horizon foram ajustados, sem mudança no jogo:
+- `qa_horizon`, portão norte: o gatilho agora fica na zona da Route 8, então o jogador é devolvido no header 15 (Route 8), não mais no 55 (Horizon). O teste aceita os dois, com a fala e o jogador ao sul do portão.
+- `qa_horizon_ginasio`, Chelsia: o time do save de teste é fraco, e o resultado da luta muda com o estado do emulador, que muda a cada ROM nova. Nesta ROM ele perdeu e voltou para casa (mapa 63). Se o jogador desmaiar, o teste repete a luta até 3 vezes, esperando um número diferente de quadros antes de falar com ela.

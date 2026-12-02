@@ -55,6 +55,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                     event_T07R0201.inc e event_T08FS0101.inc: os scripts novos dos overlays)
   0746-route13-eventos-gba.patch    (zone_event/025_R24.json: Route 13 original, header da Route 24)
   0747-route13-scripts.patch        (script de nivel da Route 24 vazio; scr_seq_0141.s: os itens)
+  0748-route8-eventos-gba.patch     (zone_event/012_R07.json: Route 8 original, header da Route 7 de Kanto)
+  0749-route8-scripts.patch         (event_R07.inc: scripts 002-003 do overlay; scr_seq_0141.s: os itens)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -714,8 +716,7 @@ ZONAS = {
                   {"script": "_EV_scr_seq_T07_010 + 1", "type": 1, "gba": (38, 31), "player_facing_dir": 4}],   # ginasio
         novos_coord=[{"script": "_EV_scr_seq_T07_011 + 1", "gba": (5, 16), "width": 1, "length": 1, "value": 0,
                       "var": "VAR_TEMP_x4005"},                                                             # estacao
-                     {"script": "_EV_scr_seq_T07_012 + 1", "gba": (52, 1), "width": 2, "length": 1, "value": 0,
-                      "var": "VAR_TEMP_x4005"},                                                             # portao norte
+                     # (02/12) o portao norte (52,1) caiu nas celulas da Route 8 (header R07): foi para a zona 012_R07
                      {"script": "_EV_scr_seq_T07_013 + 1", "gba": (46, 10), "width": 2, "length": 1, "value": 0,
                       "var": "VAR_TEMP_x4005"},                                                             # pavilhao
                      {"script": "_EV_scr_seq_T07_014 + 1", "gba": (39, 30), "width": 1, "length": 1, "value": 0,
@@ -852,6 +853,32 @@ ZONAS = {
         novos_obj=[{"de": "043_R44", "script": "std_itemball_r44_max_revive", "mapa": "Route13", "gba": (36, 15)},   # Dusk Stone
                    {"de": "043_R44", "script": "std_itemball_r44_ultra_ball", "mapa": "Route13", "gba": (7, 23)},    # Big Mushroom
                    {"de": "014_R09", "script": "std_itemball_r09_full_restore", "mapa": "Route7", "gba": (32, 30)}]),  # Pixie Plate
+    # Route 8 (PalmRoute08, 02/12), header da Route 7 de Kanto (R07, area 15, a mesma de Horizon). Os quatro treinadores
+    # do GBA entram como objetos novos (copias de um treinador da Route 9): Alan, Kiyo, Cora e Auron (ids do HGSS 400,
+    # 468, 421 e 408 do 0100). Sprites das classes do HGSS: Hiker (SPRITE_MOUNT_2), Black Belt (SPRITE_GSFIGHTER) e,
+    # para os Expert, os Ace Trainer (SPRITE_GSWOMAN3, SPRITE_GSMAN3). Itens: a bola da Route 7 de Kanto e duas da
+    # Route 44 (0749 troca os itens). Placas: a da Route 7 de Kanto (sul) e duas novas (overlay scr_seq_0186_R07.s). Os
+    # warps para a casa de portao de Saffron saem. As 4 linhas de cima de Horizon caem nas celulas da Route 8: o gatilho
+    # do portao norte de Horizon vem para ca (script 003)
+    "012_R07": dict(
+        origem=ORIGENS["Route8"],
+        objetos={"std_itemball_r07_mental_herb": ((14, 9), None)},                                       # Ice Stone
+        placas={"_EV_scr_seq_R07_000 + 1": (18, 44)},                                                    # placa sul
+        tirar_placas={"_EV_scr_seq_R07_001 + 1"},
+        novos_bg=[{"script": "_EV_scr_seq_R07_001 + 1", "type": 1, "gba": (8, 21), "player_facing_dir": 4},   # mirante
+                  {"script": "_EV_scr_seq_R07_002 + 1", "type": 1, "gba": (20, 2), "player_facing_dir": 4}],  # norte
+        novos_obj=[{"de": "014_R09", "script": "TRAINER_HIKER_EOIN - 1 + _std_npc_trainer", "gba": p, "mapa": "Route8",
+                    "lado": lado, "campos": {"script": f"{t} - 1 + _std_npc_trainer", "graphics_id": spr, "param0": 2,
+                                             "trainer_type": 1, "hidden_flag": "FLAG_NOTHING"}}
+                   for p, lado, t, spr in (((25, 41), "esquerda", 400, "SPRITE_MOUNT_2"),      # Alan
+                                           ((16, 29), "baixo", 468, "SPRITE_GSFIGHTER"),       # Kiyo
+                                           ((18, 17), "baixo", 421, "SPRITE_GSWOMAN3"),        # Cora
+                                           ((22, 5), "baixo", 408, "SPRITE_GSMAN3"))] +        # Auron
+                  [{"de": "044_R45", "script": "std_itemball_r45_elixir", "mapa": "Route8", "gba": (3, 20)},       # Never-Melt Ice
+                   {"de": "044_R45", "script": "std_itemball_r45_max_potion", "mapa": "Route8", "gba": (29, 15)}],  # Hyper Potion
+        novos_coord=[{"script": "_EV_scr_seq_R07_003 + 1", "gba": (16, 49), "width": 2, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4005"}],                       # portao norte de Horizon (Horizon 52,1)
+        warps={}, coord={}, tirar_warps={"MAP_R07R0101"}),
 }
 
 
@@ -1262,6 +1289,24 @@ def main(hg, out):
         new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
     parts.append(diff(rel, old, new))
     open(os.path.join(out, "0747-route13-scripts.patch"), "w").write("".join(parts))
+    # Route 8: eventos da Route 7 de Kanto nas posicoes do GBA; os scripts 002-003 do overlay no include; os itens (0141)
+    zona(hg, out, "012_R07", "0748-route8-eventos-gba.patch")
+    rel = "data/scr_seq/include/event_R07.inc"
+    old = open(os.path.join(hg, rel)).read()
+    k_ = old.index("\n.endif")
+    novos = "".join(f".equ _EV_scr_seq_R07_{n:03d}, {n}\n" for n in range(2, 4) if f"_EV_scr_seq_R07_{n:03d}," not in old)
+    parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
+    rel = "data/scr_seq/scr_seq_0141.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for scr, era, item, nota in (("205", 219, 849, "Ice Stone (PalmRoute08 14,9); era a Mental Herb da Route 7 de Kanto"),
+                                 ("160", 40, 246, "Never-Melt Ice (PalmRoute08 3,20); era o Elixir da Route 45"),
+                                 ("161", 24, 25, "Hyper Potion (PalmRoute08 29,15); era a Max Potion da Route 45")):
+        a_ = f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {era}\n"
+        assert a_ in new, scr
+        new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0749-route8-scripts.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

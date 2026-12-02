@@ -153,6 +153,13 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 02/12/2026 — Route 8
+- A Route 8 usa o header da Route 7 de Kanto, da mesma área de Horizon.
+- Os três paredões da montanha viram patamares, um nível por escada, como na Route 3 e em Pillarton.
+- A Expert não tem classe no HGSS. A Cora e o Auron usam os sprites de Ace Trainer.
+- O portão norte de Horizon fica na zona da Route 8, porque o topo de Horizon cai nas células dela. A regra continua a
+  mesma: sem a 6ª insígnia, o jogador volta.
+
 ## 02/12/2026 — Route 13
 - A Route 13 usa o header da Route 24, da mesma área da Route 7.
 - A coluna de células que a Route 13 divide com a Route 7 segue a regra de Horizon. Cada célula fica com o header de

@@ -23,7 +23,8 @@
    "Serenia": 52,
    "Route7": 17,
    "Horizon": 55,
-   "Route13": 28
+   "Route13": 28,
+   "Route8": 15
   },
   "padrao": 60,
   "modelos_area": [
@@ -116,7 +117,8 @@
    "3,5": 77,
    "4,5": 77,
    "5,12": 52,
-   "7,10": 17
+   "7,10": 17,
+   "6,8": 15
   },
   "doadores_por_header": {
    "77": [
@@ -209,6 +211,13 @@
     139,
     148,
     149
+   ],
+   "15": [
+    169,
+    170,
+    171,
+    172,
+    173
    ]
   },
   "substituir": {
@@ -254,7 +263,8 @@
     "_por_que": "01/12: a calcada de Celadon (o material road01 dos blocos de Horizon, header de Celadon, area 15) e vista das celulas da Route 7 (header da Route 9, area 13), que carregam o conjunto de texturas de chao da area 13: sem estas duas texturas e paletas, o caminho de Horizon ficava branco visto da Route 7"
    }
   ],
-  "_route13_por_que": "02/12: Route 13 original (PalmRoute13) a direita da Route 7 (ligacao \"right\", deslocamento 8), header da Route 24 (R24, area 13, a mesma da Route 7), doadores dos blocos da Route 9 e da Route 25 como a Route 7 (137-139, 148 e o 149, que desenha o mar das lagoas). A Route 13 comeca na coluna 230 do desenho: 26 das 40 colunas caem na coluna de celulas 7, que tambem tem as 6 ultimas colunas da Route 7. A celula (7,10) fica com o header da Route 7 (o Colin, treinador da Route 7, esta nela) e os eventos da Route 13 nessa faixa (a placa e a Spell Tag) vao para a zona da Route 7; a celula (7,11) fica com o header da Route 13 e a bola da Pixie Plate da Route 7 (que cai nela) vai para a zona da Route 24"
+  "_route13_por_que": "02/12: Route 13 original (PalmRoute13) a direita da Route 7 (ligacao \"right\", deslocamento 8), header da Route 24 (R24, area 13, a mesma da Route 7), doadores dos blocos da Route 9 e da Route 25 como a Route 7 (137-139, 148 e o 149, que desenha o mar das lagoas). A Route 13 comeca na coluna 230 do desenho: 26 das 40 colunas caem na coluna de celulas 7, que tambem tem as 6 ultimas colunas da Route 7. A celula (7,10) fica com o header da Route 7 (o Colin, treinador da Route 7, esta nela) e os eventos da Route 13 nessa faixa (a placa e a Spell Tag) vao para a zona da Route 7; a celula (7,11) fica com o header da Route 13 e a bola da Pixie Plate da Route 7 (que cai nela) vai para a zona da Route 24",
+  "_route8_por_que": "02/12: Route 8 original (PalmRoute08) acima de Horizon (ligacao \"up\", deslocamento 36), header da Route 7 de Kanto (R07, area 15, a mesma de Horizon), doadores do bloco 169 da Route 7 de Kanto (penhasco, rampa, mato, arvores) e dos blocos de Celadon (170-173). Mapa de montanha que o GBA desenha plano: tres paredoes, cada um com escada, viram patamares (TERRACOS). A celula (6,8) tem mais tiles de Horizon (as 4 linhas de arvores do topo) que da Route 8 e fica com o header da Route 8 (headers_celula): a Never-Melt Ice da Route 8 esta nela. As 4 linhas de cima de Horizon nas celulas (6,8) e (7,8) ficam com o header da Route 8; o gatilho do portao norte de Horizon vai para a zona da Route 8"
  },
  {
   "land": 313,
