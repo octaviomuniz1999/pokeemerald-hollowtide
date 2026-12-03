@@ -69,6 +69,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                      scripts de nivel vazios)
   0760-voltara-ginasio.patch        (Voltara etapa 3: o ginasio do Hoc no de Saffron, zona 366 e o script de nivel
                                      vazio)
+  0761-voltara-estacao.patch        (Voltara etapa 4: a estacao no terminal do porto de Olivine, zona 226 e o script de
+                                     nivel vazio)
   0758-voltara-scripts.patch        (script de nivel de Saffron vazio)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
@@ -1058,18 +1060,48 @@ ZONAS = {
         warps={"MAP_T11R0801": (23, 35), "MAP_T11R0701": [(48, 16), (49, 16)], "MAP_T11GYM0101": (41, 30),
                "MAP_T11FS0101": (15, 25), "MAP_T11PC0101": (9, 25), "MAP_T11R0501": (16, 35)},
         destinos={4: ("MAP_T02FS0101", 0), 5: ("MAP_T02PC0101", 0)},
+        # (etapa 4) warp 7: a estacao (porta 27,17, um tile a direita da do GBA) leva ao terminal do porto de Olivine
+        novos_warp=[((27, 17), "MAP_P01R0101", 0)],
         coord={},
     ),
     # interiores de Voltara (etapa 1: so as saidas, para os warps 0, 4, 5 e 6 da zona de Saffron acima); a escada da
     # casa de Saffron (T11R0802, o andar de cima) sai: a casa 2 do GBA tem um comodo so
-    "453_T02PC0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    # (03/12, etapa 4b) os NPCs do GBA (Palm192_*): os do HGSS com fala simples ficam nos lugares deles, com a fala e o
+    # sprite do NPC do GBA, parados (no GBA eles olham em volta ou ficam parados). Centro: a mulher do gerador, a
+    # viajante de Ferralia e o garoto do ROTOM; Mart: o Expert das pilhas e o homem da Team Palm; casa 1: o tecnico de
+    # computadores (a TM29 do Mr. Psychic sai, overlay 0833); casa 2: a moradora (saem o homem e a BLISSEY)
+    "453_T02PC0101": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                          objetos={"_EV_scr_seq_T02PC0101_002 + 1": ((6, 13), "baixo", {"graphics_id": "SPRITE_GSWOMAN1"}),
+                                   "_EV_scr_seq_T02PC0101_001 + 1": ((14, 13), "baixo", {"graphics_id": "SPRITE_GSWOMAN3"}),
+                                   "_EV_scr_seq_T02PC0101_003 + 1": ((4, 17), "baixo", {"graphics_id": "SPRITE_BOY1"})},
                           destinos={0: ("MAP_T11", 5)}),
-    "452_T02FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    "452_T02FS0101": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                          objetos={"_EV_scr_seq_T02FS0101_002 + 1": ((10, 4), "baixo", {"graphics_id": "SPRITE_GSMAN3"}),
+                                   "_EV_scr_seq_T02FS0101_003 + 1": ((7, 9), "baixo", {"graphics_id": "SPRITE_MAN3"})},
                           destinos={0: ("MAP_T11", 4)}),
-    "356_T11R0501": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    "356_T11R0501": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                         objetos={"_EV_scr_seq_T11R0501_000 + 1": ((8, 5), "baixo", {"graphics_id": "SPRITE_GSASSISTANTM"})},
                          destinos={0: ("MAP_T11", 6)}),
-    "361_T11R0801": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    "361_T11R0801": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                         objetos={"_EV_scr_seq_T11R0801_001 + 1": ((2, 8), "baixo", {"graphics_id": "SPRITE_WOMAN3"})},
+                         esconder={"_EV_scr_seq_T11R0801_000 + 1", "_EV_scr_seq_T11R0801_002 + 1"},
                          tirar_warps={"MAP_T11R0802"}, destinos={0: ("MAP_T11", 0)}),
+    # (03/12, etapa 4) estacao de Voltara (PalmStationVoltara) = terminal do porto de Olivine (P01R0101), livre desde
+    # que o porto de Breezeport perdeu a porta para ele. O atendente (Palm250_VoltClerk, overlay 0152) fica na frente da
+    # porta de embarque, que sai; o funcionario (Palm250_Staff, no lugar do Oak) fica na frente da porta lateral, que
+    # vai para um canto fora da sala (0,0) e tambem volta a Voltara; os viajantes ficam nos lugares da mulher e do
+    # garoto do HGSS (a esquerda e a direita, como no GBA), parados. A saida (warp 0) volta ao warp 7 de Voltara
+    "226_P01R0101": dict(origem=(0, 0),
+                         objetos={"_EV_scr_seq_P01R0101_000 + 1": ((7, 3), "baixo", {"graphics_id": "SPRITE_WOMAN3"}),
+                                  0: ((2, 7), "direita", {"script": "_EV_scr_seq_P01R0101_001 + 1",
+                                                          "graphics_id": "SPRITE_ASSISTANTM", "hidden_flag": "FLAG_NOTHING"}),
+                                  "_EV_scr_seq_P01R0101_004 + 1": ((2, 5), "baixo", {"script": "_EV_scr_seq_P01R0101_003 + 1",
+                                                                                      "graphics_id": "SPRITE_MAN1"}),
+                                  "_EV_scr_seq_P01R0101_003 + 1": ((12, 4), "esquerda", {"script": "_EV_scr_seq_P01R0101_004 + 1",
+                                                                                          "graphics_id": "SPRITE_WOMAN2"})},
+                         placas={}, tirar_placas=set(), coord={},
+                         tirar_warps={"MAP_T26"}, warps={"MAP_P01R0102": [(7, 11), (0, 0)]},
+                         destinos={0: ("MAP_T11", 7), 1: ("MAP_T11", 7)}),
     # (03/12, etapa 2) Data Center 1F = saguao da Silph Co. de Saffron (PalmDataCenter1F). A recepcionista e o guarda
     # viram os dois recrutas (Palm193_Grunt1/2); o Steven sai. O recruta 2 fica ao lado do elevador, olhando para ele
     # (no GBA ele guarda a escada); o 1 vigia a passagem da direita, entre o anel da estatua e a parede. As telas
@@ -1625,6 +1657,14 @@ def main(hg, out):
     old = open(os.path.join(hg, rel)).read()
     parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
     open(os.path.join(out, "0760-voltara-ginasio.patch"), "w").write("".join(parts))
+    # Voltara etapa 4 (03/12): a estacao no terminal do porto de Olivine; o script de nivel do porto (S.S. Aqua) sai
+    parts = []
+    zona(hg, out, "226_P01R0101", "0761.tmp"); parts.append(open(os.path.join(out, "0761.tmp")).read())
+    os.remove(os.path.join(out, "0761.tmp"))
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_P01R0101_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    open(os.path.join(out, "0761-voltara-estacao.patch"), "w").write("".join(parts))
     rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T11_hdr.s"))
     old = open(os.path.join(hg, rel)).read()
     open(os.path.join(out, "0758-voltara-scripts.patch"), "w").write(

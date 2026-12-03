@@ -754,7 +754,39 @@
    "gba": "Palm260_TextPorygonAfter",
    "_por_que": "interiores de Ferralia (30/11): fala do HGSS de Goldenrod troca pela do interior que o GBA liga a esta porta (depois do presente)"
   },
-  "_4": "Palm260_TextObtainedMon do GBA ({PLAYER} received {STR_VAR_2}!) com o nome da especie escrito"
+  "_4": "Palm260_TextObtainedMon do GBA ({PLAYER} received {STR_VAR_2}!) com o nome da especie escrito",
+  "11": {
+   "gba": "Palm250_TextWelcome",
+   "_por_que": "trens de Ferralia (03/12, Voltara etapa 4): o atendente da estacao vende as viagens depois de FLAG_HT_VOLTARA_DONE, como o Palm250_FerrClerk do GBA"
+  },
+  "12": {
+   "gba": "Palm250_TextAskVolt",
+   "replace": [
+    [
+     "?",
+     "? {YESNO 0}"
+    ]
+   ],
+   "_por_que": "trens de Ferralia (03/12, Voltara etapa 4): o atendente da estacao vende as viagens depois de FLAG_HT_VOLTARA_DONE, como o Palm250_FerrClerk do GBA; menu SIM/NAO do HGSS"
+  },
+  "13": {
+   "gba": "Palm250_TextAskTrad",
+   "replace": [
+    [
+     "?",
+     "? {YESNO 0}"
+    ]
+   ],
+   "_por_que": "trens de Ferralia (03/12, Voltara etapa 4): o atendente da estacao vende as viagens depois de FLAG_HT_VOLTARA_DONE, como o Palm250_FerrClerk do GBA; menu SIM/NAO do HGSS"
+  },
+  "14": {
+   "gba": "Palm250_TextComeAgain",
+   "_por_que": "trens de Ferralia (03/12, Voltara etapa 4): o atendente da estacao vende as viagens depois de FLAG_HT_VOLTARA_DONE, como o Palm250_FerrClerk do GBA"
+  },
+  "15": {
+   "gba": "Palm250_TextBoard",
+   "_por_que": "trens de Ferralia (03/12, Voltara etapa 4): o atendente da estacao vende as viagens depois de FLAG_HT_VOLTARA_DONE, como o Palm250_FerrClerk do GBA (embarque)"
+  }
  },
  "590": {
   "_": "casa de Ferralia (T25R0801) = RustboroCity_House3 no GBA",
@@ -1029,6 +1061,38 @@
   "11": {
    "gba": "Palm250_TextStaff",
    "_por_que": "interiores de Tradepost (30/11): fala do HGSS troca pela do interior que o GBA liga a esta porta (o funcionario do GBA, Palm250_Staff)"
+  },
+  "20": {
+   "gba": "Palm250_TextWelcome",
+   "_por_que": "trens de Tradepost (03/12, Voltara etapa 4): o atendente da estacao vende as viagens depois de FLAG_HT_VOLTARA_DONE, como o Palm250_TradClerk do GBA"
+  },
+  "21": {
+   "gba": "Palm250_TextAskVolt",
+   "replace": [
+    [
+     "?",
+     "? {YESNO 0}"
+    ]
+   ],
+   "_por_que": "trens de Tradepost (03/12, Voltara etapa 4): o atendente da estacao vende as viagens depois de FLAG_HT_VOLTARA_DONE, como o Palm250_TradClerk do GBA; menu SIM/NAO do HGSS"
+  },
+  "22": {
+   "gba": "Palm250_TextAskFerr",
+   "replace": [
+    [
+     "?",
+     "? {YESNO 0}"
+    ]
+   ],
+   "_por_que": "trens de Tradepost (03/12, Voltara etapa 4): o atendente da estacao vende as viagens depois de FLAG_HT_VOLTARA_DONE, como o Palm250_TradClerk do GBA; menu SIM/NAO do HGSS"
+  },
+  "23": {
+   "gba": "Palm250_TextComeAgain",
+   "_por_que": "trens de Tradepost (03/12, Voltara etapa 4): o atendente da estacao vende as viagens depois de FLAG_HT_VOLTARA_DONE, como o Palm250_TradClerk do GBA"
+  },
+  "24": {
+   "gba": "Palm250_TextBoard",
+   "_por_que": "trens de Tradepost (03/12, Voltara etapa 4): o atendente da estacao vende as viagens depois de FLAG_HT_VOLTARA_DONE, como o Palm250_TradClerk do GBA (embarque)"
   }
  },
  "334": {
@@ -2072,6 +2136,105 @@
   "8": {
    "gba": "Palm194_TextStatueWon",
    "_por_que": "Voltara etapa 3 (03/12): ginasio do Hoc (GBA PalmHocGym) no interior do ginasio de Saffron (overlay 0829)"
+  }
+ },
+ "255": {
+  "_": "estacao de Voltara (P01R0101, terminal do porto de Olivine) = PalmStationVoltara no GBA; overlay 0152",
+  "0": {
+   "gba": "Palm250_TextSuspended",
+   "_por_que": "estacao de Voltara (03/12, etapa 4): o terminal do porto de Olivine (P01R0101) faz o papel da PalmStationVoltara do GBA (o atendente antes do Data Center)"
+  },
+  "1": {
+   "gba": "Palm250_TextWelcome",
+   "_por_que": "estacao de Voltara (03/12, etapa 4): o terminal do porto de Olivine (P01R0101) faz o papel da PalmStationVoltara do GBA (o atendente depois de FLAG_HT_VOLTARA_DONE)"
+  },
+  "2": {
+   "gba": "Palm250_TextAskFerr",
+   "replace": [
+    [
+     "?",
+     "? {YESNO 0}"
+    ]
+   ],
+   "_por_que": "estacao de Voltara (03/12, etapa 4): o terminal do porto de Olivine (P01R0101) faz o papel da PalmStationVoltara do GBA; a pergunta ganha o menu SIM/NAO do HGSS (no GBA, MSGBOX_YESNO)"
+  },
+  "3": {
+   "gba": "Palm250_TextAskTrad",
+   "replace": [
+    [
+     "?",
+     "? {YESNO 0}"
+    ]
+   ],
+   "_por_que": "estacao de Voltara (03/12, etapa 4): o terminal do porto de Olivine (P01R0101) faz o papel da PalmStationVoltara do GBA; a pergunta ganha o menu SIM/NAO do HGSS (no GBA, MSGBOX_YESNO)"
+  },
+  "4": {
+   "gba": "Palm250_TextComeAgain",
+   "_por_que": "estacao de Voltara (03/12, etapa 4): o terminal do porto de Olivine (P01R0101) faz o papel da PalmStationVoltara do GBA"
+  },
+  "5": {
+   "gba": "Palm250_TextBoard",
+   "_por_que": "estacao de Voltara (03/12, etapa 4): o terminal do porto de Olivine (P01R0101) faz o papel da PalmStationVoltara do GBA (embarque)"
+  },
+  "6": {
+   "gba": "Palm250_TextStaff",
+   "_por_que": "estacao de Voltara (03/12, etapa 4): o terminal do porto de Olivine (P01R0101) faz o papel da PalmStationVoltara do GBA (o funcionario da porta das plataformas)"
+  },
+  "7": {
+   "gba": "Palm250_TextVoltTraveler",
+   "_por_que": "estacao de Voltara (03/12, etapa 4): o terminal do porto de Olivine (P01R0101) faz o papel da PalmStationVoltara do GBA (viajante)"
+  },
+  "8": {
+   "gba": "Palm250_TextVoltTraveler2",
+   "_por_que": "estacao de Voltara (03/12, etapa 4): o terminal do porto de Olivine (P01R0101) faz o papel da PalmStationVoltara do GBA (viajante 2)"
+  }
+ },
+ "455": {
+  "_": "Centro de Voltara (T02PC0101, Centro de Viridian) = MauvilleCity_PokemonCenter_1F no GBA",
+  "0": {
+   "gba": "Palm192_PcWoman2_Text",
+   "_por_que": "interiores de Voltara (03/12, etapa 4b): fala do HGSS troca pela do interior que o GBA liga a esta porta (o homem do HGSS vira a viajante de Ferralia; as duas falas dele, com e sem a flag do HGSS)"
+  },
+  "1": {
+   "gba": "Palm192_PcWoman2_Text",
+   "_por_que": "interiores de Voltara (03/12, etapa 4b): fala do HGSS troca pela do interior que o GBA liga a esta porta (o homem do HGSS vira a viajante de Ferralia; as duas falas dele, com e sem a flag do HGSS)"
+  },
+  "2": {
+   "gba": "Palm192_PcWoman1_Text",
+   "_por_que": "interiores de Voltara (03/12, etapa 4b): fala do HGSS troca pela do interior que o GBA liga a esta porta (a mulher do gerador)"
+  },
+  "3": {
+   "gba": "Palm192_PcBoy_Text",
+   "_por_que": "interiores de Voltara (03/12, etapa 4b): fala do HGSS troca pela do interior que o GBA liga a esta porta (o garoto do ROTOM)"
+  }
+ },
+ "453": {
+  "_": "Mart de Voltara (T02FS0101, Mart de Viridian) = MauvilleCity_Mart no GBA",
+  "0": {
+   "gba": "Palm192_MartExpert_Text",
+   "_por_que": "interiores de Voltara (03/12, etapa 4b): fala do HGSS troca pela do interior que o GBA liga a esta porta (o Expert das pilhas)"
+  },
+  "1": {
+   "gba": "Palm192_MartMan_Text",
+   "_por_que": "interiores de Voltara (03/12, etapa 4b): fala do HGSS troca pela do interior que o GBA liga a esta porta (o homem que fala da Team Palm)"
+  }
+ },
+ "534": {
+  "_": "casa 1 de Voltara (T11R0501, casa do Mr. Psychic de Saffron) = MauvilleCity_House1 no GBA; overlay 0833",
+  "0": {
+   "gba": "Palm192_House1Man_Text",
+   "_por_que": "interiores de Voltara (03/12, etapa 4b): fala do HGSS troca pela do interior que o GBA liga a esta porta (o tecnico de computadores; a TM29 do Mr. Psychic sai)"
+  }
+ },
+ "540": {
+  "_": "casa 2 de Voltara (T11R0801, casa de Saffron) = MauvilleCity_House2 no GBA",
+  "1": {
+   "gba": "Palm192_House2Woman_Text",
+   "_por_que": "interiores de Voltara (03/12, etapa 4b): fala do HGSS troca pela do interior que o GBA liga a esta porta (a moradora da geladeira; as duas falas dela, com e sem a flag do HGSS)"
+  },
+  "2": {
+   "gba": "Palm192_House2Woman_Text",
+   "_por_que": "interiores de Voltara (03/12, etapa 4b): fala do HGSS troca pela do interior que o GBA liga a esta porta (a moradora da geladeira; as duas falas dela, com e sem a flag do HGSS)"
   }
  }
 }

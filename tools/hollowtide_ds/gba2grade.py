@@ -307,9 +307,10 @@ CONSTRUCOES = {
              nota="escritorio de porta trancada", limpar=((22, 2, 28, 6), "=")),
         dict(rect=(35, 3, 39, 6), modelo=0xFE, pos=(37.0, 5.0), porta=None, warp=False, altura=1,
              nota="escritorio de porta trancada", limpar=((34, 3, 39, 6), "=")),
-        # estacao (PALM_STATION_VOLTARA, fechada nesta etapa): a de Saffron, com a porta um tile a direita da do GBA
-        # (26,17), como em Tradepost; o Hoc (27,18) fica na frente da porta
-        dict(rect=(22, 13, 30, 17), modelo=0x100, porta=(27, 17), warp=False, altura=1, nota="estacao (fechada na etapa 1)"),
+        # estacao (PALM_STATION_VOLTARA): a de Saffron, com a porta um tile a direita da do GBA (26,17), como em
+        # Tradepost; o Hoc (27,18) fica na frente da porta ate FLAG_HT_VOLTARA_DONE. (03/12, etapa 4) a porta vira warp:
+        # leva ao terminal do porto de Olivine (P01R0101), que faz o papel do saguao da estacao
+        dict(rect=(22, 13, 30, 17), modelo=0x100, porta=(27, 17), warp=True, altura=1, nota="estacao (PALM_STATION_VOLTARA)"),
         # Data Center (PALM_DATA_CENTER, porta dupla 48-49,16): a Silph Co. de Saffron, a unica torre de porta dupla do
         # HGSS, com a porta nos mesmos tiles do GBA; as duas linhas de cima da planta viram calcada. Aberta na etapa 2
         # (03/12): os dois tiles da porta levam ao saguao da Silph (T11R0701)

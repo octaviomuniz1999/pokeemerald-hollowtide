@@ -153,6 +153,35 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 03/12/2026 — Voltara (etapa 4): a estação, os trens de Lunia e os interiores
+- **Onde fica:** o interior da estação de Saffron já é a estação de Tradepost, e o de Goldenrod é a de Ferralia. A
+  estação de Voltara é o terminal do porto de Olivine (`P01R0101`). Ele está livre desde que o porto de Breezeport
+  perdeu a porta para ele. Tem balcão, mesas e duas portas, como um saguão de estação.
+  - A porta da estação (27,17, um tile à direita da do GBA, como em Tradepost) vira warp e leva à entrada do terminal.
+  - A porta de embarque sai, e o atendente fica na frente dela. A porta lateral fica sem uso: o funcionário (só
+    plataforma) fica na frente dela.
+  - Os dois viajantes ficam nos lugares da mulher e do garoto do HGSS (à esquerda e à direita, como no GBA), parados.
+  - O script de nível do porto (S.S. Aqua) sai. A música do terminal fica a do HGSS.
+- **Trens:** antes do Data Center, os trens estão suspensos nas três estações. Depois de `FLAG_HT_VOLTARA_DONE`, cada
+  atendente oferece os dois outros destinos, um de cada vez, como no GBA:
+  - Voltara: Ferralia e Tradepost;
+  - Ferralia: Voltara e Tradepost;
+  - Tradepost: Voltara e Ferralia.
+  - A pergunta ganha o menu SIM/NÃO do HGSS. A viagem é a tela escura e o sinal da estação (no GBA, o som do trem e o
+    "ding dong"). O jogador chega de frente para o atendente da outra estação.
+  - Em Tradepost, a fala e o passo para o lado do guarda do HGSS (com a energia restaurada) saem.
+- **Diferença do GBA:** no GBA a porta da estação fica ao lado do Hoc e dá para entrar antes do Data Center. No DS a
+  porta fica um tile à direita, atrás do Hoc, então a estação de Voltara só abre quando o Hoc sai, com
+  `FLAG_HT_VOLTARA_DONE`. A fala dos trens suspensos continua nas estações de Ferralia e Tradepost.
+- **Etapa 4b (os interiores):** os sete NPCs do GBA (`Palm192_*`) só falam. Eles entram nos NPCs de fala simples
+  do HGSS, nos lugares deles, com a fala e um sprite parecido com o do GBA, parados.
+  - Centro: a mulher do gerador, a viajante de Ferralia e o garoto do ROTOM. A enfermeira e as três atendentes do 2º
+    andar ficam.
+  - Mart: o Expert das pilhas e o homem da Team Palm.
+  - Casa 1 (a do Mr. Psychic de Saffron): o técnico de computadores. A TM29 do Mr. Psychic sai, porque a casa do GBA
+    não dá item.
+  - Casa 2: a moradora da geladeira. O homem e a BLISSEY do HGSS saem.
+
 ## 03/12/2026 — Voltara (etapa 3): o ginásio do Hoc
 - **Onde fica:** o ginásio de Voltara é o interior do de Saffron. A porta (41,30) abre de verdade e leva à entrada.
   Até `FLAG_HT_VOLTARA_DONE` (os três relés do Data Center), o gatilho do tile da frente (41,31) diz a fala da porta

@@ -1625,3 +1625,60 @@ e espera a fala e o passo para trás.
 
 **Regressão 61 (32/32).** Nesta rodada, a regressão passou a incluir o `qa_voltara_ginasio`, com a conferência de que o
 jogador anda depois de sair de cada porta de Voltara.
+
+## Voltara (03/12) — etapa 4a: a estação e os trens de Lunia
+
+**Porta (`gba2grade.py`):** a da estação (27,17) vira warp (`warp=True`). O warp 7 de Voltara (novo, `novos_warp`)
+leva ao warp 0 do terminal do porto de Olivine.
+
+**Interior (patch 0761, gerado por `eventos_gba.py`; scripts no overlay 0152, banco 255):**
+- Estação de Voltara (PalmStationVoltara) = terminal do porto de Olivine (`P01R0101`, mapa 240).
+  - Atendente (`SPRITE_WOMAN3`) em (7,3), na frente da porta de embarque, olhando para baixo.
+  - Funcionário (`SPRITE_ASSISTANTM`, no lugar do Oak) em (2,7), na frente da porta lateral, olhando para a direita.
+  - Viajantes (`SPRITE_MAN1`, `SPRITE_WOMAN2`) em (2,5) e (12,4), parados.
+  - A porta de embarque sai. A lateral vai para um canto fora da sala (0,0); ela e a saída voltam ao warp 7 de
+    Voltara. O script de nível do porto sai.
+
+**Trens (overlays 0152, 0893 e 0834; bancos 255, 587 e 535):** o atendente de cada estação, depois de
+`FLAG_HT_VOLTARA_DONE`, diz as boas-vindas e pergunta os dois outros destinos, um de cada vez, com o menu SIM/NÃO.
+Num sim, vêm a fala do embarque, a tela escura, o sinal e o warp para a frente do outro atendente:
+
+| Estação | Mapa | Atendente | Chegada | Destinos (na ordem) |
+|---|---|---|---|---|
+| Voltara | `P01R0101` (240) | (7,3) | (7,4) | Ferralia, Tradepost |
+| Ferralia | `T25R0501` (197) | o guarda (6,8) | (6,9) | Voltara, Tradepost |
+| Tradepost | `T11R0601` (400) | o guarda (14,9) | (14,10) | Voltara, Ferralia |
+
+O overlay 0834 (estação de Saffron) é novo: só o script do atendente muda; o resto é o do HGSS.
+
+**Teste dirigido (`qa_voltara_estacao.py`, 6 casos + 1 sessão):**
+- antes do Data Center, os três atendentes dizem que os trens estão suspensos; o funcionário e os dois viajantes
+  falam;
+- a sessão: Vega e os três relés no Data Center, o elevador, a saída, a pé até a estação (o Hoc saiu da frente) e
+  para dentro; o trem para Ferralia; em Ferralia, recusa Voltara e vai para Tradepost; de Tradepost, volta para Voltara;
+  sai da estação e anda.
+
+## Voltara (03/12) — etapa 4b: os NPCs dos interiores
+
+**Interiores (zonas no patch 0757; textos nos bancos 455, 453, 534 e 540; overlay 0833):** os NPCs do GBA
+(`Palm192_*`) entram nos NPCs de fala simples do HGSS, nos lugares deles, parados:
+
+| Interior do DS | NPC do GBA | Posição | Sprite | NPC do HGSS que sai do lugar |
+|---|---|---|---|---|
+| Centro (`T02PC0101`) | mulher do gerador | (6,13) | `SPRITE_GSWOMAN1` | mulher |
+| | viajante de Ferralia | (14,13) | `SPRITE_GSWOMAN3` | homem (as duas falas dele) |
+| | garoto do ROTOM | (4,17) | `SPRITE_BOY1` | menino pequeno |
+| Mart (`T02FS0101`) | Expert das pilhas | (10,4) | `SPRITE_GSMAN3` | menina |
+| | homem da Team Palm | (7,9) | `SPRITE_MAN3` | homem |
+| Casa 1 (`T11R0501`) | técnico de computadores | (8,5) | `SPRITE_GSASSISTANTM` | Mr. Psychic (a TM29 sai, overlay 0833) |
+| Casa 2 (`T11R0801`) | moradora | (2,8) | `SPRITE_WOMAN3` | mulher (as duas falas dela) |
+
+Na casa 2, o homem e a BLISSEY do HGSS saem.
+
+**Teste dirigido (`qa_voltara_interiores.py`, 9 casos):** os sete NPCs falam, e não há fala nos lugares do homem e da
+BLISSEY da casa 2.
+
+**Regressão 62 (34/34).** A regressão passou a incluir o `qa_voltara_estacao` (atendente, funcionário e viajantes da
+estação de Voltara; trens suspensos nas três estações; depois do Data Center, as viagens Voltara → Ferralia →
+Tradepost → Voltara e a saída da estação) e o `qa_voltara_interiores` (os NPCs do GBA no Centro, no Mart e nas duas
+casas). Tudo o mais passou como antes, com o Cap. 1 inteiro e SAVE/CONTINUE.

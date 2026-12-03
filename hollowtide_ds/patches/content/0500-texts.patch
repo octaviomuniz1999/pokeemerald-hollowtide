@@ -76,6 +76,30 @@
  CONTROL INFO
  ADVENTURE INFO
  NO INFO NEEDED
+--- a/data/text/custom/255.txt
++++ b/data/text/custom/255.txt
+@@ -1,12 +1,12 @@
+-Welcome to Fast Ship S.S. Aqua.\r...Except that the engine-maintenance\nteam is taking some time off, and we\fdon’t know when we can depart...
+-Welcome to Fast Ship S.S. Aqua.\nMay I see your S.S. Ticket?\r
+-{STRVAR_1 3, 0, 0} tried to show the\nS.S. Ticket...\r...But no Ticket here!\r
+-I’m sorry...\rAnother person without a Ticket\nwouldn’t make much of a difference,\fI think.\rBut a rule is a rule.\nSorry, kiddo.
+-{STRVAR_1 3, 0, 0} flashed the S.S. Ticket.\r
+-OK, you have a Ticket!\rWe’re departing soon.\nGet on board quick!\r
+-What?\nYou already showed me the Ticket.
+-Welcome to the S.S. Aqua!\rYour Ticket is...right there.\nPlease come through.\r
+-Operating a ship every day can wear\nyou out!\fIt’s not running today.\rIt leaves for Vermilion City on Mondays\nand Fridays!
++Welcome to the Lunia Railway.\rI’m sorry, all trains are\nsuspended. The whole line lost\rpower when Voltara went dark.
++Welcome to the Lunia Railway!\nThe line is running again.
++Would you like to take the train\nto Ferralia? {YESNO 0}
++Would you like to take the train\nto Tradepost? {YESNO 0}
++Please come again!
++All aboard! Please mind the gap.
++Sorry, the platforms are for staff\nand passengers with tickets only.
++I came to Voltara for the Gym, but\nI’m staying for the trains. Fast!
++The station clock stopped during the\nblackout. Nobody has fixed it yet.
+ Professor Oak: Hello!\nYou are starting to have the\fattitude of a Champion, {STRVAR_1 3, 0, 0}!\rIt’s time for your Pokédex to match\nwho you are.\fLet me see your Pokédex for a second.\rI’ll upgrade your Pokédex with\nthe National Mode.\r
+ Professor Oak: Hello!\nYou are starting to have the...\fattitude of a Champion, {STRVAR_1 3, 0, 0}!\rIt’s time for your Pokédex to match\nwho you are.\fLet me see your Pokédex for a second.\rI’ll upgrade your Pokédex with\nthe National Mode.\r
+ {STRVAR_1 3, 0, 0}’s Pokédex was upgraded\nwith the National Mode!
 --- a/data/text/custom/334.txt
 +++ b/data/text/custom/334.txt
 @@ -1,2 +1,6 @@
@@ -253,6 +277,24 @@
  MILTANK: Mooo!
  Baoba: ...Ohh!\nWhat you are holding is...\fwhat they call...a Pokédex!\fHaven’t seen one of those in ages.\rMy name is Baoba!\rI used to run a Safari Zone in\nFuchsia City, but it was becoming\fout of date with new entertainment\foptions coming out.\rI decided to go overseas to learn\nthe newest technology and open a\fstate-of-the-art Safari Zone\fin Cianwood.\rIt may be more than a coincidence\nthat we are chatting.\rWhy don’t we register each other’s\nnumbers in the Pokégear?\rI can give you a call once the Safari\nZone is open before I call anyone else!\r
  Do you want to register? {YESNO 0}
+--- a/data/text/custom/453.txt
++++ b/data/text/custom/453.txt
+@@ -1,2 +1,2 @@
+-The Gym Leader here is totally cool.
+-Have you been to Cinnabar?\rIt’s an island way south\nof here.
++Batteries? Sold out. Flashlights?\nSold out. Everyone’s buying them.
++They say Team Palm’s building never\nloses power. Funny, isn’t it?
+--- a/data/text/custom/455.txt
++++ b/data/text/custom/455.txt
+@@ -1,4 +1,4 @@
+-Where in the world is Viridian’s\nGym Leader?\fI wanted to challenge him...
+-Viridian’s Gym Leader does not\nrely on others!\rThe Gym Leader claims that his policy\nis to lose to no one without having\fany underlings.\rThat makes him even more popular,\nand many Trainers have come to work\ffor him.
+-I heard that the Gym in Cinnabar\nis gone.\rI wonder what became of Blaine,\nthe Gym Leader.
+-My dream is to become a Gym Leader.
++I came by train from Ferralia. Now\nI’m stuck here until the power’s back.
++I came by train from Ferralia. Now\nI’m stuck here until the power’s back.
++The Pokémon Center has its own\ngenerator. Thank goodness!
++My Rotom keeps escaping into the\noutlets! It loves this city.
 --- a/data/text/custom/462.txt
 +++ b/data/text/custom/462.txt
 @@ -1,10 +1,10 @@
@@ -746,6 +788,12 @@
 +Hohoho! Hey, kid, you can reach\nthe hot springs from here.\rIf Pokémon are getting rest, so too\nshould their Trainers.
 +Hohoho! Hey, kid, you can reach\nthe hot springs from here.\rIf Pokémon are getting rest, so too\nshould their Trainers.
 +It’s sort of magical how just sitting\nin a hot-spring pool can invigorate.\rI wish I could let my Pokémon\nsoak, too.
+--- a/data/text/custom/534.txt
++++ b/data/text/custom/534.txt
+@@ -1,2 +1,2 @@
+-...\r...\r...\r...I got it!\rYou wanted this!\r
++I fix old computers for a living.\nHoc is the best programmer I know.\rHe’s getting married to Jay from\nBreezeport, you know!
+ TM29 is Psychic.\rIt may lower the target’s Sp. Def.
 --- a/data/text/custom/535.txt
 +++ b/data/text/custom/535.txt
 @@ -1,15 +1,15 @@
@@ -772,6 +820,17 @@
  Lt. Surge: Oh! I never expected to see\nyou at a place like this!\fWhat a coincidence!\rI can feel great electric power around\nthe Magnet Train station!\rYou had a PIKACHU, didn’t you?\nHow about trading it for my\fFrench PIKACHU? {YESNO 0}
  Lt. Surge: My PIKACHU and\nyour PIKACHU up for a trade,\fwhat do you think?
  Lt. Surge: Wow! Electrifying!\nLet’s trade ’em now!\r
+@@ -17,3 +17,9 @@
+ Lt. Surge: Yeah!\nI’m so ecstatic! I’ll see you around.\fGood-bye!\r
+ Lt. Surge: What? That is not\nthe right Pokémon!\rI won’t trade my PIKACHU for\nanything other than PIKACHU.
+ We request that you make sure your\nPokémon are well behaved or put away\fin their Poké Balls so they won’t lick\fother passengers’ faces.\fThank you.
++
++Welcome to the Lunia Railway!\nThe line is running again.
++Would you like to take the train\nto Voltara? {YESNO 0}
++Would you like to take the train\nto Ferralia? {YESNO 0}
++Please come again!
++All aboard! Please mind the gap.
+\ No newline at end of file
 --- a/data/text/custom/537.txt
 +++ b/data/text/custom/537.txt
 @@ -1,4 +1,4 @@
@@ -810,6 +869,15 @@
  Return which ROTOM to its\noriginal form? {YESNO 0}
  Oh? ROTOM appears as if it wants to\nrevert to its original form.\rWould you like to recall it from\nthe motor? {YESNO 0}
  RECALL
+--- a/data/text/custom/540.txt
++++ b/data/text/custom/540.txt
+@@ -1,4 +1,4 @@
+ My daughter likes to mimic people.\nHer mimicry has earned her the\fnickname Copycat around here.
+-My daughter is unique...\rShe would make friends, then her mimicry\nwould scare them away...\fShe only has a few friends.
+-She recently lost the Poké Doll that\na boy gave her three years ago.\rEver since then, she’s gotten even\nbetter at mimicry...
++My fridge has been off for two days.\nI hope this ends soon…
++My fridge has been off for two days.\nI hope this ends soon…
+ BLISSEY: Bliisii!
 --- a/data/text/custom/542.txt
 +++ b/data/text/custom/542.txt
 @@ -1,12 +1,12 @@
@@ -1094,7 +1162,7 @@
  My brother made the\nPokémon Storage System.\rI was going to give you Bill’s number...
 --- a/data/text/custom/587.txt
 +++ b/data/text/custom/587.txt
-@@ -1,10 +1,10 @@
+@@ -1,10 +1,16 @@
 -The train hasn’t come in...\rI know! I’ll carry the passengers on\nmy back!\rThat won’t work.
 -The Magnet Train is back in service!\rPassengers need to go through the\ngate for the automatic ticket check...\r
 -...Beep!\rI am so sorry, but you need a\nMagnet Train Pass to get on\fthe Magnet Train...\r
@@ -1114,6 +1182,13 @@
 +There’s no more room for Pokémon!\rThe Pokémon Boxes are full and\ncan’t accept any more!
 +Some say an Up-Grade can make\nPorygon even smarter. Data\rnever stops growing, I guess!
  We request that you make sure you\nrefrain from keeping large Pokémon out\fat the station.
++
++Welcome to the Lunia Railway!\nThe line is running again.
++Would you like to take the train\nto Voltara? {YESNO 0}
++Would you like to take the train\nto Tradepost? {YESNO 0}
++Please come again!
++All aboard! Please mind the gap.
+\ No newline at end of file
 --- a/data/text/custom/590.txt
 +++ b/data/text/custom/590.txt
 @@ -1,2 +1,2 @@

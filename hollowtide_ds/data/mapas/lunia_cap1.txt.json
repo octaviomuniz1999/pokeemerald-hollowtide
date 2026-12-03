@@ -1437,8 +1437,8 @@
      251,
      49
     ],
-    "warp": false,
-    "nota": "estacao (fechada na etapa 1)"
+    "warp": true,
+    "nota": "estacao (PALM_STATION_VOLTARA)"
    },
    {
     "modelo": "ybc_slf (Silph Co. de Saffron)",

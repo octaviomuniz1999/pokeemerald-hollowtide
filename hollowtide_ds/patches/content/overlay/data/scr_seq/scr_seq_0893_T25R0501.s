@@ -25,6 +25,7 @@
 // Hollowtide (25/11): estacao de Ferralia com os NPCs do GBA (PalmStationFerralia): o guarda e o atendente
 // (trens suspensos ate Voltara; a catraca do Magnet Train fica atras dele), o funcionario do PORYGON (presente
 // depois da insignia do Vessel) e os dois viajantes. Textos no banco 587 (hollowtide_ds/data/texts.json).
+// (03/12, Voltara etapa 4) depois de FLAG_HT_VOLTARA_DONE o atendente vende as viagens para Voltara e Tradepost.
 
 
 // text archive to grab from: 587.txt
@@ -62,13 +63,63 @@ _004C:
 	move_person_facing obj_T25R0501_policeman, 4, 0, 6, DIR_EAST
 	end
 
+// atendente (Palm250_FerrClerk): trens suspensos ate o Data Center; depois de FLAG_HT_VOLTARA_DONE (Voltara etapa
+// 4, 03/12) oferece Voltara e Tradepost, um de cada vez, como no GBA
 scr_seq_T25R0501_000:
 	play_se SEQ_SE_DP_SELECT
 	lockall
 	faceplayer
+	goto_if_set FLAG_HT_VOLTARA_DONE, _HT_Trem
 	npc_msg 0
 	wait_button
 	closemsg
+	releaseall
+	end
+
+_HT_Trem:
+	npc_msg 11
+	wait_button
+	npc_msg 12
+	touchscreen_menu_hide
+	getmenuchoice VAR_SPECIAL_RESULT
+	touchscreen_menu_show
+	compare VAR_SPECIAL_RESULT, 0
+	goto_if_eq _HT_VaiVoltara
+	npc_msg 13
+	touchscreen_menu_hide
+	getmenuchoice VAR_SPECIAL_RESULT
+	touchscreen_menu_show
+	compare VAR_SPECIAL_RESULT, 0
+	goto_if_eq _HT_VaiTradepost
+	npc_msg 14
+	wait_button
+	closemsg
+	releaseall
+	end
+
+_HT_VaiVoltara:
+	call _HT_Embarque
+	warp MAP_P01R0101, 0, 7, 4, DIR_NORTH
+	goto _HT_Chegada
+
+_HT_VaiTradepost:
+	call _HT_Embarque
+	warp MAP_T11R0601, 0, 14, 10, DIR_NORTH
+	goto _HT_Chegada
+
+_HT_Embarque:
+	npc_msg 15
+	wait_button
+	closemsg
+	fade_screen 6, 1, 0, RGB_BLACK
+	wait_fade
+	play_se SEQ_SE_DP_PINPON
+	wait_se SEQ_SE_DP_PINPON
+	return
+
+_HT_Chegada:
+	fade_screen 6, 1, 1, RGB_BLACK
+	wait_fade
 	releaseall
 	end
 
