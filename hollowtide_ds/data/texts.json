@@ -1973,5 +1973,57 @@
    "gba": "Palm280_TextDoorLocked",
    "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (as portas trancadas)"
   }
+ },
+ "537": {
+  "_": "Data Center 1F (saguao da Silph Co. de Saffron, scripts 837 no overlay): as telas; os recrutas falam pelo Trainers.c",
+  "0": {
+   "gba": "Palm193_TextScreen",
+   "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do saguao da Silph (overlay 0837) (as telas)"
+  }
+ },
+ "538": {
+  "_": "Data Center 2F (2o andar da Silph Co. de Saffron, scripts 838 no overlay): os reles, o log e o ROTOM; o Vega fala pelo Trainers.c",
+  "0": {
+   "gba": "Palm193_TextRelayGuarded",
+   "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do 2o andar da Silph (overlay 0838) (rele com o Vega de guarda)"
+  },
+  "1": {
+   "gba": "Palm193_TextRelay",
+   "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do 2o andar da Silph (overlay 0838) (rele ligado: desligar?)"
+  },
+  "2": {
+   "gba": "Palm193_TextRelayDown",
+   "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do 2o andar da Silph (overlay 0838)"
+  },
+  "3": {
+   "gba": "Palm193_TextRelayIsOff",
+   "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do 2o andar da Silph (overlay 0838)"
+  },
+  "4": {
+   "gba": "Palm193_TextPowerBack",
+   "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do 2o andar da Silph (overlay 0838) (os tres reles desligados)"
+  },
+  "5": {
+   "gba": "Palm193_TextLog",
+   "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do 2o andar da Silph (overlay 0838)"
+  },
+  "6": {
+   "gba": "Palm260_TextRotomBefore",
+   "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do 2o andar da Silph (overlay 0838) (ROTOM preso antes dos reles)"
+  },
+  "7": {
+   "gba": "Palm260_TextRotomOffer",
+   "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do 2o andar da Silph (overlay 0838) (presente do ROTOM)"
+  },
+  "8": "{STRVAR_1 3, 0, 0} received ROTOM!",
+  "9": "Give a nickname to\\nthe ROTOM you received? {YESNO 0}",
+  "10": {
+   "gba": "gText_NoMoreRoomForPokemon",
+   "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do 2o andar da Silph (overlay 0838) (equipe cheia: o ROTOM espera)"
+  },
+  "11": {
+   "gba": "Palm260_TextRotomAfter",
+   "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do 2o andar da Silph (overlay 0838)"
+  }
  }
 }

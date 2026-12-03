@@ -153,6 +153,27 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 03/12/2026 — Voltara (etapa 2): o Data Center
+- **Interior:** os dois andares da Silph Co. de Saffron. O saguão (`T11R0701`) é o 1º andar do GBA; o 2º andar
+  (`T11R0702`, o laboratório dos aparelhos do Rotom) é o 2º. O elevador leva direto de um andar ao outro, no lugar da
+  escada do GBA: a cabine do HGSS escolhe andares que Lunia não tem. A porta dupla de Voltara abre.
+- **Posições:** as salas do HGSS não têm a forma das do GBA. Os eventos ficam onde fazem o mesmo papel:
+  - o recruta 2 guarda o elevador (no GBA, a escada);
+  - o recruta 1 vigia a passagem da direita do saguão;
+  - o Vega fica na frente da saída do elevador, olhando para ela;
+  - os três relés e o log são as máquinas da parede de cima do 2º andar.
+- **Rotom:** o HGSS não tem sprite parado de Rotom. O de Pokémon que segue, como objeto do mapa, deixa a tela preta
+  (como o do Zigzagoon de Tradepost). O Rotom preso é o aparelho do HGSS que fica no lugar do forno, com as falas do
+  GBA ("preso na corrente do relé"). Depois do presente, o aparelho some. Os outros aparelhos e o bebê saem. Com a
+  equipe cheia, o Rotom espera (como o Eevee de Serenia).
+- **Treinadores:** os recrutas e o Vega já estavam convertidos (vagas 449, 450 e 475, falas do GBA no Trainers.c). O
+  Vega usa o sprite de recruta, como no GBA.
+- **Flags:** as de uso único em scripts de Kanto acabaram. `flags.py` ganha uma segunda faixa, conferida à mão:
+  flags usadas em mais de um script, todos de mapas de Kanto fora do mundo de Lunia (Pallet, Viridian, o portão da
+  Route 22, a Cerulean Cave e o Indigo Plateau). Quatro flags novas: os três relés e o presente do Rotom.
+- **QA:** o Tyranitar da prova visual perdia para o time Lv42-45 da Team Palm (o Thrash confundia). Ele passa a nível
+  100 com Crunch no 1º golpe. A prova só existe no QA.
+
 ## 03/12/2026 — Voltara (etapa 1)
 - **Onde fica no desenho:** a leste da Route 9, em (224..283, 32..75), na ligação "right" do GBA (deslocamento 0). A
   Route 9 e Voltara emendam a pé, sem casa de portão.

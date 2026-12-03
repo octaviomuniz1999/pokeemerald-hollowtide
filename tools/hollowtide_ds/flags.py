@@ -17,6 +17,11 @@ SRC = os.path.join(REPO, "hollowtide_ds/data/flags.json")
 PATCH = os.path.join(REPO, "hollowtide_ds/patches/content/0070-flags.patch")
 INC = "data/scr_seq/include/hollowtide_flags.inc"
 KANTO = re.compile(r"_(T0[1-9]|T1[01]|R0[1-9]|R1[0-9]|R2[0-8]|D0[1-9])")
+# 03/12 (Voltara etapa 2): as flags de uso unico acabaram. Segunda faixa, conferida a mao: flags usadas em mais de um
+# script, todos de mapas de Kanto que nao fazem parte do mundo de Lunia (Pallet T01, Viridian T02, o portao da Route 22,
+# a Cerulean Cave D03 e o Indigo Plateau T10 nao tem header reaproveitado nem warp de chegada); continua valendo o
+# resto da regra (nada no codigo C, nada fora de Kanto)
+EXTRA = ("FLAG_GOT_HM08", "FLAG_UNLOCKED_MT_SILVER", "FLAG_UNLOCKED_WEST_KANTO", "FLAG_CAUGHT_MEWTWO")
 
 
 def pool(hg):
@@ -42,6 +47,8 @@ def pool(hg):
         u = uses.get(k, set())
         if len(u) == 1 and KANTO.search(next(iter(u))):
             out.append((v, k, next(iter(u))))
+        elif k in EXTRA and u and all(KANTO.search(f) for f in u):
+            out.append((10000 + v, k, ", ".join(sorted(u))))   # segunda faixa: so depois das de uso unico
     pool.uses = uses                                     # para a checagem das ja reservadas
     return sorted(out), flags
 

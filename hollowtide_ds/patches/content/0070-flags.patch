@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/data/scr_seq/include/hollowtide_flags.inc
-@@ -0,0 +1,40 @@
+@@ -0,0 +1,44 @@
 +// gerado por tools/hollowtide_ds/flags.py — flags de Lunia em flags de eventos de Kanto que saem do jogo
 +
 +.equ FLAG_HT_IRRIGATION_RESTORED, 233  // FLAG_GOT_TM37_FROM_ROUTE_27_WOMAN (scr_seq_0222_R27R0101.s)
@@ -41,3 +41,7 @@
 +.equ FLAG_HT_HORIZON_PKMN_2, 352  // FLAG_ELMS_LAB_PREVENT_PLAYER_ESCAPE (sem uso no HGSS)
 +.equ FLAG_HT_VOLTARA_HOC_MET, 323  // FLAG_SAW_JOHTO_DEX_CERTIFICATE (scr_seq_0798_T07R0203.s)
 +.equ FLAG_HT_VOLTARA_DONE, 324  // FLAG_SAW_NATIONAL_DEX_CERTIFICATE (scr_seq_0798_T07R0203.s)
++.equ FLAG_HT_VOLTARA_RELAY_1, 330  // FLAG_CAUGHT_ZAPDOS (scr_seq_0825_T10R0701.s)
++.equ FLAG_HT_VOLTARA_RELAY_2, 299  // FLAG_UNLOCKED_MT_SILVER (scr_seq_0213_R22R0101.s, scr_seq_0740_T01R0301.s)
++.equ FLAG_HT_VOLTARA_RELAY_3, 300  // FLAG_UNLOCKED_WEST_KANTO (scr_seq_0213_R22R0101.s, scr_seq_0741_T02.s)
++.equ FLAG_HT_GIFT_ROTOM, 363  // FLAG_CAUGHT_MEWTWO (scr_seq_0011_D03R0103.s, scr_seq_0825_T10R0701.s)

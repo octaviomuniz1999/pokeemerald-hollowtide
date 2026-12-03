@@ -65,6 +65,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                      zone_event/445_R07R0101.json: a casa de portao entre a Passway e a Route 9)
   0756-route9-scripts.patch         (script de nivel da Route 10 vazio; scr_seq_0141.s: os itens)
   0757-voltara-eventos-gba.patch    (Voltara etapa 1: zona de Saffron e as saidas dos interiores)
+  0759-voltara-data-center.patch    (Voltara etapa 2: o Data Center nos dois andares da Silph Co., zonas 359/360 e os
+                                     scripts de nivel vazios)
   0758-voltara-scripts.patch        (script de nivel de Saffron vazio)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
@@ -1064,6 +1066,40 @@ ZONAS = {
                          destinos={0: ("MAP_T11", 6)}),
     "361_T11R0801": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
                          tirar_warps={"MAP_T11R0802"}, destinos={0: ("MAP_T11", 0)}),
+    # (03/12, etapa 2) Data Center 1F = saguao da Silph Co. de Saffron (PalmDataCenter1F). A recepcionista e o guarda
+    # viram os dois recrutas (Palm193_Grunt1/2); o Steven sai. O recruta 2 fica ao lado do elevador, olhando para ele
+    # (no GBA ele guarda a escada); o 1 vigia a passagem da direita, entre o anel da estatua e a parede. As telas
+    # (Palm193_Screen) ficam na parede de cima. A porta leva aos dois tiles da porta dupla de Voltara (warp 1); o
+    # elevador vai direto ao 2o andar (no GBA, a escada 13,1)
+    "359_T11R0701": dict(
+        origem=(0, 0),
+        objetos={"_EV_scr_seq_T11R0701_000 + 1": ((20, 7), "esquerda", {                       # recruta 1
+                     "script": "449 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETM", "trainer_type": 1,
+                     "param0": 5, "hidden_flag": "FLAG_NOTHING"}),
+                 "_EV_scr_seq_T11R0701_001 + 1": ((6, 3), "esquerda", {                         # recruta 2
+                     "script": "450 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETW", "trainer_type": 1,
+                     "param0": 3, "hidden_flag": "FLAG_NOTHING"})},
+        esconder={"_EV_scr_seq_T11R0701_004 + 1"},
+        placas={}, tirar_placas=set(), warps={}, coord={},
+        novos_bg=[{"script": "_EV_scr_seq_T11R0701_003 + 1", "type": 0, "gba": (17, 2), "player_facing_dir": 0}],
+        destinos={0: ("MAP_T11", 1), 1: ("MAP_T11R0702", 0)}),
+    # Data Center 2F = 2o andar da Silph (PalmDataCenter2F). O Vega (Palm193_Vega) fica na frente da saida do elevador,
+    # olhando para ela; os reles e o log sao as maquinas da parede de cima (as placas dos aparelhos do HGSS saem). O
+    # aparelho da posicao do forno (4,6) vira o ROTOM preso (Palm260_GiftRotom); os outros aparelhos e o bebe saem
+    "360_T11R0702": dict(
+        origem=(0, 0),
+        objetos={"_EV_scr_seq_T11R0702_001 + 1": ((4, 6), "baixo", {                           # ROTOM
+                     "script": "_EV_scr_seq_T11R0702_004 + 1", "hidden_flag": _FLAGS["FLAG_HT_GIFT_ROTOM"]}),
+                 "_EV_scr_seq_T11R0702_002 + 1": ((7, 6), "cima", {                             # Vega
+                     "script": "475 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETM", "trainer_type": 1,
+                     "param0": 2, "hidden_flag": "FLAG_NOTHING"})},
+        esconder={"_EV_scr_seq_T11R0702_003 + 1", "_EV_scr_seq_T11R0702_004 + 1", "_EV_scr_seq_T11R0702_005 + 1",
+                  "_EV_scr_seq_T11R0702_000 + 1"},
+        placas={}, tirar_placas={"_EV_scr_seq_T11R0702_007 + 1"}, warps={}, coord={},
+        novos_bg=[{"script": f"_EV_scr_seq_T11R0702_00{n} + 1", "type": 0, "gba": p, "player_facing_dir": 0}
+                  for n, p in ((0, (1, 4)), (0, (2, 4)), (1, (3, 3)), (1, (4, 3)), (2, (12, 4)), (3, (10, 3)),
+                               (3, (11, 3)))],
+        destinos={0: ("MAP_T11R0701", 1)}),
 }
 
 
@@ -1546,6 +1582,16 @@ def main(hg, out):
         zona(hg, out, z_, "0757.tmp"); parts.append(open(os.path.join(out, "0757.tmp")).read())
     os.remove(os.path.join(out, "0757.tmp"))
     open(os.path.join(out, "0757-voltara-eventos-gba.patch"), "w").write("".join(parts))
+    # Voltara etapa 2 (03/12): o Data Center nos dois andares da Silph; os scripts de nivel deles saem
+    parts = []
+    for z_ in ("359_T11R0701", "360_T11R0702"):
+        zona(hg, out, z_, "0759.tmp"); parts.append(open(os.path.join(out, "0759.tmp")).read())
+    os.remove(os.path.join(out, "0759.tmp"))
+    for sufixo in ("_T11R0701_hdr.s", "_T11R0702_hdr.s"):
+        rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith(sufixo))
+        old = open(os.path.join(hg, rel)).read()
+        parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    open(os.path.join(out, "0759-voltara-data-center.patch"), "w").write("".join(parts))
     rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T11_hdr.s"))
     old = open(os.path.join(hg, rel)).read()
     open(os.path.join(out, "0758-voltara-scripts.patch"), "w").write(

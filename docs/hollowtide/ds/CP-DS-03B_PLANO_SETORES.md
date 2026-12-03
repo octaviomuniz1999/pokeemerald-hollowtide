@@ -1542,3 +1542,45 @@ blocos de Kanto usam:
 **Regressão 59 (30/30).** Nesta rodada, a regressão:
 - passou a incluir o `qa_voltara`;
 - conferiu de novo as falas de todas as placas dos mapas de Kanto, com o modelo novo.
+
+## Voltara (03/12) — etapa 2: o Data Center
+**Porta:** a porta dupla (48-49,16) vira de verdade (`gba2grade.py`: `warp=True` e o ajuste do tile 49,16 para 'D').
+Os warps 1-2 de Voltara levam ao warp 0 do saguão.
+
+**Interior (patch 0759, gerado por `eventos_gba.py`; scripts nos overlays 0837 e 0838, bancos 537 e 538):**
+- **Saguão da Silph (`T11R0701`, mapa 402) = PalmDataCenter1F:**
+  - a recepcionista vira o recruta 1 (449, `SPRITE_ROCKETM`, em 20,7, visão 5 para a esquerda);
+  - o guarda vira o recruta 2 (450, `SPRITE_ROCKETW`, em 6,3, visão 3 para a esquerda, até o elevador);
+  - o Steven sai;
+  - as telas (`Palm193_Screen`) ficam nas placas (5,2) e (17,2);
+  - a saída leva ao warp 1 de Voltara; o elevador (3,2), ao 2º andar.
+- **2º andar (`T11R0702`, mapa 403) = PalmDataCenter2F:**
+  - o Vega (475, em 7,6, visão 2 para cima) vigia a saída do elevador;
+  - relé 1: a máquina hexagonal da esquerda (placas 1,4 e 2,4);
+  - relé 2: o console da esquerda (3,3 e 4,3);
+  - relé 3: a máquina hexagonal da direita (12,4, só de baixo);
+  - o log: o console da direita (10,3 e 11,3);
+  - o Rotom: o aparelho em (4,6), escondido com `FLAG_HT_GIFT_ROTOM`;
+  - os outros quatro aparelhos, o bebê e as cinco placas dos aparelhos saem;
+  - o elevador volta ao saguão.
+- **Scripts:**
+  - relé: com o Vega de pé, ele está de guarda. Senão, pergunta (sim/não) e desliga. Com os três desligados, liga
+    `FLAG_HT_VOLTARA_DONE`: o Hoc sai da praça, como no GBA.
+  - Rotom: antes dos relés, preso; depois, `give_mon` Lv40 com apelido. Com a equipe cheia, ele espera.
+  - Os scripts de nível dos dois andares ficam vazios.
+- **Flags novas:** `FLAG_HT_VOLTARA_RELAY_1-3` e `FLAG_HT_GIFT_ROTOM`. `flags.py` ganhou a segunda faixa (`EXTRA`).
+
+**Testes:**
+- `qa_voltara_datacenter.py` (novo), com 12 casos e uma sessão:
+  - a porta e a saída;
+  - o elevador nos dois sentidos;
+  - as duas telas;
+  - os dois recrutas e o Vega lutam pela visão;
+  - o relé de guarda, o log e o Rotom preso;
+  - a sessão: vence o Vega, desliga os três relés, pega o Rotom (o aparelho some) e o relé 1 diz que já está
+    desligado.
+- A prova visual dá um Tyranitar Lv100 com Crunch. O Lv60 com Thrash perdia para os times Lv42-45.
+
+**Regressão 60 (31/31).** Nesta rodada, a regressão:
+- passou a incluir o `qa_voltara_datacenter`;
+- foi retomada pelos marcadores depois de um reinício do container, sem repetir os testes que já tinham passado.

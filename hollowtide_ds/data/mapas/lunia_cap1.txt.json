@@ -1446,8 +1446,8 @@
      272,
      48
     ],
-    "warp": false,
-    "nota": "Data Center (porta dupla, fechada na etapa 1)"
+    "warp": true,
+    "nota": "Data Center (porta dupla)"
    },
    {
     "modelo": "pc (Centro Pokemon)",

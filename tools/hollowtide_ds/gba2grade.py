@@ -310,11 +310,12 @@ CONSTRUCOES = {
         # estacao (PALM_STATION_VOLTARA, fechada nesta etapa): a de Saffron, com a porta um tile a direita da do GBA
         # (26,17), como em Tradepost; o Hoc (27,18) fica na frente da porta
         dict(rect=(22, 13, 30, 17), modelo=0x100, porta=(27, 17), warp=False, altura=1, nota="estacao (fechada na etapa 1)"),
-        # Data Center (PALM_DATA_CENTER, porta dupla 48-49,16, fechada nesta etapa): a Silph Co. de Saffron, a unica
-        # torre de porta dupla do HGSS, com a porta nos mesmos tiles do GBA; as duas linhas de cima da planta viram calcada
-        dict(rect=(44, 10, 53, 15), modelo=0x101, porta=(48, 16), warp=False, altura=1,
-             nota="Data Center (porta dupla, fechada na etapa 1)", limpar=((44, 8, 53, 9), "="),
-             ajustes=[((49, 16), "B", "1")]),
+        # Data Center (PALM_DATA_CENTER, porta dupla 48-49,16): a Silph Co. de Saffron, a unica torre de porta dupla do
+        # HGSS, com a porta nos mesmos tiles do GBA; as duas linhas de cima da planta viram calcada. Aberta na etapa 2
+        # (03/12): os dois tiles da porta levam ao saguao da Silph (T11R0701)
+        dict(rect=(44, 10, 53, 15), modelo=0x101, porta=(48, 16), warp=True, altura=1,
+             nota="Data Center (porta dupla)", limpar=((44, 8, 53, 9), "="),
+             ajustes=[((49, 16), "D", "1")]),
         dict(rect=(8, 23, 11, 25), modelo=0x28, porta=(9, 25), warp=True, altura=1, nota="Centro Pokemon"),
         dict(rect=(14, 23, 17, 25), modelo=0x27, porta=(15, 25), warp=True, altura=1, nota="Poke Mart"),
         # ginasio do Hoc: a porta fica fechada ate FLAG_HT_VOLTARA_DONE (etapa do ginasio)
