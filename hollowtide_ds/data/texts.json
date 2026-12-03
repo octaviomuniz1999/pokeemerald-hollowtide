@@ -1906,5 +1906,72 @@
    "gba": "Palm190_TextSubstationDoor",
    "_por_que": "Route 9 original (02/12): fala do GBA no script da Route 10 de Kanto (overlay 0191) (a porta trancada da subestacao)"
   }
+ },
+ "529": {
+  "_": "Voltara (header de Saffron, scripts 827 no overlay): NPCs, placas e gatilhos do GBA (etapa 1)",
+  "0": {
+   "gba": "Palm191_TextHoc",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (o Hoc, primeira conversa)"
+  },
+  "1": {
+   "gba": "Palm191_TextHocAgain",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (o Hoc, de novo)"
+  },
+  "2": {
+   "gba": "Palm191_TextDataLock",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (o recruta barra a porta do Data Center)"
+  },
+  "3": {
+   "gba": "Palm191_TextSouthGate",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (a saida sul fechada sem a 7a insignia)"
+  },
+  "4": {
+   "gba": "Palm191_Worker_Text",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (o operario)"
+  },
+  "5": {
+   "gba": "Palm191_Worker_TextDone",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (o operario, depois da energia voltar)"
+  },
+  "6": {
+   "gba": "Palm191_Scientist_Text",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (o cientista)"
+  },
+  "7": {
+   "gba": "Palm191_Girl_Text",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (a menina)"
+  },
+  "8": {
+   "gba": "Palm191_DoorGrunt_Text",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (o recruta da Team Palm)"
+  },
+  "9": {
+   "gba": "Palm191_SouthGuard_Text",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (o guarda da saida sul)"
+  },
+  "10": {
+   "gba": "Palm191_OldMan_Text",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (o velho)"
+  },
+  "11": {
+   "gba": "Palm191_TownSign_Text",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (a placa da cidade)"
+  },
+  "12": {
+   "gba": "Palm191_StationSign_Text",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (a placa da estacao)"
+  },
+  "13": {
+   "gba": "Palm191_DataSign_Text",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (a placa do Data Center)"
+  },
+  "14": {
+   "gba": "Palm191_GymSign_Text",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (a placa do ginasio)"
+  },
+  "15": {
+   "gba": "Palm280_TextDoorLocked",
+   "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (as portas trancadas)"
+  }
  }
 }

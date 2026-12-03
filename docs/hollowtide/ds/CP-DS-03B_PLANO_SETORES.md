@@ -1460,3 +1460,85 @@ na área livre de cima do desenho, em (176..223, 32..67), nas células (5,1), (6
 **Regressão 58 (29/29).** Nesta rodada, a regressão:
 - passou a incluir o `qa_route9`;
 - foi interrompida uma vez por um reinício do container e retomada pelos marcadores.
+
+## Voltara (03/12) — etapa 1
+
+**Desenho (`gba2grade.py`):** Voltara do GBA (`PalmVoltara`, 60×44, tileset Rustboro) entra tile a tile em
+(224..283, 32..75), a leste da Route 9 (ligação "right", deslocamento 0), nas células (7,1), (8,1), (7,2) e (8,2).
+- Construções (MODELOS novos: `ya_gym` 0xFA, `ybc_h01` 0xFB, `ybc_h04` 0xFE, `ybc_slf` 0x101; portas e dtile medidos
+  no Saffron do HGSS, com os objetos dos blocos 133-136 e os warps da zona 056_T11):
+
+  | Prédio do GBA | Planta | Modelo do HGSS | Porta no DS |
+  |---|---|---|---|
+  | Escritórios do alto (portas trancadas) | (22..28, 2..6) e (34..39, 3..6) | `ybc_h04` | sem porta |
+  | Estação | (22..30, 13..17) | `ybc_lnr` | (27,17), fechada |
+  | Data Center | (44..53, 8..15) | `ybc_slf` (Silph Co.) | (48-49,16), fechada |
+  | Centro / Mart | (8..11, 23..25) / (14..17, 23..25) | `pc` / `fs` | (9,25) / (15,25) |
+  | Ginásio do Hoc | (38..43, 26..30) | `ya_gym` | (41,30), fechada |
+  | Prédio alto da direita | (53..56, 23..29) | `ybc_h04` | sem porta |
+  | Prédio grande de apartamentos | (2..8, 31..38) | `ybc_h04` atrás e `ybc_mmc` na frente | (4,38), trancada |
+  | Casa 1 / Casa 2 | (14..18, 32..35) / (21..25, 32..35) | `ybc_h01` / `ybc_mmc` | (16,35) / (23,35) |
+
+- O que sobra das plantas do GBA vira calçada. Os lampiões (base 0x21A do tileset Rustboro) recebem o poste de
+  Goldenrod (`ko_light`), como em Ferralia.
+
+**Header:** `MAP_T11`, Saffron (área 12, lista de construções 11).
+- Ficam o banco de textos 529 e a música de Saffron. O nome do lugar vira "Voltara City" (`MAPSEC_SAFFRON_CITY`).
+- Doadores: os blocos de Saffron (133-136), mais o 140 da Route 10 e os 137-139 da área 13. Os blocos de Saffron não
+  desenham `road01`, `egrass` nem `fence_a`.
+- Trilhos: `fence_b` → `fence_a` (`substituir_por_header` "59").
+- Flores: a `flower01` vem do conjunto de texturas 13 (`texturas_area`). Sem ela, os canteiros ficavam brancos.
+- Lista 11: `ko_light` acrescentado. Lista 12: `ko_light`, `ybc_h04`, `ybc_mmc` e `ybc_dor1`, porque a borda oeste de
+  Voltara é vista das células da Route 9 (`check_construcoes.py`).
+- O script de nível de Saffron fica vazio (patch 0758).
+
+**Eventos (patch 0757, gerado por `eventos_gba.py`; scripts no overlay `scr_seq_0827_T11.s`, banco 529):**
+- **NPCs:** os 7 primeiros objetos de Saffron viram os 7 do GBA:
+
+  | NPC do GBA | Posição | Sprite do HGSS | Observação |
+  |---|---|---|---|
+  | Hoc | (27,18) | `SPRITE_GSMAN1` | some com `FLAG_HT_VOLTARA_DONE`; a fala liga `FLAG_HT_VOLTARA_HOC_MET` |
+  | Operário | (12,20) | `SPRITE_WORKMAN` | outra fala depois de `FLAG_HT_VOLTARA_DONE` |
+  | Cientista | (40,20) | `SPRITE_GSASSISTANTM` | |
+  | Menina | (20,26) | `SPRITE_GSGIRL1` | parada (no GBA anda) |
+  | Recruta da Team Palm | (49,17) | `SPRITE_ROCKETM` | some com `FLAG_HT_VOLTARA_HOC_MET` |
+  | Guarda da saída sul | (32,40) | `SPRITE_POLICEMAN` | |
+  | Velho | (50,37) | `SPRITE_GSOLDMAN1` | |
+
+  O 8º NPC e os dois de dia da semana de Saffron saem.
+- **Placas:** cidade (3,17), estação (31,17), Data Center (52,17), ginásio (36,30) e as três portas trancadas (25,6),
+  (36,6) e (4,38). As seis placas de Saffron saem.
+- **Gatilhos:**
+  - (48,17): o recruta barra a porta do Data Center até o Hoc dar a missão.
+  - (30-31,41): a saída sul (Route 10) só abre com a 7ª insígnia, a Glacier.
+- **Portas:**
+  - O Centro e o Mart usam os interiores de Viridian (`T02PC0101`, `T02FS0101`): os de Saffron já são os de
+    Pillarton.
+  - As casas usam as de Saffron. Na `T11R0801`, a escada para o andar de cima sai.
+  - O Data Center e o ginásio ficam com os warps nos tiles das portas do GBA (`T11R0701`, `T11GYM0101`), ainda
+    bloqueados.
+  - Saem os portões de Saffron, a estação (o interior é o de Tradepost), o dojo e a casa de portão da Route 7 de
+    Kanto (é a da Passway e da Route 9).
+- Os NPCs dos interiores ficam para uma etapa seguinte (Palm192_*).
+
+**Placas de Kanto (acabamento, todos os mapas com header de Kanto):** o `board_b` é a placa de Johto. Nas áreas de
+Kanto ele sai como uma caixa de correio vermelha. As placas desses mapas passam a usar o `board_c`, a placa que os
+blocos de Kanto usam:
+- Tradepost, Route 5 e Pillarton;
+- Route 6, Serenia, Route 7, Route 13 e Route 9;
+- Horizon, Route 8 e Passway.
+
+**Testes:**
+- `qa_voltara.py` (novo), com 27 casos:
+  - Route 9 → Voltara a pé e a volta;
+  - as quatro portas e as saídas de volta para a frente de cada porta;
+  - o ginásio fechado;
+  - os sete NPCs;
+  - as quatro placas e as três portas trancadas;
+  - os dois gatilhos.
+- Capturas revisadas: placas, flores, trilhos e os prédios vistos da Route 9.
+- `check_construcoes.py`: ok.
+
+**Regressão 59 (30/30).** Nesta rodada, a regressão:
+- passou a incluir o `qa_voltara`;
+- conferiu de novo as falas de todas as placas dos mapas de Kanto, com o modelo novo.

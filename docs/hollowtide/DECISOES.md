@@ -153,6 +153,26 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 03/12/2026 — Voltara (etapa 1)
+- **Onde fica no desenho:** a leste da Route 9, em (224..283, 32..75), na ligação "right" do GBA (deslocamento 0). A
+  Route 9 e Voltara emendam a pé, sem casa de portão.
+- **Header:** o de Saffron (`MAP_T11`, área 12, lista de construções 11), o único de Kanto livre com prédios de
+  cidade grande. A Silph Co. vira o Data Center: é a única torre do HGSS com porta dupla, nos mesmos tiles do GBA
+  (48-49,16). A estação é a de Saffron, com a porta um tile à direita da do GBA, como em Tradepost. O ginásio é o de
+  Saffron. As casas usam as de Saffron que têm interior próprio (T11R0501 e T11R0801).
+- **Fechado nesta etapa:** a estação, o Data Center e o ginásio ficam com a porta bloqueada. Abrem nas próximas etapas:
+  o Data Center depois do Hoc, o ginásio depois do Data Center (`FLAG_HT_VOLTARA_DONE`, como no GBA).
+- **Chão:** os blocos de Saffron não desenham calçada nem mato. Os doadores incluem os da Route 10 e da área 13, que
+  desenham `road01`, `egrass` e `fence_a`. A área 12 tem essas texturas. A flor (`flower01`) não tem: vem do conjunto
+  13 (`texturas_area`).
+- **Placas de Kanto:** o `board_b` (a placa das áreas de Johto) sai como uma caixa de correio vermelha nas áreas de
+  Kanto. Isso afetava as placas já entregues da Route 7, da Route 9 e da Passway. Todos os mapas com header de Kanto
+  passam a usar o `board_c`, a placa que os blocos de Kanto usam. Em Voltara, a placa da cidade é o `board_a` e a do
+  ginásio é o `board_e`, como em Saffron. Regra: uma placa usa um modelo que a área do header usa.
+- **Sprites:** o recruta da Team Palm usa `SPRITE_ROCKETM`, como os recrutas anteriores. O guarda da saída sul usa o
+  policial. O Hoc usa um homem genérico (`SPRITE_GSMAN1`), não o sprite de um líder do HGSS.
+- **Duas flags novas:** `FLAG_HT_VOLTARA_HOC_MET` e `FLAG_HT_VOLTARA_DONE`.
+
 ## 02/12/2026 — Route 9
 - **Onde fica no desenho:** a leste da Passway não há largura (a vila acaba no x 257 e a rota tem 48 tiles). A Route 9
   vai para a área livre de cima do desenho (células 5-6, linhas 1-2). Voltara, a leste dela, fica nas células 7-8.

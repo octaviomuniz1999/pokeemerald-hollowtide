@@ -18,7 +18,7 @@
  Ecruteak City
  Mahogany Town
  Lake of Rage
-@@ -139,10 +139,10 @@
+@@ -139,30 +139,30 @@
  Pallet Town
  Viridian City
  Pewter City
@@ -32,7 +32,10 @@
  Fuchsia City
  Cinnabar Island
  Indigo Plateau
-@@ -152,17 +152,17 @@
+-Saffron City
++Voltara City
+ Route 1
+ Route 2
  Route 3
  Route 4
  Route 5

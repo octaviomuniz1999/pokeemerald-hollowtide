@@ -120,6 +120,14 @@ MODELOS = {
     0xF2: dict(nome="ta_depart (loja de departamentos de Celadon)", x0=-2.64, x1=3.11, z0=-1.97,
                porta=(0x0F, 0.005, 1.945, 0.12), dtile=(0, 2.0)),
     0x102: dict(nome="ybc_mmc (casa grande de Saffron)", x0=-2.63, x1=3.29, z0=-2.14, porta=(0x103, 0.245, 0.594, 0.0), dtile=(-0.625, 1.0)),
+    # Voltara (03/12): area 12 (Saffron; lista de construcoes 11). Portas e dtile medidos no Saffron do HGSS (objetos
+    # dos blocos 133-136 x warps da zona 056_T11); as caixas do cabecalho do nsbmd nao seguem uma escala so nesta
+    # lista, entao a largura vem do espacamento das fileiras de Saffron (ybc_h01-h03 a cada 4 tiles, ybc_h04 a cada 5)
+    0xFA: dict(nome="ya_gym (ginasio de Saffron)", x0=-3.6, x1=3.76, z0=-2.5, porta=(0x10, 0.0, 1.405, 0.0), dtile=(0, 1.5)),
+    0xFB: dict(nome="ybc_h01 (casa de Saffron)", x0=-1.6, x1=2.0, z0=-1.3, porta=(0x103, 0.119, 0.719, 0.0), dtile=(-0.438, 1.0)),
+    0xFE: dict(nome="ybc_h04 (predio alto de Saffron, sem entrada)", x0=-2.4, x1=2.4, z0=-2.0, porta=None, dtile=(0, 0)),
+    0x101: dict(nome="ybc_slf (Silph Co. de Saffron)", x0=-4.2, x1=4.6, z0=-3.16, porta=(0x105, 0.0, 3.187, 0.0),
+                dtile=(-0.5, 3.125)),
 }
 # Por mapa: retangulo da construcao no GBA (x0, y0, x1, y1, inclusivo, coordenadas do mapa do GBA), modelo, tile da porta
 # no DS (= warp do GBA, salvo quando o modelo nao deixa) e se a porta e de verdade (warp) ou decorativa; "ajustes" sao
@@ -292,6 +300,36 @@ CONSTRUCOES = {
         dict(rect=(34, 22, 38, 24), modelo=0x122, pos=(36.4, 23.6), porta=None, warp=False, altura=1,
              nota="subestacao de porta trancada (Palm190_SubstationDoor)", limpar=((34, 20, 38, 21), ".")),
     ],
+    "Voltara": [
+        # (03/12) dois escritorios no alto (portas trancadas, Palm280_DoorLocked em 25,6 e 36,6): o predio alto de
+        # Saffron (5 tiles) em cada um; o resto da planta do GBA vira calcada
+        dict(rect=(23, 3, 27, 6), modelo=0xFE, pos=(25.5, 5.0), porta=None, warp=False, altura=1,
+             nota="escritorio de porta trancada", limpar=((22, 2, 28, 6), "=")),
+        dict(rect=(35, 3, 39, 6), modelo=0xFE, pos=(37.0, 5.0), porta=None, warp=False, altura=1,
+             nota="escritorio de porta trancada", limpar=((34, 3, 39, 6), "=")),
+        # estacao (PALM_STATION_VOLTARA, fechada nesta etapa): a de Saffron, com a porta um tile a direita da do GBA
+        # (26,17), como em Tradepost; o Hoc (27,18) fica na frente da porta
+        dict(rect=(22, 13, 30, 17), modelo=0x100, porta=(27, 17), warp=False, altura=1, nota="estacao (fechada na etapa 1)"),
+        # Data Center (PALM_DATA_CENTER, porta dupla 48-49,16, fechada nesta etapa): a Silph Co. de Saffron, a unica
+        # torre de porta dupla do HGSS, com a porta nos mesmos tiles do GBA; as duas linhas de cima da planta viram calcada
+        dict(rect=(44, 10, 53, 15), modelo=0x101, porta=(48, 16), warp=False, altura=1,
+             nota="Data Center (porta dupla, fechada na etapa 1)", limpar=((44, 8, 53, 9), "="),
+             ajustes=[((49, 16), "B", "1")]),
+        dict(rect=(8, 23, 11, 25), modelo=0x28, porta=(9, 25), warp=True, altura=1, nota="Centro Pokemon"),
+        dict(rect=(14, 23, 17, 25), modelo=0x27, porta=(15, 25), warp=True, altura=1, nota="Poke Mart"),
+        # ginasio do Hoc: a porta fica fechada ate FLAG_HT_VOLTARA_DONE (etapa do ginasio)
+        dict(rect=(38, 26, 43, 30), modelo=0xFA, porta=(41, 30), warp=False, altura=1, nota="ginasio do Hoc (fechado)"),
+        dict(rect=(53, 23, 56, 29), modelo=0xFE, pos=(55.0, 27.5), porta=None, warp=False, altura=1,
+             nota="predio alto de apartamentos, sem porta"),
+        # predio grande de apartamentos (porta trancada em 4,38): a casa grande de Saffron na frente (com a porta) e o
+        # predio alto atras, nas 8 linhas da planta do GBA
+        dict(rect=(2, 31, 8, 34), modelo=0xFE, pos=(5.5, 33.0), porta=None, warp=False, altura=1,
+             nota="predio grande de apartamentos (fundos)"),
+        dict(rect=(2, 35, 8, 38), modelo=0x102, porta=(4, 38), warp=False, altura=1,
+             nota="predio grande de apartamentos, porta trancada"),
+        dict(rect=(14, 32, 18, 35), modelo=0xFB, porta=(16, 35), warp=True, altura=1, nota="casa (PALM_VOLTARA_HOUSE1)"),
+        dict(rect=(21, 32, 25, 35), modelo=0x102, porta=(23, 35), warp=True, altura=1, nota="casa (PALM_VOLTARA_HOUSE2)"),
+    ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
@@ -400,7 +438,9 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # 9 tem 48 colunas. Fica no alto do desenho, na area vazia acima de Brisa (colunas 176-223, linhas 32-67 do
         # desenho), com Voltara a direita dela (colunas 224-283, ligacao "right" do GBA). A Passway liga a Route 9 por
         # uma casa de portao (R07R0101), como Ferralia e a Route 4
-        "Route9": ("PalmRoute09", 114, 11)}
+        "Route9": ("PalmRoute09", 114, 11),
+        # Voltara (03/12): a direita da Route 9 (ligacao "right", deslocamento 0): colunas 224-283, linhas 32-75
+        "Voltara": ("PalmVoltara", 162, 11)}
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
@@ -414,6 +454,16 @@ LAMPIOES = {"gTileset_Lilycove": {0x361, 0x364},          # 0x362 e topo de lamp
 # Metatiles de tileset secundario com letra propria (a tabela GENERAL acima so vale para EverGrande/Petalburg):
 # a cerca de ferro e os trilhos de madeira de Ferralia viravam construcao ('B', parede invisivel sem modelo)
 SECUNDARIOS = {"gTileset_Rustboro": {0x2A7: "c", 0x2BE: "c", 0x319: "c", 0x352: "c", 0x35E: "c", 0x35F: "c"}}
+# Modelo de placa por mapa (padrao board_b, 0x1E, a placa das areas de Johto). Nas areas de Kanto (headers de
+# Vermilion, Saffron, Cerulean/Routes 9-10 e Celadon/Route 7) o board_b sai como uma caixa de correio vermelha (03/12:
+# visto em Voltara, depois conferido nas placas ja entregues da Route 7, da Route 9 e da Passway): os blocos de Kanto
+# usam o board_c (0x1F) como placa (4 em Vermilion, 3 em Saffron, 3 em Cerulean, 4 em Celadon). Voltara fica com as
+# placas do proprio Saffron (objetos dos blocos 133-136): board_a na placa da cidade, board_c na da estacao e na do
+# predio da empresa (a da Silph Co.), board_e na do ginasio
+_KANTO = {"_": 0x1F}
+PLACA_MODELO = {k: _KANTO for k in ("Tradepost", "Route5", "Pillarton", "Route6", "Serenia", "Route7", "Horizon",
+                                    "Route13", "Route8", "Passway", "Route9")}
+PLACA_MODELO["Voltara"] = {"_": 0x1D, "Palm191_StationSign": 0x1F, "Palm191_DataSign": 0x1F, "Palm191_GymSign": 0x21}
 MODELO_LAMPIAO = {"gTileset_Lilycove": 0xF8,                  # as_light, o poste de Olivine
                   "gTileset_Rustboro": 0x5F}                  # ko_light, o poste de Goldenrod (Ferralia)
 ESCADAS = {0x0AF}                           # escada do GBA: rampa no DS (entre os vizinhos norte e sul)
@@ -768,7 +818,8 @@ def build_global():
         for b in j.get("bg_events", []):                 # placas do GBA: modelo de placa do HGSS (board_b) no tile
             if b.get("type") == "sign" and not re.search(r"Lamp|Keeper|DoorLocked|SubstationDoor|ShowPokemonCenterSign|ShowPokemartSign", b.get("script", "")):
                 # placa de verdade (board_b, nas listas 0 e 6); lampioes e portas ficam sem modelo
-                objetos.append(f"30 {gx + b['x']} {gy + b['y']} 0")
+                pm = PLACA_MODELO.get(key, {})
+                objetos.append(f"{pm.get(b['script'], pm.get('_', 30))} {gx + b['x']} {gy + b['y']} 0")
         report[key] = {"gba": name, "origem": (gx, gy), "tam": (w, h), "desconhecidos": dict(unknown),
                        "warps": [(wv["x"] + gx, wv["y"] + gy, wv["dest_map"]) for wv in j.get("warp_events", [])],
                        "construcoes": rel}

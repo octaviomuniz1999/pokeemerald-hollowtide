@@ -671,6 +671,41 @@
 +I saw lights under the water at night!\nBlue blinking lights. Like machines!
  AIPOM: Pom Pom!
  AIPOM: Pommm...
+--- a/data/text/custom/529.txt
++++ b/data/text/custom/529.txt
+@@ -1,15 +1,16 @@
+-Our city was featured on a\nradio show.\rIt’s nice to hear praise for your\ncity, but it’s a bit embarrassing, too.
+-I went to the Gym, raring for battles\nagainst Trainers...\rIt turns out, I stumbled into the\nunused Gym next door.\fBoy, I was pretty embarrassed.
+-This is the house of the Copycat girl.\rShe is so good at being a copycat\nof the way people talk that it’ll\fconfuse you when you talk to her.
+-The Copycat girl looked unhappy.\rShe said she lost her cherished\nPoké Doll--CLEFAIRY.
+-Going into an alley for the first time\nmakes me sorta anxious.
+-Chomp... Chew...\rThe manager of the Power Plant\nused to be a repairman in a\fsmall factory.\rChew... Chew...\rHis hard work has taken him up the\nladder to eventually become the\fmanager of the Power Plant.\fChew... Gulp...\rQuite impressive, don’t you think?\nHaaah, I’m full!
+-This is Silph Co., famous for\nPokémon merchandise.\rIn the past, Team Rocket wanted the\ncompany because of that.
+-There’s a place called Trainer House\nin Viridian where Trainers gather from\fall over the place.
+-You came out from Johto?\rYou can zip back home by hopping on\nthe Magnet Train.
+-Kanto-Johto Magnet Train Line\nSaffron City Station
+-Saffron City\nShining Big City
+-Everyone Is Welcome!\nFighting Dojo
+-Saffron City Pokémon Gym\nLeader: Sabrina\fThe Mistress of Psychic-Type Pokémon!
+-Silph Co.\nOffice Building
+-Don’t Call Me Uncle Psychic!\nMr. Psychic’s House
++Hoc: Hey, you made it through the\ndark! Welcome to Voltara.\rThe network went down again. And this\nsystem is older than I am…\rIf Du were here, he’d have called me\n“grandpa” three times by now.\r…Sorry. I’m Hoc, the Gym Leader.\nJay told me all about you.\rRiven found a pattern in the logs.\nThe problem isn’t just the plant.\rIt’s like something is answering\nfrom very far away.\rTeam Palm has a Data Center in town.\nTheir relays are draining the grid.\rGo shut them down, {STRVAR_1 3, 0, 0}. I’ll keep\nthe station running on backup power.
++Hoc: The Data Center is the big\nbuilding to the east.\rShut down their relays and the city\ngets its power back!
++A Team Palm Grunt blocks the door.\rGrunt: Private property! Nobody gets\nin without clearance.
++The road south is closed.\rGuard: Sorry, kid. Only trainers with\nVoltara’s Gym Badge may pass.
++The trains stopped when the power\nwent out. The whole line is frozen.
++Power’s back! The trains to Ferralia\nand Tradepost can run again!
++Every terminal in town shows the same\nerror: “Uplink Busy.”\rBusy with what? We aren’t sending\nanything…
++The streetlights blink at night,\nlike they’re trying to talk!
++Grunt: Move along! This is a Team\nPalm facility.
++The road south leads to the sea and\nthe City of Tides.\rOnly trainers with Voltara’s Badge\nmay pass.
++I helped build the first power line\nhere, fifty years ago.\rIt never hummed like it does now.
++Voltara\n“The city that never sleeps.”
++Voltara Station\nLines to Ferralia and Tradepost.
++Team Palm Data Center\nAuthorized personnel only.
++Voltara Pokémon Gym Leader: Hoc\n“The circuit that never breaks.”
++The door is locked.
+\ No newline at end of file
 --- a/data/text/custom/530.txt
 +++ b/data/text/custom/530.txt
 @@ -1,2 +1,2 @@

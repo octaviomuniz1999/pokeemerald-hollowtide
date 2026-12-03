@@ -1364,5 +1364,157 @@
     "nota": "subestacao de porta trancada (Palm190_SubstationDoor)"
    }
   ]
+ },
+ "Voltara": {
+  "gba": "PalmVoltara",
+  "origem": [
+   224,
+   32
+  ],
+  "tam": [
+   60,
+   44
+  ],
+  "desconhecidos": {},
+  "warps": [
+   [
+    233,
+    57,
+    "MAP_MAUVILLE_CITY_POKEMON_CENTER_1F"
+   ],
+   [
+    239,
+    57,
+    "MAP_MAUVILLE_CITY_MART"
+   ],
+   [
+    240,
+    67,
+    "MAP_MAUVILLE_CITY_HOUSE1"
+   ],
+   [
+    247,
+    67,
+    "MAP_MAUVILLE_CITY_HOUSE2"
+   ],
+   [
+    272,
+    48,
+    "MAP_PALM_DATA_CENTER_1F"
+   ],
+   [
+    273,
+    48,
+    "MAP_PALM_DATA_CENTER_1F"
+   ],
+   [
+    265,
+    62,
+    "MAP_PALM_HOC_GYM"
+   ],
+   [
+    250,
+    49,
+    "MAP_PALM_STATION_VOLTARA"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "ybc_h04 (predio alto de Saffron, sem entrada)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "escritorio de porta trancada"
+   },
+   {
+    "modelo": "ybc_h04 (predio alto de Saffron, sem entrada)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "escritorio de porta trancada"
+   },
+   {
+    "modelo": "ybc_lnr (estacao do Magnet Train de Saffron)",
+    "porta_ds": [
+     251,
+     49
+    ],
+    "warp": false,
+    "nota": "estacao (fechada na etapa 1)"
+   },
+   {
+    "modelo": "ybc_slf (Silph Co. de Saffron)",
+    "porta_ds": [
+     272,
+     48
+    ],
+    "warp": false,
+    "nota": "Data Center (porta dupla, fechada na etapa 1)"
+   },
+   {
+    "modelo": "pc (Centro Pokemon)",
+    "porta_ds": [
+     233,
+     57
+    ],
+    "warp": true,
+    "nota": "Centro Pokemon"
+   },
+   {
+    "modelo": "fs (Poke Mart)",
+    "porta_ds": [
+     239,
+     57
+    ],
+    "warp": true,
+    "nota": "Poke Mart"
+   },
+   {
+    "modelo": "ya_gym (ginasio de Saffron)",
+    "porta_ds": [
+     265,
+     62
+    ],
+    "warp": false,
+    "nota": "ginasio do Hoc (fechado)"
+   },
+   {
+    "modelo": "ybc_h04 (predio alto de Saffron, sem entrada)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "predio alto de apartamentos, sem porta"
+   },
+   {
+    "modelo": "ybc_h04 (predio alto de Saffron, sem entrada)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "predio grande de apartamentos (fundos)"
+   },
+   {
+    "modelo": "ybc_mmc (casa grande de Saffron)",
+    "porta_ds": [
+     228,
+     70
+    ],
+    "warp": false,
+    "nota": "predio grande de apartamentos, porta trancada"
+   },
+   {
+    "modelo": "ybc_h01 (casa de Saffron)",
+    "porta_ds": [
+     240,
+     67
+    ],
+    "warp": true,
+    "nota": "casa (PALM_VOLTARA_HOUSE1)"
+   },
+   {
+    "modelo": "ybc_mmc (casa grande de Saffron)",
+    "porta_ds": [
+     247,
+     67
+    ],
+    "warp": true,
+    "nota": "casa (PALM_VOLTARA_HOUSE2)"
+   }
+  ]
  }
 }

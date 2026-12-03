@@ -64,6 +64,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0755-route9-eventos-gba.patch     (zone_event/015_R10.json: Route 9 original, header da Route 10 de Kanto;
                                      zone_event/445_R07R0101.json: a casa de portao entre a Passway e a Route 9)
   0756-route9-scripts.patch         (script de nivel da Route 10 vazio; scr_seq_0141.s: os itens)
+  0757-voltara-eventos-gba.patch    (Voltara etapa 1: zona de Saffron e as saidas dos interiores)
+  0758-voltara-scripts.patch        (script de nivel de Saffron vazio)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1008,6 +1010,60 @@ ZONAS = {
         esconder={"_EV_scr_seq_R07R0101_000 + 1"},
         destinos={0: ("MAP_R10", 0), 1: ("MAP_R16R0301", 3)},
     ),
+    # Voltara (PalmVoltara, 03/12, etapa 1), header de Saffron (T11, area 12). Os 7 primeiros NPCs de Saffron viram os
+    # 7 do GBA (Hoc, operario, cientista, menina, recruta da Team Palm, guarda da saida sul e o velho; o 8o e os dois de
+    # dia da semana saem). Sprites do HGSS: o recruta como os da Team Palm (SPRITE_ROCKETM), o guarda como policial. As
+    # placas de Saffron saem e entram as do GBA (cidade, estacao, Data Center, ginasio e as tres portas trancadas);
+    # gatilhos: a porta do Data Center (48,17, ate falar com o Hoc) e a saida sul (30-31,41, 7a insignia). Portas: o
+    # Centro e o Mart de Viridian (os de Saffron sao os de Pillarton), as casas de Saffron que tem os mesmos modelos
+    # (T11R0501 = ybc_h01, T11R0801 = ybc_mmc); a Silph Co. e o ginasio ficam nos tiles das portas do GBA, ainda
+    # bloqueados (etapas do Data Center e do ginasio). Saem os portoes, a estacao (o interior e o de Tradepost), o dojo
+    # e a casa de portao da Route 7 de Kanto (a de Passway/Route 9). Os scripts no overlay scr_seq_0827_T11.s
+    "056_T11": dict(
+        origem=ORIGENS["Voltara"],
+        objetos={"_EV_scr_seq_T11_001 + 1": ((27, 18), "baixo", {"script": "_EV_scr_seq_T11_000 + 1", "graphics_id": "SPRITE_GSMAN1",
+                                                                "hidden_flag": _FLAGS["FLAG_HT_VOLTARA_DONE"]}),        # Hoc
+                 "_EV_scr_seq_T11_000 + 1": ((12, 20), "cima", {"script": "_EV_scr_seq_T11_001 + 1",
+                                                               "graphics_id": "SPRITE_WORKMAN"}),                       # operario
+                 "_EV_scr_seq_T11_002 + 1": ((40, 20), "cima", {"graphics_id": "SPRITE_GSASSISTANTM"}),                 # cientista
+                 "_EV_scr_seq_T11_004 + 1": ((20, 26), "baixo", {"script": "_EV_scr_seq_T11_003 + 1",
+                                                                "graphics_id": "SPRITE_GSGIRL1"}),                      # menina
+                 "_EV_scr_seq_T11_006 + 1": ((49, 17), "baixo", {"script": "_EV_scr_seq_T11_004 + 1", "graphics_id": "SPRITE_ROCKETM",
+                                                                "hidden_flag": _FLAGS["FLAG_HT_VOLTARA_HOC_MET"]}),     # recruta
+                 "_EV_scr_seq_T11_003 + 1": ((32, 40), "cima", {"script": "_EV_scr_seq_T11_005 + 1",
+                                                               "graphics_id": "SPRITE_POLICEMAN"}),                     # guarda
+                 "_EV_scr_seq_T11_005 + 1": ((50, 37), "baixo", {"script": "_EV_scr_seq_T11_006 + 1",
+                                                                "graphics_id": "SPRITE_GSOLDMAN1"})},                   # velho
+        esconder={"_EV_scr_seq_T11_007 + 1", "_EV_scr_seq_T11_014 + 1", "_EV_scr_seq_T11_015 + 1"},
+        placas={},
+        tirar_placas={f"_EV_scr_seq_T11_{n:03d} + 1" for n in range(8, 14)},
+        novos_bg=[{"script": "_EV_scr_seq_T11_007 + 1", "type": 1, "gba": (3, 17), "player_facing_dir": 4},    # cidade
+                  {"script": "_EV_scr_seq_T11_008 + 1", "type": 1, "gba": (31, 17), "player_facing_dir": 4},   # estacao
+                  {"script": "_EV_scr_seq_T11_009 + 1", "type": 1, "gba": (52, 17), "player_facing_dir": 4},   # Data Center
+                  {"script": "_EV_scr_seq_T11_010 + 1", "type": 1, "gba": (36, 30), "player_facing_dir": 4}] + [  # ginasio
+                 {"script": "_EV_scr_seq_T11_011 + 1", "type": 0, "gba": p_, "player_facing_dir": 4}
+                 for p_ in ((25, 6), (36, 6), (4, 38))],                                                       # portas trancadas
+        novos_coord=[{"script": "_EV_scr_seq_T11_012 + 1", "gba": (48, 17), "width": 1, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4005"},                                                             # Data Center
+                     {"script": "_EV_scr_seq_T11_013 + 1", "gba": (30, 41), "width": 2, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4006"}],                                                            # saida sul
+        tirar_warps={"MAP_R06R0201", "MAP_R08R0201", "MAP_R05R0301", "MAP_T11R0601", "MAP_T11R0101", "MAP_R07R0101"},
+        # sobram, nesta ordem: 0 T11R0801 (casa 2), 1-2 T11R0701 (Data Center), 3 T11GYM0101, 4 Mart, 5 Centro, 6 T11R0501
+        warps={"MAP_T11R0801": (23, 35), "MAP_T11R0701": [(48, 16), (49, 16)], "MAP_T11GYM0101": (41, 30),
+               "MAP_T11FS0101": (15, 25), "MAP_T11PC0101": (9, 25), "MAP_T11R0501": (16, 35)},
+        destinos={4: ("MAP_T02FS0101", 0), 5: ("MAP_T02PC0101", 0)},
+        coord={},
+    ),
+    # interiores de Voltara (etapa 1: so as saidas, para os warps 0, 4, 5 e 6 da zona de Saffron acima); a escada da
+    # casa de Saffron (T11R0802, o andar de cima) sai: a casa 2 do GBA tem um comodo so
+    "453_T02PC0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                          destinos={0: ("MAP_T11", 5)}),
+    "452_T02FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                          destinos={0: ("MAP_T11", 4)}),
+    "356_T11R0501": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T11", 6)}),
+    "361_T11R0801": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         tirar_warps={"MAP_T11R0802"}, destinos={0: ("MAP_T11", 0)}),
 }
 
 
@@ -1483,6 +1539,17 @@ def main(hg, out):
         new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
     parts.append(diff(rel, old, new))
     open(os.path.join(out, "0756-route9-scripts.patch"), "w").write("".join(parts))
+    # Voltara etapa 1: eventos de Saffron nas posicoes do GBA e as saidas dos interiores (0757); o script de nivel de
+    # Saffron vazio (0758). Os scripts 000-016 do overlay 0827 ja tem .equ no include
+    parts = []
+    for z_ in ("056_T11", "453_T02PC0101", "452_T02FS0101", "356_T11R0501", "361_T11R0801"):
+        zona(hg, out, z_, "0757.tmp"); parts.append(open(os.path.join(out, "0757.tmp")).read())
+    os.remove(os.path.join(out, "0757.tmp"))
+    open(os.path.join(out, "0757-voltara-eventos-gba.patch"), "w").write("".join(parts))
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T11_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    open(os.path.join(out, "0758-voltara-scripts.patch"), "w").write(
+        diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())
