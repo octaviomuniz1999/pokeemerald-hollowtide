@@ -1516,5 +1516,19 @@
     "nota": "casa (PALM_VOLTARA_HOUSE2)"
    }
   ]
+ },
+ "Route10": {
+  "gba": "PalmRoute10",
+  "origem": [
+   236,
+   76
+  ],
+  "tam": [
+   38,
+   60
+  ],
+  "desconhecidos": {},
+  "warps": [],
+  "construcoes": []
  }
 }

@@ -72,6 +72,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0761-voltara-estacao.patch        (Voltara etapa 4: a estacao no terminal do porto de Olivine, zona 226 e o script de
                                      nivel vazio)
   0758-voltara-scripts.patch        (script de nivel de Saffron vazio)
+  0762-route10-eventos-gba.patch    (zone_event/088_W19.json: Route 10 original, header da Route 19 de Kanto)
+  0763-route10-itens.patch          (scr_seq_0141.s: Deep Sea Scale, Damp Rock e Max Repel)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1063,6 +1065,40 @@ ZONAS = {
         # (etapa 4) warp 7: a estacao (porta 27,17, um tile a direita da do GBA) leva ao terminal do porto de Olivine
         novos_warp=[((27, 17), "MAP_P01R0101", 0)],
         coord={},
+        # (03/12, Route 10) as 20 linhas de cima da Route 10 caem nas celulas (7,2) e (8,2), que ficam com Voltara: o
+        # Tomas (marinheiro, 21,18 da Route 10, copia de um nadador da Route 19 de Kanto) e a placa norte (20,4, script
+        # 015 do overlay 0827) entram nesta zona
+        novos_obj=[{"de": "088_W19", "script": "TRAINER_SWIMMER_M_JEROME - 1 + _std_npc_trainer", "mapa": "Route10",
+                    "gba": (21, 18), "lado": "esquerda",
+                    "campos": {"script": "431 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_SEAMAN_2", "param0": 2,
+                               "trainer_type": 1, "hidden_flag": "FLAG_NOTHING"}}],
+        novos_bg_extra=[{"script": "_EV_scr_seq_T11_015 + 1", "type": 1, "mapa": "Route10", "gba": (20, 4),
+                         "player_facing_dir": 4}],
+    ),
+    # Route 10 (PalmRoute10, 03/12), header da Route 19 de Kanto (MAP_W19, area 18: praia e mar). Tres dos nadadores da
+    # Route 19 viram a Rita (Tuber F: menina, o HGSS nao tem a classe), o Jonas (pescador) e a Luana (nadadora); o 4o
+    # nadador, as placas de PARE, as pedras quebraveis e os operarios da obra da Route 19 saem. O Tomas e a placa norte
+    # estao nas celulas de Voltara (zona 056_T11). Itens: a TM55 da Route 19 vira a Deep Sea Scale; a Damp Rock e o Max
+    # Repel sao as bolas da Route 12 de Kanto (fora de Lunia) com o item trocado no scr_seq_0141 (0763). Placas: sul e
+    # farol (scripts 004-005 do overlay 0958). Os itens escondidos e o portao de Fuchsia (W19R0101) saem
+    "088_W19": dict(
+        origem=ORIGENS["Route10"],
+        objetos={"TRAINER_SWIMMER_M_JEROME - 1 + _std_npc_trainer": ((13, 26), "direita", {                 # Rita
+                     "script": "453 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSGIRL1", "param0": 3}),
+                 "TRAINER_SWIMMER_M_HAROLD - 1 + _std_npc_trainer": ((20, 36), "esquerda", {                # Jonas
+                     "script": "459 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_FISHING_2", "param0": 2}),
+                 "TRAINER_SWIMMER_M_TUCKER - 1 + _std_npc_trainer": ((22, 48), "esquerda", {                # Luana
+                     "script": "427 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSSWIMMERW", "param0": 2}),
+                 "std_itemball_w19_tm55": ((6, 21), None)},                                                  # Deep Sea Scale
+        esconder={"TRAINER_SWIMMER_F_DEBBIE - 1 + _std_npc_trainer", 0, "std_field_rock_smash"} |
+                 {f"_EV_scr_seq_W19_{n:03d} + 1" for n in range(4)},
+        placas={"_EV_scr_seq_W19_004 + 1": (21, 54),       # Palm200_SignSouth
+                "_EV_scr_seq_W19_005 + 1": (8, 23)},       # Palm200_SignBeacon
+        tirar_placas={"std_hiddenitem_w19_big_pearl", "std_hiddenitem_w19_pearl_2", "std_hiddenitem_w19_pearl",
+                      "std_hiddenitem_w19_revive", "std_hiddenitem_w19_max_elixir"},
+        warps={}, coord={}, tirar_warps={"MAP_W19R0101"},
+        novos_obj=[{"de": "017_R12", "script": "std_itemball_r12_calcium", "mapa": "Route10", "gba": (7, 42)},      # Damp Rock
+                   {"de": "017_R12", "script": "std_itemball_r12_yellow_flute", "mapa": "Route10", "gba": (26, 22)}],  # Max Repel
     ),
     # interiores de Voltara (etapa 1: so as saidas, para os warps 0, 4, 5 e 6 da zona de Saffron acima); a escada da
     # casa de Saffron (T11R0802, o andar de cima) sai: a casa 2 do GBA tem um comodo so
@@ -1639,6 +1675,18 @@ def main(hg, out):
         zona(hg, out, z_, "0757.tmp"); parts.append(open(os.path.join(out, "0757.tmp")).read())
     os.remove(os.path.join(out, "0757.tmp"))
     open(os.path.join(out, "0757-voltara-eventos-gba.patch"), "w").write("".join(parts))
+    # Route 10 (03/12): eventos da Route 19 de Kanto nas posicoes do GBA (0762) e os itens trocados no scr_seq_0141 (0763)
+    zona(hg, out, "088_W19", "0762-route10-eventos-gba.patch")
+    rel = "data/scr_seq/scr_seq_0141.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for scr, era, item, nota in (("229", 382, 227, "Deep Sea Scale (PalmRoute10 6,21); era a TM55 da Route 19"),
+                                 ("207", 49, 285, "Damp Rock (PalmRoute10 7,42); era o Calcium da Route 12"),
+                                 ("208", 66, 77, "Max Repel (PalmRoute10 26,22); era a Yellow Flute da Route 12")):
+        a_ = f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {era}\n"
+        assert a_ in new, scr
+        new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
+    open(os.path.join(out, "0763-route10-itens.patch"), "w").write(diff(rel, old, new))
     # Voltara etapa 2 (03/12): o Data Center nos dois andares da Silph; os scripts de nivel deles saem
     parts = []
     for z_ in ("359_T11R0701", "360_T11R0702"):

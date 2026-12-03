@@ -153,6 +153,28 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 03/12/2026 — Route 10: a costa do farol
+- **Header:** a Route 10 usa o da Route 19 de Kanto (`MAP_W19`, área 18: praia, mar e grama alta). Ele não tinha uso
+  em Lunia. A placa no mapa passa a dizer "Route 10", e a tabela de selvagens da Route 19 recebe a da Route 10 do GBA.
+- **Divisa com Voltara:** a Route 10 fica logo abaixo de Voltara, e as 20 linhas de cima dela caem nas células de
+  Voltara. Essas células continuam com o header de Saffron, para Voltara não perder construções nem eventos. Por isso
+  o Tomas e a placa norte, que ficam nessas linhas, entram na zona de Voltara. Andar pela divisa troca de header sem
+  parar o jogador.
+  - O mar dessas linhas saía branco, porque nenhum bloco de Saffron desenha o mar. O bloco 186 da Route 19 entrou nos
+    doadores de Voltara. A margem do mar (`sea_line02`) foi copiada para o conjunto de texturas da área 12, que já
+    tinha o mar mas não a margem.
+- **Treinadores:** os quatro do GBA ficam nas posições do GBA e olham para o mesmo lado:
+  - Tomas (marinheiro) e Jonas (pescador) com os sprites dessas classes no HGSS;
+  - Luana (nadadora) com o sprite de nadadora;
+  - Rita (Tuber F): o HGSS não tem a classe, então ela usa o sprite de uma menina.
+  - O quinto nadador, as placas de PARE, as pedras quebráveis e os operários da obra da Route 19 saem.
+- **Itens:** os três do GBA ficam nas posições do GBA.
+  - A Deep Sea Scale é a bola da TM55 da Route 19, com o item trocado.
+  - A Damp Rock e o Max Repel são duas bolas da Route 12 de Kanto (fora de Lunia), com os itens trocados.
+  - Os itens escondidos da Route 19 e o portão de Fuchsia saem.
+- **Placas:** norte, sul e do farol, com as falas do GBA. A do farol tem três linhas no GBA; no DS o título "Guide
+  Beacon" fica numa página própria, porque a caixa tem duas linhas.
+
 ## 03/12/2026 — Voltara (etapa 4): a estação, os trens de Lunia e os interiores
 - **Onde fica:** o interior da estação de Saffron já é a estação de Tradepost, e o de Goldenrod é a de Ferralia. A
   estação de Voltara é o terminal do porto de Olivine (`P01R0101`). Ele está livre desde que o porto de Breezeport

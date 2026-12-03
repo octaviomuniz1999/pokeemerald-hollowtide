@@ -203,10 +203,18 @@ scr_seq_T11_014:
 _HT_GinasioOk:
 	end
 
-// sem uso (o 015 era um NPC de dia da semana de Saffron; 016 era o script de nivel)
-
+// placa norte da Route 10 (Palm200_SignNorth, GBA 20,4 da Route 10): as 20 linhas de cima da rota caem nas celulas de
+// Voltara (03/12); era um NPC de dia da semana de Saffron
 scr_seq_T11_015:
+	play_se SEQ_SE_DP_SELECT
+	lockall
+	npc_msg 16
+	wait_button
+	closemsg
+	releaseall
 	end
+
+// sem uso (era o script de nivel)
 
 scr_seq_T11_016:
 	end

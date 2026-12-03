@@ -1,0 +1,27 @@
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -1526,13 +1526,13 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_207:
+-	setvar VAR_SPECIAL_x8008, 49
++	setvar VAR_SPECIAL_x8008, 285   // Hollowtide: Damp Rock (PalmRoute10 7,42); era o Calcium da Route 12
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_208:
+-	setvar VAR_SPECIAL_x8008, 66
++	setvar VAR_SPECIAL_x8008, 77   // Hollowtide: Max Repel (PalmRoute10 26,22); era a Yellow Flute da Route 12
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+@@ -1658,7 +1658,7 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_229:
+-	setvar VAR_SPECIAL_x8008, 382
++	setvar VAR_SPECIAL_x8008, 227   // Hollowtide: Deep Sea Scale (PalmRoute10 6,21); era a TM55 da Route 19
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 

@@ -1,12 +1,11 @@
 --- a/data/eventdata/zone_event/056_T11.json
 +++ b/data/eventdata/zone_event/056_T11.json
-@@ -3,50 +3,58 @@
+@@ -3,50 +3,66 @@
    "eventId": "056",
    "bg_events": [
      {
 -      "script": "_EV_scr_seq_T11_013 + 1",
-+      "script": "_EV_scr_seq_T11_007 + 1",
-       "type": 1,
+-      "type": 1,
 -      "x": 1321,
 -      "z": 242,
 -      "y": 0,
@@ -17,6 +16,8 @@
 -      "type": 1,
 -      "x": 1306,
 -      "z": 234,
++      "script": "_EV_scr_seq_T11_007 + 1",
++      "type": 1,
 +      "x": 227,
 +      "z": 49,
        "y": 0,
@@ -76,10 +77,18 @@
 +      "type": 0,
 +      "x": 228,
 +      "z": 70,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T11_015 + 1",
++      "type": 1,
++      "x": 256,
++      "z": 80,
        "y": 0,
        "player_facing_dir": 4
      }
-@@ -54,61 +62,78 @@
+@@ -54,61 +70,78 @@
    "object_events": [
      {
        "id": "obj_T11_gsboy1",
@@ -199,7 +208,7 @@
        "script": "_EV_scr_seq_T11_004 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -116,14 +141,31 @@
+@@ -116,14 +149,31 @@
        "param2": 0,
        "movement_range_x": 0,
        "movement_range_z": 0,
@@ -239,7 +248,7 @@
        "trainer_type": 0,
        "hidden_flag": "FLAG_NOTHING",
        "script": "_EV_scr_seq_T11_006 + 1",
-@@ -131,44 +173,10 @@
+@@ -131,44 +181,10 @@
        "param0": 0,
        "param1": 0,
        "param2": 0,
@@ -288,7 +297,7 @@
        "y": 0
      },
      {
-@@ -176,7 +184,7 @@
+@@ -176,7 +192,7 @@
        "graphics_id": "SPRITE_GSMIDDLEMAN1",
        "movement_type": 3,
        "trainer_type": 0,
@@ -297,7 +306,7 @@
        "script": "_EV_scr_seq_T11_007 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -193,7 +201,7 @@
+@@ -193,7 +209,7 @@
        "graphics_id": "SPRITE_GSMIDDLEMAN1",
        "movement_type": 14,
        "trainer_type": 0,
@@ -306,7 +315,7 @@
        "script": "_EV_scr_seq_T11_014 + 1",
        "initial_dir": 0,
        "param0": 0,
-@@ -210,7 +218,7 @@
+@@ -210,7 +226,7 @@
        "graphics_id": "SPRITE_GSMIDDLEMAN1",
        "movement_type": 14,
        "trainer_type": 0,
@@ -315,7 +324,29 @@
        "script": "_EV_scr_seq_T11_015 + 1",
        "initial_dir": 0,
        "param0": 0,
-@@ -225,123 +233,92 @@
+@@ -220,128 +236,114 @@
+       "movement_range_z": 0,
+       "x": 1307,
+       "z": 236,
++      "y": 0
++    },
++    {
++      "id": 10,
++      "graphics_id": "SPRITE_SEAMAN_2",
++      "movement_type": 16,
++      "trainer_type": 1,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "431 - 1 + _std_npc_trainer",
++      "initial_dir": 2,
++      "param0": 2,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 257,
++      "z": 94,
+       "y": 0
+     }
    ],
    "warp_events": [
      {

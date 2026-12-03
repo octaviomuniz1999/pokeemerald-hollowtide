@@ -1682,3 +1682,53 @@ BLISSEY da casa 2.
 estação de Voltara; trens suspensos nas três estações; depois do Data Center, as viagens Voltara → Ferralia →
 Tradepost → Voltara e a saída da estação) e o `qa_voltara_interiores` (os NPCs do GBA no Centro, no Mart e nas duas
 casas). Tudo o mais passou como antes, com o Cap. 1 inteiro e SAVE/CONTINUE.
+
+## Route 10 (03/12)
+
+**Mapa (`gba2grade.py`):** `"Route10": ("PalmRoute10", 174, 55)`, logo abaixo de Voltara (ligação "down" do GBA,
+deslocamento 12). No desenho, ela ocupa as colunas 236-273 e as linhas 76-135.
+
+**Header (`land.json`):** `"Route10": 91` (`MAP_W19`, a Route 19 de Kanto, área 18). Os doadores de blocos são os da
+Route 19 (186-189) e mais dois da Route 1 de Kanto (199, 200), para a grama alta. As células (7,2) e (8,2) recebem as
+20 linhas de cima da rota, mas ficam com Voltara (`headers_celula` → 59). Sem isso, a maioria dos tiles daria o header
+91 a elas, e 16 construções de Voltara se perderiam (`check_construcoes`). `check_construcoes.py` ganhou `91: 17` (a
+lista de construções da área 18).
+
+**Mar nas células de Voltara:** a varredura visual mostrou o mar das linhas de cima (x 0-12, y 10-20) branco. Os doadores
+do header 59 (Saffron) não desenham `sea_un` nem `sea_on`. O bloco 186 da Route 19 entrou no fim da lista do header 59
+(ele desenha `sea_un`, `sea_on` e `sea_line02`). Em `texturas_area`, o conjunto 12 recebe `sea_line02` e a paleta dela do
+conjunto 18 (o 12 já tinha o mar). A varredura de Voltara saiu igual à de antes.
+
+**Nome, selvagens e textos:**
+- `MAPSEC_ROUTE_19` → "Route 10" (`place_names.json`).
+- `ENCDATA_W19_ROUTE_19` = `MAP_PALM_ROUTE10` (`map_bindings.json`).
+- Banco 740: placa sul (0) e placa do farol (1). A do farol ganha uma quebra de página depois do título.
+- Banco 529, mensagem 16: a placa norte.
+
+**Eventos (patch 0762, zona `088_W19`; scripts no overlay 0958):**
+
+| Evento do GBA | Posição | Evento do HGSS | Sprite |
+|---|---|---|---|
+| Rita (Tuber F, trainer 453) | (13,26), olha para a direita | nadador Jerome | `SPRITE_GSGIRL1` |
+| Jonas (pescador, 459) | (20,36), para a esquerda | nadador Harold | `SPRITE_FISHING_2` |
+| Luana (nadadora, 427) | (22,48), para a esquerda | nadador Tucker | `SPRITE_GSSWIMMERW` |
+| Deep Sea Scale | (6,21) | bola da TM55 | — |
+| Damp Rock | (7,42) | bola do Calcium da Route 12 (`novos_obj`) | — |
+| Max Repel | (26,22) | bola da Yellow Flute da Route 12 (`novos_obj`) | — |
+| placa sul | (21,54) | script 004 do overlay 0958 | — |
+| placa do farol | (8,23) | script 005 do overlay 0958 | — |
+
+- Saem: a nadadora Debbie, as placas de PARE, a pedra quebrável, os operários (scripts 000-003, agora vazios), os
+  cinco itens escondidos e o warp do portão de Fuchsia (`W19R0101`).
+- Nas células de Voltara (zona `056_T11`, patch 0757): Tomas (marinheiro, 431) em (21,18), olhando para a esquerda,
+  copiado de um nadador da Route 19 (`SPRITE_SEAMAN_2`); a placa norte em (20,4) (script 015 do overlay 0827).
+- Os itens trocados ficam no `scr_seq_0141` (patch 0763): 229 → Deep Sea Scale, 207 → Damp Rock, 208 → Max Repel.
+
+**Teste dirigido (`qa_route10.py`, 12 casos + 1 sessão):**
+- a divisa nos dois sentidos (Route 10 → Voltara e Voltara → Route 10);
+- os quatro treinadores pela visão;
+- as três placas e os três itens;
+- a sessão: vence o Hoc, sai do ginásio, anda até a saída sul de Voltara e desce a pé pela estrada até a Route 10.
+
+**Regressão 63 (35/35).** A regressão passou a incluir o `qa_route10`. Tudo o mais passou como antes, com o Cap. 1
+inteiro e SAVE/CONTINUE.

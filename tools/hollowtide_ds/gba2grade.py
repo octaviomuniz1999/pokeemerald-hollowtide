@@ -443,7 +443,9 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # uma casa de portao (R07R0101), como Ferralia e a Route 4
         "Route9": ("PalmRoute09", 114, 11),
         # Voltara (03/12): a direita da Route 9 (ligacao "right", deslocamento 0): colunas 224-283, linhas 32-75
-        "Voltara": ("PalmVoltara", 162, 11)}
+        "Voltara": ("PalmVoltara", 162, 11),
+        # Route 10 (03/12): abaixo de Voltara (ligacao "down", deslocamento 12): colunas 236-273, linhas 76-135
+        "Route10": ("PalmRoute10", 174, 55)}
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la

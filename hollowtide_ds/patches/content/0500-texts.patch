@@ -715,7 +715,7 @@
  AIPOM: Pommm...
 --- a/data/text/custom/529.txt
 +++ b/data/text/custom/529.txt
-@@ -1,15 +1,16 @@
+@@ -1,15 +1,17 @@
 -Our city was featured on a\nradio show.\rIt’s nice to hear praise for your\ncity, but it’s a bit embarrassing, too.
 -I went to the Gym, raring for battles\nagainst Trainers...\rIt turns out, I stumbled into the\nunused Gym next door.\fBoy, I was pretty embarrassed.
 -This is the house of the Copycat girl.\rShe is so good at being a copycat\nof the way people talk that it’ll\fconfuse you when you talk to her.
@@ -747,6 +747,7 @@
 +Team Palm Data Center\nAuthorized personnel only.
 +Voltara Pokémon Gym Leader: Hoc\n“The circuit that never breaks.”
 +The door is locked.
++Route 10 · Lighthouse Coast\nNorth: Voltara
 \ No newline at end of file
 --- a/data/text/custom/530.txt
 +++ b/data/text/custom/530.txt
@@ -1333,6 +1334,16 @@
  Ah, hahah!\nWe have ourselves a new angler!
                      
  Water-type Pokémon aren’t found\nin the sea alone.\fThey go wherever there is water.
+--- a/data/text/custom/740.txt
++++ b/data/text/custom/740.txt
+@@ -1,5 +1,5 @@
+-I have removed the boulder that was\nin the way, but it may still take some\ftime to flatten the ground...
+-The roadwork is finally finished.\rNow I can go fishing again.
++Route 10\nSouth: Tidemouth
++Guide Beacon\rKeep your boat to the right of the\nlight. The rocks bite!
+ Sorry. This road is closed for\nconstruction.\rIf you want to get to Cinnabar, you’d\nbetter go south from Pallet Town.
+ I’m all sweaty.\nTime for a swim!
+ Rt. 19 Fuchsia City to\nSeafoam Islands
 --- a/data/text/040.txt
 +++ b/data/text/040.txt
 @@ -40,7 +40,7 @@

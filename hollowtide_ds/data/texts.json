@@ -2036,6 +2036,10 @@
   "15": {
    "gba": "Palm280_TextDoorLocked",
    "_por_que": "Voltara original (03/12): fala do GBA no script de Saffron (overlay 0827) (as portas trancadas)"
+  },
+  "16": {
+   "gba": "Palm200_SignNorth_Text",
+   "_por_que": "Route 10 original (03/12): a placa norte da Route 10 (GBA 20,4) cai nas celulas de Voltara (as 20 linhas de cima da rota ficam com o header de Saffron); script 015 do overlay 0827"
   }
  },
  "537": {
@@ -2235,6 +2239,23 @@
   "2": {
    "gba": "Palm192_House2Woman_Text",
    "_por_que": "interiores de Voltara (03/12, etapa 4b): fala do HGSS troca pela do interior que o GBA liga a esta porta (a moradora da geladeira; as duas falas dela, com e sem a flag do HGSS)"
+  }
+ },
+ "740": {
+  "_": "Route 10 (header da Route 19 de Kanto, MAP_W19; scripts 958 no overlay)",
+  "0": {
+   "gba": "Palm200_SignSouth_Text",
+   "_por_que": "Route 10 original (03/12): fala do GBA no script da Route 19 de Kanto (overlay 0958) (a placa sul)"
+  },
+  "1": {
+   "gba": "Palm200_SignBeacon_Text",
+   "replace": [
+    [
+     "Guide Beacon\\nKeep",
+     "Guide Beacon\\rKeep"
+    ]
+   ],
+   "_por_que": "Route 10 original (03/12): fala do GBA no script da Route 19 de Kanto (overlay 0958) (a placa do farol) — o titulo da placa vai numa pagina propria (a caixa do DS tem 2 linhas; o texto do GBA tem 3 e a paginacao colava o titulo na frase)"
   }
  }
 }

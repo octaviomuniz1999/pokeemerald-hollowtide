@@ -18,7 +18,7 @@
  Ecruteak City
  Mahogany Town
  Lake of Rage
-@@ -139,30 +139,30 @@
+@@ -139,53 +139,53 @@
  Pallet Town
  Viridian City
  Pewter City
@@ -42,8 +42,8 @@
 -Route 6
 -Route 7
 +Route 5
- Route 8
 +Route 8
+ Route 8
 +Route 7
  Route 9
 -Route 10
@@ -57,8 +57,9 @@
 +Passway Village
  Route 17
  Route 18
- Route 19
-@@ -170,22 +170,22 @@
+-Route 19
++Route 10
+ Route 20
  Route 21
  Route 22
  Route 23
