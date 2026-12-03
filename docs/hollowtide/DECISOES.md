@@ -153,6 +153,20 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 02/12/2026 — Route 9
+- **Onde fica no desenho:** a leste da Passway não há largura (a vila acaba no x 257 e a rota tem 48 tiles). A Route 9
+  vai para a área livre de cima do desenho (células 5-6, linhas 1-2). Voltara, a leste dela, fica nas células 7-8.
+- **Ligação a pé:** uma casa de portão do HGSS (a da Route 7 de Kanto, `R07R0101`), como entre Ferralia e a Route 4.
+  As setas da borda leste da Passway levam à porta oeste; as da borda oeste da Route 9, à porta leste. O guarda do
+  HGSS sai, porque as falas dele são da usina de Kanto e de Lavender, e o GBA não tem casa de portão ali.
+- **Os portões do GBA ficam abertos:** `Palm181_EastGate` e `Palm190_EastGate` existem nos scripts, mas nenhum mapa do
+  GBA congelado os liga (não há gatilho), e a flag `FLAG_HT_PASSWAY_EAST_OPEN` nunca é ligada. No GBA a estrada é
+  livre, então no DS também.
+- **Header:** o da Route 10 de Kanto (`MAP_R10`, área 13, a das Routes 7 e 13). A subestação usa a entrada do metrô de
+  Kanto (`kn_chika`), que já está na lista de construções da área. O Lt. Surge, o Zapdos e os warps da Route 10 saem.
+- **Conteúdo do GBA inteiro:** os quatro treinadores, os três itens (Magnet, Thunder Stone, Electric Seed), as quatro
+  placas (com a porta trancada da subestação) e os encontros selvagens (tabela da Route 10).
+
 ## 02/12/2026 — TMs do Tchum e da Chelsia e falas de Hoenn (decididas por delegação do diretor)
 O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - **TM Bulldoze do Tchum e TM Dazzling Gleam da Chelsia:** os dois líderes dão os golpes exatos do GBA.

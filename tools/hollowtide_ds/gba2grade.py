@@ -109,6 +109,7 @@ MODELOS = {
     # escala do kbc_h01, que bate; o ginasio tem a caixa do de Vermilion e fica com a dos outros ginasios); portas e
     # dtile medidos no Cerulean do HGSS (objetos dos blocos 141-144 x warps da zona T04)
     0x114: dict(nome="hd_h01 (casa de Cerulean)", x0=-1.37, x1=1.55, z0=-1.24, porta=(0x11E, 0.19, 0.62, 0.0), dtile=(-0.5, 1.0)),
+    0x122: dict(nome="kn_chika (entrada do Underground de Kanto; caixa do nsbmd)", x0=-2.0, x1=2.25, z0=-1.5, porta=None, dtile=(0, 0)),
     0x11C: dict(nome="hd_gym (ginasio de Cerulean)", x0=-3.6, x1=3.76, z0=-2.5, porta=(0x10, 0.0, 1.4, 0.0), dtile=(0, 1.5)),
     # Horizon (01/12): area 15 (Celadon; lista de construcoes 14). Caixas do cabecalho do nsbmd (escala do kbc_h01:
     # ~505 unidades por tile); portas e dtile medidos no Celadon do HGSS (objetos dos blocos 170-173 x warps da zona
@@ -284,6 +285,13 @@ CONSTRUCOES = {
         dict(rect=(25, 4, 30, 8), modelo=None, porta=None, warp=False, altura=4, nota="fonte termal -> agua",
              ajustes=[((x, y), "~", "4") for x in range(25, 31) for y in range(4, 9)]),
     ],
+    "Route9": [
+        # (02/12) a subestacao (Palm190_SubstationDoor: porta trancada, so a placa da porta). A planta do GBA tem 5x5 e
+        # o HGSS nao tem subestacao: entra a entrada do Underground de Kanto (kn_chika, lista 12 da area 13), 4,25x2,9,
+        # encostada na linha de baixo da planta; as duas linhas de cima (as maquinas do telhado no GBA) viram grama
+        dict(rect=(34, 22, 38, 24), modelo=0x122, pos=(36.4, 23.6), porta=None, warp=False, altura=1,
+             nota="subestacao de porta trancada (Palm190_SubstationDoor)", limpar=((34, 20, 38, 21), ".")),
+    ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
@@ -387,11 +395,18 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         "Horizon": ("PalmHorizon", 122, 263),      # acima da Route 7 (ligacao "up", deslocamento -10)
         "Route13": ("PalmRoute13", 168, 315),      # a direita da Route 7 (ligacao "right", deslocamento 8)
         "Route8": ("PalmRoute08", 158, 215),       # acima de Horizon (ligacao "up", deslocamento 36)
-        "Passway": ("PalmPassway", 160, 183)}      # acima da Route 8 (ligacao "up", deslocamento 2)
+        "Passway": ("PalmPassway", 160, 183),      # acima da Route 8 (ligacao "up", deslocamento 2)
+        # Route 9 (02/12): no GBA a direita da Passway (ligacao "right"), mas ali o desenho acaba (coluna 287) e a Route
+        # 9 tem 48 colunas. Fica no alto do desenho, na area vazia acima de Brisa (colunas 176-223, linhas 32-67 do
+        # desenho), com Voltara a direita dela (colunas 224-283, ligacao "right" do GBA). A Passway liga a Route 9 por
+        # uma casa de portao (R07R0101), como Ferralia e a Route 4
+        "Route9": ("PalmRoute09", 114, 11)}
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
-SETAS = {"Ferralia": [(70, 40, ">"), (70, 41, ">")], "Route4": [(0, 16, "<"), (0, 17, "<")]}
+SETAS = {"Ferralia": [(70, 40, ">"), (70, 41, ">")], "Route4": [(0, 16, "<"), (0, 17, "<")],
+         # (02/12) Passway -> portao (R07R0101) -> Route 9: a estrada leste da vila e o comeco da Route 9
+         "Passway": [(35, 18, ">"), (35, 19, ">")], "Route9": [(0, 18, "<"), (0, 19, "<")]}
 # Bases de lampiao do GBA (auditoria de 25/11): viravam tile bloqueado sem modelo (um quadrado de grama no meio da
 # calcada e uma parede invisivel). Recebem o poste de Olivine (as_light, 0xF8, acrescentado a lista 6 no land.json).
 LAMPIOES = {"gTileset_Lilycove": {0x361, 0x364},          # 0x362 e topo de lampiao (andavel)
@@ -751,7 +766,7 @@ def build_global():
             if v & 0x3FF in lamps:
                 objetos.append(f"{MODELO_LAMPIAO[sec]} {gx + i % w} {gy + i // w} 0")
         for b in j.get("bg_events", []):                 # placas do GBA: modelo de placa do HGSS (board_b) no tile
-            if b.get("type") == "sign" and not re.search(r"Lamp|Keeper|DoorLocked|ShowPokemonCenterSign|ShowPokemartSign", b.get("script", "")):
+            if b.get("type") == "sign" and not re.search(r"Lamp|Keeper|DoorLocked|SubstationDoor|ShowPokemonCenterSign|ShowPokemartSign", b.get("script", "")):
                 # placa de verdade (board_b, nas listas 0 e 6); lampioes e portas ficam sem modelo
                 objetos.append(f"30 {gx + b['x']} {gy + b['y']} 0")
         report[key] = {"gba": name, "origem": (gx, gy), "tam": (w, h), "desconhecidos": dict(unknown),

@@ -1343,5 +1343,26 @@
     "nota": "fonte termal -> agua"
    }
   ]
+ },
+ "Route9": {
+  "gba": "PalmRoute09",
+  "origem": [
+   176,
+   32
+  ],
+  "tam": [
+   48,
+   36
+  ],
+  "desconhecidos": {},
+  "warps": [],
+  "construcoes": [
+   {
+    "modelo": "kn_chika (entrada do Underground de Kanto; caixa do nsbmd)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "subestacao de porta trancada (Palm190_SubstationDoor)"
+   }
+  ]
  }
 }

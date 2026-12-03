@@ -111,6 +111,20 @@
 +Horizon City\n“Where the sky rests on the water.”
 +Route 13 - Mirror Grove\nWest: Route 7
 \ No newline at end of file
+--- a/data/text/custom/341.txt
++++ b/data/text/custom/341.txt
+@@ -1,7 +1,7 @@
+-Lt. Surge: Oh, yay!\nYou have the Pokémon I love best:\fPIKACHU!\rExcellent!\nI’ll give you my telephone number! {YESNO 0}
+-{STRVAR_1 3, 0, 0} registered Lt. Surge\nin the Pokégear!
+-Lt. Surge: Give me a call on Friday\nmorning!\rWe can have an electrifying battle!
+-Lt. Surge: Oh no!\nHow disappointing!
++Route 9 · Iron Corridor\nWest: Passway Village
++Route 9\nEast: Voltara
++Route 9 Power Substation\nDanger! High voltage!\rAuthorized staff only.
++The door is locked tight.\rA low hum comes from the machines\ninside.
+ Lt. Surge: Aha!\nNow you want to know my telephone\fnumber, don’t you? {YESNO 0}
+ Lt. Surge: Oh! What are the chances\nof seeing you at a place like this?\rI can feel electric power around\nthe Power Plant.\rYou may want to catch a PIKACHU in\nthe Viridian Forest and bring it here!
+ There is a large Pokémon staring\nat you...!\r
 --- a/data/text/custom/346.txt
 +++ b/data/text/custom/346.txt
 @@ -1,4 +1,19 @@

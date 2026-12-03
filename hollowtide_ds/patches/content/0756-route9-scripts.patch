@@ -1,0 +1,42 @@
+--- a/data/scr_seq/scr_seq_0436_R10_hdr.s
++++ b/data/scr_seq/scr_seq_0436_R10_hdr.s
+@@ -23,12 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 2, 0
+-	.byte 4
+-	.hword 5, 0
+ 	.byte 0
+-
+ 	.balign 4
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -680,7 +680,7 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_066:
+-	setvar VAR_SPECIAL_x8008, 25
++	setvar VAR_SPECIAL_x8008, 242   // Hollowtide: Magnet (PalmRoute09 5,22); era a Hyper Potion da Route 36
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+@@ -1268,13 +1268,13 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_164:
+-	setvar VAR_SPECIAL_x8008, 28
++	setvar VAR_SPECIAL_x8008, 83   // Hollowtide: Thunder Stone (PalmRoute09 33,16); era o Revive da Route 45
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_165:
+-	setvar VAR_SPECIAL_x8008, 59
++	setvar VAR_SPECIAL_x8008, 881   // Hollowtide: Electric Seed (PalmRoute09 36,26); era o X Speed da Route 46
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 

@@ -1403,3 +1403,60 @@ a vila. Os NPCs ficam nos lugares dos NPCs do HGSS, porque as salas são outras,
 **Regressão 57 (28/28).** Nesta rodada, a regressão:
 - passou a incluir o `qa_passway_interiores`;
 - foi interrompida uma vez pelo limite de 2 horas e retomada pelos marcadores.
+
+## Route 9 (02/12)
+
+**Desenho (`gba2grade.py`):** a Route 9 do GBA (`PalmRoute09`, o Iron Corridor, 48×36) entra inteira, tile a tile,
+na área livre de cima do desenho, em (176..223, 32..67), nas células (5,1), (6,1), (5,2) e (6,2).
+- A leste da Passway não há largura: a vila acaba no x 257 e a rota tem 48 de largura. Voltara, a leste da rota, vai
+  para (224..283, 32..75), alinhada às células 7-8.
+- Os trilhos do GBA (linhas 8 e 10) viram cercas. A subestação (`Palm190_SubstationDoor`) é o modelo `kn_chika`, a
+  entrada do metrô de Kanto, com a caixa lida do nsbmd (MODELOS 0x122). As três pedras (20,22), (8,25) e (44,15) são
+  pedras soltas, como nas rotas anteriores.
+- Setas de warp no fim das estradas: (35,18) e (35,19) na Passway, e (0,18) e (0,19) na Route 9.
+
+**Header:** `MAP_R10`, a Route 10 de Kanto (área 13, lista de construções 12).
+- Ficam o banco de textos 341, a música 1053 (a mesma da Route 7) e o nome do lugar, que vira "Route 9" pelo
+  `MAPSEC_ROUTE_10`.
+- Doadores: o bloco 140 da Route 10 e os da área 13 (137-139 e 148-149).
+- A cerca do gerador vira a `fence_a` da área (`substituir_por_header` "18"). Sem essa troca, a troca geral tirava a
+  `fence_b` e os trilhos ficavam sem grade.
+- O script de nível da Route 10 fica vazio (patch 0756).
+
+**Eventos (patch 0755, gerado por `eventos_gba.py`):**
+- **Treinadores:** Joseph (8,17), Drew (16,15), Heidi (30,14) e Fabian (42,16) são objetos novos, cópias de um
+  treinador da Route 9 de Kanto. Usam os ids 462, 430, 455 e 435 do 0100, a visão do GBA (2, 1, 1, 1) e os sprites das
+  classes do HGSS: Guitarist = `SPRITE_GSMAN2`, como o guitarrista do HGSS; Camper = `SPRITE_CAMPBOY_2`;
+  Picnicker = `SPRITE_PICNICGIRL_2`.
+- **Itens:** três bolas de outras rotas, com o item trocado no `scr_seq_0141` (patch 0756):
+
+  | Item do GBA | Posição | Bola do HGSS usada |
+  |---|---|---|
+  | Magnet | (5,22) | Hyper Potion da Route 36 |
+  | Thunder Stone | (33,16) | Revive da Route 45 |
+  | Electric Seed | (36,26) | X Speed da Route 46 |
+
+- **Placas:** as quatro do GBA (oeste, leste, subestação e a porta trancada), no overlay `scr_seq_0191_R10.s`
+  (scripts 000-003; os 004-006 ficam vazios para os `.equ` do include). Banco 341, mensagens 0-3. A placa da subestação
+  tem a última linha numa página própria; a rolagem do GBA era juntada às linhas de cima.
+- **Saem:** o Lt. Surge e o Zapdos (escondidos), a placa e o item escondido da Route 10, os três warps (Rock Tunnel,
+  usina e Centro) e o gatilho da usina.
+- **Portão:** casa de portão `R07R0101` (zona 445), com as portas trocadas. A oeste (warp 1) leva à seta (35,18) da
+  Passway, que é o warp 3 da zona `377_R16R0301`. A leste (warp 0) leva à seta (0,18) da Route 9, o warp 0 da Route 10.
+  O guarda sai, porque as falas dele são da usina de Kanto e de Lavender.
+- **Portões do GBA:** `Palm181_EastGate` e `Palm190_EastGate` não têm gatilho em nenhum mapa do GBA congelado, e a flag
+  `FLAG_HT_PASSWAY_EAST_OPEN` nunca é ligada. A estrada é livre no GBA, então no DS também.
+- **Encontros:** a tabela do GBA da Route 9 (Electrike, Blitzle, Shinx, Joltik, Helioptile, Luxio, Elekid, Nv. 42-45)
+  substitui a da Route 10 (`map_bindings.json`, patch 0200).
+
+**Testes:**
+- `qa_route9.py` (novo), com 15 casos: Passway → portão → Route 9 e a volta, os quatro treinadores pela visão, as
+  quatro placas e os três itens.
+- As mensagens dos itens ("found a Magnet!", "Thunder Stone", "Electric Seed") e as placas foram conferidas nas
+  capturas.
+- A vista geral da rota foi revisada: cercas, estrada, mato, subestação e pedras.
+- `check_construcoes.py`: ok. A lista 12 já tem o `kn_chika`.
+
+**Regressão 58 (29/29).** Nesta rodada, a regressão:
+- passou a incluir o `qa_route9`;
+- foi interrompida uma vez por um reinício do container e retomada pelos marcadores.

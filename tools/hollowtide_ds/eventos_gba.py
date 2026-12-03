@@ -61,6 +61,9 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0752-passway-scripts.patch        (event_R16R0301.inc: scripts 001-008 do overlay; script de nivel vazio)
   0754-passway-interiores.patch     (Centro, Mart e casa 1 de Lavender, casa 2 de Lavender e casa simples de Pewter:
                                      saidas e NPCs do GBA; scripts novos das casas 2 e 3 no include)
+  0755-route9-eventos-gba.patch     (zone_event/015_R10.json: Route 9 original, header da Route 10 de Kanto;
+                                     zone_event/445_R07R0101.json: a casa de portao entre a Passway e a Route 9)
+  0756-route9-scripts.patch         (script de nivel da Route 10 vazio; scr_seq_0141.s: os itens)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -916,7 +919,9 @@ ZONAS = {
         novos_coord=[{"script": "_EV_scr_seq_R16R0301_008 + 1", "gba": (17, 9), "width": 2, "length": 1, "value": 0,
                       "var": "VAR_TEMP_x4005"}],                                                   # escada do guardiao
         warps={}, coord={}, tirar_warps={"MAP_R16R0201", "MAP_R16R0101"},
-        novos_warp=[((5, 16), "MAP_T05PC0101", 0), ((11, 16), "MAP_T05FS0101", 0), ((23, 15), "MAP_T05R0201", 0)]),
+        # (02/12) as setas da borda leste (35,18 e 35,19; warps 3 e 4) levam a porta oeste da casa de portao da Route 9
+        novos_warp=[((5, 16), "MAP_T05PC0101", 0), ((11, 16), "MAP_T05FS0101", 0), ((23, 15), "MAP_T05R0201", 0),
+                    ((35, 18), "MAP_R07R0101", 1), ((35, 19), "MAP_R07R0101", 1)]),
     # interiores de Passway: as saidas (etapa 1) e os NPCs do GBA (etapa 2, 02/12). Os NPCs ficam nos lugares dos do
     # HGSS (as salas sao outras) olhando para o lado do GBA; os que andam no GBA ficam parados
     # Centro (o de Lavender) = FallarborTown_PokemonCenter_1F: a menina, a mulher e o alpinista
@@ -963,6 +968,46 @@ ZONAS = {
                                                              ((3, 5), "baixo", 2, "SPRITE_WOMAN2"))],
                          placas={}, tirar_placas=set(), warps={}, coord={},
                          destinos={0: ("MAP_R07", 1)}),
+    # Route 9 (PalmRoute09, o Iron Corridor, 02/12), header da Route 10 de Kanto (R10, area 13). Os quatro treinadores
+    # do GBA entram como objetos novos (copias de um treinador da Route 9 de Kanto): Joseph, Drew, Heidi e Fabian (ids
+    # do HGSS 462, 430, 455 e 435 do 0100), com os sprites das classes do HGSS (Guitarist = SPRITE_GSMAN2, como o
+    # guitarrista do Rock Tunnel do HGSS; Camper, Picnicker). Itens: tres bolas de outras rotas (0756 troca os itens
+    # para o Magnet, a Thunder Stone e a Electric Seed do GBA). Placas: as quatro do GBA (overlay scr_seq_0191_R10.s,
+    # scripts 000-003); a placa e o item escondido da Route 10 saem. O Lt. Surge e o Zapdos ficam escondidos; os tres
+    # warps da Route 10 (Rock Tunnel, usina, Centro) e o gatilho da usina saem. Na borda oeste, as setas levam a
+    # porta leste da casa de portao entre a Passway e a rota (MAP_R07R0101, warp 0). No GBA os portoes da rota
+    # (Palm181_EastGate e Palm190_EastGate) nao tem gatilho no mapa: a estrada fica aberta, como aqui
+    "015_R10": dict(
+        origem=ORIGENS["Route9"],
+        objetos={}, placas={},
+        esconder={"_EV_scr_seq_R10_002 + 1", "_EV_scr_seq_R10_003 + 1"},
+        tirar_placas={"std_hiddenitem_r10_carbos", "_EV_scr_seq_R10_005 + 1", "_EV_scr_seq_R10_006 + 1"},
+        novos_obj=[{"de": "014_R09", "script": "TRAINER_HIKER_EOIN - 1 + _std_npc_trainer", "gba": p, "mapa": "Route9",
+                    "lado": lado, "campos": {"script": f"{t} - 1 + _std_npc_trainer", "graphics_id": spr, "param0": vis,
+                                             "trainer_type": 1, "hidden_flag": "FLAG_NOTHING"}}
+                   for p, lado, t, spr, vis in (((8, 17), "baixo", 462, "SPRITE_GSMAN2", 2),         # Joseph
+                                                ((16, 15), "esquerda", 430, "SPRITE_CAMPBOY_2", 1),  # Drew
+                                                ((30, 14), "cima", 455, "SPRITE_PICNICGIRL_2", 1),   # Heidi
+                                                ((42, 16), "esquerda", 435, "SPRITE_GSMAN2", 1))] +  # Fabian
+                  [{"de": "037_R36", "script": "std_itemball_r36_hyper_potion", "mapa": "Route9", "gba": (5, 22)},  # Magnet
+                   {"de": "044_R45", "script": "std_itemball_r45_revive", "mapa": "Route9", "gba": (33, 16)},  # Thunder Stone
+                   {"de": "045_R46", "script": "std_itemball_r46_x_speed", "mapa": "Route9", "gba": (36, 26)}],  # Electric Seed
+        novos_bg=[{"script": "_EV_scr_seq_R10_000 + 1", "type": 1, "gba": (3, 17), "player_facing_dir": 4},   # oeste
+                  {"script": "_EV_scr_seq_R10_001 + 1", "type": 1, "gba": (44, 17), "player_facing_dir": 4},  # leste
+                  {"script": "_EV_scr_seq_R10_002 + 1", "type": 1, "gba": (35, 26), "player_facing_dir": 4},  # subestacao
+                  {"script": "_EV_scr_seq_R10_003 + 1", "type": 0, "gba": (36, 24), "player_facing_dir": 4}],  # porta
+        warps={}, coord={}, tirar_coord={"_EV_scr_seq_R10_000 + 1"},
+        tirar_warps={"MAP_D05R0101", "MAP_R10R0201", "MAP_R10PC0101"},
+        novos_warp=[((0, 18), "MAP_R07R0101", 0), ((0, 19), "MAP_R07R0101", 0)]),
+    # Casa de portao entre a Passway e a Route 9 (02/12): a do HGSS entre a Route 7 de Kanto e Saffron (porta leste =
+    # warp 0, porta oeste = warp 1). A oeste leva a Passway (a seta 35,18, warp 3 da zona da Passway), a leste a
+    # Route 9 (a seta 0,18, warp 0 da Route 10). O guarda sai: as falas dele sao da usina de Kanto e de Lavender, e o
+    # GBA nao tem casa de portao aqui (a casa so emenda os dois pedacos do desenho)
+    "445_R07R0101": dict(
+        origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+        esconder={"_EV_scr_seq_R07R0101_000 + 1"},
+        destinos={0: ("MAP_R10", 0), 1: ("MAP_R16R0301", 3)},
+    ),
 }
 
 
@@ -1417,6 +1462,27 @@ def main(hg, out):
         novos = "".join(f".equ _EV_scr_seq_{mapa_}_{n:03d}, {n}\n" for n in novos_n if f"_EV_scr_seq_{mapa_}_{n:03d}," not in old)
         parts.append(diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:]))
     open(os.path.join(out, "0754-passway-interiores.patch"), "w").write("".join(parts))
+    # Route 9: eventos da Route 10 de Kanto nas posicoes do GBA e a casa de portao com a Passway (0755); o script de
+    # nivel da Route 10 vazio e os itens (0141) (0756). Os scripts 000-006 do overlay ja tem .equ no include
+    parts = []
+    for z_ in ("015_R10", "445_R07R0101"):
+        zona(hg, out, z_, "0755.tmp"); parts.append(open(os.path.join(out, "0755.tmp")).read())
+    os.remove(os.path.join(out, "0755.tmp"))
+    open(os.path.join(out, "0755-route9-eventos-gba.patch"), "w").write("".join(parts))
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_R10_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts = [diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n")]
+    rel = "data/scr_seq/scr_seq_0141.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for scr, era, item, nota in (("066", 25, 242, "Magnet (PalmRoute09 5,22); era a Hyper Potion da Route 36"),
+                                 ("164", 28, 83, "Thunder Stone (PalmRoute09 33,16); era o Revive da Route 45"),
+                                 ("165", 59, 881, "Electric Seed (PalmRoute09 36,26); era o X Speed da Route 46")):
+        a_ = f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {era}\n"
+        assert a_ in new, scr
+        new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0756-route9-scripts.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())
