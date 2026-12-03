@@ -713,6 +713,28 @@
 -I want to become stronger, but I’m\nnot good yet...\rCould you show me how sometime?
 +Use X Speed to add to a Pokémon’s\nSpeed in battle.\rThat will help it get in the first\nstrike--a decided advantage!
 +On Mt. Chimney’s peak, there’s a local\nspecialty that you can buy only there.\rGive it to a Pokémon--it will be elated.
+--- a/data/text/custom/531.txt
++++ b/data/text/custom/531.txt
+@@ -1,10 +1,10 @@
+-Sabrina: I knew you were coming...\rThree years ago I had a vision of\nyour arrival. You’re after my Badge.\rI don’t enjoy battling, but it’s my\nduty as a Gym Leader to confer\fBadges on anyone who has proven\fhim- or herself worthy.\rSince you wish it, I will show you my\npsychic powers!\r
+-Sabrina: Your power...\nIt far exceeds what I foresaw...\rMaybe it isn’t possible to fully\npredict what the future holds...\rOK, you win. You earned yourself\nthe Marsh Badge.\r
+-{STRVAR_1 3, 0, 0} received\nthe Marsh Badge!
+-Sabrina: I failed to accurately predict\nyour power. That means that your\fpower is beyond my psychic ability.\rYou deserve this.\nPlease take this TM, too!\r
+-Sabrina: It contains Skill Swap!\nIt swaps Abilities between the user\fand the target.\rYou will become a celebrated and\nbeloved Champion!
+-Sabrina: Your love for your Pokémon\nsmashed my psychic abilities...\rThe ability to love, I think, is some\nkind of psychic ability...
+-Yo, legend in the making!\rA Trainer as skilled as you doesn’t\nneed to be told how to deal\fwith Psychic-type Pokémon, right?\rI expect great things from you!\rGood luck!
+-That was another fantastic battle!
+-Saffron City Pokémon Gym
++Hoc: Thanks for bringing the power\nback, {STRVAR_1 3, 0, 0}. The whole city owes you.\rBut in here, I’m the Gym Leader.\nAnd my circuit never breaks!
++{STRVAR_1 3, 0, 0} received the Circuit Badge\nfrom Hoc.\rThe Circuit Badge proves you can keep\nthe current flowing, no matter what.\rHere, take this too.
++That’s Volt Switch. Attack, then swap\nout. Smart battling, like good code.
++…Oh, a message from Riven.\r“Hoc, tell the kid to keep the data\nsafe. Don’t ask why. Not yet.”\rHuh. You heard him. Keep it safe.
++Hoc: The road south leads to the sea.\nJay says the tides are acting weird.\rBe careful out there, {STRVAR_1 3, 0, 0}.
++Hey, future Champion {STRVAR_1 3, 0, 0}!\rThis is the Circuit. Hoc uses\nElectric-type Pokémon.\rGround-type Pokémon are a great help.
++You closed the whole circuit!\nHoc hasn’t lost like that in years.
++Voltara City Pokémon Gym\rHoc’s Certified Trainers:\n{STRVAR_1 3, 0, 0}?
++Voltara City Pokémon Gym\rHoc’s Certified Trainers:\n{STRVAR_1 3, 0, 0}
+ Saffron City Pokémon Gym\rLeader: Sabrina\nCertified Trainer!\f{STRVAR_1 3, 0, 0}
 --- a/data/text/custom/532.txt
 +++ b/data/text/custom/532.txt
 @@ -1,4 +1,4 @@

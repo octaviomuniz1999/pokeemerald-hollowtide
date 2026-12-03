@@ -24,6 +24,8 @@
 // gatilhos do GBA (Palm191_*). O Hoc conta do apagao e manda ao Data Center (FLAG_HT_VOLTARA_HOC_MET); o recruta da
 // Team Palm na porta do Data Center some depois disso. A saida sul (Route 10) abre com a 7a insignia (Glacier). A
 // estacao, o Data Center e o ginasio ficam fechados nesta etapa (tiles bloqueados no desenho). Textos no banco 529.
+// Etapa 2: o Data Center abre. Etapa 3: o ginasio abre; ate FLAG_HT_VOLTARA_DONE, o gatilho da frente da porta (014)
+// fala a porta trancada e devolve o jogador (no GBA, o metatile da porta fica fechado ate essa flag).
 
 // text archive to grab from: 529.txt
 
@@ -188,9 +190,20 @@ scr_seq_T11_013:
 _HT_SulOk:
 	end
 
-// sem uso (o Cameron e o 015 eram os NPCs de dia da semana de Saffron; 016 era o script de nivel)
+// porta do ginasio: fechada ate os tres reles do Data Center (Palm191_Load, FLAG_HT_VOLTARA_DONE); era o Cameron
 scr_seq_T11_014:
+	goto_if_set FLAG_HT_VOLTARA_DONE, _HT_GinasioOk
+	lockall
+	npc_msg 15
+	wait_button
+	closemsg
+	apply_movement obj_player, _HT_StepDown
+	wait_movement
+	releaseall
+_HT_GinasioOk:
 	end
+
+// sem uso (o 015 era um NPC de dia da semana de Saffron; 016 era o script de nivel)
 
 scr_seq_T11_015:
 	end

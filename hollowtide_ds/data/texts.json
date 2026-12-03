@@ -2025,5 +2025,53 @@
    "gba": "Palm260_TextRotomAfter",
    "_por_que": "Voltara etapa 2 (03/12): fala do GBA no script do 2o andar da Silph (overlay 0838)"
   }
+ },
+ "531": {
+  "_": "ginasio de Voltara (interior do ginasio de Saffron, scripts 829 no overlay): o Hoc, o guia e as estatuas; os treinadores falam pelo Trainers.c",
+  "0": {
+   "gba": "Palm194_TextHocIntro",
+   "_por_que": "Voltara etapa 3 (03/12): ginasio do Hoc (GBA PalmHocGym) no interior do ginasio de Saffron (overlay 0829)"
+  },
+  "1": {
+   "gba": [
+    "Palm194_TextBadge",
+    "Palm194_TextBadgeExplain"
+   ],
+   "_por_que": "Voltara etapa 3 (03/12): ginasio do Hoc (GBA PalmHocGym) no interior do ginasio de Saffron (overlay 0829) (insignia: a 7a, na vaga da Glacier Badge, a que a saida sul confere)"
+  },
+  "2": {
+   "gba": "Palm194_TextTM",
+   "_por_que": "Voltara etapa 3 (03/12): ginasio do Hoc (GBA PalmHocGym) no interior do ginasio de Saffron (overlay 0829): fala da TM Volt Switch (TM161 do hg-engine, trocada no 0753), depois do item, como no GBA"
+  },
+  "3": {
+   "gba": "Palm194_TextRiven",
+   "_por_que": "Voltara etapa 3 (03/12): ginasio do Hoc (GBA PalmHocGym) no interior do ginasio de Saffron (overlay 0829): o recado do Riven, logo depois da TM, como no GBA"
+  },
+  "4": {
+   "gba": "Palm194_TextHocAfter",
+   "_por_que": "Voltara etapa 3 (03/12): ginasio do Hoc (GBA PalmHocGym) no interior do ginasio de Saffron (overlay 0829)"
+  },
+  "5": {
+   "gba": "Palm194_TextGuide",
+   "_por_que": "Voltara etapa 3 (03/12): ginasio do Hoc (GBA PalmHocGym) no interior do ginasio de Saffron (overlay 0829). Sem as frases dos feixes e dos consoles: o quebra-cabeca do GBA nao foi portado (o HGSS nao tem feixe que se desliga; fica o labirinto de paineis do ginasio de Saffron), como os portoes do Tchum",
+   "replace": [
+    [
+     "\\rEvery beam in here is live. The four\\nfloor switches are power consoles.\\rEach console cuts the beam that guards\\nthe next one. Find them in order, and\\fthe current leads you to Hoc!",
+     ""
+    ]
+   ]
+  },
+  "6": {
+   "gba": "Palm194_TextGuideAfter",
+   "_por_que": "Voltara etapa 3 (03/12): ginasio do Hoc (GBA PalmHocGym) no interior do ginasio de Saffron (overlay 0829)"
+  },
+  "7": {
+   "gba": "Palm194_TextStatue",
+   "_por_que": "Voltara etapa 3 (03/12): ginasio do Hoc (GBA PalmHocGym) no interior do ginasio de Saffron (overlay 0829)"
+  },
+  "8": {
+   "gba": "Palm194_TextStatueWon",
+   "_por_que": "Voltara etapa 3 (03/12): ginasio do Hoc (GBA PalmHocGym) no interior do ginasio de Saffron (overlay 0829)"
+  }
  }
 }

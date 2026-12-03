@@ -153,6 +153,37 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 03/12/2026 — Voltara (etapa 3): o ginásio do Hoc
+- **Onde fica:** o ginásio de Voltara é o interior do de Saffron. A porta (41,30) abre de verdade e leva à entrada.
+  Até `FLAG_HT_VOLTARA_DONE` (os três relés do Data Center), o gatilho do tile da frente (41,31) diz a fala da porta
+  trancada e devolve o jogador. No GBA a porta fica fechada pelo metatile, sem fala. Este é o mesmo critério da porta
+  do ginásio de Pillarton.
+- **Quebra-cabeça:** os feixes e os quatro consoles do GBA ficam de fora, porque o HGSS não tem feixe que se desliga.
+  Fica o labirinto de painéis de Saffron. O diagrama da parede sai, e as frases do guia sobre feixes e consoles também,
+  como as dos portões do Tchum. As falas dos treinadores ficam como no GBA, mesmo as que citam os consoles.
+- **Conteúdo do GBA:** o Hoc no lugar da Sabrina, os três treinadores, o guia e as estátuas.
+  - Os treinadores ficam na ordem do GBA, nas três salas do caminho mais curto até o Hoc, com a visão do GBA.
+  - Sprites: o Hoc usa o mesmo homem genérico da cidade. O Guitarist usa `SPRITE_GSMAN2` (como na Route 9) e os
+    Expert usam `SPRITE_GSMAN3` (como na Route 8).
+  - O 4º treinador do HGSS sai.
+  - O painel do centro volta à entrada, como no HGSS.
+- **Insígnia e TM:** a 7ª insígnia ocupa a vaga da Glacier Badge, a que a saída sul de Voltara já confere. "Venceu o
+  Hoc" é a própria insígnia, como na Chelsia.
+  - A TM Volt Switch do GBA é a TM161 do hg-engine (patch 0753).
+  - Essa vaga repetia o Trick Room da TM092, então nenhum golpe sai do jogo.
+  - Depois da TM vem o recado do Riven, como no GBA.
+- **Fica de fora:** o ROTOM do Hoc, porque o HGSS não tem sprite parado de ROTOM (só o que segue, que trava o mapa),
+  como o LOTAD e o PIPLUP.
+- **Correção (travamento nas saídas de Voltara):** desde a etapa 1, o jogo travava ao sair de qualquer porta de
+  Voltara. O jogador saía, e nada mais andava. O letreiro do nome ficava na tela, e o START não abria o menu.
+  - A causa é a lista de construções 11 (a de Saffron) com o poste `ko_light` a mais. Sem o poste, ou sem seis
+    modelos de Saffron que Voltara não usa, a saída anda. As outras cidades não travam.
+  - Saem os seis modelos sem uso (os portões de Kanto, duas casas, o dojo e o `ymbk_sl`), como na Tradepost, e o poste
+    fica.
+  - O limite exato não foi achado: a lista 4 de Ferralia é maior e não trava.
+  - Os testes antigos só conferiam onde o jogador chegava. O teste do ginásio agora anda depois de cada saída de
+    Voltara.
+
 ## 03/12/2026 — Voltara (etapa 2): o Data Center
 - **Interior:** os dois andares da Silph Co. de Saffron. O saguão (`T11R0701`) é o 1º andar do GBA; o 2º andar
   (`T11R0702`, o laboratório dos aparelhos do Rotom) é o 2º. O elevador leva direto de um andar ao outro, no lugar da

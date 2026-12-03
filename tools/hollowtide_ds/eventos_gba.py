@@ -67,6 +67,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0757-voltara-eventos-gba.patch    (Voltara etapa 1: zona de Saffron e as saidas dos interiores)
   0759-voltara-data-center.patch    (Voltara etapa 2: o Data Center nos dois andares da Silph Co., zonas 359/360 e os
                                      scripts de nivel vazios)
+  0760-voltara-ginasio.patch        (Voltara etapa 3: o ginasio do Hoc no de Saffron, zona 366 e o script de nivel
+                                     vazio)
   0758-voltara-scripts.patch        (script de nivel de Saffron vazio)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
@@ -1048,7 +1050,9 @@ ZONAS = {
         novos_coord=[{"script": "_EV_scr_seq_T11_012 + 1", "gba": (48, 17), "width": 1, "length": 1, "value": 0,
                       "var": "VAR_TEMP_x4005"},                                                             # Data Center
                      {"script": "_EV_scr_seq_T11_013 + 1", "gba": (30, 41), "width": 2, "length": 1, "value": 0,
-                      "var": "VAR_TEMP_x4006"}],                                                            # saida sul
+                      "var": "VAR_TEMP_x4006"},                                                             # saida sul
+                     {"script": "_EV_scr_seq_T11_014 + 1", "gba": (41, 31), "width": 1, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4007"}],                                                            # ginasio (etapa 3)
         tirar_warps={"MAP_R06R0201", "MAP_R08R0201", "MAP_R05R0301", "MAP_T11R0601", "MAP_T11R0101", "MAP_R07R0101"},
         # sobram, nesta ordem: 0 T11R0801 (casa 2), 1-2 T11R0701 (Data Center), 3 T11GYM0101, 4 Mart, 5 Centro, 6 T11R0501
         warps={"MAP_T11R0801": (23, 35), "MAP_T11R0701": [(48, 16), (49, 16)], "MAP_T11GYM0101": (41, 30),
@@ -1100,6 +1104,27 @@ ZONAS = {
                   for n, p in ((0, (1, 4)), (0, (2, 4)), (1, (3, 3)), (1, (4, 3)), (2, (12, 4)), (3, (10, 3)),
                                (3, (11, 3)))],
         destinos={0: ("MAP_T11R0701", 1)}),
+    # (03/12, etapa 3) ginasio de Voltara = ginasio de Saffron (PalmHocGym). O labirinto de paineis do HGSS fica (o
+    # quebra-cabeca dos feixes e consoles do GBA nao tem como existir: o HGSS nao tem feixe que se desliga). O Hoc fica
+    # no lugar da Sabrina; os tres treinadores, na ordem do GBA, nas tres salas do caminho mais curto ate ele (entrada ->
+    # sala de baixo a direita -> sala do meio a direita -> sala do meio a esquerda -> sala de cima a esquerda -> centro),
+    # cada um com a visao do GBA sobre a linha entre os dois paineis da sala. Sprites das classes do HGSS: Guitarist =
+    # SPRITE_GSMAN2 (como na Route 9), Expert = SPRITE_GSMAN3 (como na Route 8). O 4o treinador sai; o ROTOM do Hoc fica
+    # de fora (sem sprite parado de ROTOM). O guia e as estatuas ficam nos do HGSS
+    "366_T11GYM0101": dict(
+        origem=(0, 0),
+        objetos={"_EV_scr_seq_T11GYM0101_000 + 1": ((15, 13), "baixo", {"graphics_id": "SPRITE_GSMAN1",
+                                                                        "hidden_flag": "FLAG_NOTHING"}),   # Hoc
+                 "_EV_scr_seq_T11GYM0101_001 + 1": ((16, 23), "baixo"),                                    # guia
+                 "TRAINER_MEDIUM_REBECCA - 1 + _std_npc_trainer": ((26, 24), "direita", {                  # A (Marcos)
+                     "script": "473 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSMAN2", "param0": 2}),
+                 "TRAINER_PSYCHIC_M_JARED - 1 + _std_npc_trainer": ((26, 14), "direita", {                 # B (Conor)
+                     "script": "420 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSMAN3", "param0": 2}),
+                 "TRAINER_MEDIUM_DARCY - 1 + _std_npc_trainer": ((5, 15), "esquerda", {                    # C (Paxton)
+                     "script": "493 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSMAN3", "param0": 3})},
+        esconder={"TRAINER_PSYCHIC_M_FRANKLIN - 1 + _std_npc_trainer"},
+        placas={}, tirar_placas=set(), warps={}, coord={},
+        destinos={0: ("MAP_T11", 3)}),
 }
 
 
@@ -1592,6 +1617,14 @@ def main(hg, out):
         old = open(os.path.join(hg, rel)).read()
         parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
     open(os.path.join(out, "0759-voltara-data-center.patch"), "w").write("".join(parts))
+    # Voltara etapa 3 (03/12): o ginasio do Hoc no de Saffron; o script de nivel (dias da Sabrina) sai
+    parts = []
+    zona(hg, out, "366_T11GYM0101", "0760.tmp"); parts.append(open(os.path.join(out, "0760.tmp")).read())
+    os.remove(os.path.join(out, "0760.tmp"))
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T11GYM0101_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    open(os.path.join(out, "0760-voltara-ginasio.patch"), "w").write("".join(parts))
     rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T11_hdr.s"))
     old = open(os.path.join(hg, rel)).read()
     open(os.path.join(out, "0758-voltara-scripts.patch"), "w").write(

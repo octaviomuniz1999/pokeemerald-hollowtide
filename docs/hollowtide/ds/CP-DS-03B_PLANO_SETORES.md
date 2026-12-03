@@ -1584,3 +1584,44 @@ Os warps 1-2 de Voltara levam ao warp 0 do saguão.
 **Regressão 60 (31/31).** Nesta rodada, a regressão:
 - passou a incluir o `qa_voltara_datacenter`;
 - foi retomada pelos marcadores depois de um reinício do container, sem repetir os testes que já tinham passado.
+
+## Voltara (03/12) — etapa 3: o ginásio do Hoc
+**Porta (`gba2grade.py`):** a do ginásio (41,30) vira warp (`warp=True`). O warp 3 de Voltara leva à entrada do
+ginásio de Saffron. O gatilho novo em (41,31) (script 014 do overlay de Voltara, `VAR_TEMP_x4007`) diz a fala da porta
+trancada e devolve o jogador enquanto `FLAG_HT_VOLTARA_DONE` estiver desligada.
+
+**Interior (patch 0760, gerado por `eventos_gba.py`; scripts no overlay 0829, banco 531):**
+- Ginásio de Saffron (`T11GYM0101`, mapa 410) = PalmHocGym. Fica o labirinto de painéis. O caminho mais curto até o
+  Hoc é entrada → sala de baixo à direita → sala do meio à direita → sala do meio à esquerda → sala de cima à
+  esquerda → centro.
+  - Hoc (437, `SPRITE_GSMAN1`) no lugar da Sabrina (15,13).
+  - Marcos (473, `SPRITE_GSMAN2`) em (26,24), olhando para a direita, visão 2: a coluna entre os painéis 2 e 3.
+  - Conor (420, `SPRITE_GSMAN3`) em (26,14), olhando para a direita, visão 2: a coluna entre os painéis 4 e 5.
+  - Paxton (493, `SPRITE_GSMAN3`) em (5,15), olhando para a esquerda, visão 3: a coluna entre os painéis 6 e 7.
+  - O guia e as estátuas ficam nos do HGSS. O 4º treinador sai.
+  - O painel do centro (12,17) volta à entrada, como no HGSS. O script de nível da Sabrina sai.
+- O Hoc dá a 7ª insígnia (vaga da Glacier), a TM161 (Volt Switch, trocada no 0753 no lugar do Trick Room repetido) e o
+  recado do Riven.
+
+**Correção: travamento nas saídas de Voltara (`land.json`, lista 11).** Desde a etapa 1, sair de qualquer porta de
+Voltara travava o jogo. A lista de construções 11 tinha o poste `ko_light` a mais (26 modelos). Saem seis modelos de
+Saffron que os blocos de Voltara não usam (`kn_gate_a`/`b` 246-247, `ybc_h02`/`h03` 252-253, `ybc_fgm` 255,
+`ymbk_sl` 330), e a lista fica com 20 modelos. Conferido no DeSmuME com uma ROM editada: sem o poste, ou sem os seis,
+a saída do Centro anda.
+
+**Teste dirigido (`qa_voltara_ginasio.py`, 9 casos + as saídas + 2 sessões):**
+- a porta trancada e a saída;
+- depois de sair de cada porta de Voltara (Centro, Mart, as duas casas, o Data Center e o ginásio), o jogador anda;
+- as estátuas e o guia;
+- o 1º painel e o painel da sala de cima à esquerda (até o centro);
+- os três treinadores, cada um pela visão;
+- a sessão do Hoc: luta, insígnia, TM e o recado do Riven; falando de novo, não luta; o painel do centro volta à
+  entrada e o guia diz a fala de depois;
+- a sessão da porta: Vega e os três relés no Data Center, o elevador, a saída, e a pé até o ginásio, que agora abre.
+
+**Ajuste no `qa_voltara.py`:** o caso `ginasio_fechado` é da etapa 1, quando a porta não era warp. Ele começava em
+cima do gatilho (41,31) e subia direto para a porta, sem passar pelo gatilho. Agora começa em (41,32), como o jogador,
+e espera a fala e o passo para trás.
+
+**Regressão 61 (32/32).** Nesta rodada, a regressão passou a incluir o `qa_voltara_ginasio`, com a conferência de que o
+jogador anda depois de sair de cada porta de Voltara.

@@ -315,7 +315,7 @@
        "script": "_EV_scr_seq_T11_015 + 1",
        "initial_dir": 0,
        "param0": 0,
-@@ -225,123 +233,75 @@
+@@ -225,123 +233,85 @@
    ],
    "warp_events": [
      {
@@ -482,6 +482,16 @@
 +      "y": 0,
 +      "value": 0,
 +      "var": "VAR_TEMP_x4006"
++    },
++    {
++      "script": "_EV_scr_seq_T11_014 + 1",
++      "x": 265,
++      "z": 63,
++      "width": 1,
++      "length": 1,
++      "y": 0,
++      "value": 0,
++      "var": "VAR_TEMP_x4007"
      }
    ]
  }

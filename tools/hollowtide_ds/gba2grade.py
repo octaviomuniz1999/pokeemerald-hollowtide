@@ -318,8 +318,9 @@ CONSTRUCOES = {
              ajustes=[((49, 16), "D", "1")]),
         dict(rect=(8, 23, 11, 25), modelo=0x28, porta=(9, 25), warp=True, altura=1, nota="Centro Pokemon"),
         dict(rect=(14, 23, 17, 25), modelo=0x27, porta=(15, 25), warp=True, altura=1, nota="Poke Mart"),
-        # ginasio do Hoc: a porta fica fechada ate FLAG_HT_VOLTARA_DONE (etapa do ginasio)
-        dict(rect=(38, 26, 43, 30), modelo=0xFA, porta=(41, 30), warp=False, altura=1, nota="ginasio do Hoc (fechado)"),
+        # ginasio do Hoc: aberto na etapa 3 (03/12), leva ao ginasio de Saffron (T11GYM0101); ate FLAG_HT_VOLTARA_DONE
+        # o gatilho do tile da frente (41,31) devolve o jogador (no GBA, a porta fica fechada pelo metatile)
+        dict(rect=(38, 26, 43, 30), modelo=0xFA, porta=(41, 30), warp=True, altura=1, nota="ginasio do Hoc"),
         dict(rect=(53, 23, 56, 29), modelo=0xFE, pos=(55.0, 27.5), porta=None, warp=False, altura=1,
              nota="predio alto de apartamentos, sem porta"),
         # predio grande de apartamentos (porta trancada em 4,38): a casa grande de Saffron na frente (com a porta) e o

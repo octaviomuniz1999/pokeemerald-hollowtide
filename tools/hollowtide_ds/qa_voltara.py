@@ -28,7 +28,7 @@ CASOS = [
     ("sai_do_mart", "Voltara", (15, 26), ["UP", "ESPERA", "DOWN", "DOWN"], None, ("volta", (15, 26))),
     ("sai_da_casa1", "Voltara", (16, 36), ["UP", "ESPERA", "DOWN", "DOWN"], None, ("volta", (16, 36))),
     ("sai_da_casa2", "Voltara", (23, 36), ["UP", "ESPERA", "DOWN", "DOWN"], None, ("volta", (23, 36))),
-    ("ginasio_fechado", "Voltara", (41, 31), ["UP"], None, ("volta", (41, 31))),
+    ("ginasio_fechado", "Voltara", (41, 32), ["UP"], None, "gatilho"),  # etapa 3: a porta virou warp; o gatilho em (41,31) fala e devolve
     ("npc_hoc", "Voltara", (27, 19), [], "UP", "caixa"),
     ("npc_operario", "Voltara", (12, 21), [], "UP", "caixa"),
     ("npc_cientista", "Voltara", (40, 21), [], "UP", "caixa"),

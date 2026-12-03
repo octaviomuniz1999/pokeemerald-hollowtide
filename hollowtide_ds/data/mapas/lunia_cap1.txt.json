@@ -1473,8 +1473,8 @@
      265,
      62
     ],
-    "warp": false,
-    "nota": "ginasio do Hoc (fechado)"
+    "warp": true,
+    "nota": "ginasio do Hoc"
    },
    {
     "modelo": "ybc_h04 (predio alto de Saffron, sem entrada)",
