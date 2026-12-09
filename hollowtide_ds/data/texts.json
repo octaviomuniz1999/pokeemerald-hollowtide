@@ -2341,6 +2341,10 @@
   "18": {
    "gba": "Palm201_TextBoatCalm",
    "_por_que": "Tidemouth etapa 2 (09/12): fala do GBA no script do porto de Tidemouth (overlay 0815, script 013) (a balsa, depois do complexo)"
+  },
+  "19": {
+   "gba": "Palm270_TextSignOpen",
+   "_por_que": "Tidemouth etapa 3 (09/12): fala do GBA no script de Cinnabar (overlay 0815, script 009) (a placa do hotel, aberto depois do complexo)"
   }
  },
  "520": {
@@ -2454,6 +2458,122 @@
   "10": {
    "gba": "Palm204_TextNamiSurfHint",
    "_por_que": "Tidemouth etapa 2 (09/12): fala do GBA no script do Rocket Hideout B3F (overlay 0091)"
+  }
+ },
+ "454": {
+  "_": "ginasio de Tidemouth (interior do ginasio de Viridian, scripts 743 no overlay): a Nami, o guia e as estatuas; os nadadores falam pelo Trainers.c",
+  "0": {
+   "gba": "Palm205_TextNamiIntro",
+   "_por_que": "Tidemouth etapa 3 (09/12): ginasio da Nami (GBA PalmNamiGym) no interior do ginasio de Viridian (overlay 0743)"
+  },
+  "1": {
+   "gba": [
+    "Palm205_TextBadge",
+    "Palm205_TextBadgeExplain"
+   ],
+   "_por_que": "Tidemouth etapa 3 (09/12): ginasio da Nami (GBA PalmNamiGym) no interior do ginasio de Viridian (overlay 0743) (insignia: a 8a, Tide Badge, na vaga da Rising Badge, a do Waterfall no HGSS)"
+  },
+  "2": {
+   "gba": "Palm205_TextTM",
+   "_por_que": "Tidemouth etapa 3 (09/12): ginasio da Nami (GBA PalmNamiGym) no interior do ginasio de Viridian (overlay 0743): fala do HM07 Waterfall, depois do item, como no GBA"
+  },
+  "3": {
+   "gba": "Palm205_TextNamiAfter",
+   "_por_que": "Tidemouth etapa 3 (09/12): ginasio da Nami (GBA PalmNamiGym) no interior do ginasio de Viridian (overlay 0743)"
+  },
+  "6": {
+   "gba": "Palm205_TextGuide",
+   "_por_que": "Tidemouth etapa 3 (09/12): ginasio da Nami (GBA PalmNamiGym) no interior do ginasio de Viridian (overlay 0743). Sem as frases das piscinas e das alavancas: o quebra-cabeca do GBA nao foi portado (o HGSS nao tem piscina que se esvazia; fica o labirinto de setas do ginasio de Viridian), como os feixes do Hoc. No lugar delas, o aviso do guia do HGSS (o script do guia guarda o Pokemon que segue; o chao de setas nao o aceita), com 'unstable' trocado pelo que o chao faz",
+   "replace": [
+    [
+     "\\rThree pools block the way. The lever\\nbeside each pool drains a channel\\fthrough it.\\rDrain them one by one, and the water\\nwill lead you to Nami!",
+     "\\rThe floor here spins you around,\\nso put away your Pokémon... now!"
+    ]
+   ]
+  },
+  "7": {
+   "gba": "Palm205_TextGuideAfter",
+   "_por_que": "Tidemouth etapa 3 (09/12): ginasio da Nami (GBA PalmNamiGym) no interior do ginasio de Viridian (overlay 0743)"
+  },
+  "8": {
+   "gba": "Palm205_TextGuide",
+   "_por_que": "Tidemouth etapa 3 (09/12): ginasio da Nami (GBA PalmNamiGym) no interior do ginasio de Viridian (overlay 0743). Sem as frases das piscinas e das alavancas: o quebra-cabeca do GBA nao foi portado (o HGSS nao tem piscina que se esvazia; fica o labirinto de setas do ginasio de Viridian), como os feixes do Hoc. No lugar delas, o aviso do guia do HGSS (o script do guia guarda o Pokemon que segue; o chao de setas nao o aceita), com 'unstable' trocado pelo que o chao faz (a mesma fala, quando o guia vem ate a entrada na 1a visita)",
+   "replace": [
+    [
+     "\\rThree pools block the way. The lever\\nbeside each pool drains a channel\\fthrough it.\\rDrain them one by one, and the water\\nwill lead you to Nami!",
+     "\\rThe floor here spins you around,\\nso put away your Pokémon... now!"
+    ]
+   ]
+  },
+  "9": {
+   "gba": "Palm205_TextBoard",
+   "_por_que": "Tidemouth etapa 3 (09/12): ginasio da Nami (GBA PalmNamiGym) no interior do ginasio de Viridian (overlay 0743): o quadro do GBA nas estatuas da entrada, so o titulo (as linhas das alavancas saem com o quebra-cabeca); 'the Locks' com maiuscula, como titulo",
+   "replace": [
+    [
+     "\\r“Each lever drains one pool.\\nMind the order. Mind your step.”",
+     ""
+    ],
+    [
+     "· the Locks",
+     "· The Locks"
+    ]
+   ]
+  },
+  "10": {
+   "hgss_replace": [
+    [
+     "Viridian City Pokémon Gym",
+     "Tidemouth Gym · The Locks"
+    ],
+    [
+     "Blue",
+     "Nami"
+    ]
+   ],
+   "_por_que": "Tidemouth etapa 3 (09/12): ginasio da Nami (GBA PalmNamiGym) no interior do ginasio de Viridian (overlay 0743): com a insignia, o 'Certified Trainer' das estatuas do HGSS com o nome do ginasio e da lider (o GBA nao tem fala de estatua depois da vitoria)"
+  }
+ },
+ "482": {
+  "_": "Tidemouth Grand Hotel (1o andar da Radio Tower de Lavender, scripts 775 no overlay)",
+  "0": {
+   "gba": "Palm271_TextReception",
+   "_por_que": "Tidemouth etapa 3 (09/12): Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender (overlay 0775) (a recepcionista)"
+  },
+  "1": {
+   "gba": "Palm271_TextRest",
+   "_por_que": "Tidemouth etapa 3 (09/12): Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender (overlay 0775) (oferta do descanso, sim/nao)"
+  },
+  "2": {
+   "gba": "Palm271_TextMorning",
+   "_por_que": "Tidemouth etapa 3 (09/12): Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender (overlay 0775) (depois do descanso, que cura o time)"
+  },
+  "3": {
+   "gba": "Palm271_TextNoRest",
+   "_por_que": "Tidemouth etapa 3 (09/12): Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender (overlay 0775) (recusa)"
+  },
+  "4": {
+   "gba": "Palm271_TextConcierge",
+   "_por_que": "Tidemouth etapa 3 (09/12): Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender (overlay 0775) (o concierge)"
+  },
+  "5": {
+   "gba": "Palm271_TextStaff",
+   "_por_que": "Tidemouth etapa 3 (09/12): Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender (overlay 0775) (o funcionario na escada)"
+  },
+  "6": {
+   "gba": "Palm271_TextElevator",
+   "_por_que": "Tidemouth etapa 3 (09/12): Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender (overlay 0775) (o homem do elevador)"
+  },
+  "7": {
+   "gba": "Palm271_TextGuest1",
+   "_por_que": "Tidemouth etapa 3 (09/12): Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender (overlay 0775) (hospede 1)"
+  },
+  "8": {
+   "gba": "Palm271_TextGuest2",
+   "_por_que": "Tidemouth etapa 3 (09/12): Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender (overlay 0775) (hospede 2, a menina)"
+  },
+  "9": {
+   "gba": "Palm271_TextGuest3",
+   "_por_que": "Tidemouth etapa 3 (09/12): Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender (overlay 0775) (hospede 3)"
   }
  }
 }

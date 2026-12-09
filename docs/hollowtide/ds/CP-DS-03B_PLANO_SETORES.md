@@ -1896,3 +1896,59 @@ escritório (23,8). O escritório não depende de nenhuma flag do caminho.
 
 **Regressão 66 (38/38).** A regressão passou a incluir o `qa_tidemouth_complexo`. Tudo o mais passou como antes, com a
 Choice Band no Tyranitar da prova visual, o arm9 sem compressão (`map_headers.py`), o Cap. 1 inteiro e SAVE/CONTINUE.
+
+## Tidemouth (09/12) — etapa 3: o ginásio da Nami e o Grand Hotel
+
+**Abertura (`scr_seq_0815_T09.s`):** os gatilhos do ginásio (014) e do hotel (015) terminam sem fazer nada quando
+`FLAG_HT_TIDEMOUTH_COMPLEX_DONE` está ligada (Palm201_GymLock e Palm270_HotelClosed do GBA). A placa do hotel (009)
+mostra Palm270_TextSignOpen (msg 19 do banco 519; a msg 19 original, a do álbum de fotos do Blaine, não tem mais uso).
+
+**Ginásio (`T02GYM0101`, header 496, banco 454, overlay novo `scr_seq_0743_T02GYM0101.s`):** o labirinto de setas de
+Viridian fica; as piscinas e as alavancas do GBA, não.
+
+| Evento do GBA | No DS | Posição |
+|---|---|---|
+| Nami (Palm205_Nami, treinador 505) | objeto do Blue, script 000, `SPRITE_GSWOMAN2`, sem a flag dos dias da semana | (5,4) |
+| nadadora A (465) | objeto da Salma, visão 1 do HGSS | (2,37) |
+| nadador B (480) | objeto do Bonita | (2,23) |
+| nadadora C (458) | objeto da Elan (sai o Ida, o 2º objeto da dupla) | (5,11) |
+| guia (Palm205_Guide) | o guia do HGSS, script 001 (msgs 6-7) e gatilho 003 da 1ª visita (msg 8) | (7,46) |
+| quadro (Palm205_Board) | as duas estátuas, script 004 (msg 9; com a insígnia, msg 10) | (3,45), (7,45) |
+
+- **Nami (script 000):** `check_badge BADGE_RISING` → depois (msg 3). Senão msg 0, `trainer_battle 505`, `give_badge
+  BADGE_RISING`, fanfarra com a msg 1 (insígnia e explicação), `ITEM_HM07` pelo `std_obtain_item_verbose`, msg 2 (fala do
+  Waterfall). A Rising Badge é a que libera o Waterfall no HGSS.
+- **Script de nível (002):** `viridian_gym_init` (as setas) e `VAR_UNK_4127 = 0` (arma o gatilho do guia), sem a lógica
+  do Blue.
+- **Guia:** o script 003 do HGSS fica inteiro: na 1ª visita (`FLAG_UNK_13A`) ele vem até a entrada; em toda visita o
+  Pokémon que segue é guardado (o chão de setas não o aceita). A fala é a do GBA sem as frases das piscinas, com o aviso
+  do HGSS no lugar delas.
+- **Saem:** o Arabella e o Ida; o WAILMER da Nami (sem sprite parado).
+
+**Grand Hotel (`T05R0701`, header 439, banco 482, overlay novo `scr_seq_0775_T05R0701.s`):**
+
+| NPC do GBA (Palm271_*) | Objeto do HGSS | Script | Posição |
+|---|---|---|---|
+| recepcionista (descanso grátis, cura) | a recepcionista | 000 (msgs 0-3) | (7,10), atrás do balcão |
+| concierge | o diretor (1º objeto) | 001 | (10,8) |
+| funcionário ("Guests only") | o policial, `SPRITE_GSMAN2` | 002 | (16,3), ao pé da escada |
+| homem do elevador | o diretor (2º objeto), `SPRITE_GSMAN2` | 003 | (5,3) |
+| hóspede 1 | o homem parado, `SPRITE_WOMAN3` | 004 | (14,5), para a esquerda |
+| hóspede 2 (menina, anda à toa) | objeto novo (cópia do homem que anda), `SPRITE_GSGIRL1` | 005 | (4,4) |
+| hóspede 3 | o homem que anda, `SPRITE_GSMIDDLEMAN1`, parado | 006 | (3,6), para a direita |
+
+Saem as duas placas da Radio Tower; o AZUMARILL fica de fora (sem sprite parado).
+
+**Teste dirigido (`qa_tidemouth_ginasio.py`, 24 passos):** a flag do complexo é ligada direto na RAM. O endereço das
+flags sai da própria ROM: o teste compara a RAM antes e depois da fala da Nami em Tidemouth (que liga
+`FLAG_GOT_HM08`) e fica com o único byte que, além disso, tem ligadas as três flags que a prova liga no PC do quarto e
+desligada a do complexo. Sem o complexo: o gatilho do ginásio fala e devolve, a placa do hotel diz fechado. Com ele: a
+placa aberta, os dois gatilhos passam, as portas levam ao ginásio e ao hotel, o guia vem até a entrada. No ginásio: o
+guia, a estátua, os três nadadores, a Nami (luta, insígnia, HM07, fala do Waterfall) e a Nami de novo, sem luta. No
+hotel: a recepcionista (NÃO e SIM) e os seis outros NPCs (a menina, que anda, por tentativas de vários lados).
+
+**Regressão 67 (39/39).** A regressão passou a incluir o `qa_tidemouth_ginasio`. Tudo o mais passou como antes, com o
+complexo, o Cap. 1 inteiro e SAVE/CONTINUE.
+
+**Próxima etapa:** a Route 11 (GBA `PalmRoute11`, 48x36, a oeste de Tidemouth; portão das oito insígnias na
+saída leste e a entrada da caverna para a Liga).

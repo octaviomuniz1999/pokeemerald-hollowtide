@@ -1276,10 +1276,48 @@ ZONAS = {
                                   "_EV_scr_seq_T24R0701_001 + 1": ((8, 7), "baixo", {"graphics_id": "SPRITE_GSWOMAN2"})},
                          esconder={"_EV_scr_seq_T24R0701_002 + 1"},
                          destinos={0: ("MAP_T09", 4)}),
-    "448_T02GYM0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                           destinos={0: ("MAP_T09", 5)}),
-    "394_T05R0701": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                         destinos={0: ("MAP_T09", 7)}),
+    # (09/12, Tidemouth etapa 3) ginasio de Tidemouth (GBA PalmNamiGym) no interior do ginasio de Viridian, com o
+    # labirinto de setas do HGSS (as piscinas e as alavancas do GBA ficam de fora). A Nami no lugar do Blue (sempre no
+    # palco: sem a flag dos dias da semana). Os tres nadadores do GBA (treinadores 465, 480 e 458) nos lugares da Salma,
+    # do Bonita e da Elan, de baixo para cima como no GBA (A, B, C), com a visao do HGSS (1: o labirinto de setas joga o
+    # jogador na frente deles; com a visao 4 do GBA a luta comecaria no meio de um giro); os sprites dos treinadores do
+    # HGSS ficam (os nadadores do HGSS sao sprites dentro da agua). Saem o Arabella e o Ida (a dupla Elan & Ida vira um
+    # treinador so). O guia, as estatuas e o gatilho do guia na entrada continuam (scripts 001, 003 e 004)
+    "448_T02GYM0101": dict(
+        origem=(0, 0),
+        objetos={"_EV_scr_seq_T02GYM0101_000 + 1": ((5, 4), "baixo", {"graphics_id": "SPRITE_GSWOMAN2",
+                                                                       "hidden_flag": "FLAG_NOTHING"}),     # Nami
+                 "TRAINER_ACE_TRAINER_F_SALMA - 1 + _std_npc_trainer": ((2, 37), None, {
+                     "script": "465 - 1 + _std_npc_trainer"}),                                              # A
+                 "TRAINER_ACE_TRAINER_M_BONITA - 1 + _std_npc_trainer": ((2, 23), None, {
+                     "script": "480 - 1 + _std_npc_trainer"}),                                              # B
+                 "TRAINER_DOUBLE_TEAM_ELAN_AND_IDA - 1 + _std_npc_trainer": ((5, 11), None, {
+                     "script": "458 - 1 + _std_npc_trainer"})},                                             # C
+        esconder={"TRAINER_ACE_TRAINER_M_ARABELLA - 1 + _std_npc_trainer",
+                  "TRAINER_DOUBLE_TEAM_ELAN_AND_IDA - 1 + _std_npc_trainer_2"},
+        placas={}, tirar_placas=set(), warps={}, coord={},
+        destinos={0: ("MAP_T09", 5)}),
+    # (09/12, Tidemouth etapa 3) Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender: os
+    # sete NPCs do GBA (Palm271_*). A recepcionista no balcao do HGSS; o concierge ao lado do balcao, a direita, como no
+    # GBA; o funcionario que barra os andares de cima ao pe da escada (o lugar do policial do HGSS); o do elevador no
+    # canto de cima, a esquerda, como no GBA; os hospedes nos lugares do GBA (a menina anda a toa, como no GBA; e uma
+    # copia do homem que anda no HGSS). Sprites: GSMAN2 para os dois funcionarios (MAN_3 no GBA), WOMAN3, GSGIRL1 e
+    # GSMIDDLEMAN1 para os hospedes. Saem o diretor (os dois objetos dele: o concierge e o do elevador) e as duas placas
+    "394_T05R0701": dict(
+        origem=(0, 0),
+        objetos={"_EV_scr_seq_T05R0701_001 + 1": ((16, 3), "baixo", {"script": "_EV_scr_seq_T05R0701_002 + 1",
+                                                                      "graphics_id": "SPRITE_GSMAN2"}),     # funcionario
+                 "_EV_scr_seq_T05R0701_003 + 1": [
+                     ((10, 8), "baixo", {"script": "_EV_scr_seq_T05R0701_001 + 1",
+                                         "hidden_flag": "FLAG_NOTHING"}),                                    # concierge
+                     ((5, 3), "baixo", {"graphics_id": "SPRITE_GSMAN2", "hidden_flag": "FLAG_NOTHING"})],   # elevador
+                 "_EV_scr_seq_T05R0701_002 + 1": ((3, 6), "direita", {"script": "_EV_scr_seq_T05R0701_006 + 1",
+                                                                       "graphics_id": "SPRITE_GSMIDDLEMAN1"}),  # hospede 3
+                 "_EV_scr_seq_T05R0701_004 + 1": ((14, 5), "esquerda", {"graphics_id": "SPRITE_WOMAN3"})},  # hospede 1
+        novos_obj=[{"de": "394_T05R0701", "script": "_EV_scr_seq_T05R0701_002 + 1", "pos": (4, 4),
+                    "campos": {"script": "_EV_scr_seq_T05R0701_005 + 1", "graphics_id": "SPRITE_GSGIRL1"}}],  # hospede 2
+        placas={}, tirar_placas={"_EV_scr_seq_T05R0701_005 + 1", "_EV_scr_seq_T05R0701_006 + 1"}, warps={}, coord={},
+        destinos={0: ("MAP_T09", 7)}),
     # (09/12, Tidemouth etapa 2) complexo oceanico da Team Palm nos andares B2F e B3F do Rocket Hideout de Mahogany (o
     # B1F ja e a estacao do lago de Horizon, da mesma Team Palm). 1o andar (PalmOceanComplex1F) = B2F: o marinheiro
     # (Palm203_Boat) fica na escada de baixo, a esquerda (a que ia ao B1F e sai), no lugar do Lance; a balsa do porto

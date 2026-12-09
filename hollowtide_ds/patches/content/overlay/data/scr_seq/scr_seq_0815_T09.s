@@ -25,7 +25,7 @@
 // os gatilhos do GBA (Palm201_*, Palm270_*, Palm280_Terminal). A Nami fala da mare e marca FLAG_HT_TIDEMOUTH_NAMI_MET.
 // O porto (013), o ginasio (014) e o hotel (015) ficam fechados nesta etapa: o gatilho fala e devolve o jogador um passo
 // para baixo, como no GBA. Depois da Nami, o porto leva ao complexo da Team Palm (etapa 2, 09/12); o ginasio e o
-// hotel abrem com FLAG_HT_TIDEMOUTH_COMPLEX_DONE no GBA (etapa 3; ate la continuam fechados). A placa sul da Route 10 cai nas celulas de Tidemouth (016).
+// hotel abrem com FLAG_HT_TIDEMOUTH_COMPLEX_DONE, como no GBA (etapa 3, 09/12: os gatilhos passam e a placa do hotel muda). A placa sul da Route 10 cai nas celulas de Tidemouth (016).
 // Textos no banco 519.
 
 // text archive to grab from: 519.txt
@@ -121,6 +121,7 @@ scr_seq_T09_008:
 scr_seq_T09_009:
 	play_se SEQ_SE_DP_SELECT
 	lockall
+	goto_if_set FLAG_HT_TIDEMOUTH_COMPLEX_DONE, _HT_HotelSignOpen
 	npc_msg 12
 	wait_button
 	closemsg
@@ -196,6 +197,7 @@ _HT_BoatNo:
 
 // ginasio (Palm201_GymLock): o bilhete da Nami na porta; volta um passo
 scr_seq_T09_014:
+	goto_if_set FLAG_HT_TIDEMOUTH_COMPLEX_DONE, _HT_TriggerEnd
 	lockall
 	npc_msg 3
 	wait_button
@@ -207,12 +209,25 @@ scr_seq_T09_014:
 
 // hotel (Palm270_HotelClosed): a fala do recepcionista; volta um passo
 scr_seq_T09_015:
+	goto_if_set FLAG_HT_TIDEMOUTH_COMPLEX_DONE, _HT_TriggerEnd
 	lockall
 	npc_msg 6
 	wait_button
 	closemsg
 	apply_movement obj_player, _HT_StepDown
 	wait_movement
+	releaseall
+	end
+
+// (etapa 3) depois do complexo: ginasio e hotel abertos (Palm201_GymLock / Palm270_HotelClosed passam)
+_HT_TriggerEnd:
+	end
+
+// (etapa 3) placa do hotel aberto (Palm270_HotelSignOpen)
+_HT_HotelSignOpen:
+	npc_msg 19
+	wait_button
+	closemsg
 	releaseall
 	end
 

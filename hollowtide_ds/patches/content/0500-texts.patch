@@ -323,6 +323,29 @@
 -Have you been to Cinnabar?\rIt’s an island way south\nof here.
 +Batteries? Sold out. Flashlights?\nSold out. Everyone’s buying them.
 +They say Team Palm’s building never\nloses power. Funny, isn’t it?
+--- a/data/text/custom/454.txt
++++ b/data/text/custom/454.txt
+@@ -1,11 +1,11 @@
+-Blue: Yo! Finally got here, huh?\rI wasn’t in the mood at Cinnabar,\nbut now I’m ready to battle you.\r...\rYou’re telling me you conquered all\nthe Gyms in Johto?\rHahaha!\fHeh! Johto’s Gyms are that pathetic?\rHey, don’t worry about it.\nI’ll know if you are good or not by\fbattling you right now.\r
+-Blue: No way!\rHow the heck did I lose to you?\r...\rTch, all right...\fHere, take this.\fIt’s the Earth Badge.\r
+-{STRVAR_1 3, 0, 0} received\nthe Earth Badge from Blue!
+-Blue: With this Badge, you’ll be able\nto use the HM move Rock Climb!\fHere!\rTake this as well!\r
++Nami: You did it, {STRVAR_1 3, 0, 0}! The tide\nis back to normal, thanks to you.\rI love traveling. Every port has its\nown sea, its own rhythm.\rBut a Gym Leader has to stand firm,\neven when the waves get wild.\rRide the wave with me. Let’s go!
++{STRVAR_1 3, 0, 0} received the Tide Badge\nfrom Nami.\rThat’s the Tide Badge. With eight\nbadges, every Pokémon will obey you.\rAnd the Pokémon League will open\nits gates for you!\rHere, take this too.
++That’s Waterfall. Your Pokémon can\nclimb waterfalls with it.\rNevard will be so proud when I tell\nhim you beat me.\rThe League is past Route 11, across\nthe sea. Good luck, {STRVAR_1 3, 0, 0}!
++Nami: That mountain on the monitor…\nI can’t stop thinking about it.\rBut first, the League! Show them what\nTidemouth taught you!
+ Blue: It contains Trick Room!\rIt allows slower Pokémon to move\nbefore faster Pokémon for a while.\rIt’s a very tricky move, isn’t it?\nHence the name!
+ Blue: ...\rAll right, I was wrong. You’re the\nreal deal.\fYou are a good Trainer.\rBut I’m going to beat you someday.\nDon’t you forget it!
+-Yo, legend in the making!\rThe floor here is unstable,\nso you should put away your Pokémon\f...now!\rThe Gym Leader is a guy who battled\nthe Champion three years ago.\rHe’s no pushover.\nGive it everything you’ve got!
+-Man, you are truly tough...\rThat was such an inspirational battle.\nIt brought tears to my eyes.
+-Yo, legend in the making!\rThe floor here is unstable,\nso you should put away your Pokémon\f...now!\rThe Gym Leader is a guy who battled\nthe Champion three years ago.\rHe’s no pushover.\nGive it everything you’ve got!\r
+-Viridian City Pokémon Gym
+-Viridian City Pokémon Gym\rGym Leader: Blue\nCertified Trainer!\f{STRVAR_1 3, 0, 0}
++Hey, future Champion {STRVAR_1 3, 0, 0}!\rThis is the Locks. Nami uses\nWater-type Pokémon.\rThe floor here spins you around,\nso put away your Pokémon... now!\rGrass and Electric moves help a lot.
++All three locks open and Nami beaten!\nYou really ride the wave!
++Hey, future Champion {STRVAR_1 3, 0, 0}!\rThis is the Locks. Nami uses\nWater-type Pokémon.\rThe floor here spins you around,\nso put away your Pokémon... now!\rGrass and Electric moves help a lot.
++Tidemouth Gym · The Locks
++Tidemouth Gym · The Locks\rGym Leader: Nami\nCertified Trainer!\f{STRVAR_1 3, 0, 0}
 --- a/data/text/custom/455.txt
 +++ b/data/text/custom/455.txt
 @@ -1,4 +1,4 @@
@@ -514,6 +537,31 @@
 +Elder: Ah, a young traveler.\nSit, sit.\rThey say that, long ago, someone left\nhere the sign of a faithful guardian.\rA circle as pale as the moon, on the\nchest of a black dog.\rSome people believe that carrying the\nworld means not letting anyone help.\rBut even guardians need to rest.
 +Grandma tells that story to everyone\nwho passes through the village.\rI think she’s waiting for someone.
 \ No newline at end of file
+--- a/data/text/custom/482.txt
++++ b/data/text/custom/482.txt
+@@ -1,12 +1,12 @@
+-Welcome!\rFeel free to look around anywhere\non this floor.
+-Sorry, but you can only tour the\nground floor.\rEver since Johto’s Radio Tower was\ntaken over by a criminal gang,\fwe have had to step up our security.
+-Many people are hard at work here\nin the Radio Tower.\rThey must be doing their best to put\non good shows.
+-Oh, no, no, no!\rWe’ve been off the air ever since the\nPower Plant shut down.\rAll my efforts to start this station\nwould be wasted if I can’t broadcast.\fI’ll be ruined!
+-Ah! So you’re the {STRVAR_1 3, 0, 0} who\nsolved the Power Plant’s problem?\rThanks to you, I never lost my job.\nI tell you, you’re a real lifesaver!\fPlease take this as my thanks.\r
+-Ah! So you’re the {STRVAR_1 3, 0, 0} who\nsolved the Power Plant’s problem?\rThanks to you, I never lost my job.\nI tell you, you’re a real lifesaver!\fPlease take this as my thanks.\r
+-The Director loaded the EXPN Card\non {STRVAR_1 3, 0, 0}’s Pokégear!\r{STRVAR_1 3, 0, 0}’s Pokégear has been\nupgraded!
+-With that thing, you can tune in to\neven more radio programs here in\fKanto.\fGahahahaha!
+-Hey there!\nI am the super Music Director!\rHuh? Your Pokégear can’t tune in to my\nmusic shows.\rHow unfortunate!\rIf you upgrade it with the EXPN Card,\nyou can tune in.\fYou’d better get one!
+-Hey there!\nI am the super Music Director!\rI’m responsible for the gorgeous\nmelodies that go out over the air.\rDon’t be square. Grab your music\noff the air!
++Welcome to the Tidemouth Grand Hotel!\rOh! You’re the trainer who stopped the\ntide. Nami told us everything.
++Please, rest with us tonight. It’s on\nthe house, of course.
++Good morning! The sea is calm today.\rWe hope you enjoyed your stay.
++Our doors are always open to you.
++The water park reopened yesterday,\nand the ferries run on time again.\rTidemouth is back to normal!
++The upper floors are still drying out\nafter the flood. Guests only, please.
++The elevator is under maintenance.\nThe salt water got into everything.
++We stayed on the hill during the\nstorm. The view of the sea was scary.
++Mommy said Azumarill is the hotel’s\nmascot! It’s so round!
++I came for a quiet vacation and got a\nflood instead. Still a good story!
+ 1F Reception\n2F Sales\f3F Personnel\f4F Production\f5F Director’s Office\n
+ Perk Up Pokémon with Mellow Sounds\nof the Poké Flute.\rThe Poké Flute broadcast is only\navailable around the Kanto region.\rTry to tune in around the upper area\nof the radio!
 --- a/data/text/custom/483.txt
 +++ b/data/text/custom/483.txt
 @@ -1,24 +1,41 @@
@@ -795,6 +843,7 @@
 -Blaine: There, stand next to me!\r
 -Blaine: Oh, this is a good picture!
 -Blaine: Noooo!
+-Your Photo Album is full.\rAccess your PC to delete\nsome pictures.
 +Nami: Okay, nobody goes in the water\nfor now! Let’s get everyone organized!\r…Oh! You’re {STRVAR_1 3, 0, 0}, right? Nevard\ntold me about you.\rI’m Nami, the Gym Leader here.\nSorry, the Gym is closed. The tide\rkeeps rising, and people need help.\rI love traveling, but this is no\nsightseeing trip.\rThe water started rising when that\nTeam Palm “complex” showed up at sea.\rThose guys put an entire city at risk.
 +Nami: Help me keep people away from\nthe water, okay?\rThe ferry to the complex is suspended.\nI’m working on a way to get out there.
 +Sailor: Sorry! All ferries are\nsuspended until the tide calms down.
@@ -814,7 +863,7 @@
 +Route 10\nSouth: Tidemouth
 +Sailor: Nami asked me to take you out\nto that Team Palm complex.\rThe sea is rough. Ready to go?
 +Sailor: The sea’s calm again, thanks\nto you and Nami.\rWant a ride out to the old complex?\nNami is still there, checking things.
- Your Photo Album is full.\rAccess your PC to delete\nsome pictures.
++Tidemouth Grand Hotel\n“Rest where the tide sings.”
  There is a notice here...\rThe Cinnabar Gym has relocated\nto Seafoam Islands.\f           Blaine
  Cinnabar Island\nThe Ravaged Town of the Past
 --- a/data/text/custom/520.txt

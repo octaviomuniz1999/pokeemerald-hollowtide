@@ -153,6 +153,34 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 09/12/2026 — Tidemouth (etapa 3): o ginásio da Nami e o Grand Hotel
+- **Abertura:** depois do complexo (`FLAG_HT_TIDEMOUTH_COMPLEX_DONE`), os gatilhos do ginásio e do hotel deixam o
+  jogador passar e a placa do hotel diz "Rest where the tide sings.", como no GBA. Antes do complexo, nada muda.
+- **Ginásio ("the Locks"):** usa o interior do ginásio de Viridian (`T02GYM0101`), escolhido na etapa 1.
+  - O quebra-cabeça das três piscinas e das três alavancas fica de fora: o HGSS não tem piscina que se esvazia. Fica o
+    labirinto de setas de Viridian (mesmo caso dos portões do Tchum e dos feixes do Hoc). Saem as frases das piscinas e
+    das alavancas na fala do guia e no quadro da entrada.
+  - O guia continua vindo até a entrada na primeira visita e guardando o Pokémon que segue, como no HGSS: o chão de
+    setas não aceita o Pokémon que segue. No lugar das frases das alavancas, a fala do guia tem o aviso do HGSS ("put
+    away your Pokémon"), com "unstable" trocado pelo que o chão faz ("spins you around").
+  - A Nami fica no lugar do Blue, sempre no palco (sai a regra dos dias da semana). Ela dá a 8ª insígnia (Tide Badge,
+    na vaga da Rising Badge, que no HGSS libera o Waterfall) e o HM07 Waterfall, com as falas do GBA.
+  - Os três nadadores do GBA ficam nos lugares de três treinadores do HGSS, de baixo para cima (A, B, C), com a visão
+    do HGSS (1 tile): com a visão 4 do GBA, a luta começaria no meio de um giro das setas. Os sprites de nadador do HGSS
+    são de dentro da água; ficam os sprites dos treinadores do HGSS. As falas dos nadadores ficam como no GBA, mesmo as
+    que falam das alavancas (texto canônico das batalhas, como no Hoc).
+  - As estátuas mostram o título do quadro do GBA. Depois da insígnia mostram o "Certified Trainer" do HGSS, com o nome
+    do ginásio e da Nami (o GBA não tem fala de estátua depois da vitória).
+  - O WAILMER da Nami fica de fora: o HGSS não tem sprite parado dele.
+- **Grand Hotel:** usa o 1º andar da Radio Tower de Lavender (`T05R0701`). A recepcionista oferece o descanso de graça
+  e cura o time (sim/não), como no GBA. O concierge fica ao lado do balcão; o funcionário que barra os andares de cima
+  fica ao pé da escada, no lugar do policial do HGSS; o do elevador e os três hóspedes ficam nas posições do GBA (a
+  menina anda à toa, como no GBA). Saem o diretor e as duas placas da Radio Tower. O AZUMARILL mascote fica de fora
+  (sem sprite parado).
+- **Teste:** `qa_tidemouth_ginasio.py` liga a flag do complexo direto na RAM. O endereço das flags sai da própria ROM:
+  o teste compara a RAM antes e depois da fala da Nami em Tidemouth, que liga a flag dela. O caminho do complexo até o
+  console já é testado no `qa_tidemouth_complexo.py`.
+
 ## 09/12/2026 — Tidemouth (etapa 2): o complexo da Team Palm
 - **Flags:** a faixa de flags do HGSS sem uso em Lunia tinha acabado. O `flags.py` passou a ter uma terceira faixa: flags
   de Johto que só os mapas da história de Johto usam (fora de Lunia). `FLAG_HT_RECEIVED_SURF` usa `FLAG_GOT_HM03` e
@@ -174,7 +202,7 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
 - **Nome do lugar:** os três andares do esconderijo mostravam "Team Rocket HQ" ao entrar (desde a estação do lago de
   Horizon, 01/12). No GBA, a estação está na seção de mapa de Horizon e o complexo na de Tidemouth. O MAPSEC dos headers
   passou a seguir isso: o B1F mostra "Horizon City", e o B2F e o B3F mostram "Tidemouth". Não se inventou um nome novo.
-- O ginásio e o hotel continuam fechados; abrem na etapa 3.
+- O ginásio e o hotel continuam fechados; abriram na etapa 3 (seção acima).
 
 ## 09/12/2026 — Interiores de Tidemouth
 - **Casa 4:** a casa 6 de Lavender, escolhida na etapa 1, é no HGSS o memorial com túmulos. A casa 4 passa para a
