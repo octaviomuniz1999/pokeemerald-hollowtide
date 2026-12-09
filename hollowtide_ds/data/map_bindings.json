@@ -64,5 +64,10 @@
   "hgss_map": "MAP_W19",
   "encdata": "ENCDATA_W19_ROUTE_19",
   "lunia": "Route 10"
+ },
+ "MAP_PALM_TIDEMOUTH": {
+  "hgss_map": "MAP_T09",
+  "encdata": "ENCDATA_T09_CINNABAR_ISLAND",
+  "lunia": "Tidemouth"
  }
 }

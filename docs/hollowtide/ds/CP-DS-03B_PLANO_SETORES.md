@@ -1732,3 +1732,81 @@ conjunto 18 (o 12 já tinha o mar). A varredura de Voltara saiu igual à de ante
 
 **Regressão 63 (35/35).** A regressão passou a incluir o `qa_route10`. Tudo o mais passou como antes, com o Cap. 1
 inteiro e SAVE/CONTINUE.
+
+## Tidemouth (08/12) — etapa 1
+
+**Mapa (`gba2grade.py`):** `"Tidemouth": ("PalmTidemouth", 162, 115)`, abaixo da Route 10 (ligação "down",
+deslocamento -12). No desenho, ela ocupa as colunas 224-287 e as linhas 136-183. A linha de células 4 (linhas 128-159)
+fica com Tidemouth: nela caem as 8 linhas de baixo da Route 10, entre elas a placa sul.
+
+**Header (`land.json`):** `"Tidemouth": 57` (`MAP_T09`, Cinnabar, área 18, a mesma da Route 10). Os doadores de chão são
+os da Route 10 (186-189, 199, 200). As células (6,4) e (6,5), a oeste, só têm mar e árvores, mas ficam com o header 57
+(`headers_celula`): o motel e a casa 1 são vistos delas, e com o header padrão os modelos sumiam. `check_construcoes.py`
+ganhou `57: 17`.
+
+**Construções (`CONSTRUCOES["Tidemouth"]`, `modelos_area` da lista 17):**
+
+| Prédio do GBA | Porta | Modelo do HGSS |
+|---|---|---|
+| motel (Cove Lily Motel) | (7,13) | casa grande de Saffron (0x102) |
+| Centro Pokémon | (21,14) | Centro (0x28) |
+| Poké Mart | (27,14) | Mart (0x27) |
+| Grand Hotel | (44,16) | loja de departamentos de Celadon (0xF2) |
+| ginásio da Nami | (18,24) | ginásio de Vermilion (0xDB), porta no tile da esquerda |
+| casa 2 / casa 4 | (5,27) / (45,25) | casa de Vermilion (0xD7) |
+| terminal do porto | (33,36), sem warp | terminal do porto de Vermilion (0xDA) |
+
+Os lampiões do GBA são o poste de Olivine.
+
+**Nome, selvagens e textos:**
+- `MAPSEC_CINNABAR_ISLAND` → "Tidemouth" (`place_names.json`).
+- `ENCDATA_T09_CINNABAR_ISLAND` = `MAP_PALM_TIDEMOUTH` (`map_bindings.json`).
+- Banco 519 (17 mensagens): as falas do GBA. A placa do ginásio ganha uma quebra de página depois do título.
+- Flag: `FLAG_HT_TIDEMOUTH_NAMI_MET` = `FLAG_GOT_HM08`. O espaço livre de flags acabou; a etapa 2 precisa de uma faixa
+  nova para `FLAG_HT_TIDEMOUTH_COMPLEX_DONE`.
+
+**Eventos (patch 0764, zona `054_T09`; scripts no overlay 0815; patch 0765: `.equ` 005-016 no `event_T09.inc` e o
+script de nível de Cinnabar vazio):**
+
+| Evento do GBA | Posição | Script | Sprite |
+|---|---|---|---|
+| Nami | (31,18), olha para cima | 000 (marca NAMI_MET) | `SPRITE_GSWOMAN2` |
+| marinheiro | (24,19) | 001 | `SPRITE_SEAMAN_2` |
+| turista | (10,18) | 002 | `SPRITE_GSWOMAN1` |
+| recepcionista do hotel | (46,18) | 003 | `SPRITE_GSMAN3` |
+| marinheiro do porto | (35,38), para a esquerda | 004 | `SPRITE_SEAMAN` |
+| homem do ginásio | (16,28), para cima | 005 | `SPRITE_GSMAN2` |
+| garoto | (50,38) | 006 | `SPRITE_GSBOY1` |
+| senhora | (8,29) | 007 | `SPRITE_GSOLDWOMAN1` |
+| placas: cidade, hotel, porto, ginásio, terminal | (29,8), (39,14), (29,37), (13,27), (33,36) | 008-012 | — |
+| gatilhos: porto, ginásio (2 tiles), hotel | (33,37), (18-19,25), (44,17) | 013-015 | — |
+| placa sul da Route 10 | (21,54) da Route 10 | 016 | — |
+
+- Os 2 NPCs de Cinnabar e a bola da Magmarizer viram a Nami, o marinheiro e a turista. Os outros cinco são cópias do
+  objeto da Nami (`novos_obj`). Saem as placas e os itens escondidos de Cinnabar.
+- A placa sul da Route 10 saiu da zona `088_W19` (patch 0762); o script 004 do overlay 0958 ficou sem uso.
+- Warps na ordem do GBA:
+  - 0 → Centro de Cinnabar (`T09PC0101`);
+  - 1 → Mart de Pewter (`T03FS0101`);
+  - 2 → casa 2 de Pewter (`T03R0201`, motel);
+  - 3 → casa 2 de Viridian (`T02R0201`);
+  - 4 → casa 6 de Lavender (`T05R0601`);
+  - 5-6 → ginásio de Viridian (`T02GYM0101`, fechado);
+  - 7 → casa 7 de Lavender (`T05R0701`, hotel, fechado).
+  - O warp 0 de cada interior volta para a porta dele.
+
+**Teste dirigido (`qa_tidemouth.py`, 31 casos):**
+- a divisa com a Route 10 nos dois sentidos, a pé pela estrada do norte (a troca de header fica na linha 128 do
+  desenho);
+- as cinco portas abertas, com a ida e a volta;
+- os três gatilhos (o do ginásio pelas duas colunas);
+- os oito NPCs, a Nami duas vezes;
+- as cinco placas e a placa sul da Route 10.
+
+**Regressão 64 (36/36).** A regressão passou a incluir o `qa_tidemouth`. Tudo o mais passou como antes, com o Cap. 1
+inteiro e SAVE/CONTINUE.
+
+**Próximas etapas:**
+- 2: a balsa ao complexo da Team Palm, com uma faixa nova de flags.
+- 3: o ginásio da Nami e o hotel abertos.
+- Interiores com os NPCs do GBA (Palm202_*).

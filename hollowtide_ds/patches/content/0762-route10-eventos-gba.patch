@@ -1,6 +1,6 @@
 --- a/data/eventdata/zone_event/088_W19.json
 +++ b/data/eventdata/zone_event/088_W19.json
-@@ -3,58 +3,18 @@
+@@ -3,58 +3,10 @@
    "eventId": "088",
    "bg_events": [
      {
@@ -8,14 +8,10 @@
 -      "type": 2,
 -      "x": 1210,
 -      "z": 505,
-+      "script": "_EV_scr_seq_W19_005 + 1",
-+      "type": 1,
-+      "x": 244,
-+      "z": 99,
-       "y": 0,
-       "player_facing_dir": 4
-     },
-     {
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
 -      "script": "std_hiddenitem_w19_pearl_2",
 -      "type": 2,
 -      "x": 1198,
@@ -48,24 +44,24 @@
 -      "player_facing_dir": 4
 -    },
 -    {
--      "script": "_EV_scr_seq_W19_005 + 1",
--      "type": 1,
+       "script": "_EV_scr_seq_W19_005 + 1",
+       "type": 1,
 -      "x": 1208,
 -      "z": 453,
 -      "y": 0,
 -      "player_facing_dir": 4
 -    },
 -    {
-       "script": "_EV_scr_seq_W19_004 + 1",
-       "type": 1,
+-      "script": "_EV_scr_seq_W19_004 + 1",
+-      "type": 1,
 -      "x": 1200,
 -      "z": 468,
-+      "x": 257,
-+      "z": 130,
++      "x": 244,
++      "z": 99,
        "y": 0,
        "player_facing_dir": 4
      }
-@@ -62,53 +22,53 @@
+@@ -62,53 +14,53 @@
    "object_events": [
      {
        "id": "obj_W19_gsswimmerm",
@@ -152,7 +148,7 @@
        "y": 0
      },
      {
-@@ -116,7 +76,7 @@
+@@ -116,7 +68,7 @@
        "graphics_id": "SPRITE_GSSWIMMERW",
        "movement_type": 16,
        "trainer_type": 1,
@@ -161,7 +157,7 @@
        "script": "TRAINER_SWIMMER_F_DEBBIE - 1 + _std_npc_trainer",
        "initial_dir": 2,
        "param0": 0,
-@@ -133,7 +93,7 @@
+@@ -133,7 +85,7 @@
        "graphics_id": "SPRITE_STOP",
        "movement_type": 0,
        "trainer_type": 0,
@@ -170,7 +166,7 @@
        "script": 0,
        "initial_dir": 0,
        "param0": 0,
-@@ -150,7 +110,7 @@
+@@ -150,7 +102,7 @@
        "graphics_id": "SPRITE_STOP",
        "movement_type": 0,
        "trainer_type": 0,
@@ -179,7 +175,7 @@
        "script": 0,
        "initial_dir": 0,
        "param0": 0,
-@@ -167,7 +127,7 @@
+@@ -167,7 +119,7 @@
        "graphics_id": "SPRITE_STOP",
        "movement_type": 0,
        "trainer_type": 0,
@@ -188,7 +184,7 @@
        "script": 0,
        "initial_dir": 0,
        "param0": 0,
-@@ -184,7 +144,7 @@
+@@ -184,7 +136,7 @@
        "graphics_id": "SPRITE_STOP",
        "movement_type": 0,
        "trainer_type": 0,
@@ -197,7 +193,7 @@
        "script": 0,
        "initial_dir": 0,
        "param0": 0,
-@@ -201,7 +161,7 @@
+@@ -201,7 +153,7 @@
        "graphics_id": "SPRITE_BREAKROCK",
        "movement_type": 0,
        "trainer_type": 0,
@@ -206,7 +202,7 @@
        "script": "std_field_rock_smash",
        "initial_dir": 0,
        "param0": 0,
-@@ -218,7 +178,7 @@
+@@ -218,7 +170,7 @@
        "graphics_id": "SPRITE_BREAKROCK",
        "movement_type": 0,
        "trainer_type": 0,
@@ -215,7 +211,7 @@
        "script": "std_field_rock_smash",
        "initial_dir": 0,
        "param0": 0,
-@@ -235,7 +195,7 @@
+@@ -235,7 +187,7 @@
        "graphics_id": "SPRITE_BREAKROCK",
        "movement_type": 0,
        "trainer_type": 0,
@@ -224,7 +220,7 @@
        "script": "std_field_rock_smash",
        "initial_dir": 0,
        "param0": 0,
-@@ -252,7 +212,7 @@
+@@ -252,7 +204,7 @@
        "graphics_id": "SPRITE_BREAKROCK",
        "movement_type": 0,
        "trainer_type": 0,
@@ -233,7 +229,7 @@
        "script": "std_field_rock_smash",
        "initial_dir": 0,
        "param0": 0,
-@@ -269,7 +229,7 @@
+@@ -269,7 +221,7 @@
        "graphics_id": "SPRITE_BREAKROCK",
        "movement_type": 0,
        "trainer_type": 0,
@@ -242,7 +238,7 @@
        "script": "std_field_rock_smash",
        "initial_dir": 0,
        "param0": 0,
-@@ -286,7 +246,7 @@
+@@ -286,7 +238,7 @@
        "graphics_id": "SPRITE_WORKMAN",
        "movement_type": 15,
        "trainer_type": 0,
@@ -251,7 +247,7 @@
        "script": "_EV_scr_seq_W19_000 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -303,7 +263,7 @@
+@@ -303,7 +255,7 @@
        "graphics_id": "SPRITE_WORKMAN",
        "movement_type": 5,
        "trainer_type": 0,
@@ -260,7 +256,7 @@
        "script": "_EV_scr_seq_W19_001 + 1",
        "initial_dir": 3,
        "param0": 0,
-@@ -320,7 +280,7 @@
+@@ -320,7 +272,7 @@
        "graphics_id": "SPRITE_WORKMAN",
        "movement_type": 15,
        "trainer_type": 0,
@@ -269,7 +265,7 @@
        "script": "_EV_scr_seq_W19_002 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -337,7 +297,7 @@
+@@ -337,7 +289,7 @@
        "graphics_id": "SPRITE_WORKMAN",
        "movement_type": 5,
        "trainer_type": 0,
@@ -278,7 +274,7 @@
        "script": "_EV_scr_seq_W19_003 + 1",
        "initial_dir": 2,
        "param0": 0,
-@@ -362,25 +322,45 @@
+@@ -362,25 +314,45 @@
        "param2": 0,
        "movement_range_x": 0,
        "movement_range_z": 0,

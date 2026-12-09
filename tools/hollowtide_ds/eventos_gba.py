@@ -74,6 +74,9 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0758-voltara-scripts.patch        (script de nivel de Saffron vazio)
   0762-route10-eventos-gba.patch    (zone_event/088_W19.json: Route 10 original, header da Route 19 de Kanto)
   0763-route10-itens.patch          (scr_seq_0141.s: Deep Sea Scale, Damp Rock e Max Repel)
+  0764-tidemouth-eventos-gba.patch (zone_event/054_T09.json: Tidemouth original, header de Cinnabar; saidas dos
+                                   interiores)
+  0765-tidemouth-scripts.patch     (event_T09.inc: scripts 005-016 do overlay; script de nivel de Cinnabar vazio)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1092,9 +1095,9 @@ ZONAS = {
                  "std_itemball_w19_tm55": ((6, 21), None)},                                                  # Deep Sea Scale
         esconder={"TRAINER_SWIMMER_F_DEBBIE - 1 + _std_npc_trainer", 0, "std_field_rock_smash"} |
                  {f"_EV_scr_seq_W19_{n:03d} + 1" for n in range(4)},
-        placas={"_EV_scr_seq_W19_004 + 1": (21, 54),       # Palm200_SignSouth
-                "_EV_scr_seq_W19_005 + 1": (8, 23)},       # Palm200_SignBeacon
-        tirar_placas={"std_hiddenitem_w19_big_pearl", "std_hiddenitem_w19_pearl_2", "std_hiddenitem_w19_pearl",
+        placas={"_EV_scr_seq_W19_005 + 1": (8, 23)},       # Palm200_SignBeacon
+        # (03/12, Tidemouth) a placa sul (21,54) cai na celula (8,4), que fica com Tidemouth: vai para a zona 054_T09
+        tirar_placas={"_EV_scr_seq_W19_004 + 1", "std_hiddenitem_w19_big_pearl", "std_hiddenitem_w19_pearl_2", "std_hiddenitem_w19_pearl",
                       "std_hiddenitem_w19_revive", "std_hiddenitem_w19_max_elixir"},
         warps={}, coord={}, tirar_warps={"MAP_W19R0101"},
         novos_obj=[{"de": "017_R12", "script": "std_itemball_r12_calcium", "mapa": "Route10", "gba": (7, 42)},      # Damp Rock
@@ -1193,6 +1196,64 @@ ZONAS = {
         esconder={"TRAINER_PSYCHIC_M_FRANKLIN - 1 + _std_npc_trainer"},
         placas={}, tirar_placas=set(), warps={}, coord={},
         destinos={0: ("MAP_T11", 3)}),
+    # Tidemouth (PalmTidemouth, 03/12), header de Cinnabar (MAP_T09, area 18, a mesma da Route 10). Etapa 1: os 8 NPCs do
+    # GBA (Palm201_*), parados (a turista e o garoto andam a toa no GBA): os 2 NPCs de Cinnabar e a bola da Magmarizer
+    # viram a Nami, o marinheiro e a turista; os outros 5 sao copias do objeto da Nami com o script e o sprite trocados.
+    # Placas da cidade, do hotel, do porto, do ginasio e do terminal (scripts 008-012 do overlay 0815) e a placa sul da
+    # Route 10 (016, celula de Tidemouth); saem as placas e os itens escondidos de Cinnabar. Gatilhos do porto, do
+    # ginasio (2 tiles: a escada do ginasio tem 2 colunas; no GBA o gatilho cobre so a da esquerda) e do hotel (013-015).
+    # Portas na ordem do GBA: 0 Centro (o de Cinnabar), 1 Mart, 2 motel, 3 casa 2, 4 casa 4, 5-6 ginasio, 7 hotel
+    "054_T09": dict(
+        origem=ORIGENS["Tidemouth"],
+        objetos={"_EV_scr_seq_T09_000 + 1": ((31, 18), "cima", {"graphics_id": "SPRITE_GSWOMAN2",
+                                                               "hidden_flag": "FLAG_NOTHING"}),                 # Nami
+                 "_EV_scr_seq_T09_004 + 1": ((24, 19), "baixo", {"script": "_EV_scr_seq_T09_001 + 1",
+                                                                "graphics_id": "SPRITE_SEAMAN_2",
+                                                                "hidden_flag": "FLAG_NOTHING"}),                # marinheiro
+                 "std_itemball_t09_magmarizer": ((10, 18), "baixo", {"script": "_EV_scr_seq_T09_002 + 1",
+                                                                    "graphics_id": "SPRITE_GSWOMAN1",
+                                                                    "hidden_flag": "FLAG_NOTHING"})},           # turista
+        novos_obj=[{"de": "054_T09", "script": "_EV_scr_seq_T09_000 + 1", "mapa": "Tidemouth", "gba": g_, "lado": l_,
+                    "campos": {"script": f"_EV_scr_seq_T09_{n_:03d} + 1", "graphics_id": sp_, "hidden_flag": "FLAG_NOTHING"}}
+                   for n_, g_, l_, sp_ in ((3, (46, 18), "baixo", "SPRITE_GSMAN3"),            # recepcionista do hotel
+                                           (4, (35, 38), "esquerda", "SPRITE_SEAMAN"),         # marinheiro do porto
+                                           (5, (16, 28), "cima", "SPRITE_GSMAN2"),             # homem do ginasio
+                                           (6, (50, 38), "baixo", "SPRITE_GSBOY1"),            # garoto
+                                           (7, (8, 29), "baixo", "SPRITE_GSOLDWOMAN1"))],      # senhora
+        placas={},
+        tirar_placas={"_EV_scr_seq_T09_001 + 1", "_EV_scr_seq_T09_002 + 1", "std_hiddenitem_t09_w21_rare_candy",
+                      "std_hiddenitem_t09_iron", "std_hiddenitem_t09_star_piece"},
+        novos_bg=[{"script": f"_EV_scr_seq_T09_{n_:03d} + 1", "type": 1, "gba": g_, "player_facing_dir": 4}
+                  for n_, g_ in ((8, (29, 8)), (9, (39, 14)), (10, (29, 37)), (11, (13, 27)), (12, (33, 36)))],
+        novos_bg_extra=[{"script": "_EV_scr_seq_T09_016 + 1", "type": 1, "mapa": "Route10", "gba": (21, 54),
+                         "player_facing_dir": 4}],
+        novos_coord=[{"script": "_EV_scr_seq_T09_013 + 1", "gba": (33, 37), "width": 1, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4005"},                                                             # porto
+                     {"script": "_EV_scr_seq_T09_014 + 1", "gba": (18, 25), "width": 2, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4006"},                                                             # ginasio
+                     {"script": "_EV_scr_seq_T09_015 + 1", "gba": (44, 17), "width": 1, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4007"}],                                                            # hotel
+        warps={"MAP_T09PC0101": (21, 14)}, coord={},
+        novos_warp=[((27, 14), "MAP_T03FS0101", 0), ((7, 13), "MAP_T03R0201", 0), ((5, 27), "MAP_T02R0201", 0),
+                    ((45, 25), "MAP_T05R0601", 0), ((18, 24), "MAP_T02GYM0101", 0), ((19, 24), "MAP_T02GYM0101", 0),
+                    ((44, 16), "MAP_T05R0701", 0)],
+    ),
+    # interiores de Tidemouth (etapa 1: so as saidas, para os warps 1-7 da zona de Cinnabar acima; o Centro de Cinnabar
+    # ja sai no warp 0). Interiores livres do HGSS: o Mart de Pewter (Mart), a casa 2 de Pewter (motel), a casa 2 de
+    # Viridian (casa 2), a casa 6 de Lavender (casa 4), o ginasio de Viridian (ginasio, fechado nesta etapa) e a casa 7
+    # de Lavender (hotel, fechado nesta etapa). Os NPCs do GBA nos interiores ficam para a etapa seguinte
+    "427_T03FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                          destinos={0: ("MAP_T09", 1)}),
+    "425_T03R0201": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T09", 2)}),
+    "449_T02R0201": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T09", 3)}),
+    "393_T05R0601": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T09", 4)}),
+    "448_T02GYM0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                           destinos={0: ("MAP_T09", 5)}),
+    "394_T05R0701": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T09", 7)}),
 }
 
 
@@ -1717,6 +1778,23 @@ def main(hg, out):
     old = open(os.path.join(hg, rel)).read()
     open(os.path.join(out, "0758-voltara-scripts.patch"), "w").write(
         diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    # Tidemouth etapa 1 (03/12): eventos de Cinnabar nas posicoes do GBA e as saidas dos interiores (0764); os scripts
+    # 005-016 do overlay 0815 no include e o script de nivel de Cinnabar (Blue e Blaine) vazio (0765)
+    parts = []
+    for z_ in ("054_T09", "427_T03FS0101", "425_T03R0201", "449_T02R0201", "393_T05R0601", "448_T02GYM0101",
+               "394_T05R0701"):
+        zona(hg, out, z_, "0764.tmp"); parts.append(open(os.path.join(out, "0764.tmp")).read())
+    os.remove(os.path.join(out, "0764.tmp"))
+    open(os.path.join(out, "0764-tidemouth-eventos-gba.patch"), "w").write("".join(parts))
+    rel = "data/scr_seq/include/event_T09.inc"
+    old = open(os.path.join(hg, rel)).read()
+    k_ = old.index("\n.endif")
+    novos = "".join(f".equ _EV_scr_seq_T09_{n:03d}, {n}\n" for n in range(5, 17) if f"_EV_scr_seq_T09_{n:03d}," not in old)
+    parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T09_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    open(os.path.join(out, "0765-tidemouth-scripts.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

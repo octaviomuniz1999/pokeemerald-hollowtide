@@ -1530,5 +1530,133 @@
   "desconhecidos": {},
   "warps": [],
   "construcoes": []
+ },
+ "Tidemouth": {
+  "gba": "PalmTidemouth",
+  "origem": [
+   224,
+   136
+  ],
+  "tam": [
+   64,
+   48
+  ],
+  "desconhecidos": {},
+  "warps": [
+   [
+    245,
+    150,
+    "MAP_PACIFIDLOG_TOWN_POKEMON_CENTER_1F"
+   ],
+   [
+    251,
+    150,
+    "MAP_SOOTOPOLIS_CITY_MART"
+   ],
+   [
+    231,
+    149,
+    "MAP_LILYCOVE_CITY_COVE_LILY_MOTEL_1F"
+   ],
+   [
+    229,
+    163,
+    "MAP_SOOTOPOLIS_CITY_HOUSE2"
+   ],
+   [
+    269,
+    161,
+    "MAP_SOOTOPOLIS_CITY_HOUSE4"
+   ],
+   [
+    242,
+    160,
+    "MAP_PALM_NAMI_GYM"
+   ],
+   [
+    243,
+    160,
+    "MAP_PALM_NAMI_GYM"
+   ],
+   [
+    268,
+    152,
+    "MAP_PALM_GRAND_HOTEL"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "ybc_mmc (casa grande de Saffron)",
+    "porta_ds": [
+     231,
+     149
+    ],
+    "warp": true,
+    "nota": "motel"
+   },
+   {
+    "modelo": "pc (Centro Pokemon)",
+    "porta_ds": [
+     245,
+     150
+    ],
+    "warp": true,
+    "nota": "Centro Pokemon"
+   },
+   {
+    "modelo": "fs (Poke Mart)",
+    "porta_ds": [
+     251,
+     150
+    ],
+    "warp": true,
+    "nota": "Poke Mart"
+   },
+   {
+    "modelo": "ta_depart (loja de departamentos de Celadon)",
+    "porta_ds": [
+     268,
+     152
+    ],
+    "warp": true,
+    "nota": "Grand Hotel"
+   },
+   {
+    "modelo": "kbc_gym (ginasio de Vermilion)",
+    "porta_ds": [
+     242,
+     160
+    ],
+    "warp": true,
+    "nota": "ginasio da Nami"
+   },
+   {
+    "modelo": "kbc_h01 (casa de Vermilion)",
+    "porta_ds": [
+     229,
+     163
+    ],
+    "warp": true,
+    "nota": "casa (SOOTOPOLIS_CITY_HOUSE2)"
+   },
+   {
+    "modelo": "kbc_h01 (casa de Vermilion)",
+    "porta_ds": [
+     269,
+     161
+    ],
+    "warp": true,
+    "nota": "casa (SOOTOPOLIS_CITY_HOUSE4)"
+   },
+   {
+    "modelo": "kbc_port (terminal do porto de Vermilion)",
+    "porta_ds": [
+     257,
+     172
+    ],
+    "warp": false,
+    "nota": "terminal do porto, sem warp"
+   }
+  ]
  }
 }

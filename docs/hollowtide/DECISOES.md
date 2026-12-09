@@ -153,6 +153,32 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 08/12/2026 — Tidemouth (etapa 1)
+- **Header:** Tidemouth usa o de Cinnabar (`MAP_T09`, área 18), a mesma área da Route 10. Assim a linha de células que as
+  duas dividem não troca de conjunto de texturas nem de lista de construções. A placa no mapa passa a dizer
+  "Tidemouth", e a tabela de selvagens de Cinnabar recebe a de Tidemouth do GBA.
+- **Construções:** a lista de Cinnabar só tem o Centro e o Mart. Entram nela modelos de outras cidades, na planta do GBA:
+  - o motel é a casa grande de Saffron;
+  - o Grand Hotel é a loja de departamentos de Celadon;
+  - o ginásio da Nami é o de Vermilion, com a porta no tile da esquerda da porta dupla do GBA;
+  - as duas casas são casas simples;
+  - o terminal do porto é o de Vermilion, sem porta (no GBA ele também não tem warp).
+- **Portas:** os interiores são do HGSS e não tinham uso em Lunia:
+  - o Centro de Cinnabar e o Mart de Pewter;
+  - a casa 2 de Pewter (motel), a casa 2 de Viridian e a casa 6 de Lavender (as duas casas);
+  - o ginásio de Viridian e a casa 7 de Lavender. Esses dois ficam fechados nesta etapa.
+  - Nesta etapa os interiores têm só as saídas. Os NPCs do GBA entram na etapa seguinte, como em Voltara.
+- **NPCs e placas:** os oito NPCs do GBA ficam nas posições do GBA, parados (a turista e o garoto andam à toa no GBA).
+  Ficam também as cinco placas e a placa sul da Route 10, que cai numa célula de Tidemouth.
+  - A Nami conversa e marca a flag dela (`FLAG_HT_TIDEMOUTH_NAMI_MET`, no lugar da `FLAG_GOT_HM08`). O espaço livre de
+    flags acabou. A flag do complexo (`FLAG_HT_TIDEMOUTH_COMPLEX_DONE`) fica para a etapa 2, que precisa de uma faixa
+    nova.
+  - A placa do ginásio tem três linhas no GBA. O título vai numa página própria, como a do farol da Route 10.
+- **Bloqueios:** o porto, o ginásio e o hotel falam e devolvem o jogador um passo, como no GBA.
+  - O gatilho do ginásio cobre as duas colunas da escada. No GBA ele cobre só a da esquerda, e dava para passar pela
+    da direita.
+  - Nesta etapa o porto não leva ao complexo, mesmo depois da Nami. A balsa e o complexo da Team Palm são a etapa 2.
+
 ## 03/12/2026 — Route 10: a costa do farol
 - **Header:** a Route 10 usa o da Route 19 de Kanto (`MAP_W19`, área 18: praia, mar e grama alta). Ele não tinha uso
   em Lunia. A placa no mapa passa a dizer "Route 10", e a tabela de selvagens da Route 19 recebe a da Route 10 do GBA.

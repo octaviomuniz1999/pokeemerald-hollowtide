@@ -713,6 +713,46 @@
 +I saw lights under the water at night!\nBlue blinking lights. Like machines!
  AIPOM: Pom Pom!
  AIPOM: Pommm...
+--- a/data/text/custom/519.txt
++++ b/data/text/custom/519.txt
+@@ -1,20 +1,20 @@
+-Who are you?\rMy name’s Blue.\nI was once the Kanto Champion.\rAlthough it was short-lived thanks\nto Red...\fAnyway, take a good look around you...\r
+-Blue: A volcano erupts, and just\nlike that, a whole town disappears.\rWe can go on winning and losing in\nPokémon, but if nature so much as\ftwitches, we can be overwhelmed\fin a second...\rThat’s the way it is...\nBut, anyway, I’m still a Trainer.\rIf I see a strong opponent, it makes me\nwant to battle.\r
+-If you want to battle me...for real,\ncome to the Viridian Gym.\r
+-I’ll be waiting for you!\r
+-If you want to battle me...for real,\nshow me how many Kanto Badges\fyou’ve got.\r...\n{STRVAR_1 50, 0, 0}...\rYou’re not ready to battle me...
+-Blue: You are quite something!\nYou defeated Red!?\fThat’s great!\rLet’s take a picture together! {YESNO 0}
+-Blue: All right!\r
+-Blue: Thanks for the nice picture!
+-Blue: Oh, well...
+-Your Photo Album is full.\rAccess your PC and delete\nsome pictures.
+-Blaine: I’ll never give up until the \nday I’ve rebuilt the Cinnabar Gym!\rWhy not exchange numbers! {YESNO 0}
+-{STRVAR_1 3, 0, 0} registered Blaine\nin the Pokégear!
+-Blaine: Hmmm...\nWe should be able to battle\fon Tuesday evenings!
+-Blaine: Oh...how disappointing!
+-Blaine: Do we want to exchange\nnumbers? {YESNO 0}
+-Blaine: Oh, it is you!\nSay, do you want to take a picture\fwith me right here? {YESNO 0}
+-Blaine: There, stand next to me!\r
++Nami: Okay, nobody goes in the water\nfor now! Let’s get everyone organized!\r…Oh! You’re {STRVAR_1 3, 0, 0}, right? Nevard\ntold me about you.\rI’m Nami, the Gym Leader here.\nSorry, the Gym is closed. The tide\rkeeps rising, and people need help.\rI love traveling, but this is no\nsightseeing trip.\rThe water started rising when that\nTeam Palm “complex” showed up at sea.\rThose guys put an entire city at risk.
++Nami: Help me keep people away from\nthe water, okay?\rThe ferry to the complex is suspended.\nI’m working on a way to get out there.
++Sailor: Sorry! All ferries are\nsuspended until the tide calms down.
++The Gym’s door is locked.\rA note reads: “Out helping with the\nevacuation. Back soon! - Nami”
++I’ve sailed these waters for thirty\nyears. The sea’s never felt like this.\rIt’s like something far away is\npulling on it.
++I came here for a beach vacation!\nNow they say the beach might vanish!
++The Grand Hotel is closed. We moved\nall our guests to higher ground.
++That metal platform out at sea? Team\nPalm calls it an “Oceanic Complex.”\rTurbines, tanks, computers… They say\nit makes money. I say it makes waves.
++Nami’s Gym has locks, pools and three\nwater levels. Wait until you see it!\r…If the tide ever lets her open it.
++The pools at the water park keep\noverflowing by themselves!
++In my day, the tide went in and out\nlike breathing. Now it only comes in.
++Tidemouth\n“Where every journey meets the sea.”
++Tidemouth Grand Hotel\nTemporarily closed.
++Tidemouth Harbor\nFerries suspended until further notice.
++Tidemouth Pokémon Gym\rLeader: Nami\n“Ride the wave, don’t fight it.”
++Tidemouth Ferry Terminal\rClosed for repairs after the flood.\nBoats leave from the pier.
++Route 10\nSouth: Tidemouth
+ Blaine: Oh, this is a good picture!
+ Blaine: Noooo!
+ Your Photo Album is full.\rAccess your PC to delete\nsome pictures.
 --- a/data/text/custom/529.txt
 +++ b/data/text/custom/529.txt
 @@ -1,15 +1,17 @@

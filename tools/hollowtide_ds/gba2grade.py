@@ -333,6 +333,28 @@ CONSTRUCOES = {
         dict(rect=(14, 32, 18, 35), modelo=0xFB, porta=(16, 35), warp=True, altura=1, nota="casa (PALM_VOLTARA_HOUSE1)"),
         dict(rect=(21, 32, 25, 35), modelo=0x102, porta=(23, 35), warp=True, altura=1, nota="casa (PALM_VOLTARA_HOUSE2)"),
     ],
+    "Tidemouth": [
+        # (03/12) header de Cinnabar (area 18, lista de construcoes 17, a mesma da Route 10): o Centro e o Mart sao da
+        # lista; os outros modelos entram nela pelo land.json (modelos_area)
+        # motel (PALM_TIDEMOUTH_MOTEL = LilycoveCity_CoveLilyMotel_1F, porta 7,13): a casa grande de Saffron, da largura
+        # da planta do GBA (colunas 6-11), com a porta no mesmo tile
+        dict(rect=(6, 9, 11, 13), modelo=0x102, porta=(7, 13), warp=True, altura=1, nota="motel"),
+        dict(rect=(20, 11, 23, 14), modelo=0x28, porta=(21, 14), warp=True, altura=1, nota="Centro Pokemon"),
+        dict(rect=(26, 12, 29, 14), modelo=0x27, porta=(27, 14), warp=True, altura=1, nota="Poke Mart"),
+        # Grand Hotel (PALM_GRAND_HOTEL, porta 44,16): a loja de departamentos de Celadon (predio alto de porta no meio),
+        # com a porta no tile do GBA; as colunas 40-41 da planta viram grama. Fechado ate FLAG_HT_TIDEMOUTH_COMPLEX_DONE
+        # (o gatilho Palm270_HotelClosed em 44,17 devolve o jogador)
+        dict(rect=(42, 8, 45, 15), modelo=0xF2, porta=(44, 16), warp=True, altura=1, nota="Grand Hotel",
+             limpar=((40, 8, 41, 16), ".")),
+        # ginasio da Nami (PALM_NAMI_GYM, porta dupla 18-19,24): o ginasio de Vermilion, com a porta no tile da esquerda;
+        # o da direita fica parede. Trancado na etapa 1 (Palm201_GymLock em 18,25)
+        dict(rect=(14, 19, 23, 24), modelo=0xDB, porta=(18, 24), warp=True, altura=1, nota="ginasio da Nami"),
+        dict(rect=(4, 24, 7, 27), modelo=0xD7, porta=(5, 27), warp=True, altura=1, nota="casa (SOOTOPOLIS_CITY_HOUSE2)"),
+        dict(rect=(44, 22, 47, 25), modelo=0xD7, porta=(45, 25), warp=True, altura=1, nota="casa (SOOTOPOLIS_CITY_HOUSE4)"),
+        # terminal do porto: sem warp no GBA (Palm201_PortLock em 33,37 e a placa Palm280_Terminal em 33,36): o terminal
+        # do porto de Vermilion, com a porta decorativa no tile do GBA
+        dict(rect=(30, 31, 36, 36), modelo=0xDA, porta=(33, 36), warp=False, altura=1, nota="terminal do porto, sem warp"),
+    ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
@@ -445,7 +467,9 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # Voltara (03/12): a direita da Route 9 (ligacao "right", deslocamento 0): colunas 224-283, linhas 32-75
         "Voltara": ("PalmVoltara", 162, 11),
         # Route 10 (03/12): abaixo de Voltara (ligacao "down", deslocamento 12): colunas 236-273, linhas 76-135
-        "Route10": ("PalmRoute10", 174, 55)}
+        "Route10": ("PalmRoute10", 174, 55),
+        # Tidemouth (03/12): abaixo da Route 10 (ligacao "down", deslocamento -12): colunas 224-287, linhas 136-183
+        "Tidemouth": ("PalmTidemouth", 162, 115)}
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la

@@ -1,0 +1,453 @@
+--- a/data/eventdata/zone_event/054_T09.json
++++ b/data/eventdata/zone_event/054_T09.json
+@@ -3,42 +3,50 @@
+   "eventId": "054",
+   "bg_events": [
+     {
+-      "script": "_EV_scr_seq_T09_001 + 1",
+-      "type": 1,
+-      "x": 1036,
+-      "z": 502,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "_EV_scr_seq_T09_002 + 1",
+-      "type": 1,
+-      "x": 1033,
+-      "z": 496,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "std_hiddenitem_t09_w21_rare_candy",
+-      "type": 2,
+-      "x": 1030,
+-      "z": 481,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "std_hiddenitem_t09_iron",
+-      "type": 2,
+-      "x": 1044,
+-      "z": 506,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "std_hiddenitem_t09_star_piece",
+-      "type": 2,
+-      "x": 1041,
+-      "z": 493,
++      "script": "_EV_scr_seq_T09_008 + 1",
++      "type": 1,
++      "x": 253,
++      "z": 144,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T09_009 + 1",
++      "type": 1,
++      "x": 263,
++      "z": 150,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T09_010 + 1",
++      "type": 1,
++      "x": 253,
++      "z": 173,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T09_011 + 1",
++      "type": 1,
++      "x": 237,
++      "z": 163,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T09_012 + 1",
++      "type": 1,
++      "x": 257,
++      "z": 172,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T09_016 + 1",
++      "type": 1,
++      "x": 257,
++      "z": 130,
+       "y": 0,
+       "player_facing_dir": 4
+     }
+@@ -46,27 +54,78 @@
+   "object_events": [
+     {
+       "id": "obj_T09_gsleader16",
+-      "graphics_id": "SPRITE_GSLEADER16",
+-      "movement_type": 2,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_UNK_25A",
++      "graphics_id": "SPRITE_GSWOMAN2",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T09_000 + 1",
+-      "initial_dir": 3,
+-      "param0": 0,
+-      "param1": 0,
+-      "param2": 0,
+-      "movement_range_x": 0,
+-      "movement_range_z": 0,
+-      "x": 1036,
+-      "z": 494,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 255,
++      "z": 154,
+       "y": 0
+     },
+     {
+       "id": "obj_T09_gsleader15",
+-      "graphics_id": "SPRITE_GSLEADER15",
+-      "movement_type": 2,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_UNK_27D",
++      "graphics_id": "SPRITE_SEAMAN_2",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T09_001 + 1",
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 248,
++      "z": 155,
++      "y": 0
++    },
++    {
++      "id": "obj_T09_monstarball",
++      "graphics_id": "SPRITE_GSWOMAN1",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T09_002 + 1",
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 234,
++      "z": 154,
++      "y": 0
++    },
++    {
++      "id": 3,
++      "graphics_id": "SPRITE_GSMAN3",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T09_003 + 1",
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 270,
++      "z": 154,
++      "y": 0
++    },
++    {
++      "id": 4,
++      "graphics_id": "SPRITE_SEAMAN",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
+       "script": "_EV_scr_seq_T09_004 + 1",
+       "initial_dir": 2,
+       "param0": 0,
+@@ -74,35 +133,150 @@
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 1035,
+-      "z": 505,
+-      "y": 0
+-    },
+-    {
+-      "id": "obj_T09_monstarball",
+-      "graphics_id": "SPRITE_MONSTARBALL",
+-      "movement_type": 0,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ITEMBALL_T09_MAGMARIZER",
+-      "script": "std_itemball_t09_magmarizer",
++      "x": 259,
++      "z": 174,
++      "y": 0
++    },
++    {
++      "id": 5,
++      "graphics_id": "SPRITE_GSMAN2",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T09_005 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 1045,
+-      "z": 497,
++      "x": 240,
++      "z": 164,
++      "y": 0
++    },
++    {
++      "id": 6,
++      "graphics_id": "SPRITE_GSBOY1",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T09_006 + 1",
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 274,
++      "z": 174,
++      "y": 0
++    },
++    {
++      "id": 7,
++      "graphics_id": "SPRITE_GSOLDWOMAN1",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T09_007 + 1",
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 232,
++      "z": 165,
+       "y": 0
+     }
+   ],
+   "warp_events": [
+     {
+-      "x": 1039,
+-      "z": 502,
++      "x": 245,
++      "z": 150,
+       "dest_header_id": "MAP_T09PC0101",
+       "dest_warp_id": 0,
+       "y": 0
++    },
++    {
++      "x": 251,
++      "z": 150,
++      "dest_header_id": "MAP_T03FS0101",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
++      "x": 231,
++      "z": 149,
++      "dest_header_id": "MAP_T03R0201",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
++      "x": 229,
++      "z": 163,
++      "dest_header_id": "MAP_T02R0201",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
++      "x": 269,
++      "z": 161,
++      "dest_header_id": "MAP_T05R0601",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
++      "x": 242,
++      "z": 160,
++      "dest_header_id": "MAP_T02GYM0101",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
++      "x": 243,
++      "z": 160,
++      "dest_header_id": "MAP_T02GYM0101",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
++      "x": 268,
++      "z": 152,
++      "dest_header_id": "MAP_T05R0701",
++      "dest_warp_id": 0,
++      "y": 0
++    }
++  ],
++  "coord_events": [
++    {
++      "script": "_EV_scr_seq_T09_013 + 1",
++      "x": 257,
++      "z": 173,
++      "width": 1,
++      "length": 1,
++      "y": 0,
++      "value": 0,
++      "var": "VAR_TEMP_x4005"
++    },
++    {
++      "script": "_EV_scr_seq_T09_014 + 1",
++      "x": 242,
++      "z": 161,
++      "width": 2,
++      "length": 1,
++      "y": 0,
++      "value": 0,
++      "var": "VAR_TEMP_x4006"
++    },
++    {
++      "script": "_EV_scr_seq_T09_015 + 1",
++      "x": 268,
++      "z": 153,
++      "width": 1,
++      "length": 1,
++      "y": 0,
++      "value": 0,
++      "var": "VAR_TEMP_x4007"
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/427_T03FS0101.json
++++ b/data/eventdata/zone_event/427_T03FS0101.json
+@@ -109,9 +109,11 @@
+     {
+       "x": 4,
+       "z": 11,
+-      "dest_header_id": "MAP_T03",
+-      "dest_warp_id": 3,
++      "dest_header_id": "MAP_T09",
++      "dest_warp_id": 1,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/425_T03R0201.json
++++ b/data/eventdata/zone_event/425_T03R0201.json
+@@ -41,9 +41,11 @@
+     {
+       "x": 4,
+       "z": 8,
+-      "dest_header_id": "MAP_T03",
+-      "dest_warp_id": 1,
++      "dest_header_id": "MAP_T09",
++      "dest_warp_id": 2,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/449_T02R0201.json
++++ b/data/eventdata/zone_event/449_T02R0201.json
+@@ -75,9 +75,11 @@
+     {
+       "x": 4,
+       "z": 8,
+-      "dest_header_id": "MAP_T02",
+-      "dest_warp_id": 1,
++      "dest_header_id": "MAP_T09",
++      "dest_warp_id": 3,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/393_T05R0601.json
++++ b/data/eventdata/zone_event/393_T05R0601.json
+@@ -75,9 +75,11 @@
+     {
+       "x": 4,
+       "z": 17,
+-      "dest_header_id": "MAP_T05",
+-      "dest_warp_id": 5,
++      "dest_header_id": "MAP_T09",
++      "dest_warp_id": 4,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/448_T02GYM0101.json
++++ b/data/eventdata/zone_event/448_T02GYM0101.json
+@@ -144,8 +144,8 @@
+     {
+       "x": 5,
+       "z": 47,
+-      "dest_header_id": "MAP_T02",
+-      "dest_warp_id": 0,
++      "dest_header_id": "MAP_T09",
++      "dest_warp_id": 5,
+       "y": 0
+     }
+   ],
+--- a/data/eventdata/zone_event/394_T05R0701.json
++++ b/data/eventdata/zone_event/394_T05R0701.json
+@@ -127,9 +127,10 @@
+     {
+       "x": 3,
+       "z": 12,
+-      "dest_header_id": "MAP_T05",
+-      "dest_warp_id": 6,
++      "dest_header_id": "MAP_T09",
++      "dest_warp_id": 7,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file

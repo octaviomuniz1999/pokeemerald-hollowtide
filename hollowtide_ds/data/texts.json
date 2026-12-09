@@ -2257,5 +2257,82 @@
    ],
    "_por_que": "Route 10 original (03/12): fala do GBA no script da Route 19 de Kanto (overlay 0958) (a placa do farol) — o titulo da placa vai numa pagina propria (a caixa do DS tem 2 linhas; o texto do GBA tem 3 e a paginacao colava o titulo na frase)"
   }
+ },
+ "519": {
+  "_": "Tidemouth (header de Cinnabar, MAP_T09; scripts 815 no overlay)",
+  "0": {
+   "gba": "Palm201_TextNami",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (a Nami, primeira conversa)"
+  },
+  "1": {
+   "gba": "Palm201_TextNamiAgain",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (a Nami, de novo)"
+  },
+  "2": {
+   "gba": "Palm201_TextPortLock",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (o porto fechado)"
+  },
+  "3": {
+   "gba": "Palm201_TextGymLock",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (o ginasio fechado)"
+  },
+  "4": {
+   "gba": "Palm201_Sailor_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (o marinheiro)"
+  },
+  "5": {
+   "gba": "Palm201_Tourist_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (a turista)"
+  },
+  "6": {
+   "gba": "Palm201_HotelClerk_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (o recepcionista do hotel; tambem o gatilho da porta do hotel)"
+  },
+  "7": {
+   "gba": "Palm201_PortGuard_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (o marinheiro do porto)"
+  },
+  "8": {
+   "gba": "Palm201_GymGuard_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (o homem na frente do ginasio)"
+  },
+  "9": {
+   "gba": "Palm201_Kid_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (o garoto)"
+  },
+  "10": {
+   "gba": "Palm201_OldWoman_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (a senhora)"
+  },
+  "11": {
+   "gba": "Palm201_TownSign_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (a placa da cidade)"
+  },
+  "12": {
+   "gba": "Palm201_HotelSign_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (a placa do hotel, fechado)"
+  },
+  "13": {
+   "gba": "Palm201_PortSign_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (a placa do porto)"
+  },
+  "14": {
+   "gba": "Palm201_GymSign_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (a placa do ginasio) — o titulo da placa vai numa pagina propria (a caixa do DS tem 2 linhas; o texto do GBA tem 3 e a paginacao colava o titulo no nome da lider)",
+   "replace": [
+    [
+     "Gym\\nLeader",
+     "Gym\\rLeader"
+    ]
+   ]
+  },
+  "15": {
+   "gba": "Palm280_TextTerminal",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (a placa do terminal das balsas)"
+  },
+  "16": {
+   "gba": "Palm200_SignSouth_Text",
+   "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (a placa sul da Route 10, que cai nas celulas de Tidemouth)"
+  }
  }
 }
