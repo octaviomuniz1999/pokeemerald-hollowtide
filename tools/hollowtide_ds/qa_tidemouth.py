@@ -2,7 +2,7 @@
 """Teste dirigido de Tidemouth original (08/12, etapa 1), na ROM de conteudo + provas/visual + provas/porygon (warp pelo
 PC do quarto).
 Casos: Route 10 -> Tidemouth a pe pela estrada do norte e a volta; as cinco portas abertas (Centro de Cinnabar, Mart de
-Pewter, motel na casa 2 de Pewter, casas 2 e 4 nas casas de Viridian e de Lavender) e as saidas delas de volta para a
+Pewter, motel na casa 2 de Pewter, casas 2 e 4 nas casas de Viridian e de Cianwood) e as saidas delas de volta para a
 frente da porta; os tres gatilhos (porto, ginasio pelas duas colunas da escada e hotel: falam e devolvem o jogador); os
 oito NPCs (Nami duas vezes: primeira conversa e de novo); as cinco placas e a placa sul da Route 10 (celula de
 Tidemouth).
@@ -15,7 +15,7 @@ from qa_cap1 import walk, advance
 import lunia_mundo as L
 
 ROUTE10, TIDEMOUTH = 91, 57                    # MAP_W19, MAP_T09
-CENTRO, MART, MOTEL, CASA2, CASA4 = 508, 474, 472, 497, 438   # T09PC0101, T03FS0101, T03R0201, T02R0201, T05R0601
+CENTRO, MART, MOTEL, CASA2, CASA4 = 508, 474, 472, 497, 235   # T09PC0101, T03FS0101, T03R0201, T02R0201, T24R0701
 
 CASOS = [
     # nome, mapa de inicio, (x, y) do GBA, passos, lado para ler ou None, condicao. A divisa de header fica na linha 128

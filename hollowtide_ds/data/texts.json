@@ -2334,5 +2334,56 @@
    "gba": "Palm200_SignSouth_Text",
    "_por_que": "Tidemouth original (03/12): fala do GBA no script de Cinnabar (overlay 0815) (a placa sul da Route 10, que cai nas celulas de Tidemouth)"
   }
+ },
+ "520": {
+  "_": "Centro de Tidemouth (Centro de Cinnabar, MAP_T09PC0101; overlay 0816)",
+  "0": {
+   "gba": "Palm202_PcOldMan_Text",
+   "_por_que": "Tidemouth interiores (09/12): fala do GBA no NPC do HGSS do Centro de Cinnabar (o velho)"
+  },
+  "1": {
+   "gba": "Palm202_PcWoman_Text",
+   "_por_que": "Tidemouth interiores (09/12): fala do GBA no NPC do HGSS do Centro de Cinnabar (a moca)"
+  },
+  "2": {
+   "gba": "Palm202_PcGirl_Text",
+   "_por_que": "Tidemouth interiores (09/12): fala do GBA no NPC do HGSS do Centro de Cinnabar (a menina; script 003 novo do overlay 0816)"
+  }
+ },
+ "461": {
+  "_": "Mart de Tidemouth (Mart de Pewter, MAP_T03FS0101)",
+  "0": {
+   "gba": "Palm202_MartMan_Text",
+   "_por_que": "Tidemouth interiores (09/12): fala do GBA no NPC do HGSS do Mart de Pewter (o homem da capa de chuva)"
+  },
+  "1": {
+   "gba": "Palm202_MartGent_Text",
+   "_por_que": "Tidemouth interiores (09/12): fala do GBA no NPC do HGSS do Mart de Pewter (o senhor que vendeu o barco)"
+  }
+ },
+ "465": {
+  "_": "motel de Tidemouth (casa 2 de Pewter, MAP_T03R0201)",
+  "0": {
+   "gba": "Palm202_MotelOwner_Text",
+   "_por_que": "Tidemouth interiores (09/12): fala do GBA no NPC do HGSS da casa 2 de Pewter (o dono do motel)"
+  }
+ },
+ "456": {
+  "_": "casa 2 de Tidemouth (casa 2 de Viridian, MAP_T02R0201)",
+  "0": {
+   "gba": "Palm202_House1Woman_Text",
+   "_por_que": "Tidemouth interiores (09/12): fala do GBA no NPC do HGSS da casa 2 de Viridian (a moradora do WAILMER)"
+  }
+ },
+ "579": {
+  "_": "casa 4 de Tidemouth (casa 7 de Cianwood, MAP_T24R0701)",
+  "0": {
+   "gba": "Palm202_House2Man_Text",
+   "_por_que": "Tidemouth interiores (09/12): fala do GBA no NPC do HGSS da casa 7 de Cianwood (o morador)"
+  },
+  "1": {
+   "gba": "Palm202_House2Woman_Text",
+   "_por_que": "Tidemouth interiores (09/12): fala do GBA no NPC do HGSS da casa 7 de Cianwood (a moradora)"
+  }
  }
 }

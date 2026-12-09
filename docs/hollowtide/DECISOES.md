@@ -153,6 +153,21 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 09/12/2026 — Interiores de Tidemouth
+- **Casa 4:** a casa 6 de Lavender, escolhida na etapa 1, é no HGSS o memorial com túmulos. A casa 4 passa para a
+  casa 7 de Cianwood (`T24R0701`), uma casa comum sem uso em Lunia.
+- **NPCs do GBA (Palm202_*):** como em Voltara, os NPCs do HGSS com fala simples ficam nos lugares deles, com a fala e
+  o sprite do NPC do GBA, parados. Os outros saem (`hidden_flag`).
+  - Centro: o velho e a moça nos dois NPCs de Cinnabar. A menina entra num objeto novo, com um script novo no overlay
+    do Centro.
+  - Mart: o homem da capa de chuva e o senhor que vendeu o barco. Sai o balconista da loja especial de Pewter.
+  - Motel: o dono. Sai o NIDORAN.
+  - Casa 2: a moradora do WAILMER. Saem o homem, a menina, o SPEAROW e o RATTATA.
+  - Casa 4: o morador e a moradora. Sai a menininha.
+  - O AZUMARILL da casa 4 fica de fora: o HGSS não tem sprite parado dele (mesmo caso do PIPLUP da Chelsia e do ESPEON
+    da Jade).
+- O ginásio e o hotel continuam fechados; abrem na etapa 3.
+
 ## 08/12/2026 — Tidemouth (etapa 1)
 - **Header:** Tidemouth usa o de Cinnabar (`MAP_T09`, área 18), a mesma área da Route 10. Assim a linha de células que as
   duas dividem não troca de conjunto de texturas nem de lista de construções. A placa no mapa passa a dizer

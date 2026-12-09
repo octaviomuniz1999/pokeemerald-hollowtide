@@ -76,7 +76,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0763-route10-itens.patch          (scr_seq_0141.s: Deep Sea Scale, Damp Rock e Max Repel)
   0764-tidemouth-eventos-gba.patch (zone_event/054_T09.json: Tidemouth original, header de Cinnabar; saidas dos
                                    interiores)
-  0765-tidemouth-scripts.patch     (event_T09.inc: scripts 005-016 do overlay; script de nivel de Cinnabar vazio)
+  0765-tidemouth-scripts.patch     (event_T09.inc: scripts 005-016 do overlay; script de nivel de Cinnabar vazio;
+                                   event_T09PC0101.inc: script 003 do overlay 0816)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1235,20 +1236,43 @@ ZONAS = {
                       "var": "VAR_TEMP_x4007"}],                                                            # hotel
         warps={"MAP_T09PC0101": (21, 14)}, coord={},
         novos_warp=[((27, 14), "MAP_T03FS0101", 0), ((7, 13), "MAP_T03R0201", 0), ((5, 27), "MAP_T02R0201", 0),
-                    ((45, 25), "MAP_T05R0601", 0), ((18, 24), "MAP_T02GYM0101", 0), ((19, 24), "MAP_T02GYM0101", 0),
+                    ((45, 25), "MAP_T24R0701", 0), ((18, 24), "MAP_T02GYM0101", 0), ((19, 24), "MAP_T02GYM0101", 0),
                     ((44, 16), "MAP_T05R0701", 0)],
     ),
-    # interiores de Tidemouth (etapa 1: so as saidas, para os warps 1-7 da zona de Cinnabar acima; o Centro de Cinnabar
-    # ja sai no warp 0). Interiores livres do HGSS: o Mart de Pewter (Mart), a casa 2 de Pewter (motel), a casa 2 de
-    # Viridian (casa 2), a casa 6 de Lavender (casa 4), o ginasio de Viridian (ginasio, fechado nesta etapa) e a casa 7
-    # de Lavender (hotel, fechado nesta etapa). Os NPCs do GBA nos interiores ficam para a etapa seguinte
-    "427_T03FS0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    # interiores de Tidemouth (etapa 1: as saidas, para os warps 1-7 da zona de Cinnabar acima; o Centro de Cinnabar ja
+    # sai no warp 0). Interiores livres do HGSS: o Mart de Pewter (Mart), a casa 2 de Pewter (motel), a casa 2 de
+    # Viridian (casa 2), a casa 7 de Cianwood (casa 4), o ginasio de Viridian (ginasio, fechado nesta etapa) e a casa 7
+    # de Lavender (hotel, fechado nesta etapa)
+    # (09/12) a casa 4 era a casa 6 de Lavender, que no HGSS e o memorial com tumulos: passa para a casa 7 de Cianwood
+    # (09/12) os NPCs do GBA (Palm202_*): os do HGSS com fala simples ficam nos lugares deles, com a fala e o sprite do NPC
+    # do GBA, parados; os outros saem. Centro: o velho e a moca nos dois NPCs de Cinnabar e a menina num objeto novo
+    # (script 003 do overlay 0816); Mart: o homem da capa de chuva e o senhor do barco (sai o balconista da loja especial
+    # de Pewter); motel: o dono (sai o NIDORAN); casa 2: a moradora do WAILMER (saem o homem, a menina, o SPEAROW e o
+    # RATTATA); casa 4: o morador e a moradora (sai a menininha; o AZUMARILL do GBA fica de fora: sem sprite
+    # parado no HGSS)
+    "460_T09PC0101": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                          objetos={"_EV_scr_seq_T09PC0101_001 + 1": ((11, 18), "esquerda", {"graphics_id": "SPRITE_GSOLDMAN1"}),
+                                   "_EV_scr_seq_T09PC0101_002 + 1": ((6, 15), "baixo", {"graphics_id": "SPRITE_GSWOMAN1"})},
+                          novos_obj=[{"de": "460_T09PC0101", "script": "_EV_scr_seq_T09PC0101_002 + 1", "pos": (4, 17),
+                                      "lado": "baixo", "campos": {"script": "_EV_scr_seq_T09PC0101_003 + 1",
+                                                                  "graphics_id": "SPRITE_GSGIRL1"}}]),
+    "427_T03FS0101": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                          objetos={"_EV_scr_seq_T03FS0101_002 + 1": ((6, 9), "baixo", {"graphics_id": "SPRITE_GSMIDDLEMAN1"}),
+                                   "_EV_scr_seq_T03FS0101_003 + 1": ((10, 9), "baixo", {"graphics_id": "SPRITE_GSGENTLEMAN"})},
+                          esconder={"_EV_scr_seq_T03FS0101_000 + 1"},
                           destinos={0: ("MAP_T09", 1)}),
-    "425_T03R0201": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    "425_T03R0201": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                         objetos={"_EV_scr_seq_T03R0201_000 + 1": ((4, 5), "baixo")},
+                         esconder={"_EV_scr_seq_T03R0201_001 + 1"},
                          destinos={0: ("MAP_T09", 2)}),
-    "449_T02R0201": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    "449_T02R0201": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                         objetos={"_EV_scr_seq_T02R0201_000 + 1": ((5, 6), "direita", {"graphics_id": "SPRITE_GSOLDWOMAN1"})},
+                         esconder={f"_EV_scr_seq_T02R0201_{n:03d} + 1" for n in (1, 2, 3)},
                          destinos={0: ("MAP_T09", 3)}),
-    "393_T05R0601": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    "221_T24R0701": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                         objetos={"_EV_scr_seq_T24R0701_000 + 1": ((5, 5), "baixo", {"graphics_id": "SPRITE_GSMAN1"}),
+                                  "_EV_scr_seq_T24R0701_001 + 1": ((8, 7), "baixo", {"graphics_id": "SPRITE_GSWOMAN2"})},
+                         esconder={"_EV_scr_seq_T24R0701_002 + 1"},
                          destinos={0: ("MAP_T09", 4)}),
     "448_T02GYM0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
                            destinos={0: ("MAP_T09", 5)}),
@@ -1781,8 +1805,8 @@ def main(hg, out):
     # Tidemouth etapa 1 (03/12): eventos de Cinnabar nas posicoes do GBA e as saidas dos interiores (0764); os scripts
     # 005-016 do overlay 0815 no include e o script de nivel de Cinnabar (Blue e Blaine) vazio (0765)
     parts = []
-    for z_ in ("054_T09", "427_T03FS0101", "425_T03R0201", "449_T02R0201", "393_T05R0601", "448_T02GYM0101",
-               "394_T05R0701"):
+    for z_ in ("054_T09", "460_T09PC0101", "427_T03FS0101", "425_T03R0201", "449_T02R0201", "221_T24R0701",
+               "448_T02GYM0101", "394_T05R0701"):
         zona(hg, out, z_, "0764.tmp"); parts.append(open(os.path.join(out, "0764.tmp")).read())
     os.remove(os.path.join(out, "0764.tmp"))
     open(os.path.join(out, "0764-tidemouth-eventos-gba.patch"), "w").write("".join(parts))
@@ -1791,6 +1815,10 @@ def main(hg, out):
     k_ = old.index("\n.endif")
     novos = "".join(f".equ _EV_scr_seq_T09_{n:03d}, {n}\n" for n in range(5, 17) if f"_EV_scr_seq_T09_{n:03d}," not in old)
     parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
+    rel = "data/scr_seq/include/event_T09PC0101.inc"                  # (09/12) a menina do Centro (script 003, overlay 0816)
+    old = open(os.path.join(hg, rel)).read()
+    k_ = old.index("\n\n.equ obj_")
+    parts.append(diff(rel, old, old[:k_] + "\n.equ _EV_scr_seq_T09PC0101_003, 3" + old[k_:]))
     rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T09_hdr.s"))
     old = open(os.path.join(hg, rel)).read()
     parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))

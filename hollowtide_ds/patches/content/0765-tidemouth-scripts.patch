@@ -17,6 +17,16 @@
 +.equ _EV_scr_seq_T09_015, 15
 +.equ _EV_scr_seq_T09_016, 16
  .endif //SCR_SEQ_T09_H_
+--- a/data/scr_seq/include/event_T09PC0101.inc
++++ b/data/scr_seq/include/event_T09PC0101.inc
+@@ -4,6 +4,7 @@
+ .equ _EV_scr_seq_T09PC0101_000, 0
+ .equ _EV_scr_seq_T09PC0101_001, 1
+ .equ _EV_scr_seq_T09PC0101_002, 2
++.equ _EV_scr_seq_T09PC0101_003, 3
+ 
+ .equ obj_T09PC0101_pcwoman1, 0
+ .equ obj_T09PC0101_pcwoman2, 1
 --- a/data/scr_seq/scr_seq_0588_T09_hdr.s
 +++ b/data/scr_seq/scr_seq_0588_T09_hdr.s
 @@ -23,10 +23,5 @@

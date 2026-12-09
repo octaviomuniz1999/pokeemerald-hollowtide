@@ -1809,4 +1809,39 @@ inteiro e SAVE/CONTINUE.
 **Próximas etapas:**
 - 2: a balsa ao complexo da Team Palm, com uma faixa nova de flags.
 - 3: o ginásio da Nami e o hotel abertos.
-- Interiores com os NPCs do GBA (Palm202_*).
+- Interiores com os NPCs do GBA (Palm202_*): feito em 09/12, abaixo.
+
+## Tidemouth (09/12) — interiores
+
+**Casa 4:** a casa 6 de Lavender (`T05R0601`) é o memorial com túmulos do HGSS. O warp 4 de Tidemouth passa a levar à
+casa 7 de Cianwood (`T24R0701`, header 235, banco de texto 579), sem uso em Lunia. O warp 0 dela volta para a porta 4.
+
+**NPCs (zonas em `eventos_gba.py`, falas no `texts.json`):**
+
+| Interior | NPC do GBA | Objeto do HGSS | Posição | Sprite |
+|---|---|---|---|---|
+| Centro (`T09PC0101`, banco 520) | velho | script 001 | (11,18), para a esquerda | `SPRITE_GSOLDMAN1` |
+| | moça | script 002 | (6,15) | `SPRITE_GSWOMAN1` |
+| | menina | objeto novo, script 003 (overlay 0816) | (4,17) | `SPRITE_GSGIRL1` |
+| Mart (`T03FS0101`, banco 461) | homem da capa de chuva | script 002 | (6,9) | `SPRITE_GSMIDDLEMAN1` |
+| | senhor do barco | script 003 | (10,9) | `SPRITE_GSGENTLEMAN` |
+| Motel (`T03R0201`, banco 465) | dono | script 000 | (4,5) | — |
+| Casa 2 (`T02R0201`, banco 456) | moradora do WAILMER | script 000 | (5,6), para a direita | `SPRITE_GSOLDWOMAN1` |
+| Casa 4 (`T24R0701`, banco 579) | morador | script 000 | (5,5) | `SPRITE_GSMAN1` |
+| | moradora | script 001 | (8,7) | `SPRITE_GSWOMAN2` |
+
+- Escondidos: o balconista especial do Mart (000), o NIDORAN do motel (001), o homem, a menina, o SPEAROW e o RATTATA
+  da casa 2 (001-003) e a menininha da casa 4 (002).
+- O overlay `scr_seq_0816_T09PC0101.s` é o script do Centro de Cinnabar com o script 003 a mais. O `.equ` dele entra
+  no `event_T09PC0101.inc` pelo patch 0765.
+- O AZUMARILL da casa 4 fica de fora (sem sprite parado no HGSS).
+
+**Teste dirigido (`qa_tidemouth_interiores.py`, 12 casos):** as falas dos nove NPCs, com o jogador de frente para
+cada um, e três lugares vazios onde ficavam o NIDORAN, a menina da casa 2 e a menininha da casa 4. O
+`qa_tidemouth.py` passou a esperar o header 235 na porta da casa 4.
+
+**Regressão 65 (37/37).** A regressão passou a incluir o `qa_tidemouth_interiores`. Tudo o mais passou como antes,
+com o Cap. 1 inteiro e SAVE/CONTINUE. O container reiniciou no meio, e o script continuou pelos marcadores.
+
+**Próximas etapas:** 2 (a balsa ao complexo da Team Palm, com uma faixa nova de flags) e 3 (o ginásio da Nami e o
+hotel).

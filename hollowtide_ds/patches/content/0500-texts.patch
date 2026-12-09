@@ -295,6 +295,21 @@
 +I came by train from Ferralia. Now\nI’m stuck here until the power’s back.
 +The Pokémon Center has its own\ngenerator. Thank goodness!
 +My Rotom keeps escaping into the\noutlets! It loves this city.
+--- a/data/text/custom/456.txt
++++ b/data/text/custom/456.txt
+@@ -1,4 +1,4 @@
+-Do you put a lot of thought into naming\nyour Pokémon?\rGiving them good nicknames adds to the\nfun of trading with others.
++I keep my Wailmer in the bathtub\nuntil the sea calms down.
+ They’re Speary--a SPEAROW--and\nRattey--a RATTATA.
+ Speary: Ch-chun!
+ Rattey: Kikiii!
+--- a/data/text/custom/461.txt
++++ b/data/text/custom/461.txt
+@@ -1,2 +1,2 @@
+-Look! I have a GYARADOS!\rI raised it from a MAGIKARP slowly.\nIt finally evolved!
+-There once was a weird old man who\nsold MAGIKARP.\rThat boy got one and kept it for\na long time!
++Everyone’s buying rain gear and\nPotions. Business is booming… sadly.
++I sold my boat last month. Best\ndecision I ever made, it turns out.
 --- a/data/text/custom/462.txt
 +++ b/data/text/custom/462.txt
 @@ -1,10 +1,10 @@
@@ -316,6 +331,12 @@
 +Horizon City Pokémon Gym\rChelsia’s Certified Trainers:\n{STRVAR_1 3, 0, 0}
  Pewter City Pokémon Gym
  Pewter City Pokémon Gym\rLeader: Brock\nCertified Trainer!\f{STRVAR_1 3, 0, 0}
+--- a/data/text/custom/465.txt
++++ b/data/text/custom/465.txt
+@@ -1,2 +1,2 @@
+-NIDORAN♂, shake hands!
++Welcome to the Seashell Motel!\nWe’re full of evacuees right now.\rBut you can rest here anytime.
+ NIDORAN㊚: Gau gau!
 --- a/data/text/custom/466.txt
 +++ b/data/text/custom/466.txt
 @@ -1 +1,3 @@
@@ -753,6 +774,15 @@
  Blaine: Oh, this is a good picture!
  Blaine: Noooo!
  Your Photo Album is full.\rAccess your PC to delete\nsome pictures.
+--- a/data/text/custom/520.txt
++++ b/data/text/custom/520.txt
+@@ -1,2 +1,3 @@
+-I feel so sorry for Blaine.\nHe lost his Gym...
+-It’s been a year since the\nvolcano erupted.\rIt is so fortunate that everyone\nevacuated in time.
++I watched the water climb the pier\nsteps from this window. One by one.
++Nami and Nevard from Harvestvale are\nengaged. Did you know?
++Nami carried my grandma to the\nPokémon Center herself. She’s amazing!
+\ No newline at end of file
 --- a/data/text/custom/529.txt
 +++ b/data/text/custom/529.txt
 @@ -1,15 +1,17 @@
@@ -1090,6 +1120,14 @@
 -I heard that each Pokémon has its own\nnature, and it has something to do with\fPokémon stats!\n
 +When Pokémon battle, they eventually\nlevel up and become stronger.
 +If the Pokémon with you become\nstronger, you’ll be able to go\rfarther away from here.
+--- a/data/text/custom/579.txt
++++ b/data/text/custom/579.txt
+@@ -1,3 +1,3 @@
+-You came from Olivine?\rDo you remember the four islands\nalong the way?\rI heard that a mythical sea creature is\nhiding in them.
+-I heard that you can only see it if\nyou have a Silver Wing.\rIt must have the same scent as\nthe creature.
++The tide charts make no sense anymore.\nThe moon isn’t doing this.
++We put sandbags at the door. My\nAzumarill thinks it’s a game.
+ I’ve heard that the whirlpools around\nthe islands are caused by the\fsea creature.\rYou might need a special move to\nget past them.
 --- a/data/text/custom/581.txt
 +++ b/data/text/custom/581.txt
 @@ -1,23 +1,23 @@
