@@ -1,0 +1,52 @@
+--- a/data/scr_seq/include/event_W21.inc
++++ b/data/scr_seq/include/event_W21.inc
+@@ -4,6 +4,9 @@
+ .equ _EV_scr_seq_W21_000, 0
+ .equ _EV_scr_seq_W21_001, 1
+ 
++.equ _EV_scr_seq_W21_002, 2
++.equ _EV_scr_seq_W21_003, 3
++.equ _EV_scr_seq_W21_004, 4
+ .equ obj_W21_fishing_2, 0
+ .equ obj_W21_fishing_2_2, 1
+ .equ obj_W21_fishing_2_3, 2
+--- a/data/scr_seq/scr_seq_0730_W21_hdr.s
++++ b/data/scr_seq/scr_seq_0730_W21_hdr.s
+@@ -23,10 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 2, 0
+ 	.byte 0
+-
+ 	.balign 4
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -1436,7 +1436,7 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_192:
+-	setvar VAR_SPECIAL_x8008, 368
++	setvar VAR_SPECIAL_x8008, 29   // Hollowtide: Max Revive (PalmRoute11 38,4); era a TM41 da Route 8 de Kanto
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+@@ -1538,13 +1538,13 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_209:
+-	setvar VAR_SPECIAL_x8008, 51
++	setvar VAR_SPECIAL_x8008, 53   // Hollowtide: PP Max (PalmRoute11 21,27); era o PP Up da Route 15
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_210:
+-	setvar VAR_SPECIAL_x8008, 318
++	setvar VAR_SPECIAL_x8008, 23   // Hollowtide: Full Restore (PalmRoute11 4,22); era o Rose Incense da Route 15
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 

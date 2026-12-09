@@ -1658,5 +1658,37 @@
     "nota": "terminal do porto, sem warp"
    }
   ]
+ },
+ "Route11": {
+  "gba": "PalmRoute11",
+  "origem": [
+   176,
+   144
+  ],
+  "tam": [
+   48,
+   36
+  ],
+  "desconhecidos": {
+   "167": 1
+  },
+  "warps": [
+   [
+    185,
+    151,
+    "MAP_EVER_GRANDE_CITY"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "kn_chika (entrada do Underground de Kanto; caixa do nsbmd)",
+    "porta_ds": [
+     185,
+     151
+    ],
+    "warp": true,
+    "nota": "tunel da Liga (kn_chika)"
+   }
+  ]
  }
 }

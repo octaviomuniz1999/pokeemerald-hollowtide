@@ -80,6 +80,10 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                    event_T09PC0101.inc: script 003 do overlay 0816)
   0766-tidemouth-complexo.patch    (Tidemouth etapa 2: o complexo da Team Palm no B2F e no B3F do Rocket Hideout,
                                    zonas 234 e 235 e os scripts de nivel vazios)
+  0767-route11-eventos-gba.patch   (zone_event/090_W21.json: Route 11 original, header da Route 21 de Kanto;
+                                   zone_event/055_T10.json: a saida do Indigo Plateau para o tunel da Liga)
+  0768-route11-scripts.patch       (event_W21.inc: scripts 002-004 do overlay 0961; script de nivel da Route 21 vazio;
+                                   scr_seq_0141.s: Full Restore, Max Revive e PP Max)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1371,6 +1375,42 @@ ZONAS = {
         tirar_coord={f"_EV_scr_seq_D35R0104_{n:03d} + 1" for n in (2, 3, 7)},
         warps={}, coord={},
         destinos={i: ("MAP_D35R0103", i) for i in range(4)}),
+    # Route 11 (PalmRoute11, 09/12), header da Route 21 de Kanto (MAP_W21, area 18). Tres pescadores da Route 21 viram os
+    # Cooltrainers do GBA (Vincent, Felix e Leroy, com os sprites dos Ace Trainers do HGSS; a Felix tem o retrato e o
+    # sprite de mulher no GBA); os outros treinadores, o Cameron (pescador das segundas) e o homem da Route 21 saem.
+    # Itens: as bolas da Route 15 (PP Up, Rose Incense) e da Route 8 de Kanto (TM41), fora de Lunia, com o item trocado no
+    # scr_seq_0141 (0768). Placas leste e do tunel (scripts 002-003 do overlay 0961); o portao das insignias e um gatilho
+    # na entrada leste (004). O tunel da Liga (warp 0, porta da kn_chika em 9,7) leva ao Indigo Plateau (MAP_T10), que
+    # faz o papel da League Island do GBA (EverGrande); o warp 0 do Plateau (a saida para o Victory Road) volta ao tunel
+    "090_W21": dict(
+        origem=ORIGENS["Route11"],
+        objetos={"TRAINER_FISHERMAN_ARNOLD - 1 + _std_npc_trainer": ((36, 18), "baixo", {                  # Vincent
+                     "script": "508 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSMAN3", "param0": 2}),
+                 "TRAINER_FISHERMAN_MURPHY - 1 + _std_npc_trainer": ((24, 12), "cima", {                    # Felix
+                     "script": "436 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSWOMAN3", "param0": 1}),
+                 "TRAINER_FISHERMAN_LIAM - 1 + _std_npc_trainer": ((14, 9), "baixo", {                      # Leroy
+                     "script": "469 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_GSMAN3", "param0": 1})},
+        esconder={f"TRAINER_{t} - 1 + _std_npc_trainer" for t in (
+                     "FISHERMAN_GIDEON", "SWIMMER_F_NIKKI", "SWIMMER_F_CHELAN", "SWIMMER_F_KENDRA", "SWIMMER_M_TYSON",
+                     "SWIMMER_M_ESTEBAN", "SWIMMER_M_DUANE", "BIRD_KEEPER_GS_EASTON", "BIRD_KEEPER_GS_KINSLEY")} |
+                 {"_EV_scr_seq_W21_000 + 1", 65535},
+        placas={},
+        tirar_placas={"std_hiddenitem_w21_stardust", "std_hiddenitem_w21_stardust_2", "std_hiddenitem_w21_stardust_3",
+                      "std_hiddenitem_t09_w21_rare_candy"},
+        novos_bg=[{"script": "_EV_scr_seq_W21_002 + 1", "type": 1, "gba": (44, 19), "player_facing_dir": 4},   # leste
+                  {"script": "_EV_scr_seq_W21_003 + 1", "type": 1, "gba": (11, 8), "player_facing_dir": 4}],   # tunel
+        novos_coord=[{"script": "_EV_scr_seq_W21_004 + 1", "gba": (46, 20), "width": 1, "length": 2, "value": 0,
+                      "var": "VAR_TEMP_x4005"}],                                                    # portao das insignias
+        novos_obj=[{"de": "020_R15", "script": "std_itemball_r15_rose_incense", "mapa": "Route11", "gba": (4, 22)},  # Full Restore
+                   {"de": "013_R08", "script": "std_itemball_r08_tm41", "mapa": "Route11", "gba": (38, 4)},          # Max Revive
+                   {"de": "020_R15", "script": "std_itemball_r15_pp_up", "mapa": "Route11", "gba": (21, 27)}],       # PP Max
+        warps={}, coord={},
+        novos_warp=[((9, 7), "MAP_T10", 0)],
+    ),
+    # Indigo Plateau (MAP_T10) = League Island (09/12, Route 11): a saida para o Victory Road (warp 0) leva ao tunel da
+    # Route 11 (warp 0 da Route 21 de Kanto). O resto do Plateau fica como no HGSS ate a conversao da Liga
+    "055_T10": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                    destinos={0: ("MAP_W21", 0)}),
 }
 
 
@@ -1378,7 +1418,7 @@ def mover(j, z):
     ox, oy = z["origem"]
     w = lambda x, y: (X0 + ox + x, Z0 + oy + y)
     usados_obj = {}
-    for o in j["object_events"]:
+    for o in j.get("object_events", []):        # (09/12) o Indigo Plateau nao tem objetos
         if o["script"] in z["objetos"]:
             val = z["objetos"][o["script"]]
             if isinstance(val, list):                    # varios objetos com o mesmo script: na ordem do arquivo
@@ -1927,6 +1967,33 @@ def main(hg, out):
         old = open(os.path.join(hg, rel)).read()
         parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
     open(os.path.join(out, "0766-tidemouth-complexo.patch"), "w").write("".join(parts))
+    # Route 11 (09/12): eventos da Route 21 de Kanto nas posicoes do GBA e a saida do Indigo Plateau para o tunel (0767);
+    # os scripts 002-004 do overlay 0961 no include, o script de nivel da Route 21 (Cameron) vazio e os itens (0768)
+    parts = []
+    for z_ in ("090_W21", "055_T10"):
+        zona(hg, out, z_, "0767.tmp"); parts.append(open(os.path.join(out, "0767.tmp")).read())
+    os.remove(os.path.join(out, "0767.tmp"))
+    open(os.path.join(out, "0767-route11-eventos-gba.patch"), "w").write("".join(parts))
+    parts = []
+    rel = "data/scr_seq/include/event_W21.inc"
+    old = open(os.path.join(hg, rel)).read()
+    k_ = old.index("\n.equ obj_W21_")
+    novos = "".join(f"\n.equ _EV_scr_seq_W21_{n:03d}, {n}" for n in range(2, 5))
+    parts.append(diff(rel, old, old[:k_] + novos + old[k_:]))
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_W21_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    rel = "data/scr_seq/scr_seq_0141.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for scr, era, item, nota in (("210", 318, 23, "Full Restore (PalmRoute11 4,22); era o Rose Incense da Route 15"),
+                                 ("192", 368, 29, "Max Revive (PalmRoute11 38,4); era a TM41 da Route 8 de Kanto"),
+                                 ("209", 51, 53, "PP Max (PalmRoute11 21,27); era o PP Up da Route 15")):
+        a_ = f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {era}\n"
+        assert a_ in new, scr
+        new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0768-route11-scripts.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

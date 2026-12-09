@@ -109,7 +109,8 @@ MODELOS = {
     # escala do kbc_h01, que bate; o ginasio tem a caixa do de Vermilion e fica com a dos outros ginasios); portas e
     # dtile medidos no Cerulean do HGSS (objetos dos blocos 141-144 x warps da zona T04)
     0x114: dict(nome="hd_h01 (casa de Cerulean)", x0=-1.37, x1=1.55, z0=-1.24, porta=(0x11E, 0.19, 0.62, 0.0), dtile=(-0.5, 1.0)),
-    0x122: dict(nome="kn_chika (entrada do Underground de Kanto; caixa do nsbmd)", x0=-2.0, x1=2.25, z0=-1.5, porta=None, dtile=(0, 0)),
+    0x122: dict(nome="kn_chika (entrada do Underground de Kanto; caixa do nsbmd)", x0=-2.0, x1=2.25, z0=-1.5, porta=None,
+                dtile=(-0.5, 1.0)),   # (09/12) dtile medido no HGSS (bloco 153 x warp da R05); a Route 9 usa pos
     0x11C: dict(nome="hd_gym (ginasio de Cerulean)", x0=-3.6, x1=3.76, z0=-2.5, porta=(0x10, 0.0, 1.4, 0.0), dtile=(0, 1.5)),
     # Horizon (01/12): area 15 (Celadon; lista de construcoes 14). Caixas do cabecalho do nsbmd (escala do kbc_h01:
     # ~505 unidades por tile); portas e dtile medidos no Celadon do HGSS (objetos dos blocos 170-173 x warps da zona
@@ -355,6 +356,13 @@ CONSTRUCOES = {
         # do porto de Vermilion, com a porta decorativa no tile do GBA
         dict(rect=(30, 31, 36, 36), modelo=0xDA, porta=(33, 36), warp=False, altura=1, nota="terminal do porto, sem warp"),
     ],
+    "Route11": [
+        # (09/12) o tunel da Liga (warp 9,7 -> League Island; placa Palm210_SignCave em 11,8): o HGSS nao tem modelo de
+        # boca de caverna (as cavernas sao parte do terreno dos blocos originais); entra a entrada do Underground de
+        # Kanto (kn_chika, a escada coberta que desce para o tunel), encostada no paredao, com a porta no tile do GBA.
+        # Porta medida no HGSS: objeto 0x122 do bloco 153 (1307; 184,5) x warp da zona R05 (1306, 185)
+        dict(rect=(8, 5, 11, 6), modelo=0x122, porta=(9, 7), warp=True, altura=2, nota="tunel da Liga (kn_chika)"),
+    ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
@@ -469,7 +477,9 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # Route 10 (03/12): abaixo de Voltara (ligacao "down", deslocamento 12): colunas 236-273, linhas 76-135
         "Route10": ("PalmRoute10", 174, 55),
         # Tidemouth (03/12): abaixo da Route 10 (ligacao "down", deslocamento -12): colunas 224-287, linhas 136-183
-        "Tidemouth": ("PalmTidemouth", 162, 115)}
+        "Tidemouth": ("PalmTidemouth", 162, 115),
+        # Route 11 (09/12): a esquerda de Tidemouth (ligacao "left", deslocamento 8): colunas 176-223, linhas 144-179
+        "Route11": ("PalmRoute11", 114, 123)}
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
@@ -491,7 +501,10 @@ SECUNDARIOS = {"gTileset_Rustboro": {0x2A7: "c", 0x2BE: "c", 0x319: "c", 0x352: 
 # predio da empresa (a da Silph Co.), board_e na do ginasio
 _KANTO = {"_": 0x1F}
 PLACA_MODELO = {k: _KANTO for k in ("Tradepost", "Route5", "Pillarton", "Route6", "Serenia", "Route7", "Horizon",
-                                    "Route13", "Route8", "Passway", "Route9")}
+                                    "Route13", "Route8", "Passway", "Route9",
+                                    # (09/12, Route 11) a area 18 (Cinnabar, Routes 19 e 21) tambem: as placas da Route 10 e
+                                    # de Tidemouth tinham ficado com o board_b (caixa de correio); a lista 17 tem o board_c
+                                    "Route10", "Tidemouth", "Route11")}
 PLACA_MODELO["Voltara"] = {"_": 0x1D, "Palm191_StationSign": 0x1F, "Palm191_DataSign": 0x1F, "Palm191_GymSign": 0x21}
 MODELO_LAMPIAO = {"gTileset_Lilycove": 0xF8,                  # as_light, o poste de Olivine
                   "gTileset_Rustboro": 0x5F}                  # ko_light, o poste de Goldenrod (Ferralia)
@@ -697,12 +710,17 @@ def terracos(tiles, hh, w, h):
             hh[i] = H[i]
 
 
-TERRACOS = {"Route3", "Pillarton", "Route8", "Passway"}   # Route 8 (02/12): tres paredoes de montanha, cada um com escada
+TERRACOS = {"Route3", "Pillarton", "Route8", "Passway", "Route11"}   # Route 8 (02/12): tres paredoes de montanha, cada um com escada
 # Passway (02/12): o largo de cima (a trilha da Storm Trail) atras do paredao com a escada do guardiao
 # Altura somada ao mapa inteiro, para casar com o vizinho na divisa: Ferralia fica no plato da Route 3 (a placa do GBA:
 # "up the SERRA trail to the plateau and FERRALIA"), no nivel 4 do alto da Route 3; no nivel 1 a divisa virava um degrau
 # de 3 tiles que o jogador nao descia (teste dirigido de 25/11)
-ALTURA_BASE = {"Ferralia": 3, "Passway": 3}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
+ALTURA_BASE = {"Ferralia": 3, "Passway": 3}
+# Nivel fixo de um retangulo do mapa do GBA depois dos patamares (os tiles de pedra em volta sobem para o lado de cima
+# pela regra da rocha). Route 11 (09/12): o planalto de cima a esquerda (x 3-21, y 0-4), cercado pelos paredoes das
+# colunas 2 e 22 e pelo da linha 5-6, nao tem escada nem passagem: os patamares o deixavam no nivel 1, um buraco abaixo
+# da estrada (nivel 2). No GBA ele e o alto do paredao: nivel 3
+NIVEL_FIXO = {"Route11": [((3, 0, 21, 4), 3)]}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
 
 
 def heights(w, h, elev, tiles=None):
@@ -812,6 +830,16 @@ def build_global():
                 hh[i] = "r"
         if key in TERRACOS:
             terracos(tiles, hh, w, h)
+        if NIVEL_FIXO.get(key):
+            for (x0_, y0_, x1_, y1_), nv in NIVEL_FIXO[key]:
+                for y_ in range(y0_, y1_ + 1):
+                    for x_ in range(x0_, x1_ + 1):
+                        if tiles[y_ * w + x_] != "#" and hh[y_ * w + x_] != "r":
+                            hh[y_ * w + x_] = nv
+            novo_ = rocha_no_alto(tiles, [v if v == "r" else int(v) for v in hh], w, h)
+            for i_ in range(w * h):
+                if tiles[i_] == "#" and hh[i_] != "r":
+                    hh[i_] = novo_[i_]
         rochas_soltas(tiles, hh, w, h)
         if ALTURA_BASE.get(key):
             hh[:] = [v if v == "r" else int(v) + ALTURA_BASE[key] for v in hh]

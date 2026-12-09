@@ -1952,3 +1952,69 @@ complexo, o Cap. 1 inteiro e SAVE/CONTINUE.
 
 **Próxima etapa:** a Route 11 (GBA `PalmRoute11`, 48x36, a oeste de Tidemouth; portão das oito insígnias na
 saída leste e a entrada da caverna para a Liga).
+
+## Route 11 (09/12) — a estrada da Liga
+
+**Mapa (`gba2grade.py`):** `"Route11": ("PalmRoute11", 114, 123)`, a oeste de Tidemouth (ligação "left" do GBA,
+deslocamento 8). No desenho, ela ocupa as colunas 176-223 e as linhas 144-179, nas células (5,4), (6,4), (5,5) e (6,5)
+(antes mar e árvores).
+- Entra em `TERRACOS`: a praia fica no nível 1 e a estrada de cima, depois da escada do meio (30-31, 15-16), no nível 2.
+- `NIVEL_FIXO` (novo): depois dos patamares, um retângulo do mapa do GBA vai para um nível dado, e a pedra em volta é
+  recalculada pela regra da rocha. É usado no planalto fechado de cima à esquerda (x 3-21, y 0-4), que ficava no nível
+  1, um buraco abaixo da estrada; agora fica no nível 3.
+- O túnel da Liga (warp 9,7): `CONSTRUCOES["Route11"]` põe a `kn_chika` (0x122) com a porta no tile do GBA, encostada no
+  paredão (altura 2). O `dtile` dela foi medido no HGSS: objeto do bloco 153 (1307; 184,5) e warp da Route 5 de Kanto
+  (1306, 185), o que dá (-0,5; 1,0).
+- Placas: `PLACA_MODELO` passa a dar o `board_c` também à Route 10, a Tidemouth e à Route 11 (área 18). Antes, as placas
+  da Route 10 e de Tidemouth tinham ficado com o `board_b`, que nessa área sai como caixa de correio (5 placas
+  corrigidas, mais as 2 da Route 11).
+
+**Header (`land.json`):** `"Route11": 93` (`MAP_W21`, a Route 21 de Kanto, área 18), com os doadores da Route 10 (186-189,
+199, 200). Saem os `headers_celula` "6,4" e "6,5" → 57: essas células eram de Tidemouth só porque estavam vazias; agora
+são da Route 11, da mesma área (lista de construções 17). A lista 17 recebe a `kn_chika` (290). `check_construcoes.py`
+ganhou `93: 17`.
+
+**Nome, selvagens e textos:**
+- `MAPSEC_ROUTE_21` → "Route 11" (`place_names.json`).
+- `ENCDATA_W21_ROUTE_21` = `MAP_PALM_ROUTE11` (`map_bindings.json`).
+- Banco 743: placa leste (0), placa do túnel (1), fala do guarda do portão (2).
+
+**Eventos (patch 0767, zona `090_W21`; scripts no overlay novo `scr_seq_0961_W21.s`; patch 0768):**
+
+| Evento do GBA | Posição | Evento do HGSS | Sprite |
+|---|---|---|---|
+| Vincent (Cooltrainer, 508, visão 2) | (36,18), olha para baixo | pescador Arnold | `SPRITE_GSMAN3` |
+| Felix (Cooltrainer, 436, visão 1) | (24,12), para cima | pescador Murphy | `SPRITE_GSWOMAN3` |
+| Leroy (Cooltrainer, 469, visão 1) | (14,9), para baixo | pescador Liam | `SPRITE_GSMAN3` |
+| Full Restore | (4,22) | bola do Rose Incense da Route 15 (`novos_obj`) | — |
+| Max Revive | (38,4) | bola da TM41 da Route 8 de Kanto (`novos_obj`) | — |
+| PP Max | (21,27) | bola do PP Up da Route 15 (`novos_obj`) | — |
+| placa leste | (44,19) | script 002 | — |
+| placa do túnel | (11,8) | script 003 | — |
+| portão das insígnias (Palm210_BadgeGate) | gatilho (46,20), 1x2 | script 004 | — |
+| túnel da Liga | warp (9,7) → `MAP_T10`, warp 0 | `novos_warp` | — |
+
+- O portão (script 004): com `BADGE_RISING` (a insígnia da Nami) termina; sem ela, a fala do guarda e um passo para
+  leste (`MOVEMENT_STEP_RIGHT`), como no GBA.
+- Saem: os outros nove treinadores da Route 21, o Cameron (scripts 000-001, agora vazios, e o script de nível dos dias
+  da semana) e o homem sem script; os quatro itens escondidos.
+- Indigo Plateau (zona `055_T10`): o warp 0 (a saída para o Victory Road) passa a levar ao túnel (warp 0 da Route 21). O
+  `mover()` passou a aceitar zona sem objetos (o Plateau não tem nenhum).
+- Os itens trocados ficam no `scr_seq_0141`: 210 → Full Restore, 192 → Max Revive, 209 → PP Max.
+
+**Teste dirigido (`qa_route11.py`):**
+- a divisa nos dois sentidos (Route 11 → Tidemouth e Tidemouth → Route 11) e a escada do meio;
+- os três treinadores pela visão; as duas placas e os três itens;
+- o portão sem a 8ª insígnia (vindo de Tidemouth: a fala e o passo de volta);
+- o túnel: a porta leva ao Indigo Plateau, e a saída do Plateau volta ao túnel;
+- com a insígnia: vence a Nami no ginásio, acha na RAM o byte das insígnias e, na Route 11, liga o bit da Rising Badge.
+  O portão deixa passar. O byte é aquele em que o bit 7 liga na luta e que fica no perfil do jogador: logo antes vêm o
+  idioma (inglês), o sexo, o dinheiro (até 999999) e o nome, que termina em 0xFFFF. Só com o idioma e o sexo sobravam 4
+  candidatos (cópias fora do save); com o nome e o dinheiro sobra 1.
+
+**Varredura visual (`qa_visual.py Route11`, 20 capturas):** os paredões com face de pedra, o planalto de cima, a escada,
+a entrada do túnel com textura, os treinadores, os itens e a praia.
+
+**Regressão 68 (40/40).** A regressão passou a incluir o `qa_route11`. Tudo o mais passou como antes, com o Cap. 1 inteiro e SAVE/CONTINUE.
+
+**Próxima etapa:** a Liga (League Island do GBA no Indigo Plateau: Centro, Liga, Elite Four e o campeão Doge).

@@ -153,6 +153,28 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 09/12/2026 — Route 11: a estrada da Liga
+- **Lugar:** a Route 11 original fica a oeste de Tidemouth, na posição da ligação do GBA (colunas 176-223, linhas
+  144-179 do desenho). Ela usa o header da Route 21 de Kanto (o mar entre Pallet e Cinnabar). É a mesma área de
+  Tidemouth e da Route 10, então a divisa não troca texturas nem a lista de construções.
+- **Patamares:** o GBA desenha a rota plana, com paredões e uma escada no meio. No DS a praia fica embaixo, a estrada de
+  cima um nível acima, e a escada liga as duas. O planalto fechado de cima à esquerda (sem escada, como no GBA) fica no
+  nível 3, o alto do paredão.
+- **Túnel da Liga:** o HGSS não tem modelo de boca de caverna (as cavernas fazem parte do terreno dos mapas originais).
+  A entrada do túnel é a escada coberta do Underground de Kanto (`kn_chika`), encostada no paredão, com a porta no
+  tile do GBA.
+- **Destino do túnel:** no GBA o túnel leva à League Island (EverGrande). No DS ele leva ao Indigo Plateau, que fará esse
+  papel, e a saída do Plateau para o Victory Road volta ao túnel. O resto do Plateau continua como no HGSS até a
+  conversão da Liga, que é a próxima etapa.
+- **Portão das insígnias:** é um gatilho na entrada leste, como no GBA (sem NPC do guarda). Sem a insígnia da Nami (a
+  8ª), aparece a fala do guarda e o jogador dá um passo de volta para leste.
+- **Treinadores e itens:**
+  - Os três Cooltrainers ficam com os sprites dos Ace Trainers do HGSS. A Felix tem retrato e sprite de mulher no GBA, e
+    isso fica.
+  - Os itens (Full Restore, Max Revive, PP Max) usam bolas de rotas de Kanto fora de Lunia, com o item trocado.
+- **Placas de Kanto na área 18:** as placas da Route 10 e de Tidemouth tinham ficado com a placa de Johto, que nas áreas
+  de Kanto aparece como caixa de correio vermelha. As três rotas da área passam a usar a placa de Kanto (`board_c`).
+
 ## 09/12/2026 — Tidemouth (etapa 3): o ginásio da Nami e o Grand Hotel
 - **Abertura:** depois do complexo (`FLAG_HT_TIDEMOUTH_COMPLEX_DONE`), os gatilhos do ginásio e do hotel deixam o
   jogador passar e a placa do hotel diz "Rest where the tide sings.", como no GBA. Antes do complexo, nada muda.

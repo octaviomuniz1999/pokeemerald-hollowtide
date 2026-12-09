@@ -2258,6 +2258,21 @@
    "_por_que": "Route 10 original (03/12): fala do GBA no script da Route 19 de Kanto (overlay 0958) (a placa do farol) — o titulo da placa vai numa pagina propria (a caixa do DS tem 2 linhas; o texto do GBA tem 3 e a paginacao colava o titulo na frase)"
   }
  },
+ "743": {
+  "_": "Route 11 (header da Route 21 de Kanto, MAP_W21; scripts 961 no overlay)",
+  "0": {
+   "gba": "Palm210_SignEast_Text",
+   "_por_que": "Route 11 original (09/12): fala do GBA no script da Route 21 de Kanto (overlay 0961) (a placa leste)"
+  },
+  "1": {
+   "gba": "Palm210_SignCave_Text",
+   "_por_que": "Route 11 original (09/12): fala do GBA no script da Route 21 de Kanto (overlay 0961) (a placa do tunel da Liga)"
+  },
+  "2": {
+   "gba": "Palm210_TextBadgeGate",
+   "_por_que": "Route 11 original (09/12): fala do GBA no script da Route 21 de Kanto (overlay 0961) (o guarda do portao das insignias, Palm210_BadgeGate)"
+  }
+ },
  "519": {
   "_": "Tidemouth (header de Cinnabar, MAP_T09; scripts 815 no overlay)",
   "0": {

@@ -29,7 +29,8 @@
    "Route9": 18,
    "Voltara": 59,
    "Route10": 91,
-   "Tidemouth": 57
+   "Tidemouth": 57,
+   "Route11": 93
   },
   "padrao": 60,
   "modelos_area": [
@@ -146,9 +147,10 @@
      215,
      221,
      218,
-     248
+     248,
+     290
     ],
-    "_por_que": "03/12 (Tidemouth, header de Cinnabar, area 18): a lista 17 (Pallet, Cinnabar, Route 19) so tem o Centro e o Mart dos predios de Tidemouth. Entram a casa grande de Saffron e a porta dela (motel), a loja de departamentos de Celadon (Grand Hotel), o ginasio de Vermilion e a porta de ginasio, a casa de Vermilion e a porta dela, o terminal do porto de Vermilion e o poste de Olivine (lampioes do GBA)"
+    "_por_que": "03/12 (Tidemouth, header de Cinnabar, area 18): a lista 17 (Pallet, Cinnabar, Route 19) so tem o Centro e o Mart dos predios de Tidemouth. Entram a casa grande de Saffron e a porta dela (motel), a loja de departamentos de Celadon (Grand Hotel), o ginasio de Vermilion e a porta de ginasio, a casa de Vermilion e a porta dela, o terminal do porto de Vermilion e o poste de Olivine (lampioes do GBA). (09/12, Route 11, header da Route 21 de Kanto, a mesma area 18) entra a entrada do Underground de Kanto (kn_chika), a boca do tunel da Liga"
    }
   ],
   "nota": "CP-DS-03B: Dawnmere, Route 1, Harvestvale e Route 2 convertidos dos mapas do GBA (gba2grade.py), a partir da celula (0,0) da matriz 0 (canto superior esquerdo, vazio no HGSS). O desenho fica deslocado (30,21) para que cada celula tenha um mapa so (um header por celula). A Route 2 usa o header R30; o fim dela (linhas 32-47 do GBA) divide a linha de blocos 5 com Breezeport e fica com o header de Breezeport (T26, area 7: doadores de material de Olivine e da Route 39). A borda externa do desenho tem colisao. Os mapas do caminho A ficam nas celulas antigas, sem eventos.",
@@ -159,9 +161,7 @@
    "7,10": 17,
    "6,8": 15,
    "7,2": 59,
-   "8,2": 59,
-   "6,4": 57,
-   "6,5": 57
+   "8,2": 59
   },
   "doadores_por_header": {
    "77": [
@@ -304,6 +304,14 @@
     189,
     199,
     200
+   ],
+   "93": [
+    186,
+    187,
+    188,
+    189,
+    199,
+    200
    ]
   },
   "substituir": {
@@ -378,7 +386,8 @@
   "_route9_por_que": "02/12: Route 9 original (PalmRoute09, o Iron Corridor) na area livre de cima do desenho (176-223 x 32-67): a leste da Passway o desenho nao tem largura (a vila acaba no x 257 e a rota tem 48 de largura) e Voltara, a leste da rota, fica alinhada as celulas 7-8. Header MAP_R10 (a Route 10 de Kanto, area 13, a mesma das Routes 7 e 13; lista de construcoes 12, que tem a entrada do metro de Kanto, kn_chika, usada como a subestacao). Banco de textos 341 e musica 1053 (a da Route 9 de Kanto, como a Route 7) ficam. Doadores: o bloco 140 da Route 10 e os da area 13 (137-139 da Route 9 de Kanto, 148-149); a cerca do gerador (as grades dos trilhos, linhas 8 e 10 do GBA) vira a fence_a da area, que sem a troca sumia (a troca geral tira a fence_b). A ligacao a pe com a Passway e uma casa de portao (MAP_R07R0101): as setas da borda leste da Passway e as da borda oeste da Route 9 levam as duas portas dela",
   "_voltara_por_que": "03/12: Voltara (60x44, a direita da Route 9) fica com o header de Saffron (mapa 59, area 12, lista de construcoes 11): os predios de Saffron (ybc_*, a Silph Co. para o Data Center, a estacao do Magnet Train, o ginasio) sao a cidade de escritorios e trilhos que o GBA desenha. Doadores de chao: os quatro blocos de Saffron (133-136). Os trilhos de madeira (cerca 'c' do tileset Rustboro) usam fence_a, a cerca que a area 12 carrega",
   "_route10_por_que": "03/12: Route 10 original (PalmRoute10, a costa dos farois, 38x60) abaixo de Voltara (ligacao \"down\", deslocamento 12): colunas 236-273, linhas 76-135. Header MAP_W19 (a Route 19 de Kanto, a praia ao sul de Fuchsia, area 18: praia, mar e nadadores). Doadores: os blocos da Route 19 (186-187), da Route 20 (188-189, o mar aberto) e da Route 1 de Kanto (199-200, a mesma area 18: o mato alto, que as Routes 19 e 20 nao tem). As 20 linhas de cima da rota (GBA 0-19) caem nas celulas (7,2) e (8,2), que ficam com Voltara (o fim da cidade, com o guarda da saida sul, esta nelas). O mar das linhas de cima (celulas de Voltara) saia branco: nenhum doador de Saffron desenha o mar; o bloco 186 da Route 19 entrou nos doadores do header 59 (sea_un, sea_on e sea_line02), e a margem foi copiada para o conjunto 12 (texturas_area)",
-  "_tidemouth_por_que": "03/12: Tidemouth (64x48, abaixo da Route 10) fica com o header de Cinnabar (mapa 57, area 18, lista de construcoes 17): a mesma area da Route 10, entao a celula dividida entre as duas (linha 4) nao troca de conjunto de texturas, e o conjunto 18 tem o mar e a areia da cidade do porto. Cinnabar e cidade (ponto de voo) e o header nao tinha uso em Lunia. Doadores de chao: os da Route 10 (Route 19 186-189 e Route 1 de Kanto 199-200). As celulas (6,4) e (6,5), a oeste (mar e arvores, sem mapa ainda: a Route 11 do GBA sai por ali), ficam com o header de Tidemouth: o motel e a casa 1 sao vistos delas, e com o header padrao (Dawnmere, lista 0) os modelos sumiam (check_construcoes)"
+  "_tidemouth_por_que": "03/12: Tidemouth (64x48, abaixo da Route 10) fica com o header de Cinnabar (mapa 57, area 18, lista de construcoes 17): a mesma area da Route 10, entao a celula dividida entre as duas (linha 4) nao troca de conjunto de texturas, e o conjunto 18 tem o mar e a areia da cidade do porto. Cinnabar e cidade (ponto de voo) e o header nao tinha uso em Lunia. Doadores de chao: os da Route 10 (Route 19 186-189 e Route 1 de Kanto 199-200). As celulas (6,4) e (6,5), a oeste (mar e arvores, sem mapa ainda: a Route 11 do GBA sai por ali), ficam com o header de Tidemouth: o motel e a casa 1 sao vistos delas, e com o header padrao (Dawnmere, lista 0) os modelos sumiam (check_construcoes) (09/12: a Route 11 ocupa essas celulas e elas voltam ao header dela, da mesma area 18)",
+  "_route11_por_que": "09/12: Route 11 original (PalmRoute11, a estrada da Liga, 48x36) a oeste de Tidemouth (ligacao \"left\", deslocamento 8): colunas 176-223, linhas 144-179, celulas (5,4), (6,4), (5,5) e (6,5). Header MAP_W21 (a Route 21 de Kanto, o mar entre Pallet e Cinnabar, area 18: a mesma de Tidemouth e da Route 10, entao a divisa com Tidemouth nao troca de conjunto de texturas e a lista de construcoes 17 continua a mesma). Banco de textos 743 e musica 1058 (a da Route 21) ficam. Doadores: os da Route 10 (Route 19 186-187, Route 20 188-189, Route 1 de Kanto 199-200: mato alto, ressalto e paredao). Mapa de dois patamares que o GBA desenha plano (TERRACOS): a escada do meio (30-31, 15-16) sobe da praia (nivel 1) para a estrada de cima (nivel 2); o planalto fechado de cima a esquerda fica no nivel 3 (NIVEL_FIXO). O tunel da Liga (warp 9,7) e a entrada do Underground de Kanto (kn_chika), acrescentada a lista 17"
  },
  {
   "land": 313,
