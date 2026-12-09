@@ -1690,5 +1690,72 @@
     "nota": "tunel da Liga (kn_chika)"
    }
   ]
+ },
+ "Liga": {
+  "gba": "EverGrandeCity",
+  "origem": [
+   44,
+   300
+  ],
+  "tam": [
+   40,
+   33
+  ],
+  "desconhecidos": {
+   "125": 26,
+   "190": 17,
+   "109": 12,
+   "107": 10,
+   "105": 8,
+   "108": 9,
+   "191": 10,
+   "169": 1,
+   "159": 1,
+   "167": 1
+  },
+  "warps": [
+   [
+    62,
+    305,
+    "MAP_EVER_GRANDE_CITY_POKEMON_LEAGUE_1F"
+   ],
+   [
+    62,
+    327,
+    "MAP_PALM_ROUTE11"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "pke_league (Liga Pokemon do Indigo Plateau)",
+    "porta_ds": [
+     62,
+     305
+    ],
+    "warp": true,
+    "nota": "Liga Pokemon (pke_league)"
+   },
+   {
+    "modelo": "kn_chika (entrada do Underground de Kanto; caixa do nsbmd)",
+    "porta_ds": [
+     62,
+     327
+    ],
+    "warp": true,
+    "nota": "saida do tunel (kn_chika)"
+   },
+   {
+    "modelo": "pke_gate (portal do caminho do Indigo Plateau)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "portal de cima (pke_gate; pilares no nivel do lado de cada linha)"
+   },
+   {
+    "modelo": "pke_gate (portal do caminho do Indigo Plateau)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "portal de baixo (pke_gate)"
+   }
+  ]
  }
 }

@@ -2018,3 +2018,39 @@ a entrada do túnel com textura, os treinadores, os itens e a praia.
 **Regressão 68 (40/40).** A regressão passou a incluir o `qa_route11`. Tudo o mais passou como antes, com o Cap. 1 inteiro e SAVE/CONTINUE.
 
 **Próxima etapa:** a Liga (League Island do GBA no Indigo Plateau: Centro, Liga, Elite Four e o campeão Doge).
+
+## Liga, etapa 1 (09/12) — a ilha da Liga
+
+**Mapa (`gba2grade.py`):**
+- `CORTE` (novo): recorta um mapa do GBA a partir do canto de cima à esquerda. Ever Grande entra com 40x33 (a parte
+  alta). Os eventos fora do recorte saem.
+- `MAPS["Liga"]`: origem (44, 300) do desenho, células (1-2, 9-10), todas só da ilha; o prédio sobe 2 linhas acima.
+- Tabela de metatiles do `gTileset_EverGrande` conferida na folha de contato: grama da praça, calçadas, moitas e
+  árvores, canteiros de flores, escada branca (0x0CF) e as muretas de pedra como `#`. Sem isso a regra dos tilesets
+  secundários fazia das muretas construção (`B`) e os patamares não saíam. A Route 1 usa o mesmo tileset e não mudou
+  (diff do desenho: só a região da ilha).
+- `RAMPAS` (novo): rampas por retângulo, para o metatile que é escada num lugar e chão plano em outro (o arco de cima
+  e a escada branca).
+- `NIVEL_FIXO["Liga"]`: alto 3, meio 2, largo do túnel 1. Os patamares sozinhos punham tudo no nível 1 (a faixa de
+  flores da direita e os pilares dos arcos ligavam os patamares sem degrau).
+- `ROCHA_ALTA` (novo): a pedra sem nenhum tile andável a 1 tile (o miolo da montanha) sobe para o nível 5.
+- Construções: `pke_league` (0x92, porta `pke_door1`, medidos no bloco 115 do Plateau) com a porta em (18,5);
+  `kn_chika` na boca do túnel (18,27); dois `pke_gate` (0x93) nos arcos, com pilares de 2 tiles. Placa `board_c`.
+
+**Header e área:** `MAP_T10` (área 10, lista 9), com o `kn_chika` acrescentado à lista 9. Doadores: os blocos de Kanto da
+área 10 (115-124). Nome do lugar: `MAPSEC_INDIGO_PLATEAU` → "Pokémon League".
+
+**Eventos (`055_T10`, patch 0767):** saída do túnel (warp 0) em (18,27), porta da Liga (warp 1, `T10R0101`) em (18,5),
+placa em (23,15) com o texto do GBA (banco 521), sem o Rare Candy escondido.
+
+**Teste dirigido (`qa_liga.py`):** a escada branca, o portal de baixo, a escada do portal de cima, a placa (a janela de
+placa do HGSS é cinza: o teste reconhece as duas janelas), a porta da Liga (saguão e volta) e a saída do túnel para a
+Route 11. O `qa_route11` passou a voltar do túnel pela porta da ilha (desce do tile da porta e entra de novo).
+
+**Varredura visual (`qa_visual.py Liga`, 12 capturas):** o prédio da Liga, os portais, as muretas como penhascos
+baixos, os jardins, a placa e a saída do túnel.
+
+**Regressão 69: pendente.** Interrompida em 09/12 a pedido do diretor (3/41 aprovados, sem falhas). Este commit só guarda o trabalho; a regressão completa e a entrega vêm na retomada.
+
+**Próxima etapa:** a Liga por dentro (guardas do saguão com a 8ª insígnia, as quatro salas com Angelic, Riven, Du e
+Pkas, o campeão Doge e o Hall da Fama).

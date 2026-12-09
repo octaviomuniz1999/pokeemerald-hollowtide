@@ -1408,8 +1408,12 @@ ZONAS = {
         novos_warp=[((9, 7), "MAP_T10", 0)],
     ),
     # Indigo Plateau (MAP_T10) = League Island (09/12, Route 11): a saida para o Victory Road (warp 0) leva ao tunel da
-    # Route 11 (warp 0 da Route 21 de Kanto). O resto do Plateau fica como no HGSS ate a conversao da Liga
-    "055_T10": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+    # Route 11 (warp 0 da Route 21 de Kanto). (09/12, Liga) o header MAP_T10 passa para a ilha da Liga do desenho (parte
+    # alta de Ever Grande): a saida do tunel na boca de caverna do GBA (18,27), a porta da Liga no warp do GBA (18,5), a
+    # placa da Liga na do GBA (23,15; texto do GBA no banco do T10). Sai o Rare Candy escondido (o GBA nao tem item na ilha)
+    "055_T10": dict(origem=ORIGENS["Liga"], objetos={}, placas={"_EV_scr_seq_T10_000 + 1": (23, 15)},
+                    tirar_placas={"std_hiddenitem_t10_rare_candy"},
+                    warps={"MAP_D43R0103": (18, 27), "MAP_T10R0101": (18, 5)}, coord={},
                     destinos={0: ("MAP_W21", 0)}),
 }
 

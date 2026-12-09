@@ -96,7 +96,8 @@ def portao_sem_insignia(v, pasta):
 
 
 def tunel(v, pasta):
-    """A porta da kn_chika (9,7) leva ao Indigo Plateau; a saida do Plateau (warp 0) volta para a porta do tunel."""
+    """A porta da kn_chika (9,7) leva a ilha da Liga (header do Indigo Plateau); a porta da kn_chika da ilha (warp 0)
+    volta para a porta do tunel. (09/12, Liga) a saida da ilha e uma porta: desce do tile da porta e entra de novo."""
     d = v.d
     v.ir(*L.gba("Route11", 9, 8), espera=40)
     advance(d, 3); d.wait(20)
@@ -104,9 +105,10 @@ def tunel(v, pasta):
     ida = d.where()
     v.foto(f"{pasta}/tunel_plateau.png")
     for _ in range(3):
-        walk(d, ["DOWN"]); d.wait(120)
+        walk(d, ["UP"]); d.wait(240)
         if d.where() and d.where()[0] == ROUTE11:
             break
+        walk(d, ["DOWN"]); d.wait(60)
     d.wait(240)
     volta = rel(d.where())
     v.foto(f"{pasta}/tunel_volta.png")

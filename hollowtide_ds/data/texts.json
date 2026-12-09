@@ -2273,6 +2273,13 @@
    "_por_que": "Route 11 original (09/12): fala do GBA no script da Route 21 de Kanto (overlay 0961) (o guarda do portao das insignias, Palm210_BadgeGate)"
   }
  },
+ "521": {
+  "_": "Ilha da Liga (header do Indigo Plateau, MAP_T10; script 818)",
+  "0": {
+   "gba": "EverGrandeCity_Text_EnteringPokemonLeague",
+   "_por_que": "Liga (09/12): a placa do GBA na frente da Liga (EverGrandeCity_EventScript_PokemonLeagueSign) no lugar da placa do Indigo Plateau"
+  }
+ },
  "519": {
   "_": "Tidemouth (header de Cinnabar, MAP_T09; scripts 815 no overlay)",
   "0": {

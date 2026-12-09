@@ -153,6 +153,28 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 09/12/2026 — Liga, etapa 1: a ilha da Liga
+- **Mapa:** a ilha da Liga é a parte alta de Ever Grande no GBA (linhas 0-32: o prédio da Liga, os jardins, os dois
+  arcos laranja, a escada branca e o largo com a saída do túnel). A parte baixa (Victory Road, Centro, placa da cidade)
+  não tem acesso no GBA desde o Cap. 11 e ficou de fora.
+- **Lugar no mundo:** a ilha não liga a pé com nada (no GBA o túnel da Route 11 sai nela por warp). Ela fica isolada
+  numa área vazia do desenho, a oeste de Horizon, em quatro células só dela.
+- **Header:** é o do Indigo Plateau (`MAP_T10`). Ficam o nome do lugar, agora "Pokémon League" (o nome do GBA), a
+  música, os warps da Liga e da saída para o túnel. A célula antiga do Plateau fica no HGSS, sem acesso.
+- **Patamares:** no GBA a ilha é toda plana e as muretas separam três patamares. No DS o largo da Liga e os jardins
+  ficam no alto (nível 3), o patamar do meio e o corredor no nível 2, e o largo do túnel no nível 1. A montanha rosada
+  que cerca a ilha sobe acima das praças (nível 5).
+- **Prédio da Liga:** entra o prédio da Liga do Indigo Plateau (`pke_league`), com a porta no tile do GBA. O saguão é
+  o do HGSS (enfermeira e Mart), como o 1º andar da Liga no GBA.
+- **Arcos laranja:** o de cima é uma escada (a mureta só abre embaixo dele); o de baixo fica no plano (as faixas dos
+  lados ligam os dois lados sem degrau). Os dois viram o portal do caminho do Indigo Plateau (`pke_gate`), que no HGSS
+  também fica nos degraus do caminho até a Liga.
+- **Saída do túnel:** a mesma escada coberta do Underground de Kanto (`kn_chika`) da Route 11, na boca de caverna do
+  GBA. Ela volta à Route 11.
+- **Placa:** a placa do Plateau vai para a posição da placa do GBA, com o texto do GBA ("Lunia Pokémon League / Only
+  the strongest may enter."). Sai o Rare Candy escondido do Plateau (o GBA não tem item na ilha).
+- **Pendente nesta etapa:** o voo (Fly) para o Indigo Plateau ainda aponta para a célula antiga.
+
 ## 09/12/2026 — Route 11: a estrada da Liga
 - **Lugar:** a Route 11 original fica a oeste de Tidemouth, na posição da ligação do GBA (colunas 176-223, linhas
   144-179 do desenho). Ela usa o header da Route 21 de Kanto (o mar entre Pallet e Cinnabar). É a mesma área de

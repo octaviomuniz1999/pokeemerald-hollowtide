@@ -875,6 +875,11 @@
 +Nami and Nevard from Harvestvale are\nengaged. Did you know?
 +Nami carried my grandma to the\nPokémon Center herself. She’s amazing!
 \ No newline at end of file
+--- a/data/text/custom/521.txt
++++ b/data/text/custom/521.txt
+@@ -1 +1 @@
+-Indigo Plateau\rThe Ultimate Goal for Trainers!\nPokémon League HQ
++Lunia Pokémon League\nOnly the strongest may enter.
 --- a/data/text/custom/529.txt
 +++ b/data/text/custom/529.txt
 @@ -1,15 +1,17 @@

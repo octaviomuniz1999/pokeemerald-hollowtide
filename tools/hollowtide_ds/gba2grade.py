@@ -47,6 +47,17 @@ GENERAL.update({0x071: "#", 0x073: "#", 0x075: "#", 0x07B: "#", 0x0E2: "#",     
 GENERAL.update({0x1D4: "T", 0x1D5: "T", 0x1E4: "T", 0x1E5: "T", 0x1E6: "T", 0x1E7: "T",      # arvores grandes (Harvestvale)
                 0x10C: "=", 0x104: "=", 0x114: "=", 0x124: "="})   # terra arada da plantacao e areias
 GENERAL.update({0x0C6: "T", 0x0C7: "T"})                            # moita escura da borda oeste (Route 3)
+# (09/12) a ilha da Liga (parte alta de Ever Grande, tileset secundario gTileset_EverGrande), conferido na folha de
+# contato: grama da praca (0x203-0x207, 0x221-0x222, 0x22B-0x22F com a beirada da mureta), calcada da frente da Liga
+# (0x223-0x227) e de tijolo (0x23C-0x23E, 0x270-0x272), moitas redondas e arvores (0x220, 0x23F, 0x262, 0x26A), canteiros
+# de flores (0x28A-0x2A7, com e sem a beirada da mureta) e a escada branca (0x0CF, rampa pelo RAMPAS). As muretas de
+# pedra (0x232-0x237, 0x23A, 0x263, 0x273, 0x244) ficam '#' (sem isso a regra dos secundarios as fazia construcao, 'B',
+# e os patamares nao saiam); a montanha rosada e '#' pela regra de fallback
+GENERAL.update({k: "." for k in (0x203, 0x204, 0x205, 0x206, 0x207, 0x221, 0x222, 0x22B, 0x22C, 0x22D, 0x22F)})
+GENERAL.update({k: "=" for k in (0x223, 0x224, 0x225, 0x226, 0x227, 0x23C, 0x23D, 0x23E, 0x270, 0x271, 0x272, 0x0CF)})
+GENERAL.update({k: "T" for k in (0x220, 0x23F, 0x262, 0x26A)})
+GENERAL.update({k: "f" for k in range(0x28A, 0x2A8)})
+GENERAL.update({k: "#" for k in (0x232, 0x233, 0x234, 0x235, 0x236, 0x237, 0x23A, 0x263, 0x273, 0x244)})   # muretas
 GENERAL.update({0x002: ".", 0x0D3: ".", 0x0D4: "."})                # Route 5: grama clara e cantos de margem (quase todo grama)
 PRIMARY_BUILDINGS = [range(0x028, 0x064), range(0x1AA, 0x1CE)]   # Mart/PC e ginasio do tileset General
 for i in range(0x008, 0x023):
@@ -109,6 +120,12 @@ MODELOS = {
     # escala do kbc_h01, que bate; o ginasio tem a caixa do de Vermilion e fica com a dos outros ginasios); portas e
     # dtile medidos no Cerulean do HGSS (objetos dos blocos 141-144 x warps da zona T04)
     0x114: dict(nome="hd_h01 (casa de Cerulean)", x0=-1.37, x1=1.55, z0=-1.24, porta=(0x11E, 0.19, 0.62, 0.0), dtile=(-0.5, 1.0)),
+    # (09/12) a Liga: modelos do Indigo Plateau (area 10, lista 9), medidos no bloco 115 (objetos x warps da zona T10):
+    # o predio em (16.5, 4.75) com a porta pke_door1 em (17.25, 8.44, y +0.12) e o warp em (16, 8); colisao nas colunas
+    # 11-21, linhas 1-8. O pke_gate (16, 16): pilares nas colunas 12-13 e 19-20, linhas 15-18 (usa pos, sem porta)
+    0x92: dict(nome="pke_league (Liga Pokemon do Indigo Plateau)", x0=-5.5, x1=5.5, z0=-3.75, porta=(0x95, 0.75, 3.69, 0.12),
+               dtile=(0, 3.75)),
+    0x93: dict(nome="pke_gate (portal do caminho do Indigo Plateau)", x0=-4.0, x1=5.0, z0=-1.0, porta=None, dtile=(0, 0)),
     0x122: dict(nome="kn_chika (entrada do Underground de Kanto; caixa do nsbmd)", x0=-2.0, x1=2.25, z0=-1.5, porta=None,
                 dtile=(-0.5, 1.0)),   # (09/12) dtile medido no HGSS (bloco 153 x warp da R05); a Route 9 usa pos
     0x11C: dict(nome="hd_gym (ginasio de Cerulean)", x0=-3.6, x1=3.76, z0=-2.5, porta=(0x10, 0.0, 1.4, 0.0), dtile=(0, 1.5)),
@@ -363,6 +380,20 @@ CONSTRUCOES = {
         # Porta medida no HGSS: objeto 0x122 do bloco 153 (1307; 184,5) x warp da zona R05 (1306, 185)
         dict(rect=(8, 5, 11, 6), modelo=0x122, porta=(9, 7), warp=True, altura=2, nota="tunel da Liga (kn_chika)"),
     ],
+    # (09/12) a ilha da Liga: o predio da Liga do Indigo Plateau (pke_league, area 10, lista 9) no lugar do do GBA, com a
+    # porta no tile do warp (18,5); a saida do tunel da Route 11 (boca de caverna 0x0A7 em 18,27) com o kn_chika, como na
+    # Route 11; os arcos laranja com o portal do caminho do Plateau (pke_gate, que no HGSS tambem fica nos degraus do
+    # caminho): o de cima sobre a escada (x 15-21, y 11-14), o de baixo no plano (x 24-28, y 19-22). Os pilares do
+    # pke_gate tem 2 tiles (colunas x-4..x-3 e x+3..x+4 do ponto do objeto, linhas z-1..z+2, medidos no bloco 115)
+    "Liga": [
+        dict(rect=(13, 0, 23, 5), modelo=0x92, porta=(18, 5), warp=True, altura=3, nota="Liga Pokemon (pke_league)"),
+        dict(rect=(17, 25, 20, 26), modelo=0x122, porta=(18, 27), warp=True, altura=1, nota="saida do tunel (kn_chika)"),
+        dict(rect=(14, 11, 15, 14), modelo=0x93, pos=(18.0, 12.0), porta=None, warp=False, altura=2,
+             ajustes=[((x, y), "B", "3" if y < 13 else "2") for x in (14, 15, 21, 22) for y in range(11, 15)],
+             nota="portal de cima (pke_gate; pilares no nivel do lado de cada linha)"),
+        dict(rect=(22, 19, 23, 22), modelo=0x93, pos=(26.0, 20.0), porta=None, warp=False, altura=2,
+             ajustes=[((x, y), "B", "2") for x in (29, 30) for y in range(19, 23)], nota="portal de baixo (pke_gate)"),
+    ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
@@ -479,7 +510,11 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # Tidemouth (03/12): abaixo da Route 10 (ligacao "down", deslocamento -12): colunas 224-287, linhas 136-183
         "Tidemouth": ("PalmTidemouth", 162, 115),
         # Route 11 (09/12): a esquerda de Tidemouth (ligacao "left", deslocamento 8): colunas 176-223, linhas 144-179
-        "Route11": ("PalmRoute11", 114, 123)}
+        "Route11": ("PalmRoute11", 114, 123),
+        # Liga (09/12): a ilha da Liga (parte alta de Ever Grande, CORTE) nao liga a pe com nada (no GBA o tunel da
+        # Route 11 sai nela por warp). Fica isolada na area vazia a oeste de Horizon: colunas 44-83, linhas 300-332, nas
+        # celulas (1-2, 9-10), todas so dela (header MAP_T10). O predio da Liga sobe 2 linhas acima do mapa (298-299)
+        "Liga": ("EverGrandeCity", -18, 279)}
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
@@ -504,11 +539,22 @@ PLACA_MODELO = {k: _KANTO for k in ("Tradepost", "Route5", "Pillarton", "Route6"
                                     "Route13", "Route8", "Passway", "Route9",
                                     # (09/12, Route 11) a area 18 (Cinnabar, Routes 19 e 21) tambem: as placas da Route 10 e
                                     # de Tidemouth tinham ficado com o board_b (caixa de correio); a lista 17 tem o board_c
-                                    "Route10", "Tidemouth", "Route11")}
+                                    "Route10", "Tidemouth", "Route11",
+                                    # (09/12) a Liga: o Indigo Plateau usa o board_c (bloco 115, objeto 4)
+                                    "Liga")}
 PLACA_MODELO["Voltara"] = {"_": 0x1D, "Palm191_StationSign": 0x1F, "Palm191_DataSign": 0x1F, "Palm191_GymSign": 0x21}
 MODELO_LAMPIAO = {"gTileset_Lilycove": 0xF8,                  # as_light, o poste de Olivine
                   "gTileset_Rustboro": 0x5F}                  # ko_light, o poste de Goldenrod (Ferralia)
 ESCADAS = {0x0AF}                           # escada do GBA: rampa no DS (entre os vizinhos norte e sul)
+# Recorte de um mapa do GBA (largura, altura a partir do canto de cima a esquerda). Ever Grande (09/12, a Liga): so a
+# parte alta, a ilha da Liga do Hollowtide (o tunel da Route 11 sai nela; a parte baixa, Victory Road e Centro, nao
+# tem acesso no GBA desde o Cap. 11). Linhas 0-32: a linha 32 e o paredao de baixo do largo do tunel
+CORTE = {"EverGrandeCity": (40, 33)}
+# Rampas por retangulo (tiles sem colisao), quando o mesmo metatile e escada num lugar e chao plano em outro. Liga: o
+# arco laranja de cima (x 15-21, y 11-13) e a escada entre o largo da Liga e o patamar do meio (o paredao da linha 14
+# so abre embaixo dele); o de baixo (x 24-28, y 19-21) fica no plano (as faixas das colunas 23 e 29 ligam os dois
+# lados sem degrau). A escada branca (0x0CF, ao lado da 0x0AF) desce para o largo do tunel
+RAMPAS = {"Liga": [(15, 11, 21, 13), (25, 26, 27, 26)]}
 # Deslocamento do desenho dentro da area de blocos. Cada celula de 32x32 tem UM header (zona de eventos, encontros,
 # musica): com (30, 21), quase toda celula fica com um mapa so: Dawnmere na coluna de blocos 1, a Route 1 nas colunas
 # 2-3 (linhas 1-2), Harvestvale na linha 3, a Route 2 nas linhas 4-5. Sobram as 5 primeiras linhas de Harvestvale
@@ -537,6 +583,13 @@ def load_map(name):
     w, h = L["width"], L["height"]
     data = open(os.path.join(REPO, L["blockdata_filepath"]), "rb").read()
     vals = [struct.unpack_from("<H", data, 2 * i)[0] for i in range(w * h)]
+    if name in CORTE:                                    # so o canto de cima a esquerda do mapa (largura, altura)
+        cw, ch = CORTE[name]
+        vals = [vals[y * w + x] for y in range(ch) for x in range(cw)]
+        j = dict(j)
+        for k in ("bg_events", "warp_events", "object_events", "coord_events"):
+            j[k] = [e for e in j.get(k, []) if e["x"] < cw and e["y"] < ch]
+        w, h = cw, ch
     return j, L, w, h, vals
 
 
@@ -710,7 +763,7 @@ def terracos(tiles, hh, w, h):
             hh[i] = H[i]
 
 
-TERRACOS = {"Route3", "Pillarton", "Route8", "Passway", "Route11"}   # Route 8 (02/12): tres paredoes de montanha, cada um com escada
+TERRACOS = {"Route3", "Pillarton", "Route8", "Passway", "Route11", "Liga"}   # Route 8 (02/12): tres paredoes de montanha, cada um com escada
 # Passway (02/12): o largo de cima (a trilha da Storm Trail) atras do paredao com a escada do guardiao
 # Altura somada ao mapa inteiro, para casar com o vizinho na divisa: Ferralia fica no plato da Route 3 (a placa do GBA:
 # "up the SERRA trail to the plateau and FERRALIA"), no nivel 4 do alto da Route 3; no nivel 1 a divisa virava um degrau
@@ -720,7 +773,15 @@ ALTURA_BASE = {"Ferralia": 3, "Passway": 3}
 # pela regra da rocha). Route 11 (09/12): o planalto de cima a esquerda (x 3-21, y 0-4), cercado pelos paredoes das
 # colunas 2 e 22 e pelo da linha 5-6, nao tem escada nem passagem: os patamares o deixavam no nivel 1, um buraco abaixo
 # da estrada (nivel 2). No GBA ele e o alto do paredao: nivel 3
-NIVEL_FIXO = {"Route11": [((3, 0, 21, 4), 3)]}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
+NIVEL_FIXO = {"Route11": [((3, 0, 21, 4), 3)],
+              # Liga (09/12): no GBA a ilha e toda plana (elevacao 7) e as muretas separam tres patamares: o largo da Liga
+              # com os jardins (alto, 3), o patamar do meio com o corredor ate a escada branca (2) e o largo do tunel (1).
+              # Os patamares sozinhos nao achavam os niveis: a faixa de flores da direita (coluna 31, linhas 11-32) e os
+              # pilares dos arcos ligavam tudo sem degrau. Ordem: o alto inteiro, depois o meio e o largo por cima
+              "Liga": [((0, 0, 39, 32), 3), ((15, 15, 29, 25), 2), ((17, 26, 29, 31), 1)]}
+# Montanha acima dos patamares: pedra sem nenhum tile andavel a 1 tile (o miolo da montanha, nao as muretas nem as
+# beiradas) sobe para este nivel. Liga: a montanha rosada que cerca a ilha (sem isso ficava no nivel 1, abaixo das pracas)
+ROCHA_ALTA = {"Liga": 5}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
 
 
 def heights(w, h, elev, tiles=None):
@@ -828,6 +889,11 @@ def build_global():
         for i, v in enumerate(vals):                     # escadas: rampa (so as que nao foram ajustadas a mao)
             if v & 0x3FF in ESCADAS and key != "Dawnmere":
                 hh[i] = "r"
+        for x0_, y0_, x1_, y1_ in RAMPAS.get(key, ()):
+            for y_ in range(y0_, y1_ + 1):
+                for x_ in range(x0_, x1_ + 1):
+                    if not (vals[y_ * w + x_] >> 10) & 3:
+                        hh[y_ * w + x_] = "r"
         if key in TERRACOS:
             terracos(tiles, hh, w, h)
         if NIVEL_FIXO.get(key):
@@ -841,6 +907,13 @@ def build_global():
                 if tiles[i_] == "#" and hh[i_] != "r":
                     hh[i_] = novo_[i_]
         rochas_soltas(tiles, hh, w, h)
+        if ROCHA_ALTA.get(key):
+            nv_ = ROCHA_ALTA[key]
+            for i_ in [i for i in range(w * h) if tiles[i] == "#" and hh[i] != "r"]:
+                x_, y_ = i_ % w, i_ // w
+                if all(tiles[(y_ + dy) * w + x_ + dx] == "#" for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                       if 0 <= x_ + dx < w and 0 <= y_ + dy < h):
+                    hh[i_] = max(int(hh[i_]), nv_)
         if ALTURA_BASE.get(key):
             hh[:] = [v if v == "r" else int(v) + ALTURA_BASE[key] for v in hh]
         for i, v in enumerate(vals):
