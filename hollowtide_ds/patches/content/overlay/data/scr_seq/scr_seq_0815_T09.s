@@ -24,8 +24,8 @@
 // Hollowtide (03/12): header de Cinnabar = Tidemouth (PalmTidemouth), ao sul da Route 10. Etapa 1: os NPCs, as placas e
 // os gatilhos do GBA (Palm201_*, Palm270_*, Palm280_Terminal). A Nami fala da mare e marca FLAG_HT_TIDEMOUTH_NAMI_MET.
 // O porto (013), o ginasio (014) e o hotel (015) ficam fechados nesta etapa: o gatilho fala e devolve o jogador um passo
-// para baixo, como no GBA. No GBA, depois da Nami, o porto leva ao complexo da Team Palm (etapa 2) e o ginasio e o
-// hotel abrem com FLAG_HT_TIDEMOUTH_COMPLEX_DONE (etapa 3). A placa sul da Route 10 cai nas celulas de Tidemouth (016).
+// para baixo, como no GBA. Depois da Nami, o porto leva ao complexo da Team Palm (etapa 2, 09/12); o ginasio e o
+// hotel abrem com FLAG_HT_TIDEMOUTH_COMPLEX_DONE no GBA (etapa 3; ate la continuam fechados). A placa sul da Route 10 cai nas celulas de Tidemouth (016).
 // Textos no banco 519.
 
 // text archive to grab from: 519.txt
@@ -157,11 +157,37 @@ scr_seq_T09_012:
 	releaseall
 	end
 
-// porto (Palm201_PortLock): balsas suspensas; volta um passo. A balsa ao complexo depois da Nami fica para a etapa 2
+// porto (Palm201_PortLock): balsas suspensas; volta um passo. (09/12, etapa 2) depois da Nami, o marinheiro leva ao
+// complexo da Team Palm (Palm201_Boat; Palm201_BoatCalm depois do complexo): chega no Rocket Hideout B2F, ao lado do
+// marinheiro que espera na escada (no GBA, PalmOceanComplex1F 10,26)
 scr_seq_T09_013:
 	lockall
+	goto_if_set FLAG_HT_TIDEMOUTH_NAMI_MET, _HT_Boat
 	npc_msg 2
 	wait_button
+	goto _HT_BoatNo
+
+_HT_Boat:
+	goto_if_set FLAG_HT_TIDEMOUTH_COMPLEX_DONE, _HT_BoatCalm
+	npc_msg 17
+	goto _HT_BoatAsk
+
+_HT_BoatCalm:
+	npc_msg 18
+_HT_BoatAsk:
+	yesno VAR_SPECIAL_RESULT
+	compare VAR_SPECIAL_RESULT, 1
+	goto_if_eq _HT_BoatNo
+	closemsg
+	fade_screen 6, 1, 0, RGB_BLACK
+	wait_fade
+	warp MAP_D35R0103, 0, 11, 29, DIR_WEST
+	fade_screen 6, 1, 1, RGB_BLACK
+	wait_fade
+	releaseall
+	end
+
+_HT_BoatNo:
 	closemsg
 	apply_movement obj_player, _HT_StepDown
 	wait_movement

@@ -26,6 +26,45 @@
 +Chelsia: “External… north…”\nWhat does that mean?\rWhatever Team Palm was measuring,\nthe lake was only an echo of it.\rLook, the water is already going\ndown! Thank you, {STRVAR_1 3, 0, 0}!\rI’ll open my Gym right away.\nCome and challenge me there!
 +The terminal shows three wave graphs\nand three warning lights.\rSomething here is still running, and\nPokémon are still trapped.
 \ No newline at end of file
+--- a/data/text/custom/113.txt
++++ b/data/text/custom/113.txt
+@@ -1,6 +1,6 @@
+-Lance: Are you all right?\rYour Pokémon are hurt and tired.\nHere, give them some of my medicine.\r
+-Lance: {STRVAR_1 3, 0, 0}, let’s give our\nbest for Pokémon.\r
+-Lance: {STRVAR_1 3, 0, 0}, let’s give our\nbest for Pokémon.\r
++Sailor: I’ll wait for you here.\nWant to go back to Tidemouth?
++A massive turbine roars, pulling\nwater from the sea.
++A reservoir tank. The water inside\nchurns in slow circles.
+ Ariana: Hold it right there!
+ Ariana: We can’t let a brat like you\ndo as you please forever.\rIt’ll hurt Team Rocket’s pride over and\nover again. Making it lessen, you see.\r...So, it’s time to finish you. However\nstrong you may be, if the two of us\ffight at the same time, you’ll have no\fchance of winning. Don’t you agree?\rHee hee hee! Sorry, baby. Now, get\nready to be thrashed.\r
+ Lance: Hold it!\rA two-on-one battle?\nThat is so unfair!\rTypical of Team Rocket to be so sneaky.\nAllow me to join the battle!\r
+--- a/data/text/custom/114.txt
++++ b/data/text/custom/114.txt
+@@ -1,13 +1,13 @@
+-Lance: {STRVAR_1 3, 0, 0}!\nIn order to unlock the door to the\fradio transmitter, you need the voice\fof a certain person.\rThe name of the person is Petrel,\nthe Team Rocket Executive!\rI have found out he is hiding in their\nleader’s office!\rUnfortunately though, that room is\nalso protected with a password...\r{STRVAR_1 3, 0, 0}!\nWe need the password to their leader’s\foffice first!\r
+-Lance: {STRVAR_1 3, 0, 0}!\nIn order to unlock the door to the\fradio transmitter, you need the voice\fof a certain person.\rThe name of the person is Petrel,\nthe Team Rocket Executive!\rI have found out he is hiding in their\nleader’s office!\rUnfortunately though, that room is\nalso protected with a password...\r{STRVAR_1 3, 0, 0}!\nWe need the password to their leader’s\foffice first!\r
+-Urrggh...\nThe guy in the cape is incredibly\ftough...and I had no choice\fbut to tell him all the secrets about\fthis hideout...\rExcept that our leader’s office is\nprotected with two passwords!\n
+-{STRVAR_1 3, 0, 0}: ...\rSo you are messing with them again.\rHumph, you must really like Team Rocket\nso much.\r...Tell me, who was the guy in the cape\nwho used Dragon-type Pokémon?\rMy Pokémon were no match at all.\rI don’t care that I lost. I can beat\nhim by getting stronger Pokémon.\rIt’s what he said that bothers me...\nHe told me that I don’t love and\ftrust my Pokémon enough.\rI’m furious that I lost to a bleeding\nheart like him.\r...Humph! I don’t have the time for the\nlikes of you!\r
+-Muhahaha, we’ve been waiting for you.\nSo, you are {STRVAR_1 3, 0, 0}...\rMe?\nYou don’t know who I am?\rIt is me, Giovanni.\nThe majestic Giovanni himself!\fWahahaha!\r
+-...Huh?\nI don’t sound anything like Giovanni?\rI don’t even look like Giovanni?\nHow come? I’ve worked so hard\fto mimic him!\r
+-Petrel: I am a Team Rocket Executive!\rYou must be trying to sneak into the\nradio-transmitter room.\fWell, that’s not going to happen.\rThat room is protected with a special\npassword. The password is\f“Hail Giovanni.”\fSurprised to hear it from me?\rKnowing the password won’t help\nyou though.\rThe door won’t open unless I say the\npassword. It only reacts to my voice.\r
+-Petrel: Since disbanding Team Rocket\nthree years ago, our Giovanni has\fbeen missing.\rBut we’re certain he’s been waiting\nfor the right time for our revival...\rWahahaha!\rLosing to you won’t change the fact\nthat you are unable to get in the\fradio-transmitter room!\rYou need my voice to unlock it!\r
+-MURKROW: Hail Giovanni.\r
+-MURKROW is mimicking\nthe voice of Petrel!\rYou may be able to...!?\r
+-MURKROW: Hail Giovanni.\r
++Nami: {STRVAR_1 3, 0, 0}! I came on my Wailord.\nI couldn’t just wait in town.\rThat’s Abelf, the head of Team Palm.\nLet’s end this together!
++Nami: The main console is right there.\nShut it down, {STRVAR_1 3, 0, 0}!
++Nami: We did it! The tide is already\ngoing down. The city is safe!\rBut that mountain on the screen…\nThe storm isn’t over, is it?\rCome to my Gym when you’re ready.\nLet’s battle like we mean it!
++Abelf is standing in front of the\nmain console.
++The main console controls every\nturbine and every machine.\rShut down the system?
++The turbines wind down one by one.\nThe roar of the sea grows quiet…\rTeam Palm’s machines are silent.
++…For less than a second, an image\nflickers on the main monitor.\rThe outline of a mountain, under\na dark, swirling sky.\rThen the screen goes black.
++The main console is dark and silent.
++The monitor shows tide graphs.\nThe lines are slowly falling.
++Nami: Oh, one more thing!\rYou came here on my boat, but I rode\nmy Wailord across the bay.\rYou shouldn’t have to wait for a boat\nto cross the water. Take this!
++Nami: Teach Surf to a Pokémon\nthat can swim, and the lakes and\rthe sea are yours to explore.\rRivers, coves, the lake at Horizon…\nThere’s a lot out there to see!
+ The door’s closed...\rIt needs two passwords\nto open it.
+ The door’s closed...\r{STRVAR_1 3, 0, 0} entered the\ntwo passwords.\rThe door opened!\r
 --- a/data/text/custom/190.txt
 +++ b/data/text/custom/190.txt
 @@ -1,9 +1,9 @@
@@ -736,7 +775,7 @@
  AIPOM: Pommm...
 --- a/data/text/custom/519.txt
 +++ b/data/text/custom/519.txt
-@@ -1,20 +1,20 @@
+@@ -1,22 +1,22 @@
 -Who are you?\rMy name’s Blue.\nI was once the Kanto Champion.\rAlthough it was short-lived thanks\nto Red...\fAnyway, take a good look around you...\r
 -Blue: A volcano erupts, and just\nlike that, a whole town disappears.\rWe can go on winning and losing in\nPokémon, but if nature so much as\ftwitches, we can be overwhelmed\fin a second...\rThat’s the way it is...\nBut, anyway, I’m still a Trainer.\rIf I see a strong opponent, it makes me\nwant to battle.\r
 -If you want to battle me...for real,\ncome to the Viridian Gym.\r
@@ -754,6 +793,8 @@
 -Blaine: Do we want to exchange\nnumbers? {YESNO 0}
 -Blaine: Oh, it is you!\nSay, do you want to take a picture\fwith me right here? {YESNO 0}
 -Blaine: There, stand next to me!\r
+-Blaine: Oh, this is a good picture!
+-Blaine: Noooo!
 +Nami: Okay, nobody goes in the water\nfor now! Let’s get everyone organized!\r…Oh! You’re {STRVAR_1 3, 0, 0}, right? Nevard\ntold me about you.\rI’m Nami, the Gym Leader here.\nSorry, the Gym is closed. The tide\rkeeps rising, and people need help.\rI love traveling, but this is no\nsightseeing trip.\rThe water started rising when that\nTeam Palm “complex” showed up at sea.\rThose guys put an entire city at risk.
 +Nami: Help me keep people away from\nthe water, okay?\rThe ferry to the complex is suspended.\nI’m working on a way to get out there.
 +Sailor: Sorry! All ferries are\nsuspended until the tide calms down.
@@ -771,9 +812,11 @@
 +Tidemouth Pokémon Gym\rLeader: Nami\n“Ride the wave, don’t fight it.”
 +Tidemouth Ferry Terminal\rClosed for repairs after the flood.\nBoats leave from the pier.
 +Route 10\nSouth: Tidemouth
- Blaine: Oh, this is a good picture!
- Blaine: Noooo!
++Sailor: Nami asked me to take you out\nto that Team Palm complex.\rThe sea is rough. Ready to go?
++Sailor: The sea’s calm again, thanks\nto you and Nami.\rWant a ride out to the old complex?\nNami is still there, checking things.
  Your Photo Album is full.\rAccess your PC to delete\nsome pictures.
+ There is a notice here...\rThe Cinnabar Gym has relocated\nto Seafoam Islands.\f           Blaine
+ Cinnabar Island\nThe Ravaged Town of the Past
 --- a/data/text/custom/520.txt
 +++ b/data/text/custom/520.txt
 @@ -1,2 +1,3 @@

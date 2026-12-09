@@ -4,7 +4,7 @@
  scr_seq_T20R0202_000:
  	scrcmd_609
  	lockall
-+	give_mon SPECIES_TYRANITAR, 100, 0, 0, 0, VAR_SPECIAL_RESULT   // um Pokemon para as batalhas do teste dirigido
++	give_mon SPECIES_TYRANITAR, 100, ITEM_CHOICE_BAND, 0, 0, VAR_SPECIAL_RESULT   // um Pokemon para as batalhas do teste dirigido (09/12: Choice Band, para vencer o Abelf so com o Crunch)
 +	get_party_count VAR_SPECIAL_x8004   // 03/12: Crunch no 1o golpe (o robo so aperta A; o Thrash confundia e perdia)
 +	subvar VAR_SPECIAL_x8004, 1
 +	set_mon_move VAR_SPECIAL_x8004, 0, MOVE_CRUNCH

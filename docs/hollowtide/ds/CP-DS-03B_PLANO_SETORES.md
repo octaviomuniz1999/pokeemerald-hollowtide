@@ -1845,3 +1845,54 @@ com o Cap. 1 inteiro e SAVE/CONTINUE. O container reiniciou no meio, e o script 
 
 **Próximas etapas:** 2 (a balsa ao complexo da Team Palm, com uma faixa nova de flags) e 3 (o ginásio da Nami e o
 hotel).
+
+## Tidemouth (09/12) — etapa 2: a balsa e o complexo da Team Palm
+
+**Flags (`flags.py`):** terceira faixa, `JOHTO`: flags do HGSS que só os mapas da história de Johto ligam (todos fora de
+Lunia). `FLAG_HT_RECEIVED_SURF` = `FLAG_GOT_HM03` (162, só `T27R0501`) e `FLAG_HT_TIDEMOUTH_COMPLEX_DONE` =
+`FLAG_BEAT_RADIO_TOWER_ROCKETS` (198, só `D23R0106`, `D36R0101` e `T28R0201`). Patch 0070 e `flags.json` regenerados.
+
+**Balsa (script 013 de `scr_seq_0815_T09.s`, o gatilho do porto):** antes da Nami, a fala de sempre e um passo para
+trás. Depois dela, o marinheiro pergunta (Palm201_TextBoat; depois do complexo, Palm201_TextBoatCalm, msgs 17-18 do
+banco 519). SIM leva a `MAP_D35R0103` (11,29), para o oeste.
+
+**Mapas:** B2F (`D35R0103`, header 248, banco 113) = `PalmOceanComplex1F`; B3F (`D35R0104`, header 249, banco 114) =
+`PalmOceanComplexCore`. Zonas `234_D35R0103` e `235_D35R0104` no `eventos_gba.py`, patch 0766 (eventos e level
+scripts vazios nos dois headers). Overlays `scr_seq_0090_D35R0103.s` e `scr_seq_0091_D35R0104.s`.
+
+| Andar | Evento do GBA | No DS | Posição |
+|---|---|---|---|
+| B2F | marinheiro (Palm203_Boat) | objeto do Lance, script 000, `SPRITE_SEAMAN`; SIM volta ao porto (257,174) | (10,29), para a direita |
+| | recruta 1 (444) | recruta do HGSS, `SPRITE_ROCKETM`, visão 5 para a esquerda | (38,25) |
+| | recruta 2 (445) | `SPRITE_ROCKETW`, visão 5 para baixo | (48,25) |
+| | recruta 3 (446) | `SPRITE_ROCKETM`, visão 3 para baixo, guarda a escada (10,4) | (13,3) |
+| | turbina | seis placas na frente da máquina (script 010) | (28-33,17) |
+| | reservatório | placa nova (script 002) | (24,2) |
+| B3F | Nami (Palm204_Nami) | objeto do Petrel, script 001, `SPRITE_GSWOMAN2` | (24,7), para a esquerda |
+| | Abelf (406) | objeto do Giovanni, `SPRITE_RKANBUM`, visão 4 para baixo; some com COMPLEX_DONE | (21,7) |
+| | console principal | placas na mesa (script 002) | (21-22,6) |
+| | monitor | placas nos computadores da parede (script 003) | (20-27,3) |
+
+- **Console:** antes do Abelf, "guarded". Depois dele, a pergunta; SIM desliga (som de PC), liga COMPLEX_DONE, e a Nami
+  fala e dá a HM03 (`_HT_GiveSurf`, uma vez só, com `FLAG_HT_RECEIVED_SURF`). Depois, "off".
+- **Nami:** antes da batalha, msg 0; com o Abelf vencido, msg 1; depois do console, msg 2 e a HM03 se ainda não deu.
+- **Saem:** no B2F o Lance, a Ariana, os Electrodes, os Murkrows, a TM46, os itens escondidos e os gatilhos de senha; no
+  B3F os cientistas, os recrutas, o rival, o Lance, os Murkrows, os itens e os gatilhos do Petrel.
+- **Escadas:** como no HGSS. O warp do B1F sai do B2F, e os ids dos warps do B3F para o B2F caem um (`destinos`).
+  Caminho: B2F (51,29) → B3F (51,29) → B3F (51,4) → B2F (51,4) → corredor de cima → B2F (10,4) → B3F (10,4) → escritório.
+
+**Nome do lugar (`map_headers.py` + `headers.json`, ferramenta nova):** o hg-engine não tem fonte para a tabela de map
+headers do arm9. O `build.sh` aplica, depois do make, os `headers.json` das pastas de patches, como o `matrix.json`.
+Hoje só o MAPSEC (byte baixo do u16 em +18): header 247 (B1F, estação do lago) → `MAPSEC_CELADON_CITY` ("Horizon
+City"); 248 e 249 (B2F e B3F) → `MAPSEC_CINNABAR_ISLAND` ("Tidemouth"). Antes, os três eram `MAPSEC_TEAM_ROCKET_HQ`.
+O ndspy grava o arm9 sem compressão (de 0,76 MB para 1,1 MB); o jogo carrega normalmente.
+
+**Teste dirigido (`qa_tidemouth_complexo.py`, 22 passos numa sessão só):** a Nami na cidade; a pé até o porto; a balsa
+ao B2F; o marinheiro de volta ao porto e a balsa de novo; os três recrutas pela visão; a turbina; as escadas até o
+reservatório e o núcleo; a Nami e o console antes do Abelf; a batalha; a Nami depois; o console desligado; a Nami e o
+monitor. O Tyranitar da prova só tem o Crunch e perdia para o Abelf (desmaio, de volta para casa), mesmo descansado: a
+prova visual passou a dar a ele a Choice Band (só QA), e antes do Abelf o QA volta ao PC (PP cheio) e vai direto ao
+escritório (23,8). O escritório não depende de nenhuma flag do caminho.
+
+**Regressão 66 (38/38).** A regressão passou a incluir o `qa_tidemouth_complexo`. Tudo o mais passou como antes, com a
+Choice Band no Tyranitar da prova visual, o arm9 sem compressão (`map_headers.py`), o Cap. 1 inteiro e SAVE/CONTINUE.

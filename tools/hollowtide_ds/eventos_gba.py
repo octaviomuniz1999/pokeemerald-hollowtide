@@ -78,6 +78,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                    interiores)
   0765-tidemouth-scripts.patch     (event_T09.inc: scripts 005-016 do overlay; script de nivel de Cinnabar vazio;
                                    event_T09PC0101.inc: script 003 do overlay 0816)
+  0766-tidemouth-complexo.patch    (Tidemouth etapa 2: o complexo da Team Palm no B2F e no B3F do Rocket Hideout,
+                                   zonas 234 e 235 e os scripts de nivel vazios)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1278,6 +1280,59 @@ ZONAS = {
                            destinos={0: ("MAP_T09", 5)}),
     "394_T05R0701": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
                          destinos={0: ("MAP_T09", 7)}),
+    # (09/12, Tidemouth etapa 2) complexo oceanico da Team Palm nos andares B2F e B3F do Rocket Hideout de Mahogany (o
+    # B1F ja e a estacao do lago de Horizon, da mesma Team Palm). 1o andar (PalmOceanComplex1F) = B2F: o marinheiro
+    # (Palm203_Boat) fica na escada de baixo, a esquerda (a que ia ao B1F e sai), no lugar do Lance; a balsa do porto
+    # deixa o jogador ao lado dele. Os tres recrutas (Palm203_Grunt1-3, treinadores 444-446) sao os tres recrutas do
+    # HGSS, nos lugares e com a visao deles; o 3o guarda a escada para o nucleo ("ABELF is upstairs"). A maquina de
+    # geradores e a turbina (as seis placas do painel, script 010); o reservatorio e uma placa nova na parede do
+    # corredor de cima. Saem o Lance, a Ariana, os Electrodes, os Murkrows, os itens e os gatilhos de senha. As
+    # escadas entre B2F e B3F continuam como no HGSS (os ids dos warps do B3F para o B2F caem um, porque o do B1F sai)
+    "234_D35R0103": dict(
+        origem=(0, 0),
+        objetos={0: [((10, 29), "direita", {"script": "_EV_scr_seq_D35R0103_000 + 1", "graphics_id": "SPRITE_SEAMAN",
+                                             "hidden_flag": "FLAG_NOTHING", "trainer_type": 0})],     # marinheiro
+                 "TRAINER_TEAM_ROCKET_GRUNT_18 - 1 + _std_npc_trainer": ((38, 25), None, {               # recruta 1
+                     "script": "444 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETM", "hidden_flag": "FLAG_NOTHING"}),
+                 "TRAINER_TEAM_ROCKET_GRUNT_16 - 1 + _std_npc_trainer": ((48, 25), None, {               # recruta 2
+                     "script": "445 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETW", "hidden_flag": "FLAG_NOTHING"}),
+                 "TRAINER_TEAM_ROCKET_GRUNT_17 - 1 + _std_npc_trainer": ((13, 3), None, {                # recruta 3
+                     "script": "446 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETM", "hidden_flag": "FLAG_NOTHING"})},
+        esconder={"_EV_scr_seq_D35R0103_001 + 1", "_EV_scr_seq_D35R0103_004 + 1", "_EV_scr_seq_D35R0103_005 + 1",
+                  "_EV_scr_seq_D35R0103_006 + 1", "std_itemball_d35r0103_tm46"},
+        placas={}, tirar_placas={"std_hiddenitem_d35r0103_full_heal", "std_hiddenitem_d35r0103_x_sp__def"},
+        novos_bg=[{"script": "_EV_scr_seq_D35R0103_002 + 1", "type": 0, "gba": (24, 2), "player_facing_dir": 0}] +  # tanque
+                 [{"script": "_EV_scr_seq_D35R0103_010 + 1", "type": 0, "gba": (x_, 17), "player_facing_dir": 0}
+                  for x_ in range(28, 34)],                         # turbina: a frente da maquina, vista do corredor
+        tirar_coord={f"_EV_scr_seq_D35R0103_{n:03d} + 1" for n in (3, 8, 9, 11, 12, 13, 14)},
+        warps={}, coord={}, tirar_warps={"MAP_D35R0102"}),
+    # nucleo (PalmOceanComplexCore) = B3F: o escritorio do chefe e a sala do Abelf. O Abelf (Palm204_Abelf, treinador
+    # 406) no lugar do Giovanni, na frente da mesa, que e o console principal (Palm204_Console, script 002); some com
+    # FLAG_HT_TIDEMOUTH_COMPLEX_DONE. A Nami (Palm204_Nami, script 001) no lugar do Petrel, a direita, olhando para ele.
+    # Os computadores da parede de cima sao o monitor (Palm204_Monitor, script 003). Saem os cientistas, os recrutas,
+    # o rival, o Lance, os Murkrows, os itens e os gatilhos do Petrel
+    "235_D35R0104": dict(
+        origem=(0, 0),
+        objetos={0: [None, None, None,                                                                  # Lance, Dragonite, rival
+                     ((24, 7), "esquerda", {"script": "_EV_scr_seq_D35R0104_001 + 1", "graphics_id": "SPRITE_GSWOMAN2",
+                                            "hidden_flag": "FLAG_NOTHING", "trainer_type": 0}),     # Nami (Petrel)
+                     None,                                                                          # Murkrow 2
+                     ((21, 7), "baixo", {"script": "406 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_RKANBUM",
+                                         "trainer_type": 1, "param0": 4,
+                                         "hidden_flag": _FLAGS["FLAG_HT_TIDEMOUTH_COMPLEX_DONE"]})]},  # Abelf (Giovanni)
+        esconder={"_EV_scr_seq_D35R0104_000 + 1", "TRAINER_SCIENTIST_GS_ROSS - 1 + _std_npc_trainer",
+                  "TRAINER_SCIENTIST_GS_MITCH - 1 + _std_npc_trainer", "TRAINER_TEAM_ROCKET_GRUNT_19 - 1 + _std_npc_trainer",
+                  "TRAINER_TEAM_ROCKET_F_GRUNT_5 - 1 + _std_npc_trainer", "_EV_scr_seq_D35R0104_005 + 1",
+                  "_EV_scr_seq_D35R0104_004 + 1", "std_itemball_d35r0104_protein", "std_itemball_d35r0104_x_special",
+                  "std_itemball_d35r0104_tm49", "std_itemball_d35r0104_full_heal", "std_itemball_d35r0104_ultra_ball"},
+        placas={}, tirar_placas=set(),
+        novos_bg=[{"script": "_EV_scr_seq_D35R0104_002 + 1", "type": 0, "gba": (x_, 6), "player_facing_dir": 0}
+                  for x_ in (21, 22)] +                                                              # console (mesa)
+                 [{"script": "_EV_scr_seq_D35R0104_003 + 1", "type": 0, "gba": (x_, 3), "player_facing_dir": 0}
+                  for x_ in range(20, 28)],                                                          # monitores
+        tirar_coord={f"_EV_scr_seq_D35R0104_{n:03d} + 1" for n in (2, 3, 7)},
+        warps={}, coord={},
+        destinos={i: ("MAP_D35R0103", i) for i in range(4)}),
 }
 
 
@@ -1823,6 +1878,17 @@ def main(hg, out):
     old = open(os.path.join(hg, rel)).read()
     parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
     open(os.path.join(out, "0765-tidemouth-scripts.patch"), "w").write("".join(parts))
+    # Tidemouth etapa 2 (09/12): o complexo oceanico da Team Palm no B2F e no B3F do Rocket Hideout; os scripts de
+    # nivel deles (Lance, Electrodes, senhas) saem
+    parts = []
+    for z_ in ("234_D35R0103", "235_D35R0104"):
+        zona(hg, out, z_, "0766.tmp"); parts.append(open(os.path.join(out, "0766.tmp")).read())
+    os.remove(os.path.join(out, "0766.tmp"))
+    for sufixo in ("_D35R0103_hdr.s", "_D35R0104_hdr.s"):
+        rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith(sufixo))
+        old = open(os.path.join(hg, rel)).read()
+        parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    open(os.path.join(out, "0766-tidemouth-complexo.patch"), "w").write("".join(parts))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

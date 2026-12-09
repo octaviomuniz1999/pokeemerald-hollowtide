@@ -153,6 +153,29 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 09/12/2026 — Tidemouth (etapa 2): o complexo da Team Palm
+- **Flags:** a faixa de flags do HGSS sem uso em Lunia tinha acabado. O `flags.py` passou a ter uma terceira faixa: flags
+  de Johto que só os mapas da história de Johto usam (fora de Lunia). `FLAG_HT_RECEIVED_SURF` usa `FLAG_GOT_HM03` e
+  `FLAG_HT_TIDEMOUTH_COMPLEX_DONE` usa `FLAG_BEAT_RADIO_TOWER_ROCKETS`.
+- **Mapas:** o complexo oceânico usa os andares B2F (`D35R0103`) e B3F (`D35R0104`) do esconderijo Rocket de Mahogany.
+  O B1F já é a estação do lago de Horizon, também da Team Palm. O 1º andar do GBA (`PalmOceanComplex1F`) é o B2F, e o
+  núcleo (`PalmOceanComplexCore`) é o B3F, com o escritório do chefe.
+- **Balsa:** depois de falar com a Nami, o marinheiro do porto pergunta se o jogador quer ir ao complexo. Ele deixa o
+  jogador ao lado do marinheiro do B2F, na escada de baixo, que volta ao porto. Antes da Nami, o porto continua fechado.
+- **Caminho entre os andares:** as escadas entre B2F e B3F ficam como no HGSS. Do B2F se desce ao B3F pela escada da
+  direita, de lá se sobe ao corredor de cima do B2F, e do fim desse corredor se desce ao escritório. São mais idas e
+  voltas que no GBA, que tem um andar só antes do núcleo; os três recrutas, a turbina e o reservatório estão no caminho.
+- **Abelf:** no GBA ele usa o sprite do Archie, que o HGSS não tem. Usa o sprite de executivo da Team Rocket
+  (`SPRITE_RKANBUM`), no lugar do Giovanni.
+- **Texto do 3º recruta:** a fala do GBA diz "ABELF is upstairs". No DS o núcleo fica no andar de baixo. A fala fica
+  como no GBA (texto canônico).
+- **SURF:** depois do console, a Nami dá a HM03, como no GBA. Para usar SURF fora da batalha vale a regra de insígnia
+  do HGSS, que não mudou nesta etapa.
+- **Nome do lugar:** os três andares do esconderijo mostravam "Team Rocket HQ" ao entrar (desde a estação do lago de
+  Horizon, 01/12). No GBA, a estação está na seção de mapa de Horizon e o complexo na de Tidemouth. O MAPSEC dos headers
+  passou a seguir isso: o B1F mostra "Horizon City", e o B2F e o B3F mostram "Tidemouth". Não se inventou um nome novo.
+- O ginásio e o hotel continuam fechados; abrem na etapa 3.
+
 ## 09/12/2026 — Interiores de Tidemouth
 - **Casa 4:** a casa 6 de Lavender, escolhida na etapa 1, é no HGSS o memorial com túmulos. A casa 4 passa para a
   casa 7 de Cianwood (`T24R0701`), uma casa comum sem uso em Lunia.

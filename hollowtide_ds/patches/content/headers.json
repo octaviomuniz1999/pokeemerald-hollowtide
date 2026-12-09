@@ -1,0 +1,8 @@
+[
+ {"header": 247, "mapsec": "MAPSEC_CELADON_CITY",
+  "_por_que": "Rocket Hideout B1F = estacao do lago de Horizon (GBA PalmLakeStation, region_map_section de Horizon): sem isto, a placa dizia Team Rocket HQ"},
+ {"header": 248, "mapsec": "MAPSEC_CINNABAR_ISLAND",
+  "_por_que": "Rocket Hideout B2F = complexo oceanico (GBA PalmOceanComplex1F, region_map_section de Tidemouth)"},
+ {"header": 249, "mapsec": "MAPSEC_CINNABAR_ISLAND",
+  "_por_que": "Rocket Hideout B3F = nucleo do complexo (GBA PalmOceanComplexCore, region_map_section de Tidemouth)"}
+]

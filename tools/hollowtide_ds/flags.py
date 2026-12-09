@@ -22,6 +22,13 @@ KANTO = re.compile(r"_(T0[1-9]|T1[01]|R0[1-9]|R1[0-9]|R2[0-8]|D0[1-9])")
 # a Cerulean Cave D03 e o Indigo Plateau T10 nao tem header reaproveitado nem warp de chegada); continua valendo o
 # resto da regra (nada no codigo C, nada fora de Kanto)
 EXTRA = ("FLAG_GOT_HM08", "FLAG_UNLOCKED_MT_SILVER", "FLAG_UNLOCKED_WEST_KANTO", "FLAG_CAUGHT_MEWTWO")
+# 09/12 (Tidemouth etapa 2): a segunda faixa tambem acabou. Terceira faixa, conferida a mao: flags de mapas de Johto que
+# Lunia nao usa (nenhum header reaproveitado, nenhum warp de chegada, nada nos patches de Lunia), cada uma com os mapas
+# onde aparece; o resto da regra continua (nada no codigo C). O HM03 do teatro de Ecruteak vira o Surf da Nami
+JOHTO = {
+    "FLAG_GOT_HM03": ("T27R0501",),                                   # teatro de danca de Ecruteak
+    "FLAG_BEAT_RADIO_TOWER_ROCKETS": ("D23R0106", "D36R0101", "T28R0201"),   # Radio Tower, Ilex Forest, Mahogany
+}
 
 
 def pool(hg):
@@ -49,6 +56,8 @@ def pool(hg):
             out.append((v, k, next(iter(u))))
         elif k in EXTRA and u and all(KANTO.search(f) for f in u):
             out.append((10000 + v, k, ", ".join(sorted(u))))   # segunda faixa: so depois das de uso unico
+        elif k in JOHTO and u and all(any(m in f for m in JOHTO[k]) for f in u):
+            out.append((20000 + v, k, ", ".join(sorted(u))))   # terceira faixa: Johto fora de Lunia
     pool.uses = uses                                     # para a checagem das ja reservadas
     return sorted(out), flags
 

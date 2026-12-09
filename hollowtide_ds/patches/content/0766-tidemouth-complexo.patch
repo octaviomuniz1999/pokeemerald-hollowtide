@@ -1,0 +1,765 @@
+--- a/data/eventdata/zone_event/234_D35R0103.json
++++ b/data/eventdata/zone_event/234_D35R0103.json
+@@ -51,38 +51,78 @@
+       "player_facing_dir": 0
+     },
+     {
+-      "script": "std_hiddenitem_d35r0103_full_heal",
+-      "type": 2,
+-      "x": 20,
+-      "z": 29,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "std_hiddenitem_d35r0103_x_sp__def",
+-      "type": 2,
+-      "x": 48,
+-      "z": 14,
+-      "y": 0,
+-      "player_facing_dir": 4
++      "script": "_EV_scr_seq_D35R0103_002 + 1",
++      "type": 0,
++      "x": 24,
++      "z": 2,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0103_010 + 1",
++      "type": 0,
++      "x": 28,
++      "z": 17,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0103_010 + 1",
++      "type": 0,
++      "x": 29,
++      "z": 17,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0103_010 + 1",
++      "type": 0,
++      "x": 30,
++      "z": 17,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0103_010 + 1",
++      "type": 0,
++      "x": 31,
++      "z": 17,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0103_010 + 1",
++      "type": 0,
++      "x": 32,
++      "z": 17,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0103_010 + 1",
++      "type": 0,
++      "x": 33,
++      "z": 17,
++      "y": 0,
++      "player_facing_dir": 0
+     }
+   ],
+   "object_events": [
+     {
+       "id": "obj_D35R0103_wataru",
+-      "graphics_id": "SPRITE_WATARU",
+-      "movement_type": 0,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_UNK_1E5",
+-      "script": 0,
+-      "initial_dir": 1,
+-      "param0": 0,
+-      "param1": 0,
+-      "param2": 0,
+-      "movement_range_x": 0,
+-      "movement_range_z": 0,
+-      "x": 15,
+-      "z": 24,
++      "graphics_id": "SPRITE_SEAMAN",
++      "movement_type": 17,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_D35R0103_000 + 1",
++      "initial_dir": 3,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 10,
++      "z": 29,
+       "y": 0
+     },
+     {
+@@ -90,7 +130,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_DRAGONITE",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_UNK_1E5",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 1,
+       "param0": 0,
+@@ -107,8 +147,8 @@
+       "graphics_id": "SPRITE_ROCKETM",
+       "movement_type": 0,
+       "trainer_type": 1,
+-      "hidden_flag": "FLAG_HIDE_MAHOGANY_SHOP_SHADY_SALESMAN",
+-      "script": "TRAINER_TEAM_ROCKET_GRUNT_18 - 1 + _std_npc_trainer",
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "444 - 1 + _std_npc_trainer",
+       "initial_dir": 2,
+       "param0": 5,
+       "param1": 0,
+@@ -121,11 +161,11 @@
+     },
+     {
+       "id": "obj_D35R0103_rocketm_2",
+-      "graphics_id": "SPRITE_ROCKETM",
++      "graphics_id": "SPRITE_ROCKETW",
+       "movement_type": 0,
+       "trainer_type": 1,
+-      "hidden_flag": "FLAG_HIDE_MAHOGANY_SHOP_SHADY_SALESMAN",
+-      "script": "TRAINER_TEAM_ROCKET_GRUNT_16 - 1 + _std_npc_trainer",
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "445 - 1 + _std_npc_trainer",
+       "initial_dir": 1,
+       "param0": 5,
+       "param1": 0,
+@@ -141,8 +181,8 @@
+       "graphics_id": "SPRITE_ROCKETM",
+       "movement_type": 0,
+       "trainer_type": 1,
+-      "hidden_flag": "FLAG_HIDE_MAHOGANY_SHOP_SHADY_SALESMAN",
+-      "script": "TRAINER_TEAM_ROCKET_GRUNT_17 - 1 + _std_npc_trainer",
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "446 - 1 + _std_npc_trainer",
+       "initial_dir": 1,
+       "param0": 3,
+       "param1": 0,
+@@ -158,7 +198,7 @@
+       "graphics_id": "SPRITE_BABYBOY1_9",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_D35R0103_001 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -175,7 +215,7 @@
+       "graphics_id": "SPRITE_BABYBOY1_9",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_D35R0103_001 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -192,7 +232,7 @@
+       "graphics_id": "SPRITE_ROCKETM",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B2F_ARIANA",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 0,
+       "param0": 0,
+@@ -209,7 +249,7 @@
+       "graphics_id": "SPRITE_RKANBUW",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B2F_ARIANA",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 0,
+       "param0": 0,
+@@ -226,7 +266,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_ELECTRODE",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_ELECTRODE_1_AND_4",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_D35R0103_004 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -243,7 +283,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_ELECTRODE",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_ELECTRODE_2_AND_5",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_D35R0103_005 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -260,7 +300,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_ELECTRODE",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_ELECTRODE_3_AND_6",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_D35R0103_006 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -277,7 +317,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_ELECTRODE",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_ELECTRODE_1_AND_4",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 0,
+       "param0": 0,
+@@ -294,7 +334,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_ELECTRODE",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_ELECTRODE_2_AND_5",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 0,
+       "param0": 0,
+@@ -311,7 +351,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_ELECTRODE",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_ELECTRODE_3_AND_6",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 0,
+       "param0": 0,
+@@ -328,7 +368,7 @@
+       "graphics_id": "SPRITE_MONSTARBALL",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ITEMBALL_D35R0103_TM46",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "std_itemball_d35r0103_tm46",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -345,7 +385,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_MURKROW",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B2F_MURKROW_1",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 2,
+       "param0": 3,
+@@ -362,7 +402,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_MURKROW",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B2F_MURKROW_2",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 3,
+       "param0": 3,
+@@ -379,7 +419,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_MURKROW",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B2F_MURKROW_3",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 0,
+       "param0": 3,
+@@ -393,13 +433,6 @@
+     }
+   ],
+   "warp_events": [
+-    {
+-      "x": 10,
+-      "z": 29,
+-      "dest_header_id": "MAP_D35R0102",
+-      "dest_warp_id": 1,
+-      "y": 0
+-    },
+     {
+       "x": 51,
+       "z": 29,
+@@ -429,76 +462,5 @@
+       "y": 0
+     }
+   ],
+-  "coord_events": [
+-    {
+-      "script": "_EV_scr_seq_D35R0103_003 + 1",
+-      "x": 30,
+-      "z": 19,
+-      "width": 2,
+-      "length": 1,
+-      "y": 0,
+-      "value": 8,
+-      "var": "VAR_UNK_40AC"
+-    },
+-    {
+-      "script": "_EV_scr_seq_D35R0103_008 + 1",
+-      "x": 28,
+-      "z": 10,
+-      "width": 1,
+-      "length": 1,
+-      "y": 0,
+-      "value": 9,
+-      "var": "VAR_UNK_40AC"
+-    },
+-    {
+-      "script": "_EV_scr_seq_D35R0103_009 + 1",
+-      "x": 32,
+-      "z": 17,
+-      "width": 1,
+-      "length": 3,
+-      "y": 0,
+-      "value": 9,
+-      "var": "VAR_UNK_40AC"
+-    },
+-    {
+-      "script": "_EV_scr_seq_D35R0103_011 + 1",
+-      "x": 29,
+-      "z": 27,
+-      "width": 4,
+-      "length": 1,
+-      "y": 0,
+-      "value": 7,
+-      "var": "VAR_UNK_40AC"
+-    },
+-    {
+-      "script": "_EV_scr_seq_D35R0103_012 + 1",
+-      "x": 27,
+-      "z": 24,
+-      "width": 1,
+-      "length": 2,
+-      "y": 0,
+-      "value": 2,
+-      "var": "VAR_UNK_40A9"
+-    },
+-    {
+-      "script": "_EV_scr_seq_D35R0103_013 + 1",
+-      "x": 11,
+-      "z": 4,
+-      "width": 1,
+-      "length": 2,
+-      "y": 0,
+-      "value": 4,
+-      "var": "VAR_UNK_40AC"
+-    },
+-    {
+-      "script": "_EV_scr_seq_D35R0103_014 + 1",
+-      "x": 50,
+-      "z": 29,
+-      "width": 1,
+-      "length": 2,
+-      "y": 0,
+-      "value": 6,
+-      "var": "VAR_UNK_40AC"
+-    }
+-  ]
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/235_D35R0104.json
++++ b/data/eventdata/zone_event/235_D35R0104.json
+@@ -7,7 +7,7 @@
+       "graphics_id": "SPRITE_ROCKETM",
+       "movement_type": 15,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_MAHOGANY_SHOP_SHADY_SALESMAN",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_D35R0104_000 + 1",
+       "initial_dir": 3,
+       "param0": 0,
+@@ -24,7 +24,7 @@
+       "graphics_id": "SPRITE_ASSISTANTM",
+       "movement_type": 14,
+       "trainer_type": 1,
+-      "hidden_flag": "FLAG_HIDE_MAHOGANY_SHOP_SHADY_SALESMAN",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "TRAINER_SCIENTIST_GS_ROSS - 1 + _std_npc_trainer",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -41,7 +41,7 @@
+       "graphics_id": "SPRITE_ASSISTANTM",
+       "movement_type": 17,
+       "trainer_type": 1,
+-      "hidden_flag": "FLAG_HIDE_MAHOGANY_SHOP_SHADY_SALESMAN",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "TRAINER_SCIENTIST_GS_MITCH - 1 + _std_npc_trainer",
+       "initial_dir": 3,
+       "param0": 6,
+@@ -58,7 +58,7 @@
+       "graphics_id": "SPRITE_ROCKETM",
+       "movement_type": 0,
+       "trainer_type": 1,
+-      "hidden_flag": "FLAG_HIDE_MAHOGANY_SHOP_SHADY_SALESMAN",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "TRAINER_TEAM_ROCKET_GRUNT_19 - 1 + _std_npc_trainer",
+       "initial_dir": 3,
+       "param0": 5,
+@@ -75,7 +75,7 @@
+       "graphics_id": "SPRITE_ROCKETW",
+       "movement_type": 0,
+       "trainer_type": 1,
+-      "hidden_flag": "FLAG_HIDE_MAHOGANY_SHOP_SHADY_SALESMAN",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "TRAINER_TEAM_ROCKET_F_GRUNT_5 - 1 + _std_npc_trainer",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -92,7 +92,7 @@
+       "graphics_id": "SPRITE_WATARU",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_LANCE",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 2,
+       "param0": 0,
+@@ -109,7 +109,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_DRAGONITE",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_LANCE",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 2,
+       "param0": 0,
+@@ -126,7 +126,7 @@
+       "graphics_id": "SPRITE_GSRIVEL",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_RIVAL",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 1,
+       "param0": 0,
+@@ -140,18 +140,18 @@
+     },
+     {
+       "id": "obj_D35R0104_rkanbum2",
+-      "graphics_id": "SPRITE_RKANBUM2",
+-      "movement_type": 0,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_PETREL",
+-      "script": 0,
+-      "initial_dir": 1,
+-      "param0": 0,
+-      "param1": 0,
+-      "param2": 0,
+-      "movement_range_x": 0,
+-      "movement_range_z": 0,
+-      "x": 21,
++      "graphics_id": "SPRITE_GSWOMAN2",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_D35R0104_001 + 1",
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 24,
+       "z": 7,
+       "y": 0
+     },
+@@ -160,7 +160,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_MURKROW",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_MURKROW_1",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_D35R0104_005 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -177,7 +177,7 @@
+       "graphics_id": "SPRITE_BABYBOY1_9",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_D35R0104_004 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -194,7 +194,7 @@
+       "graphics_id": "SPRITE_BABYBOY1_9",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_D35R0104_004 + 1",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -211,7 +211,7 @@
+       "graphics_id": "SPRITE_MONSTARBALL",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ITEMBALL_D35R0104_PROTEIN",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "std_itemball_d35r0104_protein",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -228,7 +228,7 @@
+       "graphics_id": "SPRITE_MONSTARBALL",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ITEMBALL_D35R0104_X_SPECIAL",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "std_itemball_d35r0104_x_special",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -245,7 +245,7 @@
+       "graphics_id": "SPRITE_MONSTARBALL",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ITEMBALL_D35R0104_TM49",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "std_itemball_d35r0104_tm49",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -262,7 +262,7 @@
+       "graphics_id": "SPRITE_MONSTARBALL",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ITEMBALL_D35R0104_FULL_HEAL",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "std_itemball_d35r0104_full_heal",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -279,7 +279,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_MURKROW",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_MURKROW_2",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 3,
+       "param0": 0,
+@@ -296,7 +296,7 @@
+       "graphics_id": "SPRITE_MONSTARBALL",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ITEMBALL_D35R0104_ULTRA_BALL",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "std_itemball_d35r0104_ultra_ball",
+       "initial_dir": 0,
+       "param0": 0,
+@@ -310,13 +310,13 @@
+     },
+     {
+       "id": "obj_D35R0104_sakaki",
+-      "graphics_id": "SPRITE_SAKAKI",
+-      "movement_type": 0,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ROCKET_HIDEOUT_B3F_GIOVANNI",
+-      "script": 0,
++      "graphics_id": "SPRITE_RKANBUM",
++      "movement_type": 15,
++      "trainer_type": 1,
++      "hidden_flag": "FLAG_BEAT_RADIO_TOWER_ROCKETS",
++      "script": "406 - 1 + _std_npc_trainer",
+       "initial_dir": 1,
+-      "param0": 0,
++      "param0": 4,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+@@ -331,61 +331,112 @@
+       "x": 51,
+       "z": 29,
+       "dest_header_id": "MAP_D35R0103",
+-      "dest_warp_id": 1,
++      "dest_warp_id": 0,
+       "y": 0
+     },
+     {
+       "x": 10,
+       "z": 10,
+       "dest_header_id": "MAP_D35R0103",
+-      "dest_warp_id": 2,
++      "dest_warp_id": 1,
+       "y": 0
+     },
+     {
+       "x": 10,
+       "z": 4,
+       "dest_header_id": "MAP_D35R0103",
+-      "dest_warp_id": 3,
++      "dest_warp_id": 2,
+       "y": 0
+     },
+     {
+       "x": 51,
+       "z": 4,
+       "dest_header_id": "MAP_D35R0103",
+-      "dest_warp_id": 4,
++      "dest_warp_id": 3,
+       "y": 0
+     }
+   ],
+-  "coord_events": [
++  "coord_events": [],
++  "bg_events": [
+     {
+       "script": "_EV_scr_seq_D35R0104_002 + 1",
++      "type": 0,
++      "x": 21,
++      "z": 6,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0104_002 + 1",
++      "type": 0,
++      "x": 22,
++      "z": 6,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0104_003 + 1",
++      "type": 0,
+       "x": 20,
+-      "z": 17,
+-      "width": 1,
+-      "length": 3,
+-      "y": 0,
+-      "value": 2,
+-      "var": "VAR_UNK_40AC"
+-    },
+-    {
+-      "script": "_EV_scr_seq_D35R0104_003 + 1",
++      "z": 3,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0104_003 + 1",
++      "type": 0,
++      "x": 21,
++      "z": 3,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0104_003 + 1",
++      "type": 0,
++      "x": 22,
++      "z": 3,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0104_003 + 1",
++      "type": 0,
+       "x": 23,
+-      "z": 12,
+-      "width": 2,
+-      "length": 1,
+-      "y": 0,
+-      "value": 3,
+-      "var": "VAR_UNK_40AC"
+-    },
+-    {
+-      "script": "_EV_scr_seq_D35R0104_007 + 1",
+-      "x": 50,
+-      "z": 4,
+-      "width": 1,
+-      "length": 2,
+-      "y": 0,
+-      "value": 5,
+-      "var": "VAR_UNK_40AC"
++      "z": 3,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0104_003 + 1",
++      "type": 0,
++      "x": 24,
++      "z": 3,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0104_003 + 1",
++      "type": 0,
++      "x": 25,
++      "z": 3,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0104_003 + 1",
++      "type": 0,
++      "x": 26,
++      "z": 3,
++      "y": 0,
++      "player_facing_dir": 0
++    },
++    {
++      "script": "_EV_scr_seq_D35R0104_003 + 1",
++      "type": 0,
++      "x": 27,
++      "z": 3,
++      "y": 0,
++      "player_facing_dir": 0
+     }
+   ]
+ }
+\ No newline at end of file
+--- a/data/scr_seq/scr_seq_0351_D35R0103_hdr.s
++++ b/data/scr_seq/scr_seq_0351_D35R0103_hdr.s
+@@ -23,18 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 3
+-	.hword 3, 0
+-	.byte 4
+-	.hword 8, 0
+-	.byte 1
+-	.word scr_seq_D35R0103_map_scripts_2-.-4
+ 	.byte 0
+-
+-scr_seq_D35R0103_map_scripts_2:
+-	.hword VAR_UNK_40A9, 0, 1
+-	.hword 0
+-
+ 	.balign 4
+--- a/data/scr_seq/scr_seq_0352_D35R0104_hdr.s
++++ b/data/scr_seq/scr_seq_0352_D35R0104_hdr.s
+@@ -23,18 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 7, 0
+-	.byte 1
+-	.word scr_seq_D35R0104_map_scripts_2-.-4
+-	.byte 3
+-	.hword 9, 0
+ 	.byte 0
+-
+-scr_seq_D35R0104_map_scripts_2:
+-	.hword VAR_UNK_40AC, 0, 2
+-	.hword 0
+-
+ 	.balign 4

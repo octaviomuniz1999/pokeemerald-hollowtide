@@ -65,6 +65,10 @@ MATRIX=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/matrix.json" ] && MATRIX+=("$d/matrix.json"); done
 [ ${#MATRIX[@]} -gt 0 ] && python3 "$HERE/matrix.py" test.nds "${MATRIX[@]}"
 
+HEADERS=()   # campos dos map headers (tabela no arm9; hoje o MAPSEC): headers.json de cada pasta
+for d in "${PATCH_DIRS[@]}"; do [ -e "$d/headers.json" ] && HEADERS+=("$d/headers.json"); done
+[ ${#HEADERS[@]} -gt 0 ] && python3 "$HERE/map_headers.py" test.nds "$HG" "${HEADERS[@]}"
+
 LAND=()      # blocos de mapa (objetos 3D e colisao, a/0/6/5): o hg-engine nao cobre mapas
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/land.json" ] && LAND+=("$d/land.json"); done
 [ ${#LAND[@]} -gt 0 ] && python3 "$HERE/land_data.py" test.nds "${LAND[@]}"
