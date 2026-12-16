@@ -2050,7 +2050,7 @@ Route 11. O `qa_route11` passou a voltar do túnel pela porta da ilha (desce do 
 **Varredura visual (`qa_visual.py Liga`, 12 capturas):** o prédio da Liga, os portais, as muretas como penhascos
 baixos, os jardins, a placa e a saída do túnel.
 
-**Regressão 69: pendente.** Interrompida em 09/12 a pedido do diretor (3/41 aprovados, sem falhas). Este commit só guarda o trabalho; a regressão completa e a entrega vêm na retomada.
+**Regressão 69 (41/41).** A regressão passou a incluir o `qa_liga`. Tudo o mais passou como antes, com o Cap. 1 inteiro e SAVE/CONTINUE (retomada em 16/12 depois da pausa pedida pelo diretor; o conteúdo do jogo não mudou entre as duas partes).
 
 **Próxima etapa:** a Liga por dentro (guardas do saguão com a 8ª insígnia, as quatro salas com Angelic, Riven, Du e
 Pkas, o campeão Doge e o Hall da Fama).

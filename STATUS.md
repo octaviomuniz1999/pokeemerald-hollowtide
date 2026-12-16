@@ -8,13 +8,11 @@ Atualizado em 16/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   Harvestvale, Route 2, Breezeport, Route 3, Ferralia (ginásio e pátio de cargas), Route 4, Tradepost, Route 5,
   Pillarton (Tchum), Route 6, Serenia (Jade), Route 7, Horizon (Chelsia, estação, Star Pavilion), Route 13, Route 8,
   Passway, Route 9, Voltara (Data Center, Hoc, estação), Route 10, Tidemouth (complexo da Team Palm, Nami, hotel) e
-  Route 11 com o túnel. Última entrega: Route 11 (regressão 68).
+  Route 11 com o túnel, e a ilha da Liga (entrada, túnel, placa). Última entrega: Liga etapa 1 (16/12, regressão 69, 41/41).
 - Times e treinadores da Liga já convertidos (Angelic, Riven, Du, Pkas e o campeão Doge).
 
 ## Em andamento
-- **Liga, etapa 1 — a ilha da Liga** (commit `ce47aa4f`, guardado sem entrega): mapa, entrada da Liga, saída do túnel,
-  placa e nome do local prontos; o teste da ilha passou. Falta a regressão completa (parou em 3/41, sem falhas, a
-  pedido do diretor) e a entrega do patch.
+- Nada pela metade. Próxima: o Voar para a Liga (agente mapas).
 
 ## Falta (ordem da história)
 1. Liga por dentro: guardas do saguão (8ª insígnia), as quatro salas, o campeão Doge e o Hall da Fama.
