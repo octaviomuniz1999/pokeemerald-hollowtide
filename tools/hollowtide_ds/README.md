@@ -14,6 +14,8 @@
   mundo = célula da matriz × 32 + tile.
 - `voo.py ROM HG_ENGINE voo.json…` / `voo.py ROM HG_ENGINE --show`: pontos de Voar (Fly) da tabela de spawns do arm9
   (0x020F9E80, 30 entradas na ordem de `SPAWN_*`); o `build.sh` aplica o `voo.json` de cada pasta de patches.
+  `qa_voo.py ROM ESTADO PASTA [--todas]`: confere os dados do Voar de todas as cidades e voa de verdade para
+  Dawnmere, Ferralia e Tidemouth (ROM de conteudo + provas/visual + provas/porygon).
 - `nsbmd.py`, `bdhc.py`, `g3d_dict.py`: modelo 3D, alturas e dicionários G3D (ida e volta byte a byte nos 676
   blocos); `nsbmd.compose` monta um modelo com materiais de vários blocos doadores da mesma área.
 - `mapa_grade.py`: **gerador de setor a partir de uma grade de texto** (ver abaixo); `land.json` com

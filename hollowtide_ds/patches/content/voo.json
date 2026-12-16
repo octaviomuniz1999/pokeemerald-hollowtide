@@ -1,4 +1,22 @@
 [
  {"spawn": "SPAWN_INDIGO", "mapa": "MAP_T10", "x": 62, "z": 306,
-  "_por_que": "Liga etapa 1: o Indigo Plateau virou a ilha da Liga (origem 44,300 no desenho). O Voar chega no caminho de areia um tile abaixo da porta da Liga (porta: GBA 18,5 = mundo 62,305; Voar: local 18,6 = mundo 62,306), como no HGSS (porta 912,200, Voar 912,201); antes apontava para a celula antiga (28,6), fora do mapa"}
+  "_por_que": "Liga etapa 1: o Indigo Plateau virou a ilha da Liga (origem 44,300 no desenho). O Voar chega no caminho de areia um tile abaixo da porta da Liga (porta: GBA 18,5 = mundo 62,305; Voar: local 18,6 = mundo 62,306), como no HGSS (porta 912,200, Voar 912,201); antes apontava para a celula antiga (28,6), fora do mapa"},
+ {"spawn": "SPAWN_NEW_BARK", "mapa": "MAP_T20", "x": 64, "z": 31,
+  "_por_que": "16/12: Dawnmere (header 60, origem 62,21). Nao tem Centro: como a New Bark do HGSS (a entrada volta para a casa do jogador, T20R0201), o Voar chega um tile abaixo da porta da casa (porta GBA 2,9 = mundo 64,30; Voar local 2,10 = mundo 64,31, o mesmo heal location do GBA). Antes caia na New Bark antiga (695,397), fora de Lunia"},
+ {"spawn": "SPAWN_CHERRYGROVE", "mapa": "MAP_T21", "x": 109, "z": 113,
+  "_por_que": "16/12: Harvestvale (header 67, origem 97,91). Um tile abaixo da porta do Centro (T21PC0101, porta GBA 12,21 = mundo 109,112; Voar local 12,22, o heal location do GBA). Antes: Cherrygrove antiga (564,392)"},
+ {"spawn": "SPAWN_OLIVINE", "mapa": "MAP_T26", "x": 120, "z": 193,
+  "_por_que": "16/12: Breezeport (header 77, origem 97,176). Um tile abaixo da porta do Centro (T26PC0101, porta GBA 23,16 = mundo 120,192; Voar local 23,17, o heal location do GBA). Antes: (272,258), a Olivine antiga, coberta pelo desenho de Lunia (tile bloqueado)"},
+ {"spawn": "SPAWN_ECRUTEAK", "mapa": "MAP_T25", "x": 45, "z": 117,
+  "_por_que": "16/12: Ferralia (header 76 = MAP_T25, o de Goldenrod, origem 25,92). A entrada 6 da tabela e a de Goldenrod (Centro T25PC0101): no spawns.inc do hg-engine os nomes 5-8 estao trocados (5 e Cianwood/T24, 6 Goldenrod/T25, 8 Ecruteak/T27); o voo.py confere o mapa. Um tile abaixo da porta do Centro (porta GBA 20,24 = mundo 45,116; Voar local 20,25, o heal location do GBA). Antes: Goldenrod antiga (352,369)"},
+ {"spawn": "SPAWN_VERMILION", "mapa": "MAP_T06", "x": 77, "z": 495,
+  "_por_que": "16/12: Tradepost (header 54, origem 64,480). Um tile abaixo da porta do Centro (T06PC0101, porta GBA 13,14 = mundo 77,494; Voar local 13,15, o heal location do GBA). Antes: Vermilion antiga (1297,295)"},
+ {"spawn": "SPAWN_CERULEAN", "mapa": "MAP_T04", "x": 182, "z": 402,
+  "_por_que": "16/12: Serenia (header 52, origem 176,384). Um tile abaixo da porta do Centro (T04PC0101, porta GBA 6,17 = mundo 182,401; Voar local 6,18, o heal location do GBA). Antes: Cerulean antiga (1309,132)"},
+ {"spawn": "SPAWN_CELADON", "mapa": "MAP_T07", "x": 191, "z": 313,
+  "_por_que": "16/12: Horizon (header 55, origem 184,284). Um tile abaixo da porta do Centro (T07PC0101, porta GBA 7,28 = mundo 191,312; Voar local 7,29, o heal location do GBA). Antes: Celadon antiga (1231,238)"},
+ {"spawn": "SPAWN_SAFFRON", "mapa": "MAP_T11", "x": 233, "z": 58,
+  "_por_que": "16/12: Voltara (header 59, origem 224,32). Um tile abaixo da porta do Centro (T11PC0101, porta GBA 9,25 = mundo 233,57; Voar local 9,26, o heal location do GBA). Antes: Saffron antiga (1294,243)"},
+ {"spawn": "SPAWN_CINNABAR", "mapa": "MAP_T09", "x": 245, "z": 151,
+  "_por_que": "16/12: Tidemouth (header 57, origem 224,136). Um tile abaixo da porta do Centro (T09PC0101, porta GBA 21,14 = mundo 245,150; Voar local 21,15, o heal location do GBA). Antes: Cinnabar antiga (1039,503)"}
 ]

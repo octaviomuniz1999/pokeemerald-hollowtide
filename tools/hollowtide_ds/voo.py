@@ -7,6 +7,8 @@ O hg-engine nao tem fonte para a tabela. Ela fica em 0x020F9E80, 30 entradas de 
   u16 mapa, u16 x, u16 z (chegada do Voar), u16 mapa, u16 x, u16 z (o mesmo lugar nas entradas de cidade).
 Conferido na ROM base: Indigo = (777, MAP_T10R0101, 6, 21, MAP_T10 912 201, MAP_T10 912 201), um tile abaixo da porta
 da Liga do HGSS (912,200). As coordenadas sao de mundo (matriz 0), como as dos eventos.
+Atencao (16/12): no spawns.inc do hg-engine os nomes 5-8 nao batem com a tabela (entrada 5 = Cianwood/T24,
+6 = Goldenrod/T25, 7 = Olivine/T26, 8 = Ecruteak/T27); por isso o apply confere o mapa de cada entrada.
 Formato de `voo.json` na pasta de patches (o mapa do Centro nao muda; o 2o trio vai junto com o 1o):
   [{"spawn": "SPAWN_INDIGO", "mapa": "MAP_T10", "x": 62, "z": 306, "_por_que": "..."}, ...]
 Uso: voo.py ROM.nds HG_ENGINE voo.json [voo.json ...]  (grava na propria ROM)

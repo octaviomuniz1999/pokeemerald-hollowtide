@@ -153,6 +153,31 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 16/12/2026 — Voar para as cidades de Lunia
+- **Regra:** o Voar chega um tile abaixo da porta do Centro Pokémon, como no HGSS (e é também o heal location do GBA
+  em todas as cidades). Dawnmere não tem Centro: como na New Bark, chega em frente à casa do jogador. Ao desmaiar, o
+  jogador volta ao Centro da cidade (o interior da entrada já é o Centro de Lunia; não mudou).
+- **Tabela** (spawns do arm9, `voo.json`; coordenadas locais do GBA e de mundo):
+
+| Cidade | Entrada (mapa) | Porta do Centro | Voar |
+|---|---|---|---|
+| Dawnmere | 1 (MAP_T20) | casa do jogador 2,9 | 2,10 = 64,31 |
+| Harvestvale | 2 (MAP_T21) | 12,21 | 12,22 = 109,113 |
+| Ferralia | 6 (MAP_T25) | 20,24 | 20,25 = 45,117 |
+| Breezeport | 7 (MAP_T26) | 23,16 | 23,17 = 120,193 |
+| Serenia | 16 (MAP_T04) | 6,17 | 6,18 = 182,402 |
+| Tradepost | 18 (MAP_T06) | 13,14 | 13,15 = 77,495 |
+| Horizon | 19 (MAP_T07) | 7,28 | 7,29 = 191,313 |
+| Tidemouth | 21 (MAP_T09) | 21,14 | 21,15 = 245,151 |
+| Liga | 22 (MAP_T10) | Liga 18,5 | 18,6 = 62,306 (já feito) |
+| Voltara | 23 (MAP_T11) | 9,25 | 9,26 = 233,58 |
+
+- **Sem destino de Voar:** Pillarton (header da Route 11) e Passway (header R16R0301) usam headers de rota e não têm
+  entrada na tabela. O Centro da Passway é o interior da entrada 17 (Lavender). Fica pendente de decisão.
+- **Mapa de voo:** é o do HGSS. Os ícones das cidades ficam nas posições de Johto e Kanto (Dawnmere no lugar da New
+  Bark, Ferralia no de Goldenrod). Serenia, Tradepost, Horizon, Tidemouth, Voltara e a Liga ficam na página de Kanto.
+  Isso não mudou e é decisão criativa.
+
 ## 09/12/2026 — Liga, etapa 1: a ilha da Liga
 - **Mapa:** a ilha da Liga é a parte alta de Ever Grande no GBA (linhas 0-32: o prédio da Liga, os jardins, os dois
   arcos laranja, a escada branca e o largo com a saída do túnel). A parte baixa (Victory Road, Centro, placa da cidade)
