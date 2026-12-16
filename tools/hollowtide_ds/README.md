@@ -12,6 +12,8 @@
   e colisão/comportamento de tile; ida e volta byte a byte nos 676 blocos. O `build.sh` aplica o `land.json` de cada
   pasta de patches depois da matriz. Coordenadas: tile (tx, ty) do bloco ↔ objeto em x = tx−16+0,5, z = ty−16+0,5;
   mundo = célula da matriz × 32 + tile.
+- `voo.py ROM HG_ENGINE voo.json…` / `voo.py ROM HG_ENGINE --show`: pontos de Voar (Fly) da tabela de spawns do arm9
+  (0x020F9E80, 30 entradas na ordem de `SPAWN_*`); o `build.sh` aplica o `voo.json` de cada pasta de patches.
 - `nsbmd.py`, `bdhc.py`, `g3d_dict.py`: modelo 3D, alturas e dicionários G3D (ida e volta byte a byte nos 676
   blocos); `nsbmd.compose` monta um modelo com materiais de vários blocos doadores da mesma área.
 - `mapa_grade.py`: **gerador de setor a partir de uma grade de texto** (ver abaixo); `land.json` com

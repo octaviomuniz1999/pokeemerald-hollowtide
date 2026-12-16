@@ -173,7 +173,9 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   GBA. Ela volta à Route 11.
 - **Placa:** a placa do Plateau vai para a posição da placa do GBA, com o texto do GBA ("Lunia Pokémon League / Only
   the strongest may enter."). Sai o Rare Candy escondido do Plateau (o GBA não tem item na ilha).
-- **Pendente nesta etapa:** o voo (Fly) para o Indigo Plateau ainda aponta para a célula antiga.
+- **Voar (Fly):** o voo para o Indigo Plateau chega na ilha, no caminho de areia logo abaixo da porta da Liga (18,6 do
+  GBA). É a mesma posição do HGSS, onde o voo chega um tile abaixo da porta. O ponto fica na tabela de spawns do arm9,
+  editada por `voo.json` (`tools/hollowtide_ds/voo.py`). Ao desmaiar, o jogador continua voltando ao saguão da Liga.
 
 ## 09/12/2026 — Route 11: a estrada da Liga
 - **Lugar:** a Route 11 original fica a oeste de Tidemouth, na posição da ligação do GBA (colunas 176-223, linhas

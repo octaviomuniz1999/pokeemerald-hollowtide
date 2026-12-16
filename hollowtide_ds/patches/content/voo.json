@@ -1,0 +1,4 @@
+[
+ {"spawn": "SPAWN_INDIGO", "mapa": "MAP_T10", "x": 62, "z": 306,
+  "_por_que": "Liga etapa 1: o Indigo Plateau virou a ilha da Liga (origem 44,300 no desenho). O Voar chega no caminho de areia um tile abaixo da porta da Liga (porta: GBA 18,5 = mundo 62,305; Voar: local 18,6 = mundo 62,306), como no HGSS (porta 912,200, Voar 912,201); antes apontava para a celula antiga (28,6), fora do mapa"}
+]

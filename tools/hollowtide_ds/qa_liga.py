@@ -6,17 +6,20 @@
 Casos (coordenadas do GBA, parte alta de Ever Grande): a escada branca (do largo do tunel, nivel 1, para o corredor,
 nivel 2); o portal de baixo (pke_gate no plano: o caminho passa entre os pilares); a escada do portal de cima (do
 patamar do meio, nivel 2, para o largo da Liga, nivel 3); a placa da Liga; a porta da Liga (leva ao saguao, e a saida
-do saguao volta para a frente da porta); a saida do tunel (a porta da kn_chika volta para a Route 11).
+do saguao volta para a frente da porta); a saida do tunel (a porta da kn_chika volta para a Route 11); o Voar para o
+Indigo Plateau (chega no caminho de areia abaixo da porta da Liga, 18,6 do GBA; voo.json).
 Uso: qa_liga.py ROM ESTADO_DO_QUARTO PASTA
 """
-import os, sys
+import os, struct, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from qa_visual import Visita
+from qa_visual import Visita, PADRAO
 from qa_cap1 import walk, advance
 from qa_route7 import andar
 import lunia_mundo as L
 
 LIGA, SAGUAO, ROUTE11 = 58, 300, 93
+SPAWN_NEW_BARK, SPAWN_INDIGO = 1, 22      # asm/include/spawns.inc (Dawnmere = New Bark)
+SPAWN_IDX = 0x0203BA5C                    # spawn -> indice da tabela de Voar; todas as leituras da tabela passam por ela
 
 CASOS = [
     # nome, (x, y) do GBA na ilha, passos, lado para ler ou None, condicao
@@ -103,6 +106,58 @@ def saida_do_tunel(v, pasta):
     return ok
 
 
+def voo_para_a_liga(v, pasta):
+    """Voar de verdade (menu POKEMON -> Fly -> mapa -> Fly), de Dawnmere para o Indigo Plateau.
+    O PC da prova, na espera antes do warp, recebe na RAM: Fly no 2o golpe do Tyranitar, a insignia do Fly (Storm) e as
+    flags do menu (inicial, bolsa, salvar, opcoes), e o warp vai para Dawnmere (no quarto nao se voa). O mapa de voo do
+    estado do QA so mostra Johto (Kanto, onde fica o Indigo, nao abre sem a viagem do barco): o robo escolhe Dawnmere e
+    o gancho em SPAWN_IDX troca o spawn escolhido pelo do Indigo. O resto do voo (animacao, warp, carga do mapa) e o do
+    jogo, com o ponto lido da tabela gravada na ROM."""
+    d = v.d
+    d.load(v.pc); d.wait(2)
+    d.press("A", 4, 4)
+    ram = bytes(d.emu.memory.unsigned[0x02000000:0x02400000])
+    i = ram.find(PADRAO)
+    assert i >= 0, "comando warp da prova nao achado na RAM"
+    x, z = L.D(25, 18)
+    cod = struct.pack("<16H", 139, 0x8004, 1, 19,          # set_mon_move VAR_SPECIAL_x8004, 1, MOVE_FLY
+                      295, 4,                             # give_badge BADGE_STORM
+                      30, 106, 30, 283, 30, 285, 30, 286,  # setflag FLAG_GOT_STARTER, _BAG, _SAVE_BUTTON, _OPTIONS_BUTTON
+                      176, v.hdr(x, z)) + struct.pack("<5H", 0, x, z, 1, 97) + struct.pack("<H", 2)  # warp; releaseall; end
+    for k, b in enumerate(cod):
+        d.emu.memory.write_byte(0x02000000 + i + k, b)
+    for _ in range(40):
+        d.wait(15)
+        if d.where() and d.where()[1:] == (x, z):
+            break
+    d.wait(200)
+    d.touch(43, 76, 8, 200)                    # menu: POKEMON
+    d.press("A", 6, 60)                        # o Tyranitar
+    d.touch(40, 30, 8, 300)                    # Fly (1o botao do submenu)
+    v.foto(f"{pasta}/voo_mapa.png")
+    d.touch(197, 113, 8, 60)                   # Dawnmere no mapa de voo
+    mem = d.emu.memory
+    trocas = []
+    def troca(addr, size):
+        if mem.register_arm9.r0 == SPAWN_NEW_BARK:
+            mem.register_arm9.r0 = SPAWN_INDIGO
+            trocas.append(addr)
+    mem.register_exec(SPAWN_IDX, troca)
+    d.press("A", 6, 30)                        # Fly
+    for _ in range(80):
+        d.wait(15)
+        w = d.where()
+        if w and w[0] == LIGA:
+            break
+    mem.register_exec(SPAWN_IDX, None)
+    d.wait(240)
+    w = rel(d.where())
+    v.foto(f"{pasta}/voo_chegada.png")
+    ok = bool(trocas) and w == (LIGA, 18, 6)
+    print(f"{'voo_para_a_liga':26} {w} trocas {len(trocas)} {'ok' if ok else 'FALHOU'}")
+    return ok
+
+
 def main(rom, estado, pasta):
     os.makedirs(pasta, exist_ok=True)
     v = Visita(rom, estado, pasta)
@@ -112,6 +167,7 @@ def main(rom, estado, pasta):
         ok_total &= caso(v, *c, pasta)
     ok_total &= porta_da_liga(v, pasta)
     ok_total &= saida_do_tunel(v, pasta)
+    ok_total &= voo_para_a_liga(v, pasta)
     print("RESULTADO ilha da Liga:", "ok" if ok_total else "FALHOU")
     return ok_total
 

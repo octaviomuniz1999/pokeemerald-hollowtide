@@ -12,7 +12,8 @@ Atualizado em 16/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
 - Times e treinadores da Liga já convertidos (Angelic, Riven, Du, Pkas e o campeão Doge).
 
 ## Em andamento
-- Nada pela metade. Próxima: o Voar para a Liga (agente mapas).
+- Nada pela metade. Feito em 16/12 (sem entrega ainda): o Voar para a Liga leva à ilha nova.
+- Próxima: os outros destinos do Voar para as cidades de Lunia (agente mapas).
 
 ## Falta (ordem da história)
 1. Liga por dentro: guardas do saguão (8ª insígnia), as quatro salas, o campeão Doge e o Hall da Fama.
@@ -22,7 +23,7 @@ Atualizado em 16/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
 5. Laboratório do Prof. Alex (deixado de lado por ordem do diretor).
 
 ## Problemas conhecidos
-- Voar para a Liga ainda leva ao ponto antigo (fora da ilha nova).
+- Os destinos do Voar das cidades de Lunia ainda levam aos lugares antigos do HGSS (Dawnmere cai na New Bark antiga); o da Liga já foi corrigido.
 - Decisão do diretor pendente: quem entrega a Key Stone/Mega Ring no pós-jogo.
 - Laboratório: falta saber qual "equipamento" o diretor marcou como quebrado.
 - Sprites de treinadores da Liga e do Cap. 12 ainda são provisórios.
