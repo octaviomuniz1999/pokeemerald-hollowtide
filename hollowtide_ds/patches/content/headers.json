@@ -6,5 +6,11 @@
  {"header": 249, "mapsec": "MAPSEC_CINNABAR_ISLAND",
   "_por_que": "Rocket Hideout B3F = nucleo do complexo (GBA PalmOceanComplexCore, region_map_section de Tidemouth)"},
  {"header": 32, "mapsec": "MAPSEC_MT_SILVER",
-  "_por_que": "17/12 (Cap. 12): MAP_R28 = Storm Trail (GBA PalmStormTrail, MAPSEC_MT_CHIMNEY, que o Hollowtide chama STORM MOUNTAIN): o mesmo mapsec do MAP_T31 (crista), MAPSEC_MT_SILVER, que vira \"Storm Mountain\" (place_names.json)"}
+  "_por_que": "17/12 (Cap. 12): MAP_R28 = Storm Trail (GBA PalmStormTrail, MAPSEC_MT_CHIMNEY, que o Hollowtide chama STORM MOUNTAIN): o mesmo mapsec do MAP_T31 (crista), MAPSEC_MT_SILVER, que vira \"Storm Mountain\" (place_names.json)"},
+ {"header": 296, "mapsec": "MAPSEC_MT_SILVER",
+  "_por_que": "17/12 (Cap. 12 etapa 1b): MAP_R26R0101 (a casa de descanso da Route 26) = a cabana da Joy (GBA PalmStormCabin, MAPSEC_MT_CHIMNEY): Storm Mountain, como a crista"},
+ {"header": 462, "mapsec": "MAPSEC_MT_SILVER",
+  "_por_que": "17/12 (Cap. 12 etapa 1b): MAP_D41R0105 (a caverna do Moltres no Mt. Silver) = a caverna do Steven (GBA PalmStormHollow, MAPSEC_MT_CHIMNEY): Storm Mountain (o nome do HGSS era Mt. Silver Cave)"},
+ {"header": 526, "mapsec": "MAPSEC_MT_SILVER",
+  "_por_que": "17/12 (Cap. 12 etapa 1b): MAP_D52R0103 (a camara da Embedded Tower) = o epilogo do Kyogre (GBA PalmMarineEpilogue, MAPSEC_MARINE_CAVE, sem nome na tela). O nome do HGSS (Embedded Tower) nao existe em Lunia; fica Storm Mountain, de onde a cena parte, ate o diretor escolher"}
 ]

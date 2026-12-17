@@ -394,6 +394,21 @@ CONSTRUCOES = {
         dict(rect=(22, 19, 23, 22), modelo=0x93, pos=(26.0, 20.0), porta=None, warp=False, altura=2,
              ajustes=[((x, y), "B", "2") for x in (29, 30) for y in range(19, 23)], nota="portal de baixo (pke_gate)"),
     ],
+    # (17/12, Cap. 12 etapa 1b) Storm Ridge: a cabana da Joy (PALM_STORM_CABIN, o posto medico da Liga, porta 13,37) e
+    # a casa de telhado vermelho do tileset General no GBA: a casa de Kanto (kn_h01, a das casas da Passway e de
+    # Horizon), acrescentada a lista 9 com a porta (land.json). Altura: a do chao da encosta de baixo (nivel 1 + 3)
+    "StormRidge": [
+        dict(rect=(12, 34, 15, 37), modelo=0x29, porta=(13, 37), warp=True, altura=4, nota="cabana da Joy (kn_h01)"),
+    ],
+    # Storm Summit: a boca da caverna do Steven (warp 7,13, metatile 0x0A7 no paredao de baixo do topo). O HGSS nao tem
+    # modelo de boca de caverna; entra a entrada do Underground de Kanto (kn_chika, ja na lista 9), encostada no
+    # paredao, com a porta no tile do GBA, como o tunel da Route 11 e a saida do tunel na Liga. Altura: a do chao do pe
+    # do cume (nivel 1 + 6). O fundo do modelo pega a linha 11 (x 6-9), no largo do topo (nivel 8): ela fica bloqueada
+    # na altura do topo, sem buraco atras do modelo
+    "StormSummit": [
+        dict(rect=(6, 12, 9, 12), modelo=0x122, porta=(7, 13), warp=True, altura=7, nota="boca da caverna (kn_chika)",
+             ajustes=[((x, 11), "B", "8") for x in range(6, 10)]),
+    ],
     "Route4": [
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
@@ -519,7 +534,12 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # linhas de cima), entao a montanha vai para o bloco livre das celulas (3-4, 8-11), so enchimento. A trilha fica
         # nas colunas 104-143, linhas 334-383 (18 linhas na linha de celulas 10, o resto na 11; acaba na 383, sem
         # entrar na linha 12 de Pillarton/Route 6). A crista e o cume entram acima dela nas proximas etapas
-        "StormTrail": ("PalmStormTrail", 42, 313)}
+        "StormTrail": ("PalmStormTrail", 42, 313),
+        # (17/12, Cap. 12 etapa 1b) a crista acima da trilha (ligacao "up", deslocamento 0): colunas 104-139, linhas
+        # 288-333 (celulas 3-4, 9 e 14 linhas da 10); o cume acima da crista (ligacao "up", deslocamento 6): colunas
+        # 110-133, linhas 266-287 (so a linha de celulas 8)
+        "StormRidge": ("PalmStormRidge", 42, 267),
+        "StormSummit": ("PalmStormSummit", 48, 245)}
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
@@ -552,7 +572,9 @@ PLACA_MODELO = {k: _KANTO for k in ("Tradepost", "Route5", "Pillarton", "Route6"
                                     # de Tidemouth tinham ficado com o board_b (caixa de correio); a lista 17 tem o board_c
                                     "Route10", "Tidemouth", "Route11",
                                     # (09/12) a Liga: o Indigo Plateau usa o board_c (bloco 115, objeto 4)
-                                    "Liga")}
+                                    "Liga",
+                                    # (17/12) Storm Mountain: headers da area 10 (lista 9), a mesma da Liga
+                                    "StormRidge")}
 PLACA_MODELO["Voltara"] = {"_": 0x1D, "Palm191_StationSign": 0x1F, "Palm191_DataSign": 0x1F, "Palm191_GymSign": 0x21}
 MODELO_LAMPIAO = {"gTileset_Lilycove": 0xF8,                  # as_light, o poste de Olivine
                   "gTileset_Rustboro": 0x5F}                  # ko_light, o poste de Goldenrod (Ferralia)
@@ -774,7 +796,7 @@ def terracos(tiles, hh, w, h):
             hh[i] = H[i]
 
 
-TERRACOS = {"Route3", "Pillarton", "Route8", "Passway", "Route11", "Liga", "StormTrail"}   # Route 8 (02/12): tres paredoes de montanha, cada um com escada
+TERRACOS = {"Route3", "Pillarton", "Route8", "Passway", "Route11", "Liga", "StormTrail", "StormRidge", "StormSummit"}   # Route 8 (02/12): tres paredoes de montanha, cada um com escada
 # Passway (02/12): o largo de cima (a trilha da Storm Trail) atras do paredao com a escada do guardiao
 # Storm Trail (17/12): o GBA desenha plano (elevacao 3) com 3 paredoes e escadas 0x0AF: a encosta de baixo (linhas
 # 45-49, nivel 1), a do Steven (31-42, nivel 2), o largo e o desfiladeiro do Leon (24-28 e o corredor x 7-11 ate a
@@ -782,7 +804,9 @@ TERRACOS = {"Route3", "Pillarton", "Route8", "Passway", "Route11", "Liga", "Stor
 # Altura somada ao mapa inteiro, para casar com o vizinho na divisa: Ferralia fica no plato da Route 3 (a placa do GBA:
 # "up the SERRA trail to the plateau and FERRALIA"), no nivel 4 do alto da Route 3; no nivel 1 a divisa virava um degrau
 # de 3 tiles que o jogador nao descia (teste dirigido de 25/11)
-ALTURA_BASE = {"Ferralia": 3, "Passway": 3}
+# Storm Mountain (17/12, etapa 1b): a crista comeca no nivel do alto da trilha (4 = 1 + 3) e sobe tres paredoes ate 7;
+# o pe do cume continua o alto da crista (7 = 1 + 6) e o topo do cume (o largo cercado de pedra) fica em 8
+ALTURA_BASE = {"Ferralia": 3, "Passway": 3, "StormRidge": 3, "StormSummit": 6}
 # Nivel fixo de um retangulo do mapa do GBA depois dos patamares (os tiles de pedra em volta sobem para o lado de cima
 # pela regra da rocha). Route 11 (09/12): o planalto de cima a esquerda (x 3-21, y 0-4), cercado pelos paredoes das
 # colunas 2 e 22 e pelo da linha 5-6, nao tem escada nem passagem: os patamares o deixavam no nivel 1, um buraco abaixo
@@ -792,7 +816,16 @@ NIVEL_FIXO = {"Route11": [((3, 0, 21, 4), 3)],
               # com os jardins (alto, 3), o patamar do meio com o corredor ate a escada branca (2) e o largo do tunel (1).
               # Os patamares sozinhos nao achavam os niveis: a faixa de flores da direita (coluna 31, linhas 11-32) e os
               # pilares dos arcos ligavam tudo sem degrau. Ordem: o alto inteiro, depois o meio e o largo por cima
-              "Liga": [((0, 0, 39, 32), 3), ((15, 15, 29, 25), 2), ((17, 26, 29, 31), 1)]}
+              "Liga": [((0, 0, 39, 32), 3), ((15, 15, 29, 25), 2), ((17, 26, 29, 31), 1)],
+              # Storm Ridge (17/12): a escada das linhas 0-11 (x 17-18, entre os paredoes x 16 e 19) comeca na borda de
+              # cima do mapa (continua no caminho do cume), entao os patamares nao a enxergam: o alto da crista (linhas
+              # 0-10, dos dois lados da escada, a mesma altura do pe do cume) ficava no nivel 1. E o 4o nivel (+3 = 7)
+              "StormRidge": [((0, 0, 15, 10), 4), ((20, 0, 35, 10), 4)]}
+# Nivel fixo de pedra ('#') num retangulo do mapa do GBA, depois da regra da rocha (que poe a pedra no nivel do lado de
+# cima). Storm Ridge (17/12, etapa 1b): os paredoes que ladeiam a escada longa (x 16 e 19, linhas 0-10) ficavam no
+# nivel do alto da crista, e a escada desce so um nivel em 12 tiles: no alto eles saiam como grama bloqueada, sem face
+# (parede invisivel). Sobem um nivel acima do alto (5 + 3 = 8): uma mureta de pedra dos dois lados da escada, como no GBA
+ROCHA_FIXA = {"StormRidge": [((16, 0, 16, 10), 5), ((19, 0, 19, 10), 5)]}
 # Montanha acima dos patamares: pedra sem nenhum tile andavel a 1 tile (o miolo da montanha, nao as muretas nem as
 # beiradas) sobe para este nivel. Liga: a montanha rosada que cerca a ilha (sem isso ficava no nivel 1, abaixo das pracas)
 ROCHA_ALTA = {"Liga": 5}
@@ -800,7 +833,15 @@ ROCHA_ALTA = {"Liga": 5}
 # chao em volta) mesmo encostada num paredao ou numa arvore. Storm Trail (17/12): as pedras 0x0E2 da encosta encostam
 # na beirada dos paredoes (6,31; 13,31; 21,31; 15,42; 30,45) e nas arvores (19,12); a regra de rochas_soltas so pega
 # pedra cercada de chao, e elas ficavam '#' no nivel do chao: parede invisivel, sem modelo
-PEDRA_SOLTA = {"StormTrail": {0x0E2}}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
+# (17/12, etapa 1b) crista e cume: as pedras encostadas nos paredoes (14,13; 16,13; 21,33 na crista; 5,5 e 18,4 no
+# topo do cume)
+PEDRA_SOLTA = {"StormTrail": {0x0E2}, "StormRidge": {0x0E2}, "StormSummit": {0x0E2}}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
+
+# Retangulos do desenho (x0, y0, x1, y1, inclusivo) onde o mar de um mapa nao continua alem dele (o enchimento fica
+# floresta). Storm Summit (17/12, etapa 1b): o mar de Breezeport descia ate a linha 267 e encostava no topo do cume
+# (aberto no GBA, linha 266): com Surf o jogador sairia do cume para Breezeport. As celulas do cume (3-4, 8) ficam
+# so com arvores; o mar acaba na linha 255 (o resto dele, a leste da coluna 159, fica como estava)
+SEM_MAR = [(96, 256, 159, 287)]
 
 
 def heights(w, h, elev, tiles=None):
@@ -925,6 +966,11 @@ def build_global():
             for i_ in range(w * h):
                 if tiles[i_] == "#" and hh[i_] != "r":
                     hh[i_] = novo_[i_]
+        for (x0_, y0_, x1_, y1_), nv in ROCHA_FIXA.get(key, ()):
+            for y_ in range(y0_, y1_ + 1):
+                for x_ in range(x0_, x1_ + 1):
+                    if tiles[y_ * w + x_] == "#" and hh[y_ * w + x_] != "r":
+                        hh[y_ * w + x_] = nv
         rochas_soltas(tiles, hh, w, h)
         for i_, v_ in enumerate(vals):
             if v_ & 0x3FF in PEDRA_SOLTA.get(key, ()) and tiles[i_] == "#":
@@ -1001,7 +1047,7 @@ def build_global():
         w, h = report[key]["tam"]
         for y in range(gy, H):
             for x in range(W):
-                if owner[y][x] is not None:
+                if owner[y][x] is not None or any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in SEM_MAR):
                     continue
                 if not (y >= gy + h or (gy <= y < gy + h and (x < gx or x >= gx + w))):
                     continue

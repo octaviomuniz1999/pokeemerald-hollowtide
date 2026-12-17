@@ -2726,5 +2726,16 @@
    "gba": "EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames",
    "_por_que": "Liga etapa 3 (17/12): 2a fala do GBA de Doge no Hall da Fama (o registro), no lugar da 2a versao (genero) da do Lance"
   }
+ },
+ "636": {
+  "_": "Storm Mountain (header MAP_T31, scripts 949 no overlay; tambem o banco da caverna MAP_D41R0105, scripts 106)",
+  "1": {
+   "gba": "Palm230_SignPost_Text",
+   "_por_que": "Cap. 12 etapa 1b (17/12): a placa da cabana da Joy na Storm Ridge (script 003 do overlay 0949)"
+  },
+  "2": {
+   "gba": "Palm243_TextHiker",
+   "_por_que": "Cap. 12 etapa 1b (17/12): o montanhista da caverna do Steven (script 002 do overlay 0106, MAP_D41R0105, que passa a usar este banco)"
+  }
  }
 }

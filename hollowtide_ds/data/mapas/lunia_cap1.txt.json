@@ -1771,5 +1771,70 @@
   "desconhecidos": {},
   "warps": [],
   "construcoes": []
+ },
+ "StormRidge": {
+  "gba": "PalmStormRidge",
+  "origem": [
+   104,
+   288
+  ],
+  "tam": [
+   36,
+   46
+  ],
+  "desconhecidos": {
+   "136": 12
+  },
+  "warps": [
+   [
+    117,
+    325,
+    "MAP_PALM_STORM_CABIN"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "kn_h01 (casa de Kanto)",
+    "porta_ds": [
+     117,
+     325
+    ],
+    "warp": true,
+    "nota": "cabana da Joy (kn_h01)"
+   }
+  ]
+ },
+ "StormSummit": {
+  "gba": "PalmStormSummit",
+  "origem": [
+   110,
+   266
+  ],
+  "tam": [
+   24,
+   22
+  ],
+  "desconhecidos": {
+   "136": 3,
+   "167": 1
+  },
+  "warps": [
+   [
+    117,
+    279,
+    "MAP_PALM_STORM_HOLLOW"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "kn_chika (entrada do Underground de Kanto; caixa do nsbmd)",
+    "porta_ds": [
+     117,
+     279
+    ],
+    "warp": true,
+    "nota": "boca da caverna (kn_chika)"
+   }
+  ]
  }
 }

@@ -1,0 +1,273 @@
+--- a/data/eventdata/zone_event/267_R26R0101.json
++++ b/data/eventdata/zone_event/267_R26R0101.json
+@@ -7,7 +7,7 @@
+       "graphics_id": "SPRITE_GSWOMAN1",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_R26R0101_000 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -24,9 +24,11 @@
+     {
+       "x": 4,
+       "z": 8,
+-      "dest_header_id": "MAP_R26",
+-      "dest_warp_id": 0,
++      "dest_header_id": "MAP_T31",
++      "dest_warp_id": 2,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/416_D41R0105.json
++++ b/data/eventdata/zone_event/416_D41R0105.json
+@@ -1,31 +1,14 @@
+ {
+   "header": "data/scr_seq/include/event_D41R0105.inc",
+   "eventId": "416",
+-  "bg_events": [
+-    {
+-      "script": "std_hiddenitem_d41r0105_ultra_ball",
+-      "type": 2,
+-      "x": 18,
+-      "z": 1,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "std_hiddenitem_d41r0105_hyper_potion",
+-      "type": 2,
+-      "x": 2,
+-      "z": 1,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    }
+-  ],
++  "bg_events": [],
+   "object_events": [
+     {
+       "id": "obj_D41R0105_follower_mon_static_moltres",
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_MOLTRES",
+       "movement_type": 15,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_MT_SILVER_CAVE_MOLTRES",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_D41R0105_000 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -36,15 +19,84 @@
+       "x": 10,
+       "z": 9,
+       "y": 0
++    },
++    {
++      "id": 1,
++      "graphics_id": "SPRITE_MOUNT_2",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_D41R0105_002 + 1",
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 11,
++      "z": 20,
++      "y": 0
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_D41R0102_PURE_INCENSE",
++      "script": "std_itemball_d41r0102_pure_incense",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 18,
++      "z": 2,
++      "y": 0
++    },
++    {
++      "id": 3,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_D41R0102_DAWN_STONE",
++      "script": "std_itemball_d41r0102_dawn_stone",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 2,
++      "z": 12,
++      "y": 0
++    },
++    {
++      "id": 4,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_D17R0108_FULL_RESTORE",
++      "script": "std_itemball_d17r0108_full_restore",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 18,
++      "z": 11,
++      "y": 0
+     }
+   ],
+   "warp_events": [
+     {
+       "x": 10,
+       "z": 22,
+-      "dest_header_id": "MAP_D41R0101",
+-      "dest_warp_id": 1,
++      "dest_header_id": "MAP_T31",
++      "dest_warp_id": 3,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/478_D52R0103.json
++++ b/data/eventdata/zone_event/478_D52R0103.json
+@@ -7,7 +7,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_RAYQUAZA",
+       "movement_type": 0,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_EMBEDDED_TOWER_RAYQUAZA",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_D52R0103_000 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -24,9 +24,11 @@
+     {
+       "x": 16,
+       "z": 29,
+-      "dest_header_id": "MAP_R47",
+-      "dest_warp_id": 6,
++      "dest_header_id": "MAP_T31",
++      "dest_warp_id": 3,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/scr_seq/scr_seq_0367_D41R0105_hdr.s
++++ b/data/scr_seq/scr_seq_0367_D41R0105_hdr.s
+@@ -23,10 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 4
+-	.hword 2, 0
+ 	.byte 0
+-
+ 	.balign 4
+--- a/data/scr_seq/scr_seq_0396_D52R0103_hdr.s
++++ b/data/scr_seq/scr_seq_0396_D52R0103_hdr.s
+@@ -23,18 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 1
+-	.word scr_seq_D52R0103_map_scripts_2-.-4
+-	.byte 4
+-	.hword 3, 0
+-	.byte 2
+-	.hword 4, 0
+ 	.byte 0
+-
+-scr_seq_D52R0103_map_scripts_2:
+-	.hword VAR_SCENE_EMBEDDED_TOWER, 5, 2
+-	.hword 0
+-
+ 	.balign 4
+--- a/data/scr_seq/include/event_T31.inc
++++ b/data/scr_seq/include/event_T31.inc
+@@ -4,6 +4,7 @@
+ .equ _EV_scr_seq_T31_000, 0
+ .equ _EV_scr_seq_T31_001, 1
+ .equ _EV_scr_seq_T31_002, 2
++.equ _EV_scr_seq_T31_003, 3
+ 
+ .equ obj_T31_monstarball, 0
+ .equ obj_T31_gsmiddleman1, 1
+--- a/data/scr_seq/include/event_D41R0105.inc
++++ b/data/scr_seq/include/event_D41R0105.inc
+@@ -3,6 +3,7 @@
+ 
+ .equ _EV_scr_seq_D41R0105_000, 0
+ .equ _EV_scr_seq_D41R0105_001, 1
++.equ _EV_scr_seq_D41R0105_002, 2
+ 
+ .equ obj_D41R0105_follower_mon_static_moltres, 0
+ 
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -1682,13 +1682,13 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_233:
+-	setvar VAR_SPECIAL_x8008, 320
++	setvar VAR_SPECIAL_x8008, 769   // Hollowtide: Salamencite (PalmStormHollow 19,3); era o Pure Incense do Mt. Silver
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_234:
+-	setvar VAR_SPECIAL_x8008, 109
++	setvar VAR_SPECIAL_x8008, 683   // Hollowtide: Garchompite (PalmStormHollow 4,17); era a Dawn Stone do Mt. Silver
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
+--- a/armips/asm/hollowtide_cabecalhos.s
++++ b/armips/asm/hollowtide_cabecalhos.s
+@@ -7,6 +7,7 @@
+ MAP_HEADERS equ 0x020F6BE0
+ MAP_HEADER_SIZE equ 24
+ MAP_R16R0301 equ 422
++MAP_D41R0105 equ 462
+ 
+ .open "base/arm9.bin", 0x02000000
+ 
+@@ -19,4 +20,11 @@
+ .halfword 1021
+ .halfword 1021
+ 
++
++// Storm Mountain (17/12, Cap. 12 etapa 1b): a caverna do Steven usa o header MAP_D41R0105 (a caverna do Moltres
++// no Mt. Silver). O banco de textos dele era o 3 (as falas de golpes das batalhas, compartilhado): passa a ser o
++// 636, o do MAP_T31 (crista e cume), onde fica a fala do montanhista (texts.json)
++.org MAP_HEADERS + MAP_D41R0105 * MAP_HEADER_SIZE + 10
++.halfword 636
++
+ .close

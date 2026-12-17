@@ -178,6 +178,44 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
 - **Fora desta etapa:** Steven, Leon, Metagross, Charizard e os 7 gatilhos das cenas (programador, etapa 2); os
   selvagens (hoje valem as tabelas da Route 28 e do Mt. Silver); chuva e trovão; as ligações com a crista.
 
+## 17/12/2026 — Cap. 12 etapa 1b: a crista, o cume e os interiores
+- **Mapas:** a crista (`PalmStormRidge`, 36×46) e o cume (`PalmStormSummit`, 24×22) do GBA, tile a tile, acima da
+  trilha: crista nas colunas 104-139, linhas 288-333 (divisa com a trilha sem deslocamento, como no GBA); cume nas
+  colunas 110-133, linhas 266-287 (deslocamento 6). Header `MAP_T31` nos dois (células 3-4, 8 e 9). _Por quê:_ plano
+  CP-DS-12, seções 1 e 2; a trilha, a crista e o cume andam a pé um no outro, como no GBA.
+- **Patamares:** crista em 4 níveis (4 a 7, continuando o alto da trilha), pé do cume em 7, topo cercado de pedra em 8.
+  O alto da crista (dos dois lados da escada longa) fica fixo no nível do pé do cume (`NIVEL_FIXO`). _Por quê:_ a escada
+  longa começa na borda do mapa e os patamares não a enxergavam; o alto ficava num buraco abaixo do cume.
+- **Escada longa:** as duas muretas de pedra que ladeiam a escada (x 16 e 19) sobem um nível acima do alto
+  (`ROCHA_FIXA`). _Por quê:_ a escada desce só um nível em 12 tiles; no alto as muretas eram grama bloqueada, sem nada
+  visível.
+- **Mar:** o mar de Breezeport não entra mais nas células do cume (`SEM_MAR`); ali o enchimento é floresta. _Por quê:_
+  ele encostava no topo do cume (aberto no GBA) e, com Surf, o jogador sairia do cume para Breezeport. Só muda o
+  enchimento dessas duas células.
+- **Cabana da Joy:** a casa de Kanto (`kn_h01`), com a porta em (13,37) e a placa do GBA ao lado. Por dentro, a casa de
+  descanso da Route 26 (`R26R0101`); a mulher do HGSS sai. _Por quê:_ a casa do GBA é de telhado vermelho, como as de
+  Passway e Horizon; a Joy e a Chansey entram com as cenas (programador).
+- **Boca da caverna:** no paredão do cume (7,13), com a entrada do Underground de Kanto (`kn_chika`), como na Route 11 e
+  na Liga. O fundo do modelo bloqueia 4 tiles do topo do cume (linha 11), que no GBA são chão. _Por quê:_ o HGSS não tem
+  modelo de boca de caverna.
+- **Caverna do Steven:** por dentro, a caverna do Moltres do Mt. Silver (`D41R0105`, uma entrada); o Moltres e dois itens
+  escondidos do HGSS saem. O montanhista fica parado perto da entrada, com a fala do GBA. Os 3 itens vão para os
+  corredores, na mesma proporção do GBA: Salamencite no alto à direita, Full Restore no meio do corredor da direita,
+  Garchompite no meio do da esquerda. _Por quê:_ a outra sala candidata (`D41R0104`) tem só 7×7; a caverna do GBA é um
+  labirinto de 30×32 que nenhuma sala de uma entrada do Mt. Silver reproduz.
+- **Epílogo:** a câmara da Embedded Tower (`D52R0103`); o Rayquaza sai. A porta do corredor, que o GBA não tem, leva de
+  volta à boca da caverna. _Por quê:_ no GBA a cena entra e sai por warp silencioso (programador); a porta é só uma
+  saída de segurança.
+- **Nome do lugar:** cabana, caverna e epílogo mostram "Storm Mountain". _Por quê:_ os nomes do HGSS (Route 26, Mt.
+  Silver Cave, Embedded Tower) não existem em Lunia. No GBA o epílogo é "Marine Cave" (sem nome na tela): fica para o
+  diretor.
+- **Itens (flags PROVISÓRIAS, como as da trilha):** crista: PP Max (26,42) com a bola da Diglett's Cave e Full Restore
+  (10,16) com a do Mt. Mortar; caverna: Full Restore com a da Bell Tower, Salamencite e Garchompite com duas bolas do Mt.
+  Silver de dentro, com o item trocado. _Por quê:_ todas são de mapas sem acesso em Lunia; o programador troca por flags
+  livres.
+- **Fora desta etapa:** a Cynthia e os gatilhos dela, Joy e Chansey, Tavinho, Doge, os gatilhos do cume (cena e vento),
+  o Kyogre e a cena do epílogo, selvagens, músicas, chuva; a ligação com a Passway.
+
 ## 17/12/2026 — Pós-créditos
 - **A cena:** na 1ª vez no quarto (`T20R0202`) depois do Hall da Fama, o PC apita, como no GBA
   (`LittlerootTown_BrendansHouse_2F`, `PalmPost_Data`). Vêm as mensagens de Hoc, Riven e Jade (o cume acima da
@@ -787,3 +825,16 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   - Doge (campeão): seguir com o Lance (`SPRITE_WATARU`, retrato `CHAMPION`), que já está nas duas salas; ou o Blue
     (retrato `LEADER_BLUE`); ou o Red (`SPRITE_RED`), mas o Red é o retrato do Tavinho.
 - Nada gerado por IA; nenhum sprite global mudou (só `graphics_id` de dois objetos e a classe de um slot).
+
+## 17/12/2026 — Respostas do diretor (Cap. 12, bonecos e gerador)
+1. **Passway → trilha:** passagem direta, com a tela escurecendo (seta), sem casa de portão.
+2. **Copas de árvore no degrau** (fileira de árvores que cruza um degrau sai na altura da 1ª árvore): corrigir agora,
+   no gerador, mesmo mexendo em mapas prontos (Liga, Route 8 e outros); regressão completa depois.
+3. **Músicas do Cap. 12** (montanha, caverna, epílogo): as do jogo original (GBA: Route 120, Cave of Origin, Abnormal
+   Weather), não equivalentes do HeartGold.
+4. **Bonecos:** Cynthia com o boneco oficial dela; Steven, Leon e quem não tiver boneco oficial ficam com provisório.
+   Metagross e Charizard **não** andam ao lado deles.
+5. **Temas da Cynthia:** os do jogo original, tanto o de antes da luta quanto o da luta.
+6. **Angelic, Pkas e Doge:** seguem com bonecos provisórios por enquanto (os atuais).
+- 17/12 (complemento): o diretor forneceu o Platinum US para os temas da Cynthia (encontro e luta) — usar as sequências oficiais do DS em vez de converter os MIDIs do GBA (mesma música, mais fiel). As três músicas de Hoenn (Route 120, Cave of Origin, Abnormal Weather) serão convertidas dos MIDIs do GBA; o diretor autorizou instalar o conversor. A ROM do Platinum fica só no scratchpad e nunca é commitada.
+  _por_que_: nenhum jogo de DS tem as músicas de Hoenn; a Cynthia já existe em formato DS no Platinum.

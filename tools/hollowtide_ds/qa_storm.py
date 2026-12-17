@@ -6,7 +6,8 @@ pelo PC do quarto: a trilha ainda nao liga a pe com nada). 32 = MAP_R28 (a trilh
 Casos (coordenadas do GBA, PalmStormTrail 40x50): as tres escadas (encosta de baixo, nivel 1 -> encosta do Steven,
 nivel 2 -> largo do desfiladeiro, nivel 3 -> o alto, nivel 4), andando pelo desfiladeiro do Leon ate o alto (troca de
 header R28 -> T31 no caminho); os paredoes nao deixam passar (subindo e descendo fora da escada, e as paredes do
-desfiladeiro dos dois lados); as bordas do mapa (oeste, leste e norte: o enchimento de arvores segura); as pedras
+desfiladeiro dos dois lados); as bordas do mapa (oeste e leste: o enchimento de arvores segura; ao norte, desde a etapa
+1b, a divisa com a crista, qa_storm_mapas.py); as pedras
 soltas sao bloco de rocha (nao passa); os 3 itens do GBA (Max Elixir, Full Restore, Max Revive); a saida sul
 provisoria (as setas do caminho levam a porta do Centro da Passway).
 Uso: qa_storm.py ROM ESTADO_DO_QUARTO PASTA
@@ -34,7 +35,9 @@ CASOS = [
     ("escada_do_alto_sem_atalho", (5, 15), ["RIGHT"] * 3, None, (ALTO, 5, 15)),
     ("borda_oeste", (2, 28), ["LEFT"] * 4, None, (TRILHA, 0, 28)),
     ("borda_leste", (37, 31), ["RIGHT"] * 4, None, (TRILHA, 39, 31)),
-    ("borda_norte", (20, 1), ["UP"] * 3, None, (ALTO, 20, 0)),
+    # (17/12, etapa 1b) a crista entrou acima da trilha: a borda norte virou a divisa (deslocamento 0, como no GBA); 3
+    # passos para o norte de (20,1) chegam a linha 44 da crista (y -2 na conta da trilha), no mesmo header MAP_T31
+    ("divisa_norte_para_a_crista", (20, 1), ["UP"] * 3, None, (ALTO, 20, -2)),
     ("borda_sul_fora_da_seta", (25, 48), ["DOWN"] * 3, None, (TRILHA, 25, 49)),
     ("pedra_solta", (26, 47), ["UP"] * 2, None, (TRILHA, 26, 47)),
     ("item_max_elixir", (30, 48), [], "UP", "caixa"),

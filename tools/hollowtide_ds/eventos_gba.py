@@ -93,7 +93,14 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                    script 002 do overlay 0846, o PC que apita no pos-creditos)
   0773-storm-trilha-eventos.patch  (Cap. 12 etapa 1: zone_event/029_R28.json e 087_T31.json, a Storm Trail com os 3
                                    itens e a saida sul provisoria; scripts de nivel da Route 28 e do Mt. Silver vazios.
-                                   So esta: eventos_gba.py --storm-trilha HG_ENGINE PASTA)
+                                   Etapa 1b (17/12): na zona 087_T31 tambem a crista e o cume: 2 itens, a placa da
+                                   cabana, a porta da cabana e a boca da caverna.
+                                   So 0773 e 0774: eventos_gba.py --storm-trilha HG_ENGINE PASTA, com os dois revertidos)
+  0774-storm-interiores.patch      (Cap. 12 etapa 1b: zone_event/267_R26R0101.json (cabana da Joy), 416_D41R0105.json
+                                   (caverna do Steven: montanhista e 3 itens) e 478_D52R0103.json (epilogo); scripts de
+                                   nivel da caverna e do epilogo vazios; .equ dos scripts novos (placa da crista,
+                                   montanhista) nos includes; itens da caverna (scr_seq_0141); banco de textos 636 no
+                                   header da caverna (armips/asm/hollowtide_cabecalhos.s, criado pelo 0750)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1440,9 +1447,51 @@ ZONAS = {
     # as 18 linhas de cima da trilha (celulas 3-4,10) ficam com MAP_T31 (Mt. Silver por fora), o header da crista (etapa
     # 2 dos mapas): o Max Revive (14,3) do GBA, com a bola do Max Revive do Mt. Silver de dentro. O resto da zona fica na
     # celula antiga (25,8), sem acesso
+    # (17/12, etapa 1b) a crista (PalmStormRidge) e o cume (PalmStormSummit) tambem sao desta zona. Itens da crista com
+    # bolas de mapas sem acesso em Lunia, ja com o mesmo item e flag propria (provisorias, como as da trilha): o PP Max
+    # (26,42) com a da Diglett's Cave (a porta dela na Route 11 de Kanto virou o ginasio de Pillarton) e o Full Restore
+    # (10,16) com a do Mt. Mortar. A placa da cabana (16,37; script 003 do overlay 0949, texto do GBA no banco 636).
+    # Warps novos (os dois do HGSS ficam na celula antiga): 2 = a porta da cabana (13,37) -> casa de descanso da Route 26
+    # (R26R0101); 3 = a boca da caverna do cume (7,13) -> caverna do Moltres (D41R0105). A Cynthia e os gatilhos dela, o
+    # Tavinho, o Doge e os gatilhos do cume (cena e vento) sao da etapa 2 (programador)
     "087_T31": dict(origem=ORIGENS["StormTrail"], objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
                     novos_obj=[{"de": "417_D41R0106", "script": "std_itemball_d41r0106_max_revive", "mapa": "StormTrail",
-                                "gba": (14, 3)}]),
+                                "gba": (14, 3)},
+                               {"de": "103_D01R0101", "script": "std_itemball_d01r0101_pp_max", "mapa": "StormRidge",
+                                "gba": (26, 42)},
+                               {"de": "238_D38R0104", "script": "std_itemball_d38r0104_full_restore", "mapa": "StormRidge",
+                                "gba": (10, 16)}],
+                    novos_bg=[{"script": "_EV_scr_seq_T31_003 + 1", "type": 1, "mapa": "StormRidge", "gba": (16, 37),
+                               "player_facing_dir": 4}],
+                    novos_warp=[((13, 37), "MAP_R26R0101", 0, "StormRidge"), ((7, 13), "MAP_D41R0105", 0, "StormSummit")]),
+    # interiores da Storm Mountain (17/12, etapa 1b; CP-DS-12_PLANO.md secao 2). Cabana da Joy = a casa de descanso da
+    # Route 26 (R26R0101, casa pequena, sem uso em Lunia): a mulher do HGSS (que cura o time) sai; a Joy e a Chansey
+    # entram na etapa 2 (programador). A porta volta para a da crista (warp 2 do MAP_T31)
+    "267_R26R0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         esconder={"_EV_scr_seq_R26R0101_000 + 1"}, destinos={0: ("MAP_T31", 2)}),
+    # caverna do Steven (PalmStormHollow, 30x32, uma entrada) = a caverna do Moltres no Mt. Silver (D41R0105, uma
+    # entrada, corredores dos dois lados e a camara do meio; o D41R0104 e uma sala de 7x7). O Moltres e os dois itens
+    # escondidos do HGSS saem. O montanhista (11,27 do GBA, 2 acima e 1 a direita da entrada) fica parado perto da entrada
+    # (script 002 do overlay 0106); os tres itens vao para os corredores, na proporcao do GBA: Salamencite (19,3, no
+    # alto a direita) no topo do corredor da direita, Full Restore (23,15) no meio dele, Garchompite (4,17) no meio do
+    # da esquerda. Bolas provisorias: duas do Mt. Silver de dentro com o item trocado (0774, scr_seq_0141) e a do Full
+    # Restore da Bell Tower (sem acesso em Lunia). A saida volta para a boca da caverna (warp 3 do MAP_T31)
+    "416_D41R0105": dict(origem=(0, 0), objetos={}, placas={}, warps={}, coord={},
+                         esconder={"_EV_scr_seq_D41R0105_000 + 1"},
+                         tirar_placas={"std_hiddenitem_d41r0105_ultra_ball", "std_hiddenitem_d41r0105_hyper_potion"},
+                         novos_obj=[{"de": "416_D41R0105", "script": "_EV_scr_seq_D41R0105_000 + 1", "pos": (11, 20),
+                                     "lado": "baixo", "campos": {"script": "_EV_scr_seq_D41R0105_002 + 1",
+                                                                 "graphics_id": "SPRITE_MOUNT_2",
+                                                                 "hidden_flag": "FLAG_NOTHING"}},
+                                    {"de": "413_D41R0102", "script": "std_itemball_d41r0102_pure_incense", "pos": (18, 2)},
+                                    {"de": "413_D41R0102", "script": "std_itemball_d41r0102_dawn_stone", "pos": (2, 12)},
+                                    {"de": "309_D17R0108", "script": "std_itemball_d17r0108_full_restore", "pos": (18, 11)}],
+                         destinos={0: ("MAP_T31", 3)}),
+    # epilogo (PalmMarineEpilogue, a cena do Kyogre) = a camara da Embedded Tower (D52R0103, onde o HGSS mostra o Kyogre e
+    # o Groudon). O Rayquaza sai; o Kyogre, o Doge e a cena sao da etapa 2 (no GBA entra e sai por warpsilent do cume). A
+    # porta do corredor (16,29), que o GBA nao tem, volta para a boca da caverna do cume (warp 3 do MAP_T31)
+    "478_D52R0103": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         esconder={"_EV_scr_seq_D52R0103_000 + 1"}, destinos={0: ("MAP_T31", 3)}),
     # Liga etapa 2 (16/12): o saguao da Liga (GBA EverGrandeCity_PokemonLeague_1F) no saguao do Indigo Plateau. O GBA tem
     # dois guardas na porta das salas; o HGSS tem um (counterm, na frente da porta, 11,8): o 2o e uma copia dele ao lado
     # (12,8; objeto 9, usado pelo script 008 do overlay 0819). Saem o gatilho do rival (o canone nao tem rival) e ficam
@@ -1576,6 +1625,49 @@ def storm_trilha(hg, out):
         old = open(os.path.join(hg, rel)).read()
         parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
     open(os.path.join(out, "0773-storm-trilha-eventos.patch"), "w").write("".join(parts))
+    storm_interiores(hg, out)
+
+
+def storm_interiores(hg, out):
+    """Cap. 12 etapa 1b (17/12): os interiores da Storm Mountain (0774): zonas da cabana, da caverna e do epilogo, os
+    scripts de nivel da caverna (escondia o Moltres depois da luta) e do epilogo (as cenas da Embedded Tower) vazios, os
+    .equ dos scripts novos dos overlays 0949 (placa da crista) e 0106 (montanhista), os itens da caverna e o banco de
+    textos do header da caverna."""
+    parts = []
+    for z_ in ("267_R26R0101", "416_D41R0105", "478_D52R0103"):
+        zona(hg, out, z_, "0774.tmp"); parts.append(open(os.path.join(out, "0774.tmp")).read())
+    os.remove(os.path.join(out, "0774.tmp"))
+    for suf in ("_D41R0105_hdr.s", "_D52R0103_hdr.s"):
+        rel = next(f"data/scr_seq/{n}" for n in sorted(os.listdir(os.path.join(hg, "data/scr_seq"))) if n.endswith(suf))
+        old = open(os.path.join(hg, rel)).read()
+        parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    for mapa_, n_ in (("T31", 3), ("D41R0105", 2)):
+        rel = f"data/scr_seq/include/event_{mapa_}.inc"
+        old = open(os.path.join(hg, rel)).read()
+        k_ = old.index(f".equ _EV_scr_seq_{mapa_}_{n_ - 1:03d}, {n_ - 1}\n") + len(f".equ _EV_scr_seq_{mapa_}_{n_ - 1:03d}, {n_ - 1}\n")
+        parts.append(diff(rel, old, old[:k_] + f".equ _EV_scr_seq_{mapa_}_{n_:03d}, {n_}\n" + old[k_:]))
+    rel = "data/scr_seq/scr_seq_0141.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for scr, era, item, nota in (("233", 320, 769, "Salamencite (PalmStormHollow 19,3); era o Pure Incense do Mt. Silver"),
+                                 ("234", 109, 683, "Garchompite (PalmStormHollow 4,17); era a Dawn Stone do Mt. Silver")):
+        a_ = f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {era}\n"
+        assert a_ in new, scr
+        new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
+    parts.append(diff(rel, old, new))
+    rel = "armips/asm/hollowtide_cabecalhos.s"
+    old = open(os.path.join(hg, rel)).read()
+    a_ = "MAP_R16R0301 equ 422\n"
+    b_ = ("\n// Storm Mountain (17/12, Cap. 12 etapa 1b): a caverna do Steven usa o header MAP_D41R0105 (a caverna do Moltres\n"
+          "// no Mt. Silver). O banco de textos dele era o 3 (as falas de golpes das batalhas, compartilhado): passa a ser o\n"
+          "// 636, o do MAP_T31 (crista e cume), onde fica a fala do montanhista (texts.json)\n"
+          ".org MAP_HEADERS + MAP_D41R0105 * MAP_HEADER_SIZE + 10\n.halfword 636\n")
+    assert a_ in old and "\n.close" in old
+    new = old.replace(a_, a_ + "MAP_D41R0105 equ 462\n")
+    k_ = new.rindex("\n.close")
+    new = new[:k_] + "\n" + b_.rstrip("\n") + "\n" + new[k_:]
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0774-storm-interiores.patch"), "w").write("".join(parts))
 
 
 def main(hg, out):

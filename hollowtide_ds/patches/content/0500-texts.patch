@@ -1593,6 +1593,13 @@
  Ah, hahah!\nWe have ourselves a new angler!
                      
  Water-type Pokémon aren’t found\nin the sea alone.\fThey go wherever there is water.
+--- a/data/text/custom/636.txt
++++ b/data/text/custom/636.txt
+@@ -1 +1,3 @@
+ Mt. Silver
++Pokémon League Field Post\nMedical care for trainers and Pokémon.
++Hiker: Whew! The storm’s gone, and the\nmountain’s Pokémon came back.\rThe ones in this cave are the toughest\nI’ve ever seen. Salamence, Garchomp…\rIf you want to get stronger,\nthis is the place. Just don’t\rpush too far from the exit!
+\ No newline at end of file
 --- a/data/text/custom/740.txt
 +++ b/data/text/custom/740.txt
 @@ -1,5 +1,5 @@
