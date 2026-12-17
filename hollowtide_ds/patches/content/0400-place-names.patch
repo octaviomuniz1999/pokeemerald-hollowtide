@@ -1,6 +1,6 @@
 --- a/data/text/custom/279.txt
 +++ b/data/text/custom/279.txt
-@@ -124,13 +124,13 @@
+@@ -124,68 +124,68 @@
  Iron Ruins
  Iceberg Ruins
  Rock Peak Ruins
@@ -18,7 +18,9 @@
  Ecruteak City
  Mahogany Town
  Lake of Rage
-@@ -139,53 +139,53 @@
+ Blackthorn City
+-Mt. Silver
++Storm Mountain
  Pallet Town
  Viridian City
  Pewter City

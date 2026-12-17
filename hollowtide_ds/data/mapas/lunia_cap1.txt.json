@@ -1757,5 +1757,19 @@
     "nota": "portal de baixo (pke_gate)"
    }
   ]
+ },
+ "StormTrail": {
+  "gba": "PalmStormTrail",
+  "origem": [
+   104,
+   334
+  ],
+  "tam": [
+   40,
+   50
+  ],
+  "desconhecidos": {},
+  "warps": [],
+  "construcoes": []
  }
 }

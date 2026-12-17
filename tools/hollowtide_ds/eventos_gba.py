@@ -91,6 +91,9 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                    (Psychic M) e do Du (Black Belt))
   0772-poscreditos-quarto.patch    (scr_seq_0619_T20R0202_hdr.s: tabela de quadros do quarto do jogador, que roda o
                                    script 002 do overlay 0846, o PC que apita no pos-creditos)
+  0773-storm-trilha-eventos.patch  (Cap. 12 etapa 1: zone_event/029_R28.json e 087_T31.json, a Storm Trail com os 3
+                                   itens e a saida sul provisoria; scripts de nivel da Route 28 e do Mt. Silver vazios.
+                                   So esta: eventos_gba.py --storm-trilha HG_ENGINE PASTA)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1422,6 +1425,24 @@ ZONAS = {
                     tirar_placas={"std_hiddenitem_t10_rare_candy"},
                     warps={"MAP_D43R0103": (18, 27), "MAP_T10R0101": (18, 5)}, coord={},
                     destinos={0: ("MAP_W21", 0)}),
+    # Storm Trail (17/12, Cap. 12 etapa 1): header MAP_R28 (Route 28) nas celulas (3-4,11) da trilha. Os 2 itens do GBA
+    # nessas linhas sao bolas do Mt. Silver de dentro (inalcancavel em Lunia), ja com o mesmo item e flag propria: Max
+    # Elixir (30,47) e Full Restore (36,28). A saida sul e PROVISORIA (a forma da ligacao com a Passway espera o
+    # diretor): as setas (19-20,49) levam a porta do Centro da Passway (warp 0 do MAP_R16R0301). Os eventos da Route 28
+    # (placa, bolas, arvore de Cut e as portas do portao e da casa) ficam na celula antiga (26-27,8), sem acesso. Steven,
+    # Leon, Metagross, Charizard e os 7 gatilhos das cenas ficam para os eventos do programador (etapa 2)
+    "029_R28": dict(origem=ORIGENS["StormTrail"], objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                    novos_obj=[{"de": "417_D41R0106", "script": "std_itemball_d41r0106_max_elixir", "mapa": "StormTrail",
+                                "gba": (30, 47)},
+                               {"de": "119_D41R0101", "script": "std_itemball_d41r0101_full_restore", "mapa": "StormTrail",
+                                "gba": (36, 28)}],
+                    novos_warp=[((19, 49), "MAP_R16R0301", 0), ((20, 49), "MAP_R16R0301", 0)]),
+    # as 18 linhas de cima da trilha (celulas 3-4,10) ficam com MAP_T31 (Mt. Silver por fora), o header da crista (etapa
+    # 2 dos mapas): o Max Revive (14,3) do GBA, com a bola do Max Revive do Mt. Silver de dentro. O resto da zona fica na
+    # celula antiga (25,8), sem acesso
+    "087_T31": dict(origem=ORIGENS["StormTrail"], objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                    novos_obj=[{"de": "417_D41R0106", "script": "std_itemball_d41r0106_max_revive", "mapa": "StormTrail",
+                                "gba": (14, 3)}]),
     # Liga etapa 2 (16/12): o saguao da Liga (GBA EverGrandeCity_PokemonLeague_1F) no saguao do Indigo Plateau. O GBA tem
     # dois guardas na porta das salas; o HGSS tem um (counterm, na frente da porta, 11,8): o 2o e uma copia dele ao lado
     # (12,8; objeto 9, usado pelo script 008 do overlay 0819). Saem o gatilho do rival (o canone nao tem rival) e ficam
@@ -1541,6 +1562,20 @@ def zona(hg, out, nome, arquivo):
     old = open(os.path.join(hg, rel)).read()
     new = json.dumps(mover(json.loads(old), ZONAS[nome]), indent=2, ensure_ascii=False) + ("\n" if old.endswith("\n") else "")
     open(os.path.join(out, arquivo), "w").write(diff(rel, old, new))
+
+
+def storm_trilha(hg, out):
+    """Cap. 12 etapa 1 (17/12): a Storm Trail (0773): zonas 029_R28 e 087_T31 e os scripts de nivel dos dois headers
+    vazios (a Route 28 zerava a VAR_UNK_4126 e o Mt. Silver mexia na FLAG_UNK_189 e no Cameron ao entrar)."""
+    parts = []
+    for z_ in ("029_R28", "087_T31"):
+        zona(hg, out, z_, "0773.tmp"); parts.append(open(os.path.join(out, "0773.tmp")).read())
+    os.remove(os.path.join(out, "0773.tmp"))
+    for suf in ("_R28_hdr.s", "_T31_hdr.s"):
+        rel = next(f"data/scr_seq/{n}" for n in sorted(os.listdir(os.path.join(hg, "data/scr_seq"))) if n.endswith(suf))
+        old = open(os.path.join(hg, rel)).read()
+        parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+    open(os.path.join(out, "0773-storm-trilha-eventos.patch"), "w").write("".join(parts))
 
 
 def main(hg, out):
@@ -2046,6 +2081,7 @@ def main(hg, out):
     new = (old[:old.index(".data\n")] + ".data\n\n\n\t.byte 1\n\t.word scr_seq_T20R0202_map_scripts_2-.-4\n\t.byte 0\n\n"
            "scr_seq_T20R0202_map_scripts_2:\n\t.hword VAR_TEMP_x4009, 0, 3\n\t.hword 0\n\n\t.balign 4\n")
     open(os.path.join(out, "0772-poscreditos-quarto.patch"), "w").write(diff(rel, old, new))
+    storm_trilha(hg, out)
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())
@@ -2077,4 +2113,8 @@ def main(hg, out):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    if sys.argv[1] == "--storm-trilha":                  # so o patch novo, sobre o hg-engine montado pelo build.sh
+        HG = sys.argv[2]
+        storm_trilha(*sys.argv[2:4])
+    else:
+        main(*sys.argv[1:3])

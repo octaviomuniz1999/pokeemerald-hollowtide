@@ -13,6 +13,7 @@ Arquivo do setor (texto, revisavel no repositorio):
                 R  rocha solta (pedra na areia ou no mar; bloqueada, topo e faces de rocha, 1 tile acima do chao)
                 > <  caminho com seta de warp para leste (0x62) / oeste (0x63), como os tapetes das casas de portao:
                      andar na direcao da seta em cima dele dispara o warp do tile (fim de estrada que leva a um portao)
+                ^ _  idem para o norte (0x64) / sul (0x65) (17/12, Storm Trail; 'v' ja e o ressalto)
   [alturas]   32 linhas de 32 caracteres: altura do chao em tiles (0-9); r = rampa (sobe para o vizinho mais alto
               no eixo norte-sul)
   [objetos]   linhas "modelo x z [dy]" (construcoes da lista da area; x e z em tiles, podem ter fracao; altura = a do
@@ -39,7 +40,7 @@ UP = 511 << 10
 MAXQ = 4
 FLOOR = {"R": "wall01_g", ".": "grass01", "=": "road01", "e": "grass01", "f": "grass01", "g": "grass01", "h": "grass01", "c": "grass01",
          "T": "grass01", "#": "grass01", "S": "grass01", "~": None, "B": "grass01", "D": "road01", "v": "grass01"}
-PERM = {">": 0x0062, "<": 0x0063, "R": 0x8000, "T": 0x8000, "#": 0x8000, "S": 0x8000, "c": 0x8000, "B": 0x8000, "D": 0x8069, "e": 0x0002, "~": 0x0015, "v": 0x803B}
+PERM = {">": 0x0062, "<": 0x0063, "^": 0x0064, "_": 0x0065, "R": 0x8000, "T": 0x8000, "#": 0x8000, "S": 0x8000, "c": 0x8000, "B": 0x8000, "D": 0x8069, "e": 0x0002, "~": 0x0015, "v": 0x803B}
 ORDER = ["grass01", "road01", "road01_r", "egrass", "wall01_g", "sea_un", "sea_on", "pond_line", "sea_line02", "flower01", "flower02", "flower03", "fence_b", "tree01_un", "tree01_re", "tree01"]
 
 
@@ -168,11 +169,11 @@ class Mesh:
 
 
 def setas(g):
-    """O desenho com as setas de warp (> <) como caminho: so a colisao (perms) as distingue."""
+    """O desenho com as setas de warp (> < ^ _) como caminho: so a colisao (perms) as distingue."""
     t = g["tiles"]
-    if not any(">" in r or "<" in r for r in t):
+    if not any(c in r for r in t for c in "><^_"):
         return g
-    conv = lambda r: r.replace(">", "=").replace("<", "=") if isinstance(r, str) else ["=" if c in "><" else c for c in r]
+    conv = lambda r: "".join("=" if c in "><^_" else c for c in r) if isinstance(r, str) else ["=" if c in "><^_" else c for c in r]
     return dict(g, tiles=[conv(r) for r in t])
 
 

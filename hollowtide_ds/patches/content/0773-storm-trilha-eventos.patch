@@ -1,0 +1,128 @@
+--- a/data/eventdata/zone_event/029_R28.json
++++ b/data/eventdata/zone_event/029_R28.json
+@@ -53,6 +53,40 @@
+       "x": 840,
+       "z": 267,
+       "y": 0
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_D41R0106_MAX_ELIXIR",
++      "script": "std_itemball_d41r0106_max_elixir",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 134,
++      "z": 381,
++      "y": 0
++    },
++    {
++      "id": 3,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_D41R0101_FULL_RESTORE",
++      "script": "std_itemball_d41r0101_full_restore",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 140,
++      "z": 362,
++      "y": 0
+     }
+   ],
+   "warp_events": [
+@@ -76,6 +110,21 @@
+       "dest_header_id": "MAP_R28R0101",
+       "dest_warp_id": 0,
+       "y": 0
++    },
++    {
++      "x": 123,
++      "z": 383,
++      "dest_header_id": "MAP_R16R0301",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
++      "x": 124,
++      "z": 383,
++      "dest_header_id": "MAP_R16R0301",
++      "dest_warp_id": 0,
++      "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/087_T31.json
++++ b/data/eventdata/zone_event/087_T31.json
+@@ -53,6 +53,23 @@
+       "x": 820,
+       "z": 271,
+       "y": 0
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_D41R0106_MAX_REVIVE",
++      "script": "std_itemball_d41r0106_max_revive",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 118,
++      "z": 337,
++      "y": 0
+     }
+   ],
+   "warp_events": [
+@@ -70,5 +87,6 @@
+       "dest_warp_id": 0,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": []
+ }
+\ No newline at end of file
+--- a/data/scr_seq/scr_seq_0468_R28_hdr.s
++++ b/data/scr_seq/scr_seq_0468_R28_hdr.s
+@@ -23,10 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 1, 0
+ 	.byte 0
+-
+ 	.balign 4
+--- a/data/scr_seq/scr_seq_0722_T31_hdr.s
++++ b/data/scr_seq/scr_seq_0722_T31_hdr.s
+@@ -23,10 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 2, 0
+ 	.byte 0
+-
+ 	.balign 4

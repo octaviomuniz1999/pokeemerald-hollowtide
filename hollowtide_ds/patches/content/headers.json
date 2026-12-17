@@ -4,5 +4,7 @@
  {"header": 248, "mapsec": "MAPSEC_CINNABAR_ISLAND",
   "_por_que": "Rocket Hideout B2F = complexo oceanico (GBA PalmOceanComplex1F, region_map_section de Tidemouth)"},
  {"header": 249, "mapsec": "MAPSEC_CINNABAR_ISLAND",
-  "_por_que": "Rocket Hideout B3F = nucleo do complexo (GBA PalmOceanComplexCore, region_map_section de Tidemouth)"}
+  "_por_que": "Rocket Hideout B3F = nucleo do complexo (GBA PalmOceanComplexCore, region_map_section de Tidemouth)"},
+ {"header": 32, "mapsec": "MAPSEC_MT_SILVER",
+  "_por_que": "17/12 (Cap. 12): MAP_R28 = Storm Trail (GBA PalmStormTrail, MAPSEC_MT_CHIMNEY, que o Hollowtide chama STORM MOUNTAIN): o mesmo mapsec do MAP_T31 (crista), MAPSEC_MT_SILVER, que vira \"Storm Mountain\" (place_names.json)"}
 ]

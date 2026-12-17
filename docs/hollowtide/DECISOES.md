@@ -153,6 +153,31 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 17/12/2026 — Cap. 12 etapa 1: a Storm Trail
+- **Mapa:** a trilha do GBA (`PalmStormTrail`, 40×50), tile a tile: encosta de baixo, encosta do Steven, largo e
+  desfiladeiro do Leon, e o alto. _Por quê:_ regra dos mapas originais.
+- **Lugar no mundo:** a trilha fica no bloco vazio das células (3-4, 10-11), colunas 104-143, linhas 334-383. _Por quê:_
+  acima da Passway não há lugar (Tidemouth ocupa as linhas de cima). A crista e o cume entram acima dela, nas próximas
+  etapas.
+- **Header:** `MAP_R28` (Route 28) na parte de baixo; as 18 linhas de cima ficam com `MAP_T31` (Mt. Silver por fora), o
+  header da crista. _Por quê:_ os dois são da área 10, a da Liga (mesmas texturas e construções), e não têm uso em
+  Lunia. O nome do lugar dos dois é "Storm Mountain" (o nome do GBA). O Max Revive (14,3) fica na zona do `T31`.
+- **Patamares:** o GBA desenha a trilha plana, com 3 paredões e escadas. No DS cada escada sobe um nível: encosta de
+  baixo 1, encosta do Steven 2, largo e desfiladeiro 3, o alto 4 (ele cerca o desfiladeiro pelos dois lados).
+  _Por quê:_ mesma regra da Route 8 e da Route 11 (`TERRACOS`).
+- **Pedras soltas:** as 16 pedras da trilha viram bloco de rocha, também as que encostam num paredão ou numa árvore.
+  _Por quê:_ ficavam como parede invisível no nível do chão. A regra vale só para a trilha (`PEDRA_SOLTA`), para não
+  mexer nos mapas prontos.
+- **Itens:** Max Elixir (30,47), Full Restore (36,28) e Max Revive (14,3), com as bolas do Mt. Silver de dentro (o mesmo
+  item, flag própria, mapa sem acesso em Lunia).
+- **Saída sul PROVISÓRIA:** duas setas no caminho (19-20, 49) levam à porta do Centro da Passway; a Passway não mudou.
+  _Por quê:_ o diretor ainda não escolheu entre passagem direta e casa de portão. Até lá não há caminho para a trilha
+  no jogo (só pelo atalho de teste).
+- **Usina de Pillarton:** ela é vista do pé da trilha; o modelo entra na lista de construções da área 10. _Por quê:_
+  sem isso ela sumia da tela quando o jogador estava na trilha (`check_construcoes`).
+- **Fora desta etapa:** Steven, Leon, Metagross, Charizard e os 7 gatilhos das cenas (programador, etapa 2); os
+  selvagens (hoje valem as tabelas da Route 28 e do Mt. Silver); chuva e trovão; as ligações com a crista.
+
 ## 17/12/2026 — Pós-créditos
 - **A cena:** na 1ª vez no quarto (`T20R0202`) depois do Hall da Fama, o PC apita, como no GBA
   (`LittlerootTown_BrendansHouse_2F`, `PalmPost_Data`). Vêm as mensagens de Hoc, Riven e Jade (o cume acima da

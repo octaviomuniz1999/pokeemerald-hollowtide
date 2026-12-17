@@ -514,13 +514,24 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # Liga (09/12): a ilha da Liga (parte alta de Ever Grande, CORTE) nao liga a pe com nada (no GBA o tunel da
         # Route 11 sai nela por warp). Fica isolada na area vazia a oeste de Horizon: colunas 44-83, linhas 300-332, nas
         # celulas (1-2, 9-10), todas so dela (header MAP_T10). O predio da Liga sobe 2 linhas acima do mapa (298-299)
-        "Liga": ("EverGrandeCity", -18, 279)}
+        "Liga": ("EverGrandeCity", -18, 279),
+        # Storm Trail (17/12, Cap. 12 etapa 1; CP-DS-12_PLANO.md): acima da Passway nao ha lugar (Tidemouth ocupa as
+        # linhas de cima), entao a montanha vai para o bloco livre das celulas (3-4, 8-11), so enchimento. A trilha fica
+        # nas colunas 104-143, linhas 334-383 (18 linhas na linha de celulas 10, o resto na 11; acaba na 383, sem
+        # entrar na linha 12 de Pillarton/Route 6). A crista e o cume entram acima dela nas proximas etapas
+        "StormTrail": ("PalmStormTrail", 42, 313)}
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
 SETAS = {"Ferralia": [(70, 40, ">"), (70, 41, ">")], "Route4": [(0, 16, "<"), (0, 17, "<")],
          # (02/12) Passway -> portao (R07R0101) -> Route 9: a estrada leste da vila e o comeco da Route 9
-         "Passway": [(35, 18, ">"), (35, 19, ">")], "Route9": [(0, 18, "<"), (0, 19, "<")]}
+         "Passway": [(35, 18, ">"), (35, 19, ">")], "Route9": [(0, 18, "<"), (0, 19, "<")],
+         # (17/12) Storm Trail, saida sul PROVISORIA (seta para o sul, '_', 0x65): no GBA a trilha continua a Passway
+         # (trilha x = Passway x + 2); a forma da ligacao (passagem direta ou casa de portao) espera o diretor. Ate la a
+         # seta no caminho (19-20, 49) leva so de volta a Passway (porta do Centro, 029_R28 em eventos_gba.py)
+         "StormTrail": [(19, 49, "_"), (20, 49, "_")]}
+# direcao de cada seta (o tile seguinte nessa direcao vira arvore, para o passo esbarrar e disparar o warp)
+SETA_PASSO = {">": (1, 0), "<": (-1, 0), "^": (0, -1), "_": (0, 1)}
 # Bases de lampiao do GBA (auditoria de 25/11): viravam tile bloqueado sem modelo (um quadrado de grama no meio da
 # calcada e uma parede invisivel). Recebem o poste de Olivine (as_light, 0xF8, acrescentado a lista 6 no land.json).
 LAMPIOES = {"gTileset_Lilycove": {0x361, 0x364},          # 0x362 e topo de lampiao (andavel)
@@ -763,8 +774,11 @@ def terracos(tiles, hh, w, h):
             hh[i] = H[i]
 
 
-TERRACOS = {"Route3", "Pillarton", "Route8", "Passway", "Route11", "Liga"}   # Route 8 (02/12): tres paredoes de montanha, cada um com escada
+TERRACOS = {"Route3", "Pillarton", "Route8", "Passway", "Route11", "Liga", "StormTrail"}   # Route 8 (02/12): tres paredoes de montanha, cada um com escada
 # Passway (02/12): o largo de cima (a trilha da Storm Trail) atras do paredao com a escada do guardiao
+# Storm Trail (17/12): o GBA desenha plano (elevacao 3) com 3 paredoes e escadas 0x0AF: a encosta de baixo (linhas
+# 45-49, nivel 1), a do Steven (31-42, nivel 2), o largo e o desfiladeiro do Leon (24-28 e o corredor x 7-11 ate a
+# linha 15, nivel 3) e o alto (nivel 4, que tambem cerca o desfiladeiro pelos dois lados, atras dos paredoes x 6 e 12)
 # Altura somada ao mapa inteiro, para casar com o vizinho na divisa: Ferralia fica no plato da Route 3 (a placa do GBA:
 # "up the SERRA trail to the plateau and FERRALIA"), no nivel 4 do alto da Route 3; no nivel 1 a divisa virava um degrau
 # de 3 tiles que o jogador nao descia (teste dirigido de 25/11)
@@ -781,7 +795,12 @@ NIVEL_FIXO = {"Route11": [((3, 0, 21, 4), 3)],
               "Liga": [((0, 0, 39, 32), 3), ((15, 15, 29, 25), 2), ((17, 26, 29, 31), 1)]}
 # Montanha acima dos patamares: pedra sem nenhum tile andavel a 1 tile (o miolo da montanha, nao as muretas nem as
 # beiradas) sobe para este nivel. Liga: a montanha rosada que cerca a ilha (sem isso ficava no nivel 1, abaixo das pracas)
-ROCHA_ALTA = {"Liga": 5}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
+ROCHA_ALTA = {"Liga": 5}
+# Pedra solta por metatile (mapa a mapa, para nao mexer nos mapas prontos): vira 'R' (bloco de rocha 1 tile acima do
+# chao em volta) mesmo encostada num paredao ou numa arvore. Storm Trail (17/12): as pedras 0x0E2 da encosta encostam
+# na beirada dos paredoes (6,31; 13,31; 21,31; 15,42; 30,45) e nas arvores (19,12); a regra de rochas_soltas so pega
+# pedra cercada de chao, e elas ficavam '#' no nivel do chao: parede invisivel, sem modelo
+PEDRA_SOLTA = {"StormTrail": {0x0E2}}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
 
 
 def heights(w, h, elev, tiles=None):
@@ -907,6 +926,13 @@ def build_global():
                 if tiles[i_] == "#" and hh[i_] != "r":
                     hh[i_] = novo_[i_]
         rochas_soltas(tiles, hh, w, h)
+        for i_, v_ in enumerate(vals):
+            if v_ & 0x3FF in PEDRA_SOLTA.get(key, ()) and tiles[i_] == "#":
+                x_, y_ = i_ % w, i_ // w
+                nb_ = [int(hh[(y_ + dy) * w + x_ + dx]) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+                       if 0 <= x_ + dx < w and 0 <= y_ + dy < h and tiles[(y_ + dy) * w + x_ + dx] not in "#R"
+                       and hh[(y_ + dy) * w + x_ + dx] != "r"]
+                tiles[i_], hh[i_] = "R", (max(nb_) if nb_ else int(hh[i_])) + 1
         if ROCHA_ALTA.get(key):
             nv_ = ROCHA_ALTA[key]
             for i_ in [i for i in range(w * h) if tiles[i] == "#" and hh[i] != "r"]:
@@ -935,9 +961,9 @@ def build_global():
             grid[gy + sy_][gx + sx_] = seta
             # a seta so dispara quando o passo na direcao dela esbarra: o tile seguinte vira arvore (no portao de
             # Ferralia a estrada seguia um tile para leste, ate a coluna 71)
-            nx_ = sx_ + (1 if seta == ">" else -1)
-            if 0 <= nx_ < w and grid[gy + sy_][gx + nx_] not in "T#BcR~":
-                grid[gy + sy_][gx + nx_] = "T"
+            nx_, ny_ = sx_ + SETA_PASSO[seta][0], sy_ + SETA_PASSO[seta][1]
+            if 0 <= nx_ < w and 0 <= ny_ < h and grid[gy + ny_][gx + nx_] not in "T#BcR~":
+                grid[gy + ny_][gx + nx_] = "T"            # (fora do mapa: o enchimento ja e arvore)
         objs, rel = construcoes(key, gx, gy, grid, alt)
         objetos += objs
         sec = load_map(name)[1]["secondary_tileset"]
