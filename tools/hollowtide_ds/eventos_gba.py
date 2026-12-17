@@ -87,6 +87,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0769-liga-saguao.patch           (zone_event/271_T10R0101.json: o saguao da Liga; o 2o guarda da passagem para as
                                    salas, o rival e os NPCs do HGSS que o GBA nao tem)
   0770-liga-campeao.patch          (zone_event/276_T10R0601.json: a sala do campeao; a Mary e o Prof. Oak escondidos)
+  0771-liga-bonecos.patch          (zone_event/273_T10R0301.json e 274_T10R0401.json: bonecos provisorios do Riven
+                                   (Psychic M) e do Du (Black Belt))
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1434,6 +1436,14 @@ ZONAS = {
     # a porta do fundo; so os dois do meio saem, os outros ficam onde estao
     "276_T10R0601": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
                          objetos={0: [((6, 6), None), None, None, ((6, 26), None), ((6, 2), None)]}),
+    # Liga, bonecos provisorios (17/12, 0771): so os equivalentes diretos da escolha do GBA (AUDITORIA_GBA secao 28) que o
+    # HGSS tem; o resto (Angelic/Sidney, Pkas/Drake, Doge/Wallace) fica nos bonecos do HGSS ate o diretor escolher.
+    # Riven = Psychic M (SPRITE_MYSTERY_2, o mesmo dos Psychic de Lunia) na sala do Koga; Du = Black Belt (SPRITE_GSFIGHTER,
+    # o mesmo dos Black Belt de Lunia) na sala do Bruno. A posicao e a direcao do HGSS ficam; so troca o graphics_id
+    "273_T10R0301": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                         objetos={"_EV_scr_seq_T10R0301_001 + 1": ((6, 11), None, {"graphics_id": "SPRITE_MYSTERY_2"})}),
+    "274_T10R0401": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                         objetos={"_EV_scr_seq_T10R0401_001 + 1": ((6, 10), None, {"graphics_id": "SPRITE_GSFIGHTER"})}),
 }
 
 
@@ -2021,6 +2031,10 @@ def main(hg, out):
     zona(hg, out, "271_T10R0101", "0769-liga-saguao.patch")
     # Liga etapa 3 (17/12): a sala do campeao (0770); a sala e o Hall da Fama sao scripts inteiros no overlay (0824, 0825)
     zona(hg, out, "276_T10R0601", "0770-liga-campeao.patch")
+    # Liga, bonecos provisorios (17/12): Riven (Psychic M) e Du (Black Belt) nas salas do Koga e do Bruno (0771)
+    zona(hg, out, "273_T10R0301", "0771a.tmp"); zona(hg, out, "274_T10R0401", "0771b.tmp")
+    open(os.path.join(out, "0771-liga-bonecos.patch"), "w").write(open(os.path.join(out, "0771a.tmp")).read() + open(os.path.join(out, "0771b.tmp")).read())
+    os.remove(os.path.join(out, "0771a.tmp")); os.remove(os.path.join(out, "0771b.tmp"))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

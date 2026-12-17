@@ -18,10 +18,11 @@ Atualizado em 16/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   Riven, Du, Pkas) com falas e times do GBA; bonecos ainda são os do HGSS.
 - Feito em 17/12 (sem entrega ainda): Liga etapa 3 — o campeão Doge, o Hall da Fama, os créditos e a volta ao quarto
   em Dawnmere, sem rival nem professor.
-- Próxima: bonecos provisórios da Liga (agente arte), depois o teste geral e a entrega.
+- Feito em 17/12: bonecos de Riven (médium) e Du (faixa preta) nas salas.
+- Próxima: teste geral (regressão 70) e entrega da Liga inteira com o Voar.
 
 ## Falta (ordem da história)
-1. Bonecos provisórios da Liga (arte); teste geral e entrega da Liga inteira com o Voar.
+1. Teste geral e entrega da Liga inteira com o Voar.
 2. Pós-créditos: o aviso no PC do quarto que abre a escadaria da Passway.
 3. Cap. 12: Storm Mountain (Steven, Leon), posto da Joy, Cynthia, cume com Tavinho e Kyogre Primal, epílogo.
 4. Rota opcional 12; ferrovia, estalagem e página do Hollowtide nos créditos.
@@ -32,5 +33,7 @@ Atualizado em 16/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   Voar ainda é o desenho de Johto.
 - Decisão do diretor pendente: quem entrega a Key Stone/Mega Ring no pós-jogo.
 - Laboratório: falta saber qual "equipamento" o diretor marcou como quebrado.
-- Sprites de treinadores da Liga e do Cap. 12 ainda são provisórios.
+- Sprites de treinadores da Liga e do Cap. 12 ainda são provisórios. Decisão do diretor pendente: bonecos de Angelic
+  (Pryce/esquiador/manter), Pkas (Clair/domador/manter) e Doge (Lance/Blue). O retrato de batalha da Elite não pode
+  usar classe comum (a luta da sala trava); causa não achada.
 - O container de trabalho é temporário: se a ROM base sumir, o diretor precisa reenviar.

@@ -45,6 +45,11 @@ NAME_CLASS = {
     "PKAS": "ELITE_FOUR_BRUNO", "ANGELIC": "ELITE_FOUR_KOGA", "RIVEN": "ELITE_FOUR_WILL", "DU": "ELITE_FOUR_BRUNO",
     "DOGE": "CHAMPION",
 }
+# _por_que (17/12, Liga: bonecos provisorios): a escolha do GBA (AUDITORIA_GBA secao 28) e Riven = Psychic M e Du =
+# Black Belt, e o HGSS tem as duas classes; mas no HGSS a classe define o retrato e o titulo, e testado em 17/12 com
+# PSYCHIC_M (Riven, slot 494) e BLACK_BELT (Riven e Du, slot 501) a luta da sala NAO comeca (a sala trava depois da ultima
+# fala); com a classe de Elite Four a luta comeca. Por isso o retrato de batalha continua o da Elite Four (NAME_CLASS
+# acima, como antes) e so o boneco de mapa muda (eventos_gba.py, 0771). Angelic, Pkas e Doge: sem equivalente no HGSS.
 EXPERT_CLASSES = {"Leader", "Elite Four", "Champion", "Aqua Leader", "Aqua Admin"}
 AI = {"Basic Trainer": "F_PRIORITIZE_SUPER_EFFECTIVE | F_EVALUATE_ATTACKS",
       "Check Bad Move": "F_PRIORITIZE_SUPER_EFFECTIVE | F_EVALUATE_ATTACKS"}

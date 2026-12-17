@@ -714,3 +714,25 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - Ginásio de Ferralia no interior de Goldenrod, com o conteúdo do GBA (Vessel, treinadores, insígnia, TM91). O
   quebra-cabeça de portões elétricos do GBA e o 5º treinador ficam de fora por falta de lugar no mapa de Goldenrod.
   A frase do guia sobre o quebra-cabeça saiu do texto.
+
+## 17/12/2026 — Liga: bonecos provisórios
+- **Regra:** só entram os equivalentes diretos da escolha do GBA (`AUDITORIA_GBA_2026-11-18.md`, seção 28) que o HGSS tem.
+  O resto fica como estava, até o diretor escolher.
+- **Riven = Psychic M, só o boneco de mapa** (sala do Koga, `T10R0301`): `SPRITE_MYSTERY_2`, o mesmo dos Psychic de
+  Lunia (`273_T10R0301`, patch 0771, `eventos_gba.py`).
+  - **O retrato de batalha NÃO mudou:** com a classe `PSYCHIC_M` no slot 494 (e também com `BLACK_BELT`) a luta do Riven
+    não começa: a sala fica parada depois da última fala. Com `ELITE_FOUR_WILL` a luta começa (testado com
+    `qa_liga2.py`). A causa não foi achada. Pendente: investigar por que classe comum trava essa luta.
+- **Du = Black Belt** (sala do Bruno, `T10R0401`):
+  - boneco de mapa `SPRITE_GSFIGHTER`, o mesmo dos Black Belt de Lunia (`274_T10R0401`, patch 0771);
+  - retrato de batalha `TRAINERCLASS_BLACK_BELT` (slot 501, `NAME_CLASS` em `convert_trainers.py` → 0100). No HGSS a
+    classe define retrato e título: a batalha mostra "Black Belt Du", sem o "Elite Four".
+- **Ficam como estavam (HGSS não tem o sprite do GBA):** Angelic (Sidney), Pkas (Drake) e Doge (Wallace). Propostas
+  para o diretor:
+  - Angelic (Gelo): Pryce (líder de gelo; `SPRITE_GSLEADER7`, retrato `LEADER_PRYCE`); ou Skier (`SPRITE_SKIERW`,
+    retrato `SKIER`); ou seguir com o Will atual (`GSBIGFOUR1`, retrato `ELITE_FOUR_KOGA`).
+  - Pkas (Dragão): Clair (`SPRITE_GSLEADER8`, retrato `LEADER_CLAIR`); ou Dragon Tamer (retrato `DRAGON_TAMER`, boneco
+    ainda a escolher); ou seguir com o Karen atual (`GSBIGFOUR4`, retrato `ELITE_FOUR_BRUNO`).
+  - Doge (campeão): seguir com o Lance (`SPRITE_WATARU`, retrato `CHAMPION`), que já está nas duas salas; ou o Blue
+    (retrato `LEADER_BLUE`); ou o Red (`SPRITE_RED`), mas o Red é o retrato do Tavinho.
+- Nada gerado por IA; nenhum sprite global mudou (só `graphics_id` de dois objetos e a classe de um slot).

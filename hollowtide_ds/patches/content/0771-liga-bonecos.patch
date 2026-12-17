@@ -1,0 +1,42 @@
+--- a/data/eventdata/zone_event/273_T10R0301.json
++++ b/data/eventdata/zone_event/273_T10R0301.json
+@@ -4,7 +4,7 @@
+   "object_events": [
+     {
+       "id": "obj_T10R0301_gsbigfour2",
+-      "graphics_id": "SPRITE_GSBIGFOUR2",
++      "graphics_id": "SPRITE_MYSTERY_2",
+       "movement_type": 15,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -117,5 +117,7 @@
+       "dest_warp_id": 0,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/274_T10R0401.json
++++ b/data/eventdata/zone_event/274_T10R0401.json
+@@ -4,7 +4,7 @@
+   "object_events": [
+     {
+       "id": "obj_T10R0401_gsbigfour3",
+-      "graphics_id": "SPRITE_GSBIGFOUR3",
++      "graphics_id": "SPRITE_GSFIGHTER",
+       "movement_type": 15,
+       "trainer_type": 0,
+       "hidden_flag": "FLAG_NOTHING",
+@@ -117,5 +117,7 @@
+       "dest_warp_id": 0,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
