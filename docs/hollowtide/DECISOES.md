@@ -153,6 +153,32 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 17/12/2026 — Pós-créditos
+- **A cena:** na 1ª vez no quarto (`T20R0202`) depois do Hall da Fama, o PC apita, como no GBA
+  (`LittlerootTown_BrendansHouse_2F`, `PalmPost_Data`). Vêm as mensagens de Hoc, Riven e Jade (o cume acima da
+  Passway) e a convocação do Doge. As falas do GBA estão no banco 546 (mensagens 3-7). No fim, a cena liga a
+  `FLAG_HT_POSTGAME_DATA`.
+- **Como "o PC apita" virou no HGSS:** o GBA arma uma variável temporária ao entrar no quarto e roda a cena no
+  quadro seguinte. No DS:
+  - o header do quarto (`scr_seq_0619`, gerado pelo `eventos_gba.py`, patch 0772) ganha uma tabela de quadros;
+  - a tabela roda o script 002 do overlay 0846 quando `VAR_TEMP_x4009` é 0 (ela zera ao entrar no mapa);
+  - o 002 marca 1 e só faz a cena com `FLAG_GAME_CLEAR` ligada e sem a `FLAG_HT_POSTGAME_DATA`.
+
+  Não há gatilho de chão: a cena vem ao entrar no quarto, como no GBA, e o jogador não anda. Os scripts 000 (o PC)
+  e 001 do quarto não mudam, e a `provas/visual` continua trocando o 000.
+- **Sons:** `SE_PC_ON` vira `SEQ_SE_DP_PC_ON`; `SE_PIN` (antes da mensagem do Doge) vira `SEQ_SE_DP_PINPON`, como no
+  complexo e em Voltara; `SE_PC_OFF` vira `SEQ_SE_DP_PC_LOGOFF`.
+- **Flag:** `FLAG_HT_POSTGAME_DATA` usa `FLAG_GOT_TM05_FROM_ROUTE_32_MAN` (110), da terceira faixa do `flags.py`. Essa
+  flag só aparece no script da Route 32, que não é header, célula nem destino de warp de Lunia. A escadaria da
+  Passway (Cap. 12) ainda não existe e não mudou.
+- **Testes:** o `qa_liga3.py` passa as falas do PC antes de andar no quarto. O teste dirigido é o
+  `qa_poscreditos.py`, que segue o caminho do `qa_liga3` até os créditos e depois fecha e reabre o emulador no
+  CONTINUE. Ele confere:
+  - a cena e as páginas;
+  - as flags na RAM;
+  - que o jogador anda;
+  - que, ao descer a escada e voltar, a cena não se repete.
+
 ## 17/12/2026 — Liga, etapa 3
 - **Sala do campeão (`T10R0601`, overlay 0824, eventos no 0770):** a sala do Lance passa a ser do Doge (slot 511,
   `TRAINER_WALLACE`). A entrada é a do HGSS:

@@ -1202,11 +1202,17 @@
  What’s in the fridge...?\rLots of drinking water and\nsweeeet lemonade!
 --- a/data/text/custom/546.txt
 +++ b/data/text/custom/546.txt
-@@ -1,3 +1,3 @@
+@@ -1,3 +1,8 @@
  {STRVAR_1 3, 0, 0} booted up the PC and\nchecked the Mailbox!\r
  There is no Mail...
 -It’s a Wii!\rWii is huge in Johto, too!
 +It’s a Wii!\rWii is huge in Lunia, too!
++Beep beep! Beep beep!\rThe PC on the desk is blinking.\nThree messages arrived at once…
++Hoc: Hey, Champion! Congratulations!\rRemember the signal Vega talked about?\n“Something answering from far away”?\rI finally traced it. It comes\nfrom the north. From the\rmountain above Passway Village.
++Riven: My League server logs show the\nsame coordinates. The very summit.\rI told you to keep the data from\nVoltara. Now you know why.
++Jade: I saw that mountain in a vision.\nA storm that never ends, and the\rsea roaring somewhere far below it.\rBe careful, {STRVAR_1 3, 0, 0}. Some storms\nare carried by people.
++A fourth message just came in…\rDoge: {STRVAR_1 3, 0, 0}, it’s Doge.\rHoc, Riven and Jade sent me the same\ndata. That storm isn’t natural, and\rI think I know who is up there.\rI asked the League to open the\ntrail. The guardian at Passway\rVillage will let you through now.\rI’m not ordering you to come. But if\nyou do… I’d be glad to have you.
+\ No newline at end of file
 --- a/data/text/custom/549.txt
 +++ b/data/text/custom/549.txt
 @@ -15,5 +15,5 @@

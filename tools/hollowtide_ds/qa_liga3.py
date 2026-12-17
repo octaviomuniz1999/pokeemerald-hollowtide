@@ -195,6 +195,12 @@ def continuar(rom, pasta):
         if i > 10 and d.top_is_field():
             break
     d.wait(200); advance(d, 3)
+    for _ in range(80):                                  # 17/12: a cena do PC do pos-creditos (qa_poscreditos.py)
+        if not d.box_visible():
+            d.wait(60)
+            if not d.box_visible():
+                break
+        d.press("B", 4, 30)
     d.press("DOWN", 16, 30); d.press("UP", 16, 30)      # o gancho do avatar so dispara quando o jogador anda
     w0 = d.where()
     d.emu.screenshot().crop((0, 0, 256, 192)).save(f"{pasta}/quarto_continue.png")

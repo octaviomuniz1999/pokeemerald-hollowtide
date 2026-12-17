@@ -89,6 +89,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0770-liga-campeao.patch          (zone_event/276_T10R0601.json: a sala do campeao; a Mary e o Prof. Oak escondidos)
   0771-liga-bonecos.patch          (zone_event/273_T10R0301.json e 274_T10R0401.json: bonecos provisorios do Riven
                                    (Psychic M) e do Du (Black Belt))
+  0772-poscreditos-quarto.patch    (scr_seq_0619_T20R0202_hdr.s: tabela de quadros do quarto do jogador, que roda o
+                                   script 002 do overlay 0846, o PC que apita no pos-creditos)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -2035,6 +2037,15 @@ def main(hg, out):
     zona(hg, out, "273_T10R0301", "0771a.tmp"); zona(hg, out, "274_T10R0401", "0771b.tmp")
     open(os.path.join(out, "0771-liga-bonecos.patch"), "w").write(open(os.path.join(out, "0771a.tmp")).read() + open(os.path.join(out, "0771b.tmp")).read())
     os.remove(os.path.join(out, "0771a.tmp")); os.remove(os.path.join(out, "0771b.tmp"))
+    # Pos-creditos (17/12): o quarto do jogador (header 0619) nao tinha script de nivel. A tabela de quadros roda o 002
+    # do overlay 0846 (script 3 do header, contado de 1) com VAR_TEMP_x4009 = 0; o 002 marca 1 e so faz a cena do PC com
+    # FLAG_GAME_CLEAR e sem FLAG_HT_POSTGAME_DATA (GBA LittlerootTown_BrendansHouse_2F: PalmPost_Arm/PalmPost_Data)
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T20R0202_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    assert old.endswith(".data\n\n\n\t.byte 0\n\n\t.balign 4\n"), "header do quarto mudou no despejo"
+    new = (old[:old.index(".data\n")] + ".data\n\n\n\t.byte 1\n\t.word scr_seq_T20R0202_map_scripts_2-.-4\n\t.byte 0\n\n"
+           "scr_seq_T20R0202_map_scripts_2:\n\t.hword VAR_TEMP_x4009, 0, 3\n\t.hword 0\n\n\t.balign 4\n")
+    open(os.path.join(out, "0772-poscreditos-quarto.patch"), "w").write(diff(rel, old, new))
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

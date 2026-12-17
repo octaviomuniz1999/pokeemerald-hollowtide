@@ -28,6 +28,8 @@ EXTRA = ("FLAG_GOT_HM08", "FLAG_UNLOCKED_MT_SILVER", "FLAG_UNLOCKED_WEST_KANTO",
 JOHTO = {
     "FLAG_GOT_HM03": ("T27R0501",),                                   # teatro de danca de Ecruteak
     "FLAG_BEAT_RADIO_TOWER_ROCKETS": ("D23R0106", "D36R0101", "T28R0201"),   # Radio Tower, Ilex Forest, Mahogany
+    # 17/12 (pos-creditos): o homem da TM05 na Route 32 (R32 nao e header, celula nem destino de warp de Lunia)
+    "FLAG_GOT_TM05_FROM_ROUTE_32_MAN": ("R32",),
 }
 
 
