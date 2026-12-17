@@ -1,0 +1,72 @@
+--- a/data/eventdata/zone_event/271_T10R0101.json
++++ b/data/eventdata/zone_event/271_T10R0101.json
+@@ -42,7 +42,7 @@
+       "graphics_id": "SPRITE_GSOLDMAN1",
+       "movement_type": 15,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T10R0101_002 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -59,7 +59,7 @@
+       "graphics_id": "SPRITE_GSFIGHTER",
+       "movement_type": 2,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T10R0101_001 + 1",
+       "initial_dir": 2,
+       "param0": 0,
+@@ -76,7 +76,7 @@
+       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_ABRA",
+       "movement_type": 15,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": "_EV_scr_seq_T10R0101_003 + 1",
+       "initial_dir": 1,
+       "param0": 0,
+@@ -170,6 +170,23 @@
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+       "x": 11,
++      "z": 8,
++      "y": 0
++    },
++    {
++      "id": 9,
++      "graphics_id": "SPRITE_COUNTERM",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_T10R0101_008 + 1",
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 12,
+       "z": 8,
+       "y": 0
+     }
+@@ -197,16 +214,5 @@
+       "y": 0
+     }
+   ],
+-  "coord_events": [
+-    {
+-      "script": "_EV_scr_seq_T10R0101_006 + 1",
+-      "x": 10,
+-      "z": 14,
+-      "width": 3,
+-      "length": 1,
+-      "y": 0,
+-      "value": 1,
+-      "var": "VAR_UNK_4119"
+-    }
+-  ]
++  "coord_events": []
+ }
+\ No newline at end of file

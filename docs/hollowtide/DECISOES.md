@@ -153,6 +153,42 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 16/12/2026 — Liga, etapa 2
+- **Saguão (`T10R0101`, overlay 0819, eventos no 0769):** ficam a enfermeira, o Mart, as atendentes do Union Room e
+  do Colosseum e o quadro de rankings, como nos Centros de Lunia. O lutador, o velho e o Abra do HGSS ficam escondidos:
+  o saguão do GBA não os tem. Saem o rival do HGSS e o gatilho dele, porque o cânone não tem rival.
+- **Guardas:** o GBA tem dois guardas na porta das salas. O HGSS tem um, na frente da porta (11,8), e a porta só tem
+  um tile. O segundo guarda é uma cópia do primeiro, ao lado dele (12,8). Falando com qualquer um dos dois, como no
+  GBA:
+  - os guardas leem a fala das insígnias;
+  - sem a 8ª insígnia (Tide Badge, na vaga da `BADGE_RISING`), toca o som de erro do DS (`SEQ_SE_DP_BOX03`, no lugar do
+    `SE_FAILURE` do GBA) e eles recusam;
+  - com ela, os dois saem do caminho, um para cada lado, toca a fanfarra e eles dizem "go forth";
+  - quem fala pelo lado é levado antes para a frente deles.
+- **Guardas não guardam a passagem para sempre:** o GBA lembra com `FLAG_ENTERED_ELITE_FOUR` que os guardas já
+  saíram. Aqui fica a marca do HGSS (`VAR_TEMP_x4005`, que zera ao sair do mapa), porque as flags livres do HGSS
+  acabaram. Quando o jogador volta ao saguão (por exemplo, depois de perder), os guardas estão de novo na porta e
+  conferem a insígnia outra vez.
+- **Salas (overlays 0820-0823):** as salas do Will, do Koga, do Bruno e da Karen passam a ser de Angelic (440), Riven
+  (494), Du (501) e Pkas (429), na ordem do GBA (sala de gelo, sala roxa, tatame, sala laranja). A mecânica é a do
+  HGSS:
+  - a porta de trás fecha ao entrar;
+  - a porta da frente abre depois da vitória;
+  - o saguão zera a Elite.
+  As falas de antes e de depois da luta são as do GBA (bancos 523-526). Falar de novo repete a fala de depois, como no
+  GBA. A fala da derrota já vinha do `Trainers.c`. Sai a revanche do HGSS (o segundo time com 8 insígnias ou mais).
+- **Sprites de mapa provisórios:** cada um usa o boneco que já está na sala (Will, Koga, Bruno, Karen), até o agente de
+  arte. O segundo guarda usa o sprite do guarda do HGSS.
+- **Sala do campeão:** não mudou (etapa 3). A porta da sala do Pkas leva a ela como no HGSS.
+- **Teste dirigido (`qa_liga2.py`):**
+  - confere os textos na ROM;
+  - sem a insígnia, o guarda barra; com ela (`give_badge` escrito na RAM antes do warp da prova), passa;
+  - numa sessão só, em cada sala: portas, falas, a luta e a fala ao falar de novo;
+  - chega à sala do campeão.
+  O treinador da luta é conferido pelos golpes e níveis dos Pokémon do adversário na memória da batalha, que precisam
+  bater com o time do slot no 0100. O teste confere os scripts, não o balanceamento. Por isso mantém, durante a luta,
+  o Tyranitar da prova com HP cheio e os adversários com 1 HP, como o modo de QA do GBA.
+
 ## 16/12/2026 — Voar para as cidades de Lunia
 - **Regra:** o Voar chega um tile abaixo da porta do Centro Pokémon, como no HGSS (e é também o heal location do GBA
   em todas as cidades). Dawnmere não tem Centro: como na New Bark, chega em frente à casa do jogador. Ao desmaiar, o

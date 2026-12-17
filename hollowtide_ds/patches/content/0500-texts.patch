@@ -880,6 +880,61 @@
 @@ -1 +1 @@
 -Indigo Plateau\rThe Ultimate Goal for Trainers!\nPokémon League HQ
 +Lunia Pokémon League\nOnly the strongest may enter.
+--- a/data/text/custom/522.txt
++++ b/data/text/custom/522.txt
+@@ -3,8 +3,8 @@
+ ABRA: Aabra...
+ {STRVAR_1 3, 0, 0}: Hold it.\rYou’re going to take the Pokémon\nLeague challenge now?\rYou’ll have to give up on that.\rMy well-trained-beyond-recognition\nPokémon are going to pound you.\rRight now, right here!\nI challenge you!\r
+ {STRVAR_1 3, 0, 0}: ...Oh, no... I still can’t\nwin after all that training...\rI...I have to believe more in my\nPokémon...\r...No big deal.\nSorry to have got in the way.\rDon’t forget to rest your Pokémon\nbefore you challenge the Champion!\r
+-Once you enter this door, you will be\nfacing one of the Elite Four.\rThey are really tough!\nYou cannot exit once you enter.\fAre you ready?\fBe courageous and go for it!\r
+-Once you enter this door, you will be\nfacing one of the Elite Four.\rThey are really tough!\nYou cannot exit once you enter.\fAre you ready?\fBe courageous and go for it!
++Beyond this point, only those\nTrainers who have collected all the\rGym Badges are permitted to enter.\rTrainer, let us confirm that you have\nall the Gym Badges.
++Trainer! Believe in yourself and your\nPokémon, and go forth!
+ Which Ranking do you want to see? {YESNO 0}
+ GROUP RANKING
+ GLOBAL RANKING
+@@ -25,3 +25,4 @@
+ WI-FI BATTLE\nROOM
+ AVG WIN\nSTREAK
+ RETURN
++You haven’t obtained all the Badges.\rIf you’re bound for the Pokémon\nLeague, you must return with them.
+\ No newline at end of file
+--- a/data/text/custom/523.txt
++++ b/data/text/custom/523.txt
+@@ -1,3 +1,3 @@
+-Welcome to the Pokémon League!\rAllow me to introduce myself.\nI am Will.\rI have trained all around the world,\rmaking my Psychic-type Pokémon\npowerful.\rAnd, at last, I’ve been accepted into\nthe Elite Four.\fI can only keep getting better!\fLosing is not an option!\r
+-Even though I was defeated, I won’t\nchange my course.\rI will continue battling until I stand\nabove all Trainers!\rNow move on and experience\nthe true ferocity of the Elite Four.\r
+-Even though I was defeated, I won’t\nchange my course.\rI will continue battling until I stand\nabove all Trainers!\rNow move on and experience\nthe true ferocity of the Elite Four.
++Angelic: Oh. A challenger.\nAlready.\rCan we make this quick?\r…No, I’m not nervous.\nI’m just freezing you.\rI’m Angelic of the Elite Four.\nLet’s get this over with!
++Angelic: Go on, the next room is open.\rRiven is in there. Don’t let him\nstart talking about servers.
++Angelic: Go on, the next room is open.\rRiven is in there. Don’t let him\nstart talking about servers.
+--- a/data/text/custom/524.txt
++++ b/data/text/custom/524.txt
+@@ -1,3 +1,3 @@
+-Fwahahahaha!\rI am Koga of the Elite Four.\nI live in shadows--a ninja!\rMy intricate style will confound and\ndestroy you!\rConfusion, sleep, poison...\rPrepare to be the victim of my\nsinister techniques!\rFwahahahaha!\rPokémon are not merely about brute\nforce--you shall see soon enough!\r
+-I subjected you to everything I could\nmuster. But my efforts failed.\rI must hone my skills.\rGo on to the next room, and\nput your abilities to the test!\r
+-I subjected you to everything I could\nmuster. But my efforts failed.\rI must hone my skills.\rGo on to the next room, and\nput your abilities to the test!
++Riven: Welcome. I’m Riven of the\nElite Four.\rI keep the League’s systems running.\nHoc sends me his logs, Jade sends me\rtea. Everybody keeps me working.\rIf I pass this battle, the server\nkeeps running.\rIf you pass… well, it looks like\nthere’ll be a new challenge for Doge.
++Riven: Keep the data you got in\nVoltara. You’ll understand why later.\rNow go. Du has been waiting all day.
++Riven: Keep the data you got in\nVoltara. You’ll understand why later.\rNow go. Du has been waiting all day.
+--- a/data/text/custom/525.txt
++++ b/data/text/custom/525.txt
+@@ -1,3 +1,3 @@
+-I am Bruno of the Elite Four.\rI always train to the extreme because\nI believe in our potential.\rThat is how we became strong.\nCan you withstand our power?\rHm? I see no fear in you. You look\ndetermined. Perfect for battle!\rReady, {STRVAR_1 3, 0, 0}?\rYou will bow down to our\noverwhelming power!\rHoo hah!\r
+-Having lost, I have no right to\nsay anything...\fGo face your next challenge!\r
+-Having lost, I have no right to\nsay anything...\fGo face your next challenge!
++Du: Finally! It’s my turn!\rI’m Du of the Elite Four, and I’ve\nbeen warming up since breakfast!\rIf you get past me, I’ll have to\nstart training twice as hard! HAHAHA!\rCome on, give me everything!
++Du: The last one is Pkas.\rHe’s calm, he’s kind, and his Charizard\nis something else. Don’t blink!
++Du: The last one is Pkas.\rHe’s calm, he’s kind, and his Charizard\nis something else. Don’t blink!
+--- a/data/text/custom/526.txt
++++ b/data/text/custom/526.txt
+@@ -1,3 +1,3 @@
+-I am Karen of the Elite Four.\rYou’re {STRVAR_1 3, 0, 0}? How amusing.\nI love Dark-type Pokémon.\rI’m known for my overpowering tactics.\rThink you can take them?\nJust try to entertain me.\rLet’s go.\r
+-Strong Pokémon.\rWeak Pokémon.\rThat is only the selfish perception\nof people.\rTruly skilled Trainers should try to\nwin with the Pokémon they love best.\rI like your style.\nYou understand what’s important.\rGo on--the Champion is waiting.\r
+-Strong Pokémon.\rWeak Pokémon.\rThat is only the selfish perception\nof people.\rTruly skilled Trainers should try to\nwin with the Pokémon they love best.\rI like your style.\nYou understand what’s important.\rGo on--the Champion is waiting.
++Pkas: I’m Pkas, the last of the\nElite Four.\rYou made it this far because you\nlearned to trust your team.\rI believe in the same kind of\nstrength.\rCharizard, let’s show them what\nthat means!
++Pkas: Behind that door is Doge,\nthe Champion.\rHe fights for someone he lost. Fight\nfor your team, and you’ll be fine.
++Pkas: Behind that door is Doge,\nthe Champion.\rHe fights for someone he lost. Fight\nfor your team, and you’ll be fine.
 --- a/data/text/custom/529.txt
 +++ b/data/text/custom/529.txt
 @@ -1,15 +1,17 @@

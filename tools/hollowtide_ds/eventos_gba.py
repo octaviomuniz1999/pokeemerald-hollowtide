@@ -84,6 +84,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                    zone_event/055_T10.json: a saida do Indigo Plateau para o tunel da Liga)
   0768-route11-scripts.patch       (event_W21.inc: scripts 002-004 do overlay 0961; script de nivel da Route 21 vazio;
                                    scr_seq_0141.s: Full Restore, Max Revive e PP Max)
+  0769-liga-saguao.patch           (zone_event/271_T10R0101.json: o saguao da Liga; o 2o guarda da passagem para as
+                                   salas, o rival e os NPCs do HGSS que o GBA nao tem)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1415,6 +1417,16 @@ ZONAS = {
                     tirar_placas={"std_hiddenitem_t10_rare_candy"},
                     warps={"MAP_D43R0103": (18, 27), "MAP_T10R0101": (18, 5)}, coord={},
                     destinos={0: ("MAP_W21", 0)}),
+    # Liga etapa 2 (16/12): o saguao da Liga (GBA EverGrandeCity_PokemonLeague_1F) no saguao do Indigo Plateau. O GBA tem
+    # dois guardas na porta das salas; o HGSS tem um (counterm, na frente da porta, 11,8): o 2o e uma copia dele ao lado
+    # (12,8; objeto 9, usado pelo script 008 do overlay 0819). Saem o gatilho do rival (o canone nao tem rival) e ficam
+    # escondidos o lutador, o velho e o Abra do HGSS (o saguao do GBA so tem a enfermeira, o Mart e os guardas); ficam as
+    # atendentes do Union Room e do Colosseum e o quadro de rankings, como nos Centros de Lunia
+    "271_T10R0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         esconder={"_EV_scr_seq_T10R0101_001 + 1", "_EV_scr_seq_T10R0101_002 + 1",
+                                   "_EV_scr_seq_T10R0101_003 + 1"},
+                         tirar_coord={"_EV_scr_seq_T10R0101_006 + 1"},
+                         novos_obj=[{"de": "271_T10R0101", "script": "_EV_scr_seq_T10R0101_008 + 1", "pos": (12, 8)}]),
 }
 
 
@@ -1998,6 +2010,8 @@ def main(hg, out):
         new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
     parts.append(diff(rel, old, new))
     open(os.path.join(out, "0768-route11-scripts.patch"), "w").write("".join(parts))
+    # Liga etapa 2 (16/12): o saguao da Liga (0769); as salas da Elite sao scripts inteiros no overlay (0819-0823)
+    zona(hg, out, "271_T10R0101", "0769-liga-saguao.patch")
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

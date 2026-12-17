@@ -2597,5 +2597,80 @@
    "gba": "Palm271_TextGuest3",
    "_por_que": "Tidemouth etapa 3 (09/12): Tidemouth Grand Hotel (GBA PalmGrandHotel) no 1o andar da Radio Tower de Lavender (overlay 0775) (hospede 3)"
   }
+ },
+ "522": {
+  "_": "saguao da Liga (MAP_T10R0101, o saguao do Indigo Plateau; script 819 no overlay): os dois guardas da passagem para as salas",
+  "5": {
+   "gba": "EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges",
+   "_por_que": "Liga etapa 2 (16/12): fala dos guardas do saguao do GBA (DoorGuard) no lugar do aviso do guarda do HGSS"
+  },
+  "6": {
+   "gba": "EverGrandeCity_PokemonLeague_1F_Text_GoForth",
+   "_por_que": "Liga etapa 2 (16/12): fala dos guardas do GBA depois de conferir a 8a insignia (e ao falar de novo)"
+  },
+  "27": {
+   "gba": "EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges",
+   "_por_que": "Liga etapa 2 (16/12): recusa dos guardas do GBA sem a 8a insignia (mensagem nova no fim do banco; as 7-26 sao o quadro de rankings)"
+  }
+ },
+ "523": {
+  "_": "1a sala da Elite dos Quatro (sala do Will no HGSS; script 820 no overlay): Angelic (GBA EverGrandeCity_GlaciasRoom)",
+  "0": {
+   "gba": "EverGrandeCity_GlaciasRoom_Text_IntroSpeech",
+   "_por_que": "Liga etapa 2 (16/12): fala do GBA de Angelic antes da luta, no lugar da do Will"
+  },
+  "1": {
+   "gba": "EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech",
+   "_por_que": "Liga etapa 2 (16/12): fala do GBA de Angelic depois da vitoria (a porta abre), no lugar da do Will"
+  },
+  "2": {
+   "gba": "EverGrandeCity_GlaciasRoom_Text_PostBattleSpeech",
+   "_por_que": "Liga etapa 2 (16/12): no GBA, falar de novo com Angelic repete a fala de depois da luta"
+  }
+ },
+ "524": {
+  "_": "2a sala da Elite dos Quatro (sala do Koga no HGSS; script 821 no overlay): Riven (GBA EverGrandeCity_PhoebesRoom)",
+  "0": {
+   "gba": "EverGrandeCity_PhoebesRoom_Text_IntroSpeech",
+   "_por_que": "Liga etapa 2 (16/12): fala do GBA de Riven antes da luta, no lugar da do Koga"
+  },
+  "1": {
+   "gba": "EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech",
+   "_por_que": "Liga etapa 2 (16/12): fala do GBA de Riven depois da vitoria (a porta abre), no lugar da do Koga"
+  },
+  "2": {
+   "gba": "EverGrandeCity_PhoebesRoom_Text_PostBattleSpeech",
+   "_por_que": "Liga etapa 2 (16/12): no GBA, falar de novo com Riven repete a fala de depois da luta"
+  }
+ },
+ "525": {
+  "_": "3a sala da Elite dos Quatro (sala do Bruno no HGSS; script 822 no overlay): Du (GBA EverGrandeCity_SidneysRoom)",
+  "0": {
+   "gba": "EverGrandeCity_SidneysRoom_Text_IntroSpeech",
+   "_por_que": "Liga etapa 2 (16/12): fala do GBA de Du antes da luta, no lugar da do Bruno"
+  },
+  "1": {
+   "gba": "EverGrandeCity_SidneysRoom_Text_PostBattleSpeech",
+   "_por_que": "Liga etapa 2 (16/12): fala do GBA de Du depois da vitoria (a porta abre), no lugar da do Bruno"
+  },
+  "2": {
+   "gba": "EverGrandeCity_SidneysRoom_Text_PostBattleSpeech",
+   "_por_que": "Liga etapa 2 (16/12): no GBA, falar de novo com Du repete a fala de depois da luta"
+  }
+ },
+ "526": {
+  "_": "4a sala da Elite dos Quatro (sala da Karen no HGSS; script 823 no overlay): Pkas (GBA EverGrandeCity_DrakesRoom)",
+  "0": {
+   "gba": "EverGrandeCity_DrakesRoom_Text_IntroSpeech",
+   "_por_que": "Liga etapa 2 (16/12): fala do GBA de Pkas antes da luta, no lugar da da Karen"
+  },
+  "1": {
+   "gba": "EverGrandeCity_DrakesRoom_Text_PostBattleSpeech",
+   "_por_que": "Liga etapa 2 (16/12): fala do GBA de Pkas depois da vitoria (a porta abre), no lugar da da Karen"
+  },
+  "2": {
+   "gba": "EverGrandeCity_DrakesRoom_Text_PostBattleSpeech",
+   "_por_que": "Liga etapa 2 (16/12): no GBA, falar de novo com Pkas repete a fala de depois da luta"
+  }
  }
 }
