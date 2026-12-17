@@ -248,6 +248,26 @@
  Misty: Give me a call on Wednesday\nmorning if you want another\fbattle with me!
  Misty: That’s a shame!
  Misty: So you do want to know\nmy number? {YESNO 0}
+--- a/data/text/custom/366.txt
++++ b/data/text/custom/366.txt
+@@ -1,3 +1,4 @@
+-Did you think you were lucky to find\na place to rest right where you\fneeded it?\rDon’t be reserved!\nI look forward to people’s smiles.\fLet your Pokémon rest here!\r
+-There!\nYour Pokémon are looking good!\fKeep at it!
+-CHANSEY: Ch-Chansey!
++Joy: Oh! You came all the way up here?\rThe League sent me to look after the\nChampions’ teams.\rThe Champion Cynthia arrived\nin very bad shape. But now\rher team is fully recovered.\rShe’s on the last staircase, and she\nasked that no one try to get past her.\rLet me take care of your Pokémon.
++Joy: You got past Cynthia…\rThen let me make sure your team is\nready for what’s up there.
++Joy: Your Pokémon are fully healed.\nPlease be careful up there.
++Chansey: Chaaan-sey!\rIt’s carrying a basket of clean\nbandages.
+\ No newline at end of file
+--- a/data/text/custom/371.txt
++++ b/data/text/custom/371.txt
+@@ -1 +1,5 @@
+ Rt. 28\nWest to Mt. Silver
++Steven: …You’re the new Champion.\nDoge said you might come.\rI’m Steven. I came from Hoenn when\nthe storm readings reached us.\rI lost to him.\rThe pressure of that energy\nwas different from anything\rwe ever studied in Hoenn.\rDon’t underestimate the storm.
++Steven: Metagross and I will rest here\nfor a while.\rThe trail splits the mountain in two\nfurther up. Stay on the path.
++Leon: Hold on. You’re the one Doge\nsent for, right?\rI’m Leon. Charizard and I went up\nthis gorge a few hours ago.\rMy Charizard fought with everything\nit had.\rEven so, I had to fall back to keep\nit safe.\rIf you keep going, know that your\ncourage will come at a price.
++Leon: Past the gorge, there’s a nurse\nfrom the League.\rShe came all the way up here to look\nafter the Champions’ teams.
+\ No newline at end of file
 --- a/data/text/custom/373.txt
 +++ b/data/text/custom/373.txt
 @@ -1,6 +1,6 @@
@@ -1595,10 +1615,19 @@
  Water-type Pokémon aren’t found\nin the sea alone.\fThey go wherever there is water.
 --- a/data/text/custom/636.txt
 +++ b/data/text/custom/636.txt
-@@ -1 +1,3 @@
+@@ -1 +1,12 @@
  Mt. Silver
 +Pokémon League Field Post\nMedical care for trainers and Pokémon.
 +Hiker: Whew! The storm’s gone, and the\nmountain’s Pokémon came back.\rThe ones in this cave are the toughest\nI’ve ever seen. Salamence, Garchomp…\rIf you want to get stronger,\nthis is the place. Just don’t\rpush too far from the exit!
++Cynthia: Stop right there.\rI’m Cynthia. I climbed this\nstaircase yesterday… and I\rcame back down in a hurry.\rI almost lost my whole team to the\npower of that orb.\rThis mountain is not safe. Not for\nyou, not for anyone.
++Will you turn back?
++Cynthia: Please, listen to me.\rI’m not trying to prove I’m better\nthan you.\rI’m trying to stop anyone else from\ngetting hurt.
++Cynthia: Thank you. Go back to the\npost and rest.\rThe storm will still be here.
++Cynthia: …I see.\rIf you can’t understand the risk,\nthen you leave me no choice.\rGarchomp, let’s stop them!
++Cynthia: I saw a determination I\ndidn’t know how to recognize.\rWhen I faced him, he asked his\nPokémon to fall back for a moment.\rMaybe there’s still someone in\nthere.
++Nurse Joy hurried up from the post\nand healed your Pokémon!\rJoy: There, all better. Rest a moment\nbefore you go up.
++Cynthia: The summit is at the top of\nthis staircase.\rThere’s no one else on the way.\nWhatever you find up there… don’t\rface it alone in your heart.
++Leon: Past the gorge, there’s a nurse\nfrom the League.\rShe came all the way up here to look\nafter the Champions’ teams.
 \ No newline at end of file
 --- a/data/text/custom/740.txt
 +++ b/data/text/custom/740.txt

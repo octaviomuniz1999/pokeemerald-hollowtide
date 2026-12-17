@@ -74,5 +74,23 @@
   "hgss_map": "MAP_W21",
   "encdata": "ENCDATA_W21_ROUTE_21",
   "lunia": "Route 11"
+ },
+ "MAP_PALM_STORM_TRAIL": {
+  "hgss_map": "MAP_R28",
+  "encdata": "ENCDATA_R28_ROUTE_28",
+  "lunia": "Storm Trail",
+  "_por_que": "17/12, Cap. 12 etapa 2a: a trilha usa o header MAP_R28 (menos as 18 linhas de cima, que sao do MAP_T31 e ficam com os selvagens da crista, CP-DS-12_PLANO secao 2)"
+ },
+ "MAP_PALM_STORM_RIDGE": {
+  "hgss_map": "MAP_T31",
+  "encdata": "ENCDATA_T31_MT_SILVER_OUTSIDE_POKEMON_CENTER",
+  "lunia": "Storm Ridge",
+  "_por_que": "17/12, Cap. 12 etapa 2a: a crista (e o cume e o alto da trilha) usam o header MAP_T31"
+ },
+ "MAP_PALM_STORM_HOLLOW": {
+  "hgss_map": "MAP_D41R0105",
+  "encdata": "ENCDATA_D41R0105_MT_SILVER_MOLTRES_ROOM",
+  "lunia": "Storm Mountain (caverna do Steven)",
+  "_por_que": "17/12, Cap. 12 etapa 2a: a caverna do Steven e a caverna do Moltres do Mt. Silver (MAP_D41R0105)"
  }
 }

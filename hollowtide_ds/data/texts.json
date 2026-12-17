@@ -2736,6 +2736,80 @@
   "2": {
    "gba": "Palm243_TextHiker",
    "_por_que": "Cap. 12 etapa 1b (17/12): o montanhista da caverna do Steven (script 002 do overlay 0106, MAP_D41R0105, que passa a usar este banco)"
+  },
+  "3": {
+   "gba": "Palm230_TextCynthiaWarn1",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Cynthia na Storm Ridge (overlay 0949, scripts 004-005): o 1o aviso"
+  },
+  "4": {
+   "gba": "Palm230_TextCynthiaAsk",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Cynthia na Storm Ridge (overlay 0949, scripts 004-005): a pergunta (sim/nao), repetida depois do 2o aviso"
+  },
+  "5": {
+   "gba": "Palm230_TextCynthiaWarn2",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Cynthia na Storm Ridge (overlay 0949, scripts 004-005): o 2o aviso"
+  },
+  "6": {
+   "gba": "Palm230_TextCynthiaThanks",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Cynthia na Storm Ridge (overlay 0949, scripts 004-005): SIM, o jogador recua"
+  },
+  "7": {
+   "gba": "Palm230_TextCynthiaIntro",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Cynthia na Storm Ridge (overlay 0949, scripts 004-005): NAO duas vezes, antes da luta"
+  },
+  "8": {
+   "gba": "Palm230_TextCynthiaPost",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Cynthia na Storm Ridge (overlay 0949, scripts 004-005): depois da luta"
+  },
+  "9": {
+   "gba": "Palm230_TextJoyHeal",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Cynthia na Storm Ridge (overlay 0949, scripts 004-005): a Joy sobe e cura"
+  },
+  "10": {
+   "gba": "Palm230_TextCynthiaGo",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Cynthia na Storm Ridge (overlay 0949, scripts 004-005): ela sai da frente (e a fala de depois)"
+  },
+  "11": {
+   "gba": "Palm220_TextLeonAfter",
+   "_por_que": "Cap. 12 etapa 2a (17/12): o Leon visto do alto da trilha (copia do objeto na zona do MAP_T31, script 007 do overlay 0949; a mesma fala do banco 371/4)"
+  }
+ },
+ "371": {
+  "_": "Storm Trail (header MAP_R28, scripts 223 no overlay; 0 = a placa da Route 28 do HGSS, sem acesso)",
+  "1": {
+   "gba": "Palm220_TextSteven",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Storm Trail (header MAP_R28, overlay 0223); banco da Route 28, cuja placa (0) fica na celula antiga, sem acesso: a cena do Steven (002)"
+  },
+  "2": {
+   "gba": "Palm220_TextStevenAfter",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Storm Trail (header MAP_R28, overlay 0223); banco da Route 28, cuja placa (0) fica na celula antiga, sem acesso: falar com o Steven depois (004)"
+  },
+  "3": {
+   "gba": "Palm220_TextLeon",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Storm Trail (header MAP_R28, overlay 0223); banco da Route 28, cuja placa (0) fica na celula antiga, sem acesso: a cena do Leon (003)"
+  },
+  "4": {
+   "gba": "Palm220_TextLeonAfter",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a Storm Trail (header MAP_R28, overlay 0223); banco da Route 28, cuja placa (0) fica na celula antiga, sem acesso: falar com o Leon depois (005)"
+  }
+ },
+ "366": {
+  "_": "Cabana da Joy na Storm Ridge (header MAP_R26R0101, scripts 219 no overlay; banco da casa de descanso da Route 26)",
+  "0": {
+   "gba": "Palm231_TextJoy",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a cabana da Joy (MAP_R26R0101, overlay 0219); troca as falas do HGSS (0 e 1, a mulher que curava; 2, uma Chansey sem objeto): a Joy, antes da Cynthia"
+  },
+  "1": {
+   "gba": "Palm231_TextJoyAfter",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a cabana da Joy (MAP_R26R0101, overlay 0219); troca as falas do HGSS (0 e 1, a mulher que curava; 2, uma Chansey sem objeto): a Joy, depois da Cynthia"
+  },
+  "2": {
+   "gba": "Palm231_TextHealed",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a cabana da Joy (MAP_R26R0101, overlay 0219); troca as falas do HGSS (0 e 1, a mulher que curava; 2, uma Chansey sem objeto): time curado"
+  },
+  "3": {
+   "gba": "Palm231_TextChansey",
+   "_por_que": "Cap. 12 etapa 2a (17/12): a cabana da Joy (MAP_R26R0101, overlay 0219); troca as falas do HGSS (0 e 1, a mulher que curava; 2, uma Chansey sem objeto): a Chansey (001)"
   }
  }
 }

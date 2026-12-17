@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from qa_visual import Visita, TAM
 from qa_cap1 import walk, advance
 from qa_route7 import andar
+from qa_liga import placa_visivel
 import lunia_mundo as L
 
 T31, R28, CABANA, CAVERNA, EPILOGO = 90, 32, 296, 462, 526
@@ -80,7 +81,7 @@ def caso(v, nome, mapa, xy, passos, ler, cond, pasta):
     caixa = False
     if ler:
         d.press(ler, 4, 20); d.press("A", 4, 60); d.wait(120)
-        caixa = d.box_visible()
+        caixa = d.box_visible() or placa_visivel(d)   # (17/12, etapa 2a) a placa usa a janela de placa do HGSS
     v.foto(f"{pasta}/{nome}.png")
     advance(d, 10); d.wait(40)
     w = rel(d.where())

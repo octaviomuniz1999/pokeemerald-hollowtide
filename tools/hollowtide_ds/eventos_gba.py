@@ -101,6 +101,11 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                    nivel da caverna e do epilogo vazios; .equ dos scripts novos (placa da crista,
                                    montanhista) nos includes; itens da caverna (scr_seq_0141); banco de textos 636 no
                                    header da caverna (armips/asm/hollowtide_cabecalhos.s, criado pelo 0750)
+                                   (17/12, etapa 2a: as 8 bolas com flags proprias (flags.json); Steven e Leon, os
+                                   gatilhos das cenas e a Cynthia com os gatilhos dela (0773); o header do T31 roda o
+                                   script 006 do overlay 0949 (Cynthia de lado); a Joy e a Chansey na cabana (0774);
+                                   .equ dos scripts novos do R28 e do T31. Os scripts: overlays 0223 (trilha), 0949
+                                   (crista), 0219 (cabana). A musica da luta da Cynthia: 0775, feito a mao)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1441,11 +1446,27 @@ ZONAS = {
     # warps 3 e 4) levam as setas do alto da escada da Passway (17-18,0; warps 5 e 6 do MAP_R16R0301). Os eventos da Route 28
     # (placa, bolas, arvore de Cut e as portas do portao e da casa) ficam na celula antiga (26-27,8), sem acesso. Steven,
     # Leon, Metagross, Charizard e os 7 gatilhos das cenas ficam para os eventos do programador (etapa 2)
+    # (17/12, Cap. 12 etapa 2a) as bolas passam para flags proprias (flags.json, quarta faixa do flags.py: bolas da Bell
+    # Tower, mapa que Lunia nao alcanca); o script da bola (o item) continua o do Mt. Silver. O Steven (22,38, olhando
+    # para a esquerda; script 004 do overlay 0223) e o Leon (10,18, olhando para baixo; 005), com os gatilhos das cenas
+    # do GBA: Palm220_StevenScene (19-20,38; 002) e Palm220_LeonScene (7-11,20; 003). Bonecos: o Steven do HGSS
+    # (SPRITE_DAIGO, o do museu de Pewter) e, provisorio, o Ace Trainer do HGSS para o Leon (no GBA, o Tucker). O
+    # Metagross e o Charizard nao entram (decisao do diretor, 17/12: nao andam ao lado deles)
     "029_R28": dict(origem=ORIGENS["StormTrail"], objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
                     novos_obj=[{"de": "417_D41R0106", "script": "std_itemball_d41r0106_max_elixir", "mapa": "StormTrail",
-                                "gba": (30, 47)},
+                                "gba": (30, 47), "campos": {"hidden_flag": _FLAGS["FLAG_HT_STORM_TRAIL_ITEM_1"]}},
                                {"de": "119_D41R0101", "script": "std_itemball_d41r0101_full_restore", "mapa": "StormTrail",
-                                "gba": (36, 28)}],
+                                "gba": (36, 28), "campos": {"hidden_flag": _FLAGS["FLAG_HT_STORM_TRAIL_ITEM_2"]}},
+                               {"de": "029_R28", "script": "std_itemball_r28_tm35", "mapa": "StormTrail", "gba": (22, 38),
+                                "lado": "esquerda", "campos": {"script": "_EV_scr_seq_R28_004 + 1", "graphics_id": "SPRITE_DAIGO",
+                                                               "hidden_flag": "FLAG_NOTHING"}},
+                               {"de": "029_R28", "script": "std_itemball_r28_tm35", "mapa": "StormTrail", "gba": (10, 18),
+                                "lado": "baixo", "campos": {"script": "_EV_scr_seq_R28_005 + 1", "graphics_id": "SPRITE_GSMAN3",
+                                                            "hidden_flag": "FLAG_NOTHING"}}],
+                    novos_coord=[{"script": "_EV_scr_seq_R28_002 + 1", "gba": (19, 38), "width": 2, "length": 1, "value": 0,
+                                  "var": "VAR_TEMP_x4005"},                                              # cena do Steven
+                                 {"script": "_EV_scr_seq_R28_003 + 1", "gba": (7, 20), "width": 5, "length": 1, "value": 0,
+                                  "var": "VAR_TEMP_x4005"}],                                             # cena do Leon
                     novos_warp=[((19, 49), "MAP_R16R0301", 5), ((20, 49), "MAP_R16R0301", 6)]),
     # as 18 linhas de cima da trilha (celulas 3-4,10) ficam com MAP_T31 (Mt. Silver por fora), o header da crista (etapa
     # 2 dos mapas): o Max Revive (14,3) do GBA, com a bola do Max Revive do Mt. Silver de dentro. O resto da zona fica na
@@ -1457,28 +1478,54 @@ ZONAS = {
     # Warps novos (os dois do HGSS ficam na celula antiga): 2 = a porta da cabana (13,37) -> casa de descanso da Route 26
     # (R26R0101); 3 = a boca da caverna do cume (7,13) -> caverna do Moltres (D41R0105). A Cynthia e os gatilhos dela, o
     # Tavinho, o Doge e os gatilhos do cume (cena e vento) sao da etapa 2 (programador)
+    # (17/12, Cap. 12 etapa 2a) as tres bolas com flags proprias (flags.json, quarta faixa); a Cynthia (18,13 da crista,
+    # olhando para baixo; script 005 do overlay 0949) com o boneco oficial dela no HGSS (SPRITE_CHAMPION, o das Sinjoh
+    # Ruins) e os gatilhos (17-18,14; 004) de Palm230_CynthiaStop. Depois da luta ela fica em (19,13) olhando para a
+    # esquerda (script 006 no header, como o Palm230_OnTransition)
     "087_T31": dict(origem=ORIGENS["StormTrail"], objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
                     novos_obj=[{"de": "417_D41R0106", "script": "std_itemball_d41r0106_max_revive", "mapa": "StormTrail",
-                                "gba": (14, 3)},
+                                "gba": (14, 3), "campos": {"hidden_flag": _FLAGS["FLAG_HT_STORM_TRAIL_ITEM_3"]}},
                                {"de": "103_D01R0101", "script": "std_itemball_d01r0101_pp_max", "mapa": "StormRidge",
-                                "gba": (26, 42)},
+                                "gba": (26, 42), "campos": {"hidden_flag": _FLAGS["FLAG_HT_STORM_RIDGE_ITEM_1"]}},
                                {"de": "238_D38R0104", "script": "std_itemball_d38r0104_full_restore", "mapa": "StormRidge",
-                                "gba": (10, 16)}],
+                                "gba": (10, 16), "campos": {"hidden_flag": _FLAGS["FLAG_HT_STORM_RIDGE_ITEM_2"]}},
+                               {"de": "474_D51R0201", "script": "_EV_scr_seq_D51R0201_001 + 1", "mapa": "StormRidge",
+                                "gba": (18, 13), "lado": "baixo", "campos": {"script": "_EV_scr_seq_T31_005 + 1",
+                                                                           "hidden_flag": "FLAG_NOTHING"}},
+                               # o Leon tambem aqui (a mesma posicao, 10,18 da trilha; script 007 = a fala de depois): o
+                               # HGSS so mostra os objetos da zona do header onde o jogador esta, e a linha 18 e a
+                               # divisa; sem a copia ele sumia quando o jogador passava para a linha 17 (testado)
+                               {"de": "087_T31", "script": "std_itemball_t31_reaper_cloth", "mapa": "StormTrail",
+                                "gba": (10, 18), "lado": "baixo", "campos": {"script": "_EV_scr_seq_T31_007 + 1",
+                                                                           "graphics_id": "SPRITE_GSMAN3",
+                                                                           "hidden_flag": "FLAG_NOTHING"}}],
+                    novos_coord=[{"script": "_EV_scr_seq_T31_004 + 1", "mapa": "StormRidge", "gba": (17, 14), "width": 2,
+                                  "length": 1, "value": 0, "var": "VAR_TEMP_x4005"}],                   # Cynthia
                     novos_bg=[{"script": "_EV_scr_seq_T31_003 + 1", "type": 1, "mapa": "StormRidge", "gba": (16, 37),
                                "player_facing_dir": 4}],
                     novos_warp=[((13, 37), "MAP_R26R0101", 0, "StormRidge"), ((7, 13), "MAP_D41R0105", 0, "StormSummit")]),
     # interiores da Storm Mountain (17/12, etapa 1b; CP-DS-12_PLANO.md secao 2). Cabana da Joy = a casa de descanso da
     # Route 26 (R26R0101, casa pequena, sem uso em Lunia): a mulher do HGSS (que cura o time) sai; a Joy e a Chansey
     # entram na etapa 2 (programador). A porta volta para a da crista (warp 2 do MAP_T31)
-    "267_R26R0101": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                         esconder={"_EV_scr_seq_R26R0101_000 + 1"}, destinos={0: ("MAP_T31", 2)}),
+    # (17/12, etapa 2a) a mulher do HGSS vira a Joy (Palm231_Joy: cura; script 000 do overlay 0219), no alto a esquerda
+    # como no GBA (2,3 de 10x8 -> 2,4), e a Chansey (Palm231_Chansey; 001, que no HGSS ja era a fala de uma Chansey) a
+    # direita da porta (6,6 -> 6,7), com o boneco parado da Chansey do HGSS
+    "267_R26R0101": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                         objetos={"_EV_scr_seq_R26R0101_000 + 1": ((2, 4), "baixo", {"graphics_id": "SPRITE_PCWOMAN1",
+                                                                                      "hidden_flag": "FLAG_NOTHING"})},
+                         novos_obj=[{"de": "267_R26R0101", "script": "_EV_scr_seq_R26R0101_000 + 1", "pos": (6, 7),
+                                     "lado": "esquerda", "campos": {"script": "_EV_scr_seq_R26R0101_001 + 1",
+                                                                    "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_CHANSEY",
+                                                                    "hidden_flag": "FLAG_NOTHING"}}],
+                         destinos={0: ("MAP_T31", 2)}),
     # caverna do Steven (PalmStormHollow, 30x32, uma entrada) = a caverna do Moltres no Mt. Silver (D41R0105, uma
     # entrada, corredores dos dois lados e a camara do meio; o D41R0104 e uma sala de 7x7). O Moltres e os dois itens
     # escondidos do HGSS saem. O montanhista (11,27 do GBA, 2 acima e 1 a direita da entrada) fica parado perto da entrada
     # (script 002 do overlay 0106); os tres itens vao para os corredores, na proporcao do GBA: Salamencite (19,3, no
     # alto a direita) no topo do corredor da direita, Full Restore (23,15) no meio dele, Garchompite (4,17) no meio do
-    # da esquerda. Bolas provisorias: duas do Mt. Silver de dentro com o item trocado (0774, scr_seq_0141) e a do Full
-    # Restore da Bell Tower (sem acesso em Lunia). A saida volta para a boca da caverna (warp 3 do MAP_T31)
+    # da esquerda. Bolas: duas do Mt. Silver de dentro com o item trocado (0774, scr_seq_0141) e a do Full Restore da
+    # Bell Tower; (17/12, etapa 2a) as flags passam a ser as FLAG_HT_HOLLOW_ITEM_1-3 do GBA (flags.json, quarta faixa).
+    # A saida volta para a boca da caverna (warp 3 do MAP_T31)
     "416_D41R0105": dict(origem=(0, 0), objetos={}, placas={}, warps={}, coord={},
                          esconder={"_EV_scr_seq_D41R0105_000 + 1"},
                          tirar_placas={"std_hiddenitem_d41r0105_ultra_ball", "std_hiddenitem_d41r0105_hyper_potion"},
@@ -1486,9 +1533,12 @@ ZONAS = {
                                      "lado": "baixo", "campos": {"script": "_EV_scr_seq_D41R0105_002 + 1",
                                                                  "graphics_id": "SPRITE_MOUNT_2",
                                                                  "hidden_flag": "FLAG_NOTHING"}},
-                                    {"de": "413_D41R0102", "script": "std_itemball_d41r0102_pure_incense", "pos": (18, 2)},
-                                    {"de": "413_D41R0102", "script": "std_itemball_d41r0102_dawn_stone", "pos": (2, 12)},
-                                    {"de": "309_D17R0108", "script": "std_itemball_d17r0108_full_restore", "pos": (18, 11)}],
+                                    {"de": "413_D41R0102", "script": "std_itemball_d41r0102_pure_incense", "pos": (18, 2),
+                                     "campos": {"hidden_flag": _FLAGS["FLAG_HT_HOLLOW_ITEM_1"]}},
+                                    {"de": "413_D41R0102", "script": "std_itemball_d41r0102_dawn_stone", "pos": (2, 12),
+                                     "campos": {"hidden_flag": _FLAGS["FLAG_HT_HOLLOW_ITEM_2"]}},
+                                    {"de": "309_D17R0108", "script": "std_itemball_d17r0108_full_restore", "pos": (18, 11),
+                                     "campos": {"hidden_flag": _FLAGS["FLAG_HT_HOLLOW_ITEM_3"]}}],
                          destinos={0: ("MAP_T31", 3)}),
     # epilogo (PalmMarineEpilogue, a cena do Kyogre) = a camara da Embedded Tower (D52R0103, onde o HGSS mostra o Kyogre e
     # o Groudon). O Rayquaza sai; o Kyogre, o Doge e a cena sao da etapa 2 (no GBA entra e sai por warpsilent do cume). A
@@ -1588,7 +1638,7 @@ def mover(j, z):
         j.setdefault("bg_events", []).append({"script": b["script"], "type": b["type"], "x": x, "z": zz, "y": 0,
                                               "player_facing_dir": b["player_facing_dir"]})
     for c in z.get("novos_coord", []):
-        x, zz = w(*c["gba"])
+        x, zz = gba(c["mapa"], *c["gba"]) if "mapa" in c else w(*c["gba"])   # mapa: o do GBA das coordenadas
         j.setdefault("coord_events", []).append({"script": c["script"], "x": x, "z": zz, "width": c["width"],
                                                  "length": c["length"], "y": 0, "value": c["value"], "var": c["var"]})
     for c in j.get("coord_events", []):
@@ -1623,10 +1673,12 @@ def storm_trilha(hg, out):
     for z_ in ("029_R28", "087_T31"):
         zona(hg, out, z_, "0773.tmp"); parts.append(open(os.path.join(out, "0773.tmp")).read())
     os.remove(os.path.join(out, "0773.tmp"))
-    for suf in ("_R28_hdr.s", "_T31_hdr.s"):
+    # (17/12, etapa 2a) o header do T31 roda o script 006 do overlay 0949 a cada carga dos objetos (tipo 3, como o
+    # D02R0103 do HGSS, que move objetos ao carregar): com a Cynthia vencida, ela fica de lado (Palm230_OnTransition)
+    for suf, tab in (("_R28_hdr.s", ""), ("_T31_hdr.s", "\t.byte 3\n\t.hword 7, 0\n")):
         rel = next(f"data/scr_seq/{n}" for n in sorted(os.listdir(os.path.join(hg, "data/scr_seq"))) if n.endswith(suf))
         old = open(os.path.join(hg, rel)).read()
-        parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+        parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n" + tab + "\t.byte 0\n\t.balign 4\n"))
     open(os.path.join(out, "0773-storm-trilha-eventos.patch"), "w").write("".join(parts))
     storm_interiores(hg, out)
 
@@ -1644,11 +1696,13 @@ def storm_interiores(hg, out):
         rel = next(f"data/scr_seq/{n}" for n in sorted(os.listdir(os.path.join(hg, "data/scr_seq"))) if n.endswith(suf))
         old = open(os.path.join(hg, rel)).read()
         parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
-    for mapa_, n_ in (("T31", 3), ("D41R0105", 2)):
+    # scripts novos: T31 003 (placa) e D41R0105 002 (montanhista), etapa 1b; (17/12, etapa 2a) T31 004-006 (Cynthia), 007 (Leon) e
+    # R28 002-005 (cenas e falas do Steven e do Leon)
+    for mapa_, n0, n1 in (("T31", 3, 7), ("D41R0105", 2, 2), ("R28", 2, 5)):
         rel = f"data/scr_seq/include/event_{mapa_}.inc"
         old = open(os.path.join(hg, rel)).read()
-        k_ = old.index(f".equ _EV_scr_seq_{mapa_}_{n_ - 1:03d}, {n_ - 1}\n") + len(f".equ _EV_scr_seq_{mapa_}_{n_ - 1:03d}, {n_ - 1}\n")
-        parts.append(diff(rel, old, old[:k_] + f".equ _EV_scr_seq_{mapa_}_{n_:03d}, {n_}\n" + old[k_:]))
+        k_ = old.index(f".equ _EV_scr_seq_{mapa_}_{n0 - 1:03d}, {n0 - 1}\n") + len(f".equ _EV_scr_seq_{mapa_}_{n0 - 1:03d}, {n0 - 1}\n")
+        parts.append(diff(rel, old, old[:k_] + "".join(f".equ _EV_scr_seq_{mapa_}_{n_:03d}, {n_}\n" for n_ in range(n0, n1 + 1)) + old[k_:]))
     rel = "data/scr_seq/scr_seq_0141.s"
     old = open(os.path.join(hg, rel)).read()
     new = old

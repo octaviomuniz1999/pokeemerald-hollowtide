@@ -153,6 +153,37 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 17/12 Cap. 12 etapa 2a
+- **Flags livres de verdade:** as 8 bolas da montanha usavam flags de bolas de outros mapas (Mt. Silver de dentro,
+  Diglett's Cave, Mt. Mortar, Bell Tower). Agora têm flags próprias em `flags.json` (`FLAG_HT_STORM_TRAIL_ITEM_1-3`,
+  `FLAG_HT_STORM_RIDGE_ITEM_1-2`, `FLAG_HT_HOLLOW_ITEM_1-3`), e também as da história do Cap. 12 (`FLAG_HT_STEVEN_MET`,
+  `_LEON_MET`, `_CYNTHIA_DONE`, `_SUMMIT_DONE`, `_HIDE_SUMMIT_DOGE`, `_RECEIVED_KEY_STONE`) e a `VAR_HT_EPILOGUE`.
+  _Por quê:_ as três faixas do `flags.py` acabaram. A quarta faixa usa flags (bolas da Bell Tower; presentes de NPCs de
+  Mahogany, Lake of Rage, Route 37, 40 e 43 e Dark Cave; a `VAR_UNK_4086` da Route 14) cujos usos estão todos em mapas
+  que Lunia não alcança. O `flags.py` prova isso a cada execução: busca a partir do desenho, dos pontos de Voar e do
+  quarto, seguindo warps e qualquer mapa citado num script alcançável (conservadora: o Mt. Silver de dentro conta
+  como alcançável, por isso as bolas dele saíram).
+- **Steven e Leon na trilha:** cenas únicas do GBA, sem luta (o GBA não tem luta com eles; seção 29 da auditoria): os
+  gatilhos (19-20,38) e (7-11,20) fazem o jogador olhar e eles falam; depois, a outra fala. O grito do Charizard fica
+  na cena do Leon. _Por quê:_ roteiro do GBA. Bonecos: Steven com o do HGSS (`SPRITE_DAIGO`, o do museu de Pewter);
+  Leon provisório (Ace Trainer do HGSS). Metagross e Charizard não aparecem (decisão do diretor); as falas deles não
+  entram.
+- **Leon duas vezes:** a linha dele (18) é a divisa entre o `MAP_R28` e o `MAP_T31`, e o HGSS só mostra os objetos do
+  header onde o jogador está. Uma cópia dele (mesma posição e fala) fica na zona do `T31`. _Por quê:_ sem ela o Leon
+  sumia quando o jogador passava para a linha 17.
+- **Cabana:** a Joy no lugar da mulher do HGSS, que já curava ali (mesma cura); a Chansey com o boneco parado do HGSS.
+  Posições proporcionais às do GBA (casa de outro tamanho).
+- **Cynthia:** boneco oficial do HGSS (`SPRITE_CHAMPION`, o das Sinjoh Ruins). Como no GBA: SIM recua um passo; NÃO
+  duas vezes leva à luta (slot 503, o time do GBA); depois a Joy cura, ela dá um passo para o lado e a flag liga. Ao
+  recarregar a crista, um script do header (tipo 3) a põe de lado. _Por quê:_ roteiro do GBA (`Palm230_*`).
+- **Músicas provisórias da Cynthia:** encontro = tema do Eusine (`SEQ_GS_E_MINAKI`); luta = a do campeão do HGSS (classe
+  `CHAMPION_CYNTHIA` na tabela de músicas, patch 0775). _Por quê:_ as definitivas (Platinum) vêm numa etapa separada;
+  ponto de troca: `HT_MUS_CYNTHIA_ENCONTRO` no overlay 0949 e a linha da classe em `src/music_tables.c` (0775).
+- **Placa da crista:** passa a abrir a janela de placa do HGSS (antes, caixa de fala).
+- **Selvagens:** trilha, crista e caverna com as tabelas do GBA (`map_bindings.json`: `R28`, `T31`, `D41R0105`). As 18
+  linhas de cima da trilha ficam com os da crista (mesmo header).
+- **Fora desta etapa (2b):** Tavinho e o Kyogre, Doge no cume, epílogo, tela final, Mega Ring.
+
 ## 17/12 Cap. 12: passagem da Passway e copas
 - **Passway ↔ trilha:** setas para o norte no alto da escada da Passway (17-18, 0) e para o sul no pé da trilha
   (19-20, 49); cada par leva ao outro, com a tela escurecendo (warps 5-6 do `MAP_R16R0301`, 3-4 do `MAP_R28`). Substitui

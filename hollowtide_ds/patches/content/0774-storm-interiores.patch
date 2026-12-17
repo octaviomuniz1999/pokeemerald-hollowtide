@@ -1,15 +1,45 @@
 --- a/data/eventdata/zone_event/267_R26R0101.json
 +++ b/data/eventdata/zone_event/267_R26R0101.json
-@@ -7,7 +7,7 @@
-       "graphics_id": "SPRITE_GSWOMAN1",
-       "movement_type": 0,
+@@ -4,8 +4,8 @@
+   "object_events": [
+     {
+       "id": "obj_R26R0101_gswoman1",
+-      "graphics_id": "SPRITE_GSWOMAN1",
+-      "movement_type": 0,
++      "graphics_id": "SPRITE_PCWOMAN1",
++      "movement_type": 15,
        "trainer_type": 0,
--      "hidden_flag": "FLAG_NOTHING",
-+      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "hidden_flag": "FLAG_NOTHING",
        "script": "_EV_scr_seq_R26R0101_000 + 1",
-       "initial_dir": 1,
-       "param0": 0,
-@@ -24,9 +24,11 @@
+@@ -15,8 +15,25 @@
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 5,
+-      "z": 5,
++      "x": 2,
++      "z": 4,
++      "y": 0
++    },
++    {
++      "id": 1,
++      "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_CHANSEY",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_R26R0101_001 + 1",
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 6,
++      "z": 7,
+       "y": 0
+     }
+   ],
+@@ -24,9 +41,11 @@
      {
        "x": 4,
        "z": 8,
@@ -88,7 +118,7 @@
 +      "graphics_id": "SPRITE_MONSTARBALL",
 +      "movement_type": 0,
 +      "trainer_type": 0,
-+      "hidden_flag": "FLAG_HIDE_ITEMBALL_D41R0102_PURE_INCENSE",
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_D17R0104_ULTRA_BALL",
 +      "script": "std_itemball_d41r0102_pure_incense",
 +      "initial_dir": 0,
 +      "param0": 0,
@@ -105,7 +135,7 @@
 +      "graphics_id": "SPRITE_MONSTARBALL",
 +      "movement_type": 0,
 +      "trainer_type": 0,
-+      "hidden_flag": "FLAG_HIDE_ITEMBALL_D41R0102_DAWN_STONE",
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_D17R0105_RARE_CANDY",
 +      "script": "std_itemball_d41r0102_dawn_stone",
 +      "initial_dir": 0,
 +      "param0": 0,
@@ -122,7 +152,7 @@
 +      "graphics_id": "SPRITE_MONSTARBALL",
 +      "movement_type": 0,
 +      "trainer_type": 0,
-+      "hidden_flag": "FLAG_HIDE_ITEMBALL_D17R0108_FULL_RESTORE",
++      "hidden_flag": "FLAG_HIDE_ITEMBALL_D17R0104_ESCAPE_ROPE",
 +      "script": "std_itemball_d17r0108_full_restore",
 +      "initial_dir": 0,
 +      "param0": 0,
@@ -213,11 +243,15 @@
  	.balign 4
 --- a/data/scr_seq/include/event_T31.inc
 +++ b/data/scr_seq/include/event_T31.inc
-@@ -4,6 +4,7 @@
+@@ -4,6 +4,11 @@
  .equ _EV_scr_seq_T31_000, 0
  .equ _EV_scr_seq_T31_001, 1
  .equ _EV_scr_seq_T31_002, 2
 +.equ _EV_scr_seq_T31_003, 3
++.equ _EV_scr_seq_T31_004, 4
++.equ _EV_scr_seq_T31_005, 5
++.equ _EV_scr_seq_T31_006, 6
++.equ _EV_scr_seq_T31_007, 7
  
  .equ obj_T31_monstarball, 0
  .equ obj_T31_gsmiddleman1, 1
@@ -231,6 +265,19 @@
  
  .equ obj_D41R0105_follower_mon_static_moltres, 0
  
+--- a/data/scr_seq/include/event_R28.inc
++++ b/data/scr_seq/include/event_R28.inc
+@@ -3,6 +3,10 @@
+ 
+ .equ _EV_scr_seq_R28_000, 0
+ .equ _EV_scr_seq_R28_001, 1
++.equ _EV_scr_seq_R28_002, 2
++.equ _EV_scr_seq_R28_003, 3
++.equ _EV_scr_seq_R28_004, 4
++.equ _EV_scr_seq_R28_005, 5
+ 
+ .equ obj_R28_monstarball, 0
+ .equ obj_R28_tree, 1
 --- a/data/scr_seq/scr_seq_0141.s
 +++ b/data/scr_seq/scr_seq_0141.s
 @@ -1682,13 +1682,13 @@

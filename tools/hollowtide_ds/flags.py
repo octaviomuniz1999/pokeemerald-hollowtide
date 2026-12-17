@@ -8,7 +8,8 @@ FLAG_UNK/SYS/HIDE.
 Fonte: hollowtide_ds/data/flags.json {"FLAG_HT_NOME": "FLAG_DO_HGSS", ...} — so cresce; nomes novos pedidos na
 linha de comando ganham a proxima flag livre.
 Saida: hollowtide_ds/patches/content/0070-flags.patch (cria data/scr_seq/include/hollowtide_flags.inc).
-Uso: flags.py HG_ENGINE [FLAG_HT_NOVA ...]
+Uso: flags.py HG_ENGINE [FLAG_HT_NOVA ...] [FLAG_HT_NOVA=FLAG_DO_HGSS ...] [VAR_HT_NOVA=VAR_DO_HGSS ...]
+(NOME=FLAG escolhe a flag da quarta faixa; as variaveis VAR_HT_* so com escolha explicita, da faixa VARS)
 """
 import collections, glob, json, os, re, subprocess, sys, tempfile
 
@@ -31,6 +32,69 @@ JOHTO = {
     # 17/12 (pos-creditos): o homem da TM05 na Route 32 (R32 nao e header, celula nem destino de warp de Lunia)
     "FLAG_GOT_TM05_FROM_ROUTE_32_MAN": ("R32",),
 }
+# 17/12 (Cap. 12 etapa 2a): as tres faixas acabaram, e as 8 bolas da Storm Mountain usavam flags de bolas de outros
+# mapas (emprestadas: Mt. Silver de dentro, Diglett's Cave, Mt. Mortar, Bell Tower). Quarta faixa: flags cujos usos estao
+# todos em mapas que Lunia NAO alcanca, provado a cada execucao por alcancaveis() (abaixo): busca a partir dos headers do
+# desenho (land.json), dos pontos de Voar (voo.json) e do quarto, seguindo os warps das zonas e QUALQUER MAP_ citado num
+# script de mapa alcancado ou num script global (std, commonscript) -- conservador: os mapas sem acesso de verdade, como o
+# Mt. Silver de dentro (warps da celula antiga do T31), contam como alcancados. Cada flag lista os mapas onde aparece; a
+# conferencia exige: todos os usos nesses mapas, nenhum deles alcancavel, nada no codigo C/asm e nenhum arquivo desses
+# mapas mexido pelos patches de Lunia. Inclui bolas de item (FLAG_HIDE_ITEMBALL_*: so a zona do mapa as cita). Itens:
+# 8 bolas da Bell Tower (D17R01xx); historia: presentes de NPCs de Johto em mapas sem acesso
+INALCANCAVEIS = {
+    "FLAG_HIDE_ITEMBALL_D17R0104_ESCAPE_ROPE": ("D17R0104",),
+    "FLAG_HIDE_ITEMBALL_D17R0104_ULTRA_BALL": ("D17R0104",),
+    "FLAG_HIDE_ITEMBALL_D17R0104_PP_UP": ("D17R0104",),
+    "FLAG_HIDE_ITEMBALL_D17R0105_RARE_CANDY": ("D17R0105",),
+    "FLAG_HIDE_ITEMBALL_D17R0106_MAX_POTION": ("D17R0106",),
+    "FLAG_HIDE_ITEMBALL_D17R0106_FULL_HEAL": ("D17R0106",),
+    "FLAG_HIDE_ITEMBALL_D17R0107_MAX_REVIVE": ("D17R0107",),
+    "FLAG_HIDE_ITEMBALL_D17R0108_MAX_ELIXIR": ("D17R0108",),
+    "FLAG_GOT_TM10_FROM_LAKE_OF_RAGE_MAN": ("T29R0101",),         # casa do Lake of Rage
+    "FLAG_GOT_TM36_FROM_ROUTE_43_GUARD": ("R43R0201",),           # portao da Route 43
+    "FLAG_GOT_BLACKGLASSES_FROM_DARK_CAVE_MAN": ("D42R0101",),    # Dark Cave
+    "FLAG_GOT_RAGECANDYBAR": ("T28",),                            # Mahogany
+    "FLAG_GOT_MAGNET_FROM_SUNNY": ("R37",),                       # Route 37
+    "FLAG_GOT_SHARP_BEAK_FROM_MONICA": ("W40",),                  # Route 40
+}
+# variaveis (VAR_HT_*), pela mesma prova: VAR_UNK_4086 so e zerada no script da Route 14 de Kanto
+VARS = {"VAR_UNK_4086": ("R14",)}
+
+
+def alcancaveis(hg):
+    """Mapas que Lunia alcanca (conservador; ver INALCANCAVEIS). Devolve o conjunto de nomes MAP_*."""
+    names = {int(v): k for k, v in re.findall(r"\.equ\s+(MAP_\w+)\s*,\s*(\d+)", open(os.path.join(hg, "asm/include/maps.inc")).read())}
+    ids = set(names.values())
+    land = json.load(open(os.path.join(REPO, "hollowtide_ds/patches/content/land.json")))[0]
+    start = {names[int(v)] for v in list(land["headers"].values()) + list(land["headers_celula"].values())}
+    start |= {e["mapa"] for e in json.load(open(os.path.join(REPO, "hollowtide_ds/patches/content/voo.json")))}
+    start |= {"MAP_T20R0202"}
+    by_map = collections.defaultdict(list)
+    for f in glob.glob(os.path.join(hg, "data/scr_seq/*.s")) + glob.glob(os.path.join(hg, "data/eventdata/zone_event/*.json")):
+        by_map[mapa_do_arquivo(f, ids)].append(f)
+    seen, q = set(), list(start)
+    for f in by_map[None]:                               # scripts globais: os mapas que eles citam
+        q += re.findall(r"\b(MAP_[A-Z0-9_]+)\b", open(f, errors="ignore").read())
+    while q:
+        m = q.pop()
+        if m in seen or m not in ids:
+            continue
+        seen.add(m)
+        for f in by_map.get(m, []):
+            t = open(f, errors="ignore").read()
+            if f.endswith(".json"):
+                for w in json.load(open(f)).get("warp_events", []):
+                    d = w["dest_header_id"]
+                    q.append(names.get(d) if isinstance(d, int) else d)
+            q += re.findall(r"\b(MAP_[A-Z0-9_]+)\b", t)
+    return seen
+
+
+def mapa_do_arquivo(f, ids):
+    """MAP_* de um script (scr_seq_NNNN_NOME[_hdr].s) ou zona (NNN_NOME.json); None = arquivo global."""
+    b = os.path.basename(f)
+    m = re.match(r"scr_seq_\d{4,5}_(\w+?)(?:_hdr)?\.s$", b) or re.match(r"\d+_(\w+)\.json$", b)
+    return "MAP_" + m.group(1) if m and "MAP_" + m.group(1) in ids else None
 
 
 def pool(hg):
@@ -45,12 +109,24 @@ def pool(hg):
     for f in glob.glob(os.path.join(hg, "data/scr_seq/*.s")) + glob.glob(os.path.join(hg, "data/eventdata/zone_event/*.json")):
         if os.path.basename(f) in nossos:
             continue
-        for m in set(re.findall(r"\bFLAG_\w+", open(f, errors="ignore").read())):
+        for m in set(re.findall(r"\b(?:FLAG|VAR)_\w+", open(f, errors="ignore").read())):
             uses[m].add(os.path.basename(f))
     ccode = "".join(open(f, errors="ignore").read() for f in glob.glob(os.path.join(hg, "src/**/*.c"), recursive=True)
                     + glob.glob(os.path.join(hg, "include/**/*.h"), recursive=True))
     out = []
+    alc = alcancaveis(hg)
+    def quarta(k, mapas):
+        u = uses.get(k, set())
+        arquivos_dos_mapas = {os.path.basename(f) for ms in mapas for f in glob.glob(os.path.join(hg, f"data/scr_seq/scr_seq_*_{ms}.s"))
+                              + glob.glob(os.path.join(hg, f"data/scr_seq/scr_seq_*_{ms}_hdr.s"))
+                              + glob.glob(os.path.join(hg, f"data/eventdata/zone_event/*_{ms}.json"))}
+        return (u and all(any(re.search(rf"_{ms}(_hdr)?\.(s|json)$", f) for ms in mapas) for f in u)
+                and not any(f"MAP_{ms}" in alc for ms in mapas) and k not in ccode and not (arquivos_dos_mapas & nossos))
     for k, v in flags.items():
+        if k in INALCANCAVEIS:
+            if quarta(k, INALCANCAVEIS[k]):
+                out.append((30000 + v, k, ", ".join(sorted(os.path.basename(f) for f in uses[k]))))
+            continue
         if k.startswith(("FLAG_UNK", "FLAG_TEMP", "FLAG_SYS", "FLAG_HIDE", "FLAG_MAPTEMP")) or k in ccode or v >= 1360:
             continue
         u = uses.get(k, set())
@@ -60,7 +136,13 @@ def pool(hg):
             out.append((10000 + v, k, ", ".join(sorted(u))))   # segunda faixa: so depois das de uso unico
         elif k in JOHTO and u and all(any(m in f for m in JOHTO[k]) for f in u):
             out.append((20000 + v, k, ", ".join(sorted(u))))   # terceira faixa: Johto fora de Lunia
+    vars_ = {k: int(v, 0) for k, v in re.findall(r"\.equ\s+(VAR_\w+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\b", open(os.path.join(hg, "asm/include/vars.inc")).read())}
+    for k, mapas in VARS.items():
+        if quarta(k, mapas):
+            out.append((40000 + vars_[k], k, ", ".join(sorted(os.path.basename(f) for f in uses[k]))))
     pool.uses = uses                                     # para a checagem das ja reservadas
+    pool.alc = alc
+    flags.update(vars_)
     return sorted(out), flags
 
 
@@ -74,8 +156,19 @@ def main(hg, new_names):
         if hg_flag not in ok and pool.uses.get(hg_flag):
             raise SystemExit(f"{name}: {hg_flag} deixou de ser exclusiva de um script de Kanto — rever")
     used = set(alloc.values())
-    free = [k for _, k, _ in cands if k not in used]
+    free = [k for _, k, _ in cands if k not in used and k.startswith("FLAG_")]
     for n in new_names:
+        if "=" in n:                                     # escolha explicita (quarta faixa, variaveis)
+            n, h = n.split("=", 1)
+            if n not in alloc:
+                if h not in ok or h in used:
+                    raise SystemExit(f"{n}: {h} nao esta livre (fora das faixas ou ja reservada)")
+                alloc[n] = h; used.add(h)
+                if h in free:
+                    free.remove(h)
+            continue
+        if n.startswith("VAR_"):
+            raise SystemExit(f"{n}: variavel so com escolha explicita (VAR_HT_X=VAR_DO_HGSS)")
         if n not in alloc:
             alloc[n] = free.pop(0)
     json.dump(alloc, open(SRC, "w"), indent=1)
