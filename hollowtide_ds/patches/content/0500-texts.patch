@@ -935,6 +935,29 @@
 +Pkas: I’m Pkas, the last of the\nElite Four.\rYou made it this far because you\nlearned to trust your team.\rI believe in the same kind of\nstrength.\rCharizard, let’s show them what\nthat means!
 +Pkas: Behind that door is Doge,\nthe Champion.\rHe fights for someone he lost. Fight\nfor your team, and you’ll be fine.
 +Pkas: Behind that door is Doge,\nthe Champion.\rHe fights for someone he lost. Fight\nfor your team, and you’ll be fine.
+--- a/data/text/custom/527.txt
++++ b/data/text/custom/527.txt
+@@ -1,8 +1,8 @@
+-Lance: I’ve been waiting for you.\r{STRVAR_1 3, 0, 0}!\rI knew that you, with your skills,\nwould eventually reach me here.\rThere’s no need for words now.\rWe will battle to determine who is\nthe stronger of the two of us.\rAs the most powerful Trainer and as\nthe Pokémon League Champion...\rI, Lance the dragon master,\naccept your challenge!\r
+-Lance: I’ve been waiting for you.\r{STRVAR_1 3, 0, 0}!\rI knew that you, with your skills,\nwould eventually reach me here.\rThere’s no need for words now.\rWe will battle to determine who is\nthe stronger of the two of us.\rAs the most powerful Trainer and as\nthe Pokémon League Champion...\rI, Lance the dragon master,\naccept your challenge!\r
+-...Whew.\rYou have become truly powerful,\n{STRVAR_1 3, 0, 0}.\rYour Pokémon have responded to your\nstrong and upstanding nature.\rAs a Trainer, you will continue to\ngrow strong with your Pokémon.\r
+-...Whew.\rYou have become truly powerful,\n{STRVAR_1 3, 0, 0}.\rYour Pokémon have responded to your\nstrong and upstanding nature.\rAs a Trainer, you will continue to\ngrow strong with your Pokémon.\r
+-......!\r
++Doge: So you’re {STRVAR_1 3, 0, 0}.\nI’ve heard a lot about you.\rBefore I became Champion, I lost to\nthe old Champion more times than I can\rcount. He was my friend. My teacher.\rHe didn’t disappear because he lost\nthe title.\rWhen I won, he looked happy\nfor me. That’s why I need to\rfind out what happened to him.\rBut that’s my problem, not yours.\rIf you want this position, come and\ntake it. I won’t make it easy.
++Doge: So you’re {STRVAR_1 3, 0, 0}.\nI’ve heard a lot about you.\rBefore I became Champion, I lost to\nthe old Champion more times than I can\rcount. He was my friend. My teacher.\rHe didn’t disappear because he lost\nthe title.\rWhen I won, he looked happy\nfor me. That’s why I need to\rfind out what happened to him.\rBut that’s my problem, not yours.\rIf you want this position, come and\ntake it. I won’t make it easy.
++Doge: The title is yours.\nFair and square.\rFrom today, you are the Champion\nof the Lunia Pokémon League.
++Doge: The title is yours.\nFair and square.\rFrom today, you are the Champion\nof the Lunia Pokémon League.
++Doge: Come with me. There’s a room\nwhere we honor Champions…\rand the Pokémon who stood with them.
+ Mary: Oh, no! It’s all over!\nProfessor Oak, if you weren’t\fso slow...\r
+ Professor Oak: Ah, {STRVAR_1 3, 0, 0}!\nIt’s been a long while.\fYou certainly look more impressive.\rYour conquest of the League is just\nfantastic!\rYour dedication, trust, and love for\nyour Pokémon made this happen.\rYour Pokémon were outstanding, too.\rBecause they believed in you as a\nTrainer, they persevered.\rCongratulations, {STRVAR_1 3, 0, 0}!\r
+ Professor Oak: Ah, {STRVAR_1 3, 0, 0}!\nIt’s been a long while.\fYou certainly look more impressive.\rYour conquest of the League is just\nfantastic!\rYour dedication, trust, and love for\nyour Pokémon made this happen.\rYour Pokémon were outstanding, too.\rBecause they believed in you as a\nTrainer, they persevered.\rCongratulations, {STRVAR_1 3, 0, 0}!\r
+--- a/data/text/custom/528.txt
++++ b/data/text/custom/528.txt
+@@ -1,2 +1,2 @@
+-Lance: It’s been a long time since I\nlast came here.\rThis is where we commemorate the\nLeague Champions for all eternity.\rTheir courageous Pokémon are\nalso inducted.\rHere today, we witnessed the rise\nof a new League Champion--\ra Trainer who feels compassion for,\nand trust toward, all Pokémon.\rA Trainer who succeeded through\nperseverance and determination.\rThe new League Champion who has\nall the makings of greatness!\r{STRVAR_1 3, 0, 0}, allow me to register you\nand your partners as Champions!\r
+-Lance: It’s been a long time since I\nlast came here.\rThis is where we commemorate the\nLeague Champions for all eternity.\rTheir courageous Pokémon are\nalso inducted.\rHere today, we witnessed the rise\nof a new League Champion--\ra Trainer who feels compassion for,\nand trust toward, all Pokémon.\rA Trainer who succeeded through\nperseverance and determination.\rThe new League Champion who has\nall the makings of greatness!\r{STRVAR_1 3, 0, 0}, allow me to register you\nand your partners as Champions!\r
++Doge: This is the Hall of Fame.\rEvery Champion of Lunia is\nrecorded here, with the team\rthat got them to the top.\rHe’s here too. So am I.
++Doge: Now it’s your turn.\rLet’s record your name, and\nthe names of the partners\rwho fought by your side.
 --- a/data/text/custom/529.txt
 +++ b/data/text/custom/529.txt
 @@ -1,15 +1,17 @@

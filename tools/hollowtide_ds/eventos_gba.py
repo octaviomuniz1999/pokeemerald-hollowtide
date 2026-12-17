@@ -86,6 +86,7 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                    scr_seq_0141.s: Full Restore, Max Revive e PP Max)
   0769-liga-saguao.patch           (zone_event/271_T10R0101.json: o saguao da Liga; o 2o guarda da passagem para as
                                    salas, o rival e os NPCs do HGSS que o GBA nao tem)
+  0770-liga-campeao.patch          (zone_event/276_T10R0601.json: a sala do campeao; a Mary e o Prof. Oak escondidos)
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1427,6 +1428,12 @@ ZONAS = {
                                    "_EV_scr_seq_T10R0101_003 + 1"},
                          tirar_coord={"_EV_scr_seq_T10R0101_006 + 1"},
                          novos_obj=[{"de": "271_T10R0101", "script": "_EV_scr_seq_T10R0101_008 + 1", "pos": (12, 8)}]),
+    # Liga etapa 3 (17/12): a sala do campeao (GBA EverGrandeCity_ChampionsRoom) na sala do Lance. No GBA o Doge esta
+    # sozinho; a Mary e o Prof. Oak do HGSS (o canone nao tem professor nem reporter) ficam escondidos. Todos os objetos
+    # da sala tem o script 0: na ordem do arquivo, o Lance (o Doge, sprite provisorio), o Oak, a Mary, a porta de tras e
+    # a porta do fundo; so os dois do meio saem, os outros ficam onde estao
+    "276_T10R0601": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                         objetos={0: [((6, 6), None), None, None, ((6, 26), None), ((6, 2), None)]}),
 }
 
 
@@ -2012,6 +2019,8 @@ def main(hg, out):
     open(os.path.join(out, "0768-route11-scripts.patch"), "w").write("".join(parts))
     # Liga etapa 2 (16/12): o saguao da Liga (0769); as salas da Elite sao scripts inteiros no overlay (0819-0823)
     zona(hg, out, "271_T10R0101", "0769-liga-saguao.patch")
+    # Liga etapa 3 (17/12): a sala do campeao (0770); a sala e o Hall da Fama sao scripts inteiros no overlay (0824, 0825)
+    zona(hg, out, "276_T10R0601", "0770-liga-campeao.patch")
     p1 = os.path.join(out, "0726-tradepost-interiores-portas.patch")
     zona(hg, out, "357_T11R0601", "0726a.tmp"); zona(hg, out, "262_T30R0601", "0726b.tmp")
     open(p1, "w").write(open(os.path.join(out, "0726a.tmp")).read() + open(os.path.join(out, "0726b.tmp")).read())

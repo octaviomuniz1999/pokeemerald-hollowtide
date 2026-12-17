@@ -2672,5 +2672,39 @@
    "gba": "EverGrandeCity_DrakesRoom_Text_PostBattleSpeech",
    "_por_que": "Liga etapa 2 (16/12): no GBA, falar de novo com Pkas repete a fala de depois da luta"
   }
+ },
+ "527": {
+  "_": "sala do campeao (sala do Lance no HGSS; script 824 no overlay): Doge (GBA EverGrandeCity_ChampionsRoom). As mensagens 5-11 (Mary e o Prof. Oak) ficam sem uso: a cena saiu do script",
+  "0": {
+   "gba": "EverGrandeCity_ChampionsRoom_Text_IntroSpeech",
+   "_por_que": "Liga etapa 3 (17/12): fala do GBA de Doge antes da luta, no lugar da do Lance"
+  },
+  "1": {
+   "gba": "EverGrandeCity_ChampionsRoom_Text_IntroSpeech",
+   "_por_que": "Liga etapa 3 (17/12): a 2a versao (genero) da fala de antes da luta no HGSS; o GBA tem uma so"
+  },
+  "2": {
+   "gba": "EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech",
+   "_por_que": "Liga etapa 3 (17/12): fala do GBA de Doge depois da vitoria (a porta abre), no lugar da do Lance"
+  },
+  "3": {
+   "gba": "EverGrandeCity_ChampionsRoom_Text_PostBattleSpeech",
+   "_por_que": "Liga etapa 3 (17/12): a 2a versao (genero) da fala de depois da luta no HGSS; o GBA tem uma so"
+  },
+  "4": {
+   "gba": "EverGrandeCity_ChampionsRoom_Text_ComeWithMe",
+   "_por_que": "Liga etapa 3 (17/12): Doge chama o jogador ao Hall da Fama, como no GBA (no lugar do '......!' do Lance antes da cena da Mary e do Prof. Oak, que nao existem no canone)"
+  }
+ },
+ "528": {
+  "_": "Hall da Fama (T10R0701; script 825 no overlay): Doge (GBA EverGrandeCity_HallOfFame)",
+  "0": {
+   "gba": "EverGrandeCity_HallOfFame_Text_HereWeHonorLeagueChampions",
+   "_por_que": "Liga etapa 3 (17/12): 1a fala do GBA de Doge no Hall da Fama, no lugar da do Lance"
+  },
+  "1": {
+   "gba": "EverGrandeCity_HallOfFame_Text_LetsRecordYouAndYourPartnersNames",
+   "_por_que": "Liga etapa 3 (17/12): 2a fala do GBA de Doge no Hall da Fama (o registro), no lugar da 2a versao (genero) da do Lance"
+  }
  }
 }

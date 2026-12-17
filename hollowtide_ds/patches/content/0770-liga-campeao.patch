@@ -1,0 +1,29 @@
+--- a/data/eventdata/zone_event/276_T10R0601.json
++++ b/data/eventdata/zone_event/276_T10R0601.json
+@@ -24,7 +24,7 @@
+       "graphics_id": "SPRITE_OOKIDO",
+       "movement_type": 15,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 1,
+       "param0": 0,
+@@ -41,7 +41,7 @@
+       "graphics_id": "SPRITE_KURUMI",
+       "movement_type": 15,
+       "trainer_type": 0,
+-      "hidden_flag": "FLAG_NOTHING",
++      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
+       "script": 0,
+       "initial_dir": 1,
+       "param0": 0,
+@@ -115,5 +115,6 @@
+       "value": 0,
+       "var": "VAR_UNK_40C7"
+     }
+-  ]
++  ],
++  "bg_events": []
+ }
+\ No newline at end of file

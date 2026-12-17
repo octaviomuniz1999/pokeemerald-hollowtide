@@ -153,6 +153,55 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 17/12/2026 — Liga, etapa 3
+- **Sala do campeão (`T10R0601`, overlay 0824, eventos no 0770):** a sala do Lance passa a ser do Doge (slot 511,
+  `TRAINER_WALLACE`). A entrada é a do HGSS:
+  - a porta de trás fecha;
+  - o gatilho no meio da sala leva o jogador até o campeão.
+
+  Depois da vitória, a ordem é a do GBA:
+  - a porta do fundo abre;
+  - o Doge diz a fala de depois;
+  - ele olha para a porta e de volta para o jogador, e diz "come with me";
+  - os dois saem pela porta (o Doge na frente) e o jogo leva ao Hall da Fama.
+
+  As falas são as do GBA (banco 527). A fala da derrota já vinha do `Trainers.c`.
+- **Saiu do HGSS:**
+  - a cena da Mary e do Prof. Oak: os dois objetos ficam escondidos e as falas deles ficam sem uso no banco 527;
+  - o Oak do porto de Olivine que a cena liberava (`FLAG_HIDE_OLIVINE_PORT_OAK`, `VAR_UNK_411A`);
+  - a revanche do Lance (o 2º time com 8 insígnias de Kanto).
+- **Hall da Fama (`T10R0701`, overlay 0825):** o Doge entra com o jogador e diz as duas falas do GBA (banco 528).
+  Depois vêm o registro, o save e os créditos do HGSS (`hof_credits`). O `hof_credits` liga a `FLAG_GAME_CLEAR`, salva
+  e, no fim dos créditos, volta à tela de título. No CONTINUE, o jogador está no quarto da casa de Dawnmere
+  (`T20R0202`, o header da New Bark), como no `setrespawn` do GBA.
+- **Saiu do Hall do HGSS** o que Lunia não tem:
+  - o S.S. Ticket: a cena da mãe falando do Prof. Elm (`VAR_SCENE_PLAYERS_HOUSE_1F` 3). Em Lunia essa mensagem da mãe
+    já é a fala de apresentação do GBA, que se repetiria;
+  - o Pryce no Lake of Rage e o Red no Mt. Silver (`FLAG_UNK_25F`);
+  - a volta dos lendários de Johto e Kanto;
+  - a volta dos Pokémon errantes.
+
+  Esses testes liam `FLAG_CAUGHT_MEWTWO` e `FLAG_CAUGHT_ZAPDOS`, que em Lunia são `FLAG_HT_GIFT_ROTOM` e
+  `FLAG_HT_VOLTARA_RELAY_1`. Agora nada no Hall lê ou mexe nessas flags. Ficam as flags de sistema do HGSS que o
+  registro liga (`FLAG_UNK_97E`, e `FLAG_UNK_998` na 1ª vez) e a estatística do Hall da Fama.
+- **Bonecos provisórios:** o Doge usa o boneco do Lance nas duas salas, até o agente de arte trocar.
+- **Teste dirigido (`qa_liga3.py`):**
+  - confere os textos na ROM;
+  - entra pela porta da sala do Pkas com as 4 vitórias, escritas na RAM antes do warp da prova;
+  - confere a porta de trás, a fala de antes e a luta com o slot 511 (pelo time na memória da batalha, com o Latios);
+  - confere a fala de depois, a ida ao Hall e as falas do Hall;
+  - acompanha o registro, os créditos e a volta ao título;
+  - fecha e reabre o emulador para o CONTINUE e confere o quarto;
+  - lê as flags na RAM: `FLAG_GAME_CLEAR` liga e as duas flags do Hollowtide não mudam;
+  - anda no quarto.
+
+  Durante os créditos o teste só aperta A; do registro ao quarto são uns 14 mil quadros (cerca de 4 minutos).
+- **Para o pós-créditos (próxima etapa):**
+  - no CONTINUE depois do Hall, o jogador aparece no quarto (`T20R0202`, 6,6);
+  - o header do quarto (`scr_seq_0619`) não tem script de mapa;
+  - o PC do quarto é o script 000 do 0846, que a `provas/visual` troca pelo warp da prova;
+  - a `FLAG_HT_POSTGAME_DATA` ainda não existe em `flags.json`.
+
 ## 16/12/2026 — Liga, etapa 2
 - **Saguão (`T10R0101`, overlay 0819, eventos no 0769):** ficam a enfermeira, o Mart, as atendentes do Union Room e
   do Colosseum e o quadro de rankings, como nos Centros de Lunia. O lutador, o velho e o Abra do HGSS ficam escondidos:

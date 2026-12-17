@@ -16,10 +16,12 @@ Atualizado em 16/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   Centro de 9 cidades de Lunia.
 - Feito em 16/12 (sem entrega ainda): Liga etapa 2 — guardas do saguão com a 8ª insígnia e as quatro salas (Angelic,
   Riven, Du, Pkas) com falas e times do GBA; bonecos ainda são os do HGSS.
-- Próxima: Liga etapa 3 — campeão Doge e Hall da Fama (agente programador).
+- Feito em 17/12 (sem entrega ainda): Liga etapa 3 — o campeão Doge, o Hall da Fama, os créditos e a volta ao quarto
+  em Dawnmere, sem rival nem professor.
+- Próxima: bonecos provisórios da Liga (agente arte), depois o teste geral e a entrega.
 
 ## Falta (ordem da história)
-1. Liga etapa 3: o campeão Doge e o Hall da Fama; bonecos provisórios da Liga (arte).
+1. Bonecos provisórios da Liga (arte); teste geral e entrega da Liga inteira com o Voar.
 2. Pós-créditos: o aviso no PC do quarto que abre a escadaria da Passway.
 3. Cap. 12: Storm Mountain (Steven, Leon), posto da Joy, Cynthia, cume com Tavinho e Kyogre Primal, epílogo.
 4. Rota opcional 12; ferrovia, estalagem e página do Hollowtide nos créditos.
