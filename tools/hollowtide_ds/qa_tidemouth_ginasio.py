@@ -28,6 +28,8 @@ NAMI_MET, COMPLEX_DONE = 389, 198
 # ligadas pela prova (0922/0923) no PC do quarto: FLAG_GOT_TRAINER_CARD, FLAG_HT_DEFEATED_VESSEL, FLAG_HT_TRADEPOST_DONE
 LIGADAS = (284, 305, 311)
 RAM0 = 0x02000000
+CHECKFLAG = 0x020665AC                   # CheckScriptFlagPassSave(ScriptState *, u16) (rom.ld do hg-engine)
+FLAGS_OFS = 0x170 * 2                     # ScriptState: u16 vars[0x170]; u8 flags[...]
 
 
 def ram(d):
@@ -94,8 +96,13 @@ class Sessao:
 
 def descobre_flags(s):
     """Endereco das flags de evento: o byte em que so o bit de FLAG_GOT_HM08 liga durante a fala da Nami, que nao mudou
-    com o jogo parado, num bloco em que as tres flags que a prova liga no PC do quarto estao ligadas e a do complexo nao."""
+    com o jogo parado, num bloco em que as tres flags que a prova liga no PC do quarto estao ligadas e a do complexo nao.
+    17/12: o bloco tambem tem de ser alinhado (4 bytes) e bater com o ScriptState que o jogo passa a
+    CheckScriptFlagPassSave (r0 + 0x2E0, como no qa_liga3); na regressao 71 um 2o bloco de lixo do heap (desalinhado,
+    cheio de 0xff) passava nos outros filtros."""
     d = s.d
+    ptrs = set()
+    d.emu.memory.register_exec(CHECKFLAG, lambda addr, size: ptrs.add(d.emu.memory.register_arm9.r0))
     s.ir((31, 19))
     a0 = ram(d)
     d.wait(60)
@@ -108,8 +115,11 @@ def descobre_flags(s):
     byte, bit = NAMI_MET // 8, 1 << (NAMI_MET % 8)
     cand = [RAM0 + i - byte for i in range(byte, len(antes) - 400)
             if antes[i] ^ depois[i] == bit and depois[i] & bit and a0[i] == antes[i] and depois2[i] == depois[i]]
-    s.base = [b for b in cand if all(liga(antes, b, f) for f in LIGADAS) and not liga(antes, b, COMPLEX_DONE)]
-    s.confere("enderecos_das_flags", falou and len(s.base) == 1, f"{len(cand)} -> {[hex(b) for b in s.base]}")
+    blocos = [b for b in cand if all(liga(antes, b, f) for f in LIGADAS) and not liga(antes, b, COMPLEX_DONE)]
+    do_jogo = {p + FLAGS_OFS for p in ptrs if RAM0 <= p < RAM0 + 0x400000}
+    s.base = [b for b in blocos if b % 4 == 0 and b in do_jogo]
+    s.confere("enderecos_das_flags", falou and len(s.base) == 1 and len(do_jogo) == 1,
+              f"{len(cand)} -> {[hex(b) for b in blocos]} script={[hex(b) for b in do_jogo]} -> {[hex(b) for b in s.base]}")
 
 
 def luta_e_falas(s, nome):

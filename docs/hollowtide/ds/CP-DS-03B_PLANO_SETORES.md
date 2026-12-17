@@ -2081,3 +2081,21 @@ antes, com o Cap. 1 inteiro e SAVE/CONTINUE. O `qa_voltara_ginasio` ficou sem re
 (até 2 vezes a mais) quando isso acontece. Na retomada passou de primeira. O conteúdo do jogo não mudou.
 
 **Próxima etapa:** o pós-créditos (o quarto, o PC e a flag do pós-jogo) e depois o Cap. 12.
+
+## Pós-créditos (17/12)
+
+**O PC do quarto (patch 0772, `scr_seq_0846_T20R0202.s`):** o quarto (`T20R0202`) ganhou um script de entrada no mapa.
+Só roda com o jogo zerado (`FLAG_GAME_CLEAR`) e sem `FLAG_HT_POSTGAME_DATA`: o PC apita e mostra os dados de Hoc, Riven
+e Jade e a convocação do Doge (falas do GBA, banco 546, mensagens 3-7), e liga a flag. Não repete e não prende o
+jogador. Os scripts 000 e 001 do quarto não mudaram (a `provas/visual` ainda troca o 000).
+**A flag:** `FLAG_HT_POSTGAME_DATA` reaproveita a flag 110 (`FLAG_GOT_TM05_FROM_ROUTE_32_MAN`), que só aparece no
+script da Route 32; Lunia não usa esse mapa. A escadaria da Passway que ela abre é do Cap. 12.
+**Teste dirigido (`qa_poscreditos.py`, 19 conferências):** do Hall ao CONTINUE com o emulador reaberto, as 18 páginas
+do PC, a flag antes e depois, o jogador andando e a cena que não volta.
+
+**Regressão 71 (45/45).** Entrou o `qa_poscreditos`. Dois testes falharam na 1ª passada e foram corrigidos (só os
+testes; o jogo não mudou): o `qa_liga3` tentava andar no quarto no meio da cena nova do PC (agora espera a cena
+inteira), e o `qa_tidemouth_ginasio` achava um 2º bloco de flags que era lixo da memória (agora exige o bloco
+alinhado e igual ao que o jogo usa). Na retomada os dois passaram.
+
+**Próxima etapa:** o Cap. 12 (plano em `CP-DS-12_PLANO.md`).

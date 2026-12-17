@@ -187,20 +187,19 @@ def hall(s, fl, rom):
 
 def continuar(rom, pasta):
     """Emulador novo (sem savestate): titulo -> CONTINUE -> o quarto; flags e jogo livre."""
+    from qa_poscreditos import falas, espera_caixa      # aqui dentro: o qa_poscreditos importa este modulo
     d = DS(rom)
     fl = Flags(d)
+    # 17/12: a cena do PC do pos-creditos (testada no qa_poscreditos.py) roda sozinha no CONTINUE, com pausas sem caixa
+    # entre as falas; como la, para de apertar quando a caixa ou o campo aparece, espera a cena e le ate o fim
     for i in range(200):
         d.wait(60)
-        d.press("START" if i % 2 else "A", 4, 30)
-        if i > 10 and d.top_is_field():
+        if d.box_visible() or (d.top_is_field() and (i > 10 or fl.p)):
             break
-    d.wait(200); advance(d, 3)
-    for _ in range(80):                                  # 17/12: a cena do PC do pos-creditos (qa_poscreditos.py)
-        if not d.box_visible():
-            d.wait(60)
-            if not d.box_visible():
-                break
-        d.press("B", 4, 30)
+        d.press("START" if i % 2 else "A", 4, 30)
+    if espera_caixa(d, 900):
+        falas(d, pasta, "pc")
+    d.wait(60)
     d.press("DOWN", 16, 30); d.press("UP", 16, 30)      # o gancho do avatar so dispara quando o jogador anda
     w0 = d.where()
     d.emu.screenshot().crop((0, 0, 256, 192)).save(f"{pasta}/quarto_continue.png")
