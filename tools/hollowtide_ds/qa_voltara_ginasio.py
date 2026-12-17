@@ -177,8 +177,26 @@ def sessao_hoc(v, pasta):
     return fala and lutou and falas >= 4 and de_novo and not luta_de_novo and entrada == (GINASIO, 15, 23) and guia
 
 
-def sessao_porta(v, pasta):
-    """Data Center: Vega e os tres reles (a mesma rota do qa_voltara_datacenter); depois a pe ate o ginasio."""
+def sessao_porta(v, pasta, tentativas_extra=2):
+    """Data Center: Vega e os tres reles (a mesma rota do qa_voltara_datacenter); depois a pe ate o ginasio.
+    A luta com o recruta 2 do saguao pode ser perdida (fight() do qa_cap1 alterna golpes sem garantia de vitoria): o
+    jogador acorda no Centro e a rota ate o saguao nao existe. Nesse caso a sessao inteira e refeita (v.ir recarrega o
+    estado do PC), no maximo tentativas_extra vezes; se continuar falhando, imprime o motivo e devolve False."""
+    for n in range(tentativas_extra + 1):
+        try:
+            r = _sessao_porta(v, pasta)
+        except Exception as e:                                         # nunca excecao: motivo e False
+            print(f"sessao porta: FALHOU ({type(e).__name__}: {e})")
+            return False
+        if r != "derrota":
+            return bool(r)
+        if n < tentativas_extra:
+            print(f"sessao porta: derrota no saguao, tentativa {n + 2}")
+    print(f"sessao porta: FALHOU (derrota no saguao em {tentativas_extra + 1} tentativas)")
+    return False
+
+
+def _sessao_porta(v, pasta):
     d = v.d
     v.ir(7, 3, espera=40, mapa=ANDAR2)
     advance(d, 3); d.wait(20)
@@ -204,6 +222,9 @@ def sessao_porta(v, pasta):
     espera_luta(d, 8)                                                  # o recruta 2 do saguao
     advance(d, 6); d.wait(60)
     saguao = d.where()
+    if saguao is None or saguao[0] != SAGUAO:                          # perdeu para o recruta 2: acordou fora do saguao
+        print(f"sessao porta: depois do recruta 2 o jogador esta em {saguao}, nao no saguao ({SAGUAO})")
+        return "derrota"
     goto(d, v.rom, (11, 13), [(0, 0)], SAGUAO, pasta, "saguao", matrix=matriz(v.rom, SAGUAO), max_steps=200)
     walk(d, ["DOWN"]); walk(d, ["DOWN"]); d.wait(240)
     advance(d, 8); d.wait(90)          # a prova nao liga FLAG_HT_VOLTARA_HOC_MET: o recruta da porta fala e devolve

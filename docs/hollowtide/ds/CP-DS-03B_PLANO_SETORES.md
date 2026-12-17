@@ -2054,3 +2054,30 @@ baixos, os jardins, a placa e a saída do túnel.
 
 **Próxima etapa:** a Liga por dentro (guardas do saguão com a 8ª insígnia, as quatro salas com Angelic, Riven, Du e
 Pkas, o campeão Doge e o Hall da Fama).
+
+## Liga, etapas 2 e 3 e Voar (16–17/12)
+
+**Voar (`voo.py`, `voo.json`, passo novo do `build.sh`):** a tabela de destinos do Voar no arm9 (30 entradas de 18 bytes,
+a mesma que o whiteout usa) passa a apontar para as cidades de Lunia: Dawnmere, Harvestvale, Ferralia, Breezeport,
+Serenia, Tradepost, Horizon, Tidemouth, Voltara e a ilha da Liga (no lugar do Indigo Plateau, na frente da porta).
+Pillarton e Passway ficam sem destino (decisão do diretor). O mapa do Voar ainda é o desenho de Johto.
+Teste: `qa_voo.py` (voa para cada cidade e confere a chegada) e o caso `voo_para_a_liga` do `qa_liga`.
+
+**Liga etapa 2 (patch 0769):** o saguão (`T10R0101`) com dois guardas em (11,8) e (12,8) que só abrem passagem com a
+8ª insígnia; as quatro salas com Angelic, Riven, Du e Pkas (scripts 0820–0823, textos 522–526).
+Teste: `qa_liga2.py` (39 casos).
+
+**Liga etapa 3 (patch 0770):** a sala do campeão Doge (script 0824; Mary e Oak escondidos), o Hall da Fama, o save e os
+créditos (script 0825; sem as leituras de Zapdos e Mewtwo do original). O CONTINUE depois dos créditos começa no quarto
+do jogador. Textos 527 e 528. Teste: `qa_liga3.py` (15 conferências).
+
+**Bonecos provisórios (patch 0771):** Riven e Du com bonecos de mapa próprios. Os retratos de batalha da Elite
+continuam os de Elite (um retrato de classe comum trava a luta na sala; causa não achada). Angelic, Pkas e Doge
+aguardam a escolha do diretor.
+
+**Regressão 70 (44/44).** A regressão passou a incluir `qa_liga2`, `qa_liga3` e `qa_voo`. Tudo o mais passou como
+antes, com o Cap. 1 inteiro e SAVE/CONTINUE. O `qa_voltara_ginasio` ficou sem resultado na primeira passada: o teste
+às vezes perde a luta com o recruta 2 do saguão do Data Center e acorda em casa. Agora o teste refaz a sessão
+(até 2 vezes a mais) quando isso acontece. Na retomada passou de primeira. O conteúdo do jogo não mudou.
+
+**Próxima etapa:** o pós-créditos (o quarto, o PC e a flag do pós-jogo) e depois o Cap. 12.
