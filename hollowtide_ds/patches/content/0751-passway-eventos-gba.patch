@@ -1,6 +1,6 @@
 --- a/data/eventdata/zone_event/377_R16R0301.json
 +++ b/data/eventdata/zone_event/377_R16R0301.json
-@@ -4,43 +4,171 @@
+@@ -4,43 +4,185 @@
    "object_events": [
      {
        "id": "obj_R16R0301_tree",
@@ -137,6 +137,20 @@
 +      "z": 223,
 +      "dest_header_id": "MAP_R07R0101",
 +      "dest_warp_id": 1,
++      "y": 0
++    },
++    {
++      "x": 239,
++      "z": 204,
++      "dest_header_id": "MAP_R28",
++      "dest_warp_id": 3,
++      "y": 0
++    },
++    {
++      "x": 240,
++      "z": 204,
++      "dest_header_id": "MAP_R28",
++      "dest_warp_id": 4,
 +      "y": 0
 +    }
 +  ],

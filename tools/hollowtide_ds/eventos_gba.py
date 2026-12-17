@@ -92,7 +92,7 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0772-poscreditos-quarto.patch    (scr_seq_0619_T20R0202_hdr.s: tabela de quadros do quarto do jogador, que roda o
                                    script 002 do overlay 0846, o PC que apita no pos-creditos)
   0773-storm-trilha-eventos.patch  (Cap. 12 etapa 1: zone_event/029_R28.json e 087_T31.json, a Storm Trail com os 3
-                                   itens e a saida sul provisoria; scripts de nivel da Route 28 e do Mt. Silver vazios.
+                                   itens e a saida sul (17/12: setas para o alto da escada da Passway); scripts de nivel da Route 28 e do Mt. Silver vazios.
                                    Etapa 1b (17/12): na zona 087_T31 tambem a crista e o cume: 2 itens, a placa da
                                    cabana, a porta da cabana e a boca da caverna.
                                    So 0773 e 0774: eventos_gba.py --storm-trilha HG_ENGINE PASTA, com os dois revertidos)
@@ -957,8 +957,11 @@ ZONAS = {
                       "var": "VAR_TEMP_x4005"}],                                                   # escada do guardiao
         warps={}, coord={}, tirar_warps={"MAP_R16R0201", "MAP_R16R0101"},
         # (02/12) as setas da borda leste (35,18 e 35,19; warps 3 e 4) levam a porta oeste da casa de portao da Route 9
+        # (17/12, Cap. 12) as setas do alto da escada (17,0 e 18,0; warps 5 e 6) levam as setas do pe da Storm Trail
+        # (warps 3 e 4 do MAP_R28): passagem direta, como a ligacao "up" do GBA (trilha x = Passway x + 2)
         novos_warp=[((5, 16), "MAP_T05PC0101", 0), ((11, 16), "MAP_T05FS0101", 0), ((23, 15), "MAP_T05R0201", 0),
-                    ((35, 18), "MAP_R07R0101", 1), ((35, 19), "MAP_R07R0101", 1)]),
+                    ((35, 18), "MAP_R07R0101", 1), ((35, 19), "MAP_R07R0101", 1),
+                    ((17, 0), "MAP_R28", 3), ((18, 0), "MAP_R28", 4)]),
     # interiores de Passway: as saidas (etapa 1) e os NPCs do GBA (etapa 2, 02/12). Os NPCs ficam nos lugares dos do
     # HGSS (as salas sao outras) olhando para o lado do GBA; os que andam no GBA ficam parados
     # Centro (o de Lavender) = FallarborTown_PokemonCenter_1F: a menina, a mulher e o alpinista
@@ -1434,8 +1437,8 @@ ZONAS = {
                     destinos={0: ("MAP_W21", 0)}),
     # Storm Trail (17/12, Cap. 12 etapa 1): header MAP_R28 (Route 28) nas celulas (3-4,11) da trilha. Os 2 itens do GBA
     # nessas linhas sao bolas do Mt. Silver de dentro (inalcancavel em Lunia), ja com o mesmo item e flag propria: Max
-    # Elixir (30,47) e Full Restore (36,28). A saida sul e PROVISORIA (a forma da ligacao com a Passway espera o
-    # diretor): as setas (19-20,49) levam a porta do Centro da Passway (warp 0 do MAP_R16R0301). Os eventos da Route 28
+    # Elixir (30,47) e Full Restore (36,28). Saida sul (17/12, decisao do diretor: passagem direta): as setas (19-20,49;
+    # warps 3 e 4) levam as setas do alto da escada da Passway (17-18,0; warps 5 e 6 do MAP_R16R0301). Os eventos da Route 28
     # (placa, bolas, arvore de Cut e as portas do portao e da casa) ficam na celula antiga (26-27,8), sem acesso. Steven,
     # Leon, Metagross, Charizard e os 7 gatilhos das cenas ficam para os eventos do programador (etapa 2)
     "029_R28": dict(origem=ORIGENS["StormTrail"], objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
@@ -1443,7 +1446,7 @@ ZONAS = {
                                 "gba": (30, 47)},
                                {"de": "119_D41R0101", "script": "std_itemball_d41r0101_full_restore", "mapa": "StormTrail",
                                 "gba": (36, 28)}],
-                    novos_warp=[((19, 49), "MAP_R16R0301", 0), ((20, 49), "MAP_R16R0301", 0)]),
+                    novos_warp=[((19, 49), "MAP_R16R0301", 5), ((20, 49), "MAP_R16R0301", 6)]),
     # as 18 linhas de cima da trilha (celulas 3-4,10) ficam com MAP_T31 (Mt. Silver por fora), o header da crista (etapa
     # 2 dos mapas): o Max Revive (14,3) do GBA, com a bola do Max Revive do Mt. Silver de dentro. O resto da zona fica na
     # celula antiga (25,8), sem acesso

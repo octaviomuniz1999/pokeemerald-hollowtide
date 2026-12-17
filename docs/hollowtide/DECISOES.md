@@ -153,6 +153,22 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 17/12 Cap. 12: passagem da Passway e copas
+- **Passway ↔ trilha:** setas para o norte no alto da escada da Passway (17-18, 0) e para o sul no pé da trilha
+  (19-20, 49); cada par leva ao outro, com a tela escurecendo (warps 5-6 do `MAP_R16R0301`, 3-4 do `MAP_R28`). Substitui
+  a saída sul provisória (que levava à porta do Centro). Ao chegar na seta da Passway o HGSS anda sozinho um passo
+  para o sul (17-18, 1), como na saída de uma porta. _Por quê:_ decisão do diretor (passagem direta, sem portaria);
+  no GBA a trilha continua a Passway para o norte pelo mesmo caminho (trilha x = Passway x + 2), mas no desenho do DS a
+  trilha fica longe (acima da Passway está o mar de Tidemouth), então a ligação a pé virou warp.
+- **Escada do guardião:** o gatilho (17-18, 9) passa a deixar subir com `FLAG_HT_POSTGAME_DATA` (antes ficava sempre
+  fechado). _Por quê:_ é a regra do GBA (`Palm181_StairGate`); a flag só passou a existir no DS com o pós-créditos.
+- **Copas no degrau:** a faixa de árvores (`tree01_re`, até 4 árvores) só junta árvores na mesma altura; num degrau a
+  fileira se parte e cada árvore fica na altura do seu tile (`mapa_grade.py`). Eram 258 faixas (a maioria no
+  enchimento em volta da Liga, da trilha, da Route 8 e de Ferralia). _Por quê:_ a faixa saía inteira na altura da 1ª
+  árvore, com copas flutuando ou enterradas. Só muda o desenho: a colisão não muda (`check_colisao --antes`).
+- **Nome do epílogo:** a câmara (`D52R0103`) mostra "Marine Cave". _Por quê:_ é o nome do GBA (decisão do diretor). O
+  header volta ao MAPSEC dele (Embedded Tower), renomeado; os outros dois headers da torre não são usados em Lunia.
+
 ## 17/12/2026 — Cap. 12 etapa 1: a Storm Trail
 - **Mapa:** a trilha do GBA (`PalmStormTrail`, 40×50), tile a tile: encosta de baixo, encosta do Steven, largo e
   desfiladeiro do Leon, e o alto. _Por quê:_ regra dos mapas originais.

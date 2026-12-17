@@ -50,14 +50,14 @@
 +      "x": 123,
 +      "z": 383,
 +      "dest_header_id": "MAP_R16R0301",
-+      "dest_warp_id": 0,
++      "dest_warp_id": 5,
 +      "y": 0
 +    },
 +    {
 +      "x": 124,
 +      "z": 383,
 +      "dest_header_id": "MAP_R16R0301",
-+      "dest_warp_id": 0,
++      "dest_warp_id": 6,
 +      "y": 0
      }
 -  ]

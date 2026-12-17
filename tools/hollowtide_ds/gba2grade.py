@@ -545,10 +545,13 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
 SETAS = {"Ferralia": [(70, 40, ">"), (70, 41, ">")], "Route4": [(0, 16, "<"), (0, 17, "<")],
          # (02/12) Passway -> portao (R07R0101) -> Route 9: a estrada leste da vila e o comeco da Route 9
-         "Passway": [(35, 18, ">"), (35, 19, ">")], "Route9": [(0, 18, "<"), (0, 19, "<")],
-         # (17/12) Storm Trail, saida sul PROVISORIA (seta para o sul, '_', 0x65): no GBA a trilha continua a Passway
-         # (trilha x = Passway x + 2); a forma da ligacao (passagem direta ou casa de portao) espera o diretor. Ate la a
-         # seta no caminho (19-20, 49) leva so de volta a Passway (porta do Centro, 029_R28 em eventos_gba.py)
+         "Passway": [(35, 18, ">"), (35, 19, ">"), (17, 0, "^"), (18, 0, "^")], "Route9": [(0, 18, "<"), (0, 19, "<")],
+         # (17/12) Storm Trail <-> Passway: no GBA a trilha continua a Passway para o norte (ligacao "up", trilha x =
+         # Passway x + 2), mas no desenho a trilha fica longe (acima da Passway esta o mar de Tidemouth). O diretor
+         # escolheu passagem direta com a tela escurecendo, sem casa de portao: seta para o sul ('_', 0x65) no caminho
+         # da trilha (19-20, 49) e seta para o norte ('^', 0x64) no alto da escada da Passway (17-18, 0), o mesmo
+         # caminho do GBA; cada uma leva a outra (029_R28 e 377_R16R0301 em eventos_gba.py). O gatilho da escada da
+         # Passway (17-18, 9) continua barrando a subida sem FLAG_HT_POSTGAME_DATA
          "StormTrail": [(19, 49, "_"), (20, 49, "_")]}
 # direcao de cada seta (o tile seguinte nessa direcao vira arvore, para o passo esbarrar e disparar o warp)
 SETA_PASSO = {">": (1, 0), "<": (-1, 0), "^": (0, -1), "_": (0, 1)}

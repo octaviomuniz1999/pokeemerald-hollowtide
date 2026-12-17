@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Teste dirigido da Storm Ridge, do Storm Summit e dos interiores (17/12, Cap. 12 etapa 1b), na ROM de conteudo +
-provas/visual + provas/porygon (warp pelo PC do quarto: a montanha ainda nao liga a pe com a Passway).
+provas/visual + provas/porygon (warp pelo PC do quarto; a ligacao com a Passway e testada no qa_storm.py).
 90 = MAP_T31 (a crista, o cume e as 18 linhas de cima da trilha), 32 = MAP_R28 (o resto da trilha), 296 = MAP_R26R0101
 (a cabana da Joy), 462 = MAP_D41R0105 (a caverna do Steven), 526 = MAP_D52R0103 (o epilogo).
 

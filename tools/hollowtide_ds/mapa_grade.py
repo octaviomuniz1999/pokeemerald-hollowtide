@@ -568,7 +568,12 @@ def build_mesh(g):
             x0, w = items[i]
             if w == 2:                                   # fileira de arvores 2x2 encostadas: uma faixa tree01_re
                 k = i
-                while k + 1 < len(items) and items[k + 1] == (items[k][0] + 2, 2) and (k + 1 - i) < 4:   # ate 4 arvores por quad, como na Route 29
+                # (17/12) a faixa so junta arvores na mesma altura: o quad sai inteiro na altura da 1a arvore, e uma
+                # fileira que atravessava um degrau ficava com as copas flutuando ou enterradas (Liga, Route 8). No
+                # degrau a fileira se parte e cada arvore fica na altura do seu proprio tile
+                alt0 = H[min(z + h - 1, GH - 1)][x0]
+                while k + 1 < len(items) and items[k + 1] == (items[k][0] + 2, 2) and (k + 1 - i) < 4 and \
+                        H[min(z + h - 1, GH - 1)][items[k + 1][0]] == alt0:   # ate 4 arvores por quad, como na Route 29
                     k += 1
                 n = k - i + 1
                 if n >= 2:

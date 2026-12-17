@@ -11,6 +11,6 @@
   "_por_que": "17/12 (Cap. 12 etapa 1b): MAP_R26R0101 (a casa de descanso da Route 26) = a cabana da Joy (GBA PalmStormCabin, MAPSEC_MT_CHIMNEY): Storm Mountain, como a crista"},
  {"header": 462, "mapsec": "MAPSEC_MT_SILVER",
   "_por_que": "17/12 (Cap. 12 etapa 1b): MAP_D41R0105 (a caverna do Moltres no Mt. Silver) = a caverna do Steven (GBA PalmStormHollow, MAPSEC_MT_CHIMNEY): Storm Mountain (o nome do HGSS era Mt. Silver Cave)"},
- {"header": 526, "mapsec": "MAPSEC_MT_SILVER",
-  "_por_que": "17/12 (Cap. 12 etapa 1b): MAP_D52R0103 (a camara da Embedded Tower) = o epilogo do Kyogre (GBA PalmMarineEpilogue, MAPSEC_MARINE_CAVE, sem nome na tela). O nome do HGSS (Embedded Tower) nao existe em Lunia; fica Storm Mountain, de onde a cena parte, ate o diretor escolher"}
+ {"header": 526, "mapsec": "MAPSEC_EMBEDDED_TOWER",
+  "_por_que": "17/12 (Cap. 12 etapa 1b): MAP_D52R0103 (a camara da Embedded Tower) = o epilogo do Kyogre (GBA PalmMarineEpilogue, MAPSEC_MARINE_CAVE). 17/12 (diretor): o nome e o do GBA, \"Marine Cave\": o header volta ao MAPSEC dele (Embedded Tower, sem outro uso em Lunia; os headers 524 e 525 da torre nao sao celula nem destino de warp), que vira \"Marine Cave\" (place_names.json)"}
 ]

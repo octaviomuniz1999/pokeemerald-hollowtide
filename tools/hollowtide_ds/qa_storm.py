@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Teste dirigido da Storm Trail (17/12, Cap. 12 etapa 1), na ROM de conteudo + provas/visual + provas/porygon (warp
-pelo PC do quarto: a trilha ainda nao liga a pe com nada). 32 = MAP_R28 (a trilha, celulas 3-4,11), 90 = MAP_T31 (as
+pelo PC do quarto; no jogo a trilha liga com a Passway pelas setas, e a escada da Passway pede o pos-jogo). 32 = MAP_R28 (a trilha, celulas 3-4,11), 90 = MAP_T31 (as
 18 linhas de cima da trilha, celulas 3-4,10, o header da crista), 422 = MAP_R16R0301 (Passway Village).
 
 Casos (coordenadas do GBA, PalmStormTrail 40x50): as tres escadas (encosta de baixo, nivel 1 -> encosta do Steven,
@@ -8,8 +8,10 @@ nivel 2 -> largo do desfiladeiro, nivel 3 -> o alto, nivel 4), andando pelo desf
 header R28 -> T31 no caminho); os paredoes nao deixam passar (subindo e descendo fora da escada, e as paredes do
 desfiladeiro dos dois lados); as bordas do mapa (oeste e leste: o enchimento de arvores segura; ao norte, desde a etapa
 1b, a divisa com a crista, qa_storm_mapas.py); as pedras
-soltas sao bloco de rocha (nao passa); os 3 itens do GBA (Max Elixir, Full Restore, Max Revive); a saida sul
-provisoria (as setas do caminho levam a porta do Centro da Passway).
+soltas sao bloco de rocha (nao passa); os 3 itens do GBA (Max Elixir, Full Restore, Max Revive); a saida sul (17/12,
+passagem direta: as setas do caminho levam as setas do alto da escada da Passway, 17-18,0); da Passway a trilha e de
+volta: sem FLAG_HT_POSTGAME_DATA o gatilho da escada (17,9) devolve o jogador; com ela (escrita na RAM), ele sobe a
+escada, a seta do alto leva ao pe da trilha, a seta da trilha traz de volta e ele desce a escada sem o gatilho.
 Uso: qa_storm.py ROM ESTADO_DO_QUARTO PASTA
 """
 import os, sys
@@ -17,9 +19,11 @@ sys.path.insert(0, os.path.dirname(__file__))
 from qa_visual import Visita
 from qa_cap1 import walk, advance
 from qa_route7 import andar
+from qa_liga3 import Flags, FLAGS_OFS
 import lunia_mundo as L
 
 TRILHA, ALTO, PASSWAY = 32, 90, 422
+FLAG_HT_POSTGAME_DATA = 110               # FLAG_GOT_TM05_FROM_ROUTE_32_MAN (flags.json)
 
 CASOS = [
     # nome, (x, y) do GBA na trilha, passos, lado para ler ou None, condicao (mapa, x, y) ou "caixa"
@@ -75,34 +79,78 @@ def caso(v, nome, xy, passos, ler, cond, pasta):
 
 
 def saida_sul(v, pasta):
-    """Saida sul provisoria: a seta do caminho (19-20, 49) leva a porta do Centro da Passway (5,16), e o jogador sai
-    um passo para baixo."""
+    """Saida sul (17/12, passagem direta): a seta do caminho (19-20, 49) leva a seta do alto da escada da Passway
+    (17-18, 0; trilha x = Passway x + 2, como no GBA). Na chegada a uma seta para o norte o HGSS anda sozinho um passo
+    para o sul (como na saida de uma porta): o jogador para em (17-18, 1)."""
     d = v.d
     res = []
     for x in (19, 20):
         v.ir(*L.gba("StormTrail", x, 47), espera=40)
         advance(d, 3); d.wait(20)
-        for _ in range(4):
-            walk(d, ["DOWN"]); d.wait(30)
-            if d.where() and d.where()[0] == PASSWAY:
-                break
-        d.wait(300)
-        w = rel(d.where())
+        w = passos_ate(d, "DOWN", PASSWAY, 4)
         v.foto(f"{pasta}/saida_sul_{x}.png")
         res.append(w)
-    ok = all(w is not None and w[0] == PASSWAY and w[1:] in ((5, 16), (5, 17)) for w in res)
-    print(f"{'saida_sul_provisoria':28} {res} {'ok' if ok else 'FALHOU'}")
+    ok = res == [(PASSWAY, 17, 1), (PASSWAY, 18, 1)]
+    print(f"{'saida_sul_para_a_passway':28} {res} {'ok' if ok else 'FALHOU'}")
     return ok
+
+
+def passos_ate(d, lado, mapa, n):
+    """Anda para `lado` ate o jogador estar no `mapa` (no maximo n passos); espera o fade do warp."""
+    for _ in range(n):
+        if d.where() and d.where()[0] == mapa:          # confere antes do passo: a chegada e numa seta, e um passo a
+            break                                       # mais tiraria o jogador dela
+        walk(d, [lado]); d.wait(60)
+    d.wait(300)
+    return rel(d.where())
+
+
+def passway_e_volta(v, fl, pasta):
+    """Da Passway a trilha e de volta (17/12). Sem FLAG_HT_POSTGAME_DATA o gatilho da escada (17,9) mostra a fala e
+    devolve o jogador para (17,10). Com a flag (escrita na RAM, no endereco que o gatilho acabou de ler): sobe a escada
+    de (17,11) ate a seta do alto (17,0), chega ao pe da trilha (19,49); desce pela seta da trilha, volta a (17,0) e
+    anda sozinho para (17,1) (chegada numa seta para o norte); e desce a escada ate (17,10) sem fala nenhuma."""
+    d = v.d
+    v.ir(*L.gba("Passway", 17, 11), espera=40)
+    advance(d, 3); d.wait(20)
+    walk(d, ["UP"]); d.wait(30); walk(d, ["UP"]); d.wait(90)
+    fala = d.box_visible()
+    v.foto(f"{pasta}/passway_escada_sem_flag.png")
+    advance(d, 10); d.wait(90)
+    barrado = rel(d.where())
+    ok_b = fala and barrado == (PASSWAY, 17, 10) and fl(FLAG_HT_POSTGAME_DATA) is False
+    print(f"{'passway_escada_sem_flag':28} {barrado} {'fala' if fala else ''} {'ok' if ok_b else 'FALHOU'}")
+    v.ir(*L.gba("Passway", 17, 11), espera=40)
+    advance(d, 3); d.wait(20)
+    a_ = fl.p + FLAGS_OFS + FLAG_HT_POSTGAME_DATA // 8
+    d.emu.memory.write_byte(a_, d.emu.memory.unsigned[a_] | 1 << FLAG_HT_POSTGAME_DATA % 8)
+    subiu = passos_ate(d, "UP", TRILHA, 16)
+    v.foto(f"{pasta}/passway_para_trilha.png")
+    desceu = passos_ate(d, "DOWN", PASSWAY, 4)
+    v.foto(f"{pasta}/trilha_para_passway.png")
+    falas = 0
+    for _ in range(9):
+        walk(d, ["DOWN"]); d.wait(30)
+        falas += d.box_visible()
+    fim = rel(d.where())
+    v.foto(f"{pasta}/passway_desce_a_escada.png")
+    ok_f = (subiu == (TRILHA, 19, 49) and desceu == (PASSWAY, 17, 1) and fim == (PASSWAY, 17, 10) and not falas
+            and fl(FLAG_HT_POSTGAME_DATA) is True)
+    print(f"{'passway_trilha_e_volta':28} subiu {subiu} desceu {desceu} escada {fim} falas {falas} "
+          f"{'ok' if ok_f else 'FALHOU'}")
+    return ok_b and ok_f
 
 
 def main(rom, estado, pasta):
     os.makedirs(pasta, exist_ok=True)
     v = Visita(rom, estado, pasta)
     v.rom = rom
+    fl = Flags(v.d)
     ok_total = True
     for c in CASOS:
         ok_total &= caso(v, *c, pasta)
     ok_total &= saida_sul(v, pasta)
+    ok_total &= passway_e_volta(v, fl, pasta)
     print("RESULTADO Storm Trail:", "ok" if ok_total else "FALHOU")
     return ok_total
 

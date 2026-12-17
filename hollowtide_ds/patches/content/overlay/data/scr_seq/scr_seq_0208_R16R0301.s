@@ -19,12 +19,14 @@
 #include "constants/moves.h"
 #include "constants/species.h"
 .include "data/scr_seq/include/event_R16R0301.inc"
+.include "data/scr_seq/include/hollowtide_flags.inc"
 
 // Hollowtide (02/12): header MAP_R16R0301 = Passway Village (PalmPassway), ao norte da Route 8. O cabecalho e
 // ajustado no arm9 (0750): banco de textos 354 (era o 3, as falas de golpes das batalhas) e a musica de Azalea.
-// NPCs, placas, a fonte termal (descanso que cura o time) e a escada do guardiao, fechada: no GBA ela so abre no
-// pos-jogo (FLAG_HT_POSTGAME_DATA), que o DS ainda nao tem. A placa da cidade e o menino estao na zona da Route 8 (as
-// linhas de baixo da vila caem nas celulas dela). Textos no banco 354.
+// NPCs, placas, a fonte termal (descanso que cura o time) e a escada do guardiao: como no GBA, ela so abre no
+// pos-jogo (FLAG_HT_POSTGAME_DATA, ligada pela convocacao do Doge no PC do quarto). No alto da escada, as setas (17-18,0)
+// levam ao pe da Storm Trail (17/12). A placa da cidade e o menino estao na zona da Route 8 (as linhas de baixo da vila
+// caem nas celulas dela). Textos no banco 354.
 
 // text archive to grab from: 354.txt
 
@@ -143,8 +145,9 @@ _HT_SpringNo:
 	releaseall
 	end
 
-// escada do guardiao (Palm181_StairGate): fechada, o jogador volta um passo para baixo
+// escada do guardiao (Palm181_StairGate): sem FLAG_HT_POSTGAME_DATA, fechada: o jogador volta um passo para baixo
 scr_seq_R16R0301_008:
+	goto_if_set FLAG_HT_POSTGAME_DATA, _HT_StairOk
 	lockall
 	npc_msg 9
 	wait_button
@@ -152,6 +155,9 @@ scr_seq_R16R0301_008:
 	apply_movement obj_player, _HT_StepDown
 	wait_movement
 	releaseall
+	end
+
+_HT_StairOk:
 	end
 
 	.balign 4
