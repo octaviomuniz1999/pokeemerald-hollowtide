@@ -16,7 +16,8 @@ Atualizado em 17/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
 - Última entrega: Liga inteira + Voar (17/12, regressão 70, 44/44).
 
 ## Em andamento
-- Cap. 12 planejado (`docs/hollowtide/ds/CP-DS-12_PLANO.md`). Próxima: mapas da montanha.
+- Cap. 12 planejado (`docs/hollowtide/ds/CP-DS-12_PLANO.md`). Etapa 1 feita (17/12): a trilha da Storm Mountain
+  (mapa, itens, saída provisória para a Passway). Próxima: crista e cume, depois as cenas.
 - Perguntas ao diretor sobre o Cap. 12: passagem direta ou casa de portão na Passway, músicas, bonecos de Cynthia e
   Leon (e se Metagross/Charizard aparecem andando), temas da Cynthia.
 
@@ -35,4 +36,7 @@ Atualizado em 17/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   usar classe comum (a luta da sala trava); causa não achada.
 - Testes do ginásio de Voltara (luta perdida por azar), do ginásio da Nami e do campeão foram corrigidos em 17/12.
 - Teste do ginásio de Voltara às vezes perde uma luta no Data Center; agora tenta de novo sozinho (não é defeito do jogo).
+- Disco do container quase cheio (17/12): pedir ao diretor para apagar ROMs de teste antigas antes da próxima regressão.
+- Itens da trilha usam flags emprestadas de bolas do Mt. Silver de dentro (inalcançável): trocar por flags livres.
+- Gerador: fileira de árvores que cruza degrau sai na altura da 1ª árvore (copas sobre chão limpo, leve; 212 fileiras).
 - O container de trabalho é temporário: se a ROM base sumir, o diretor precisa reenviar.
