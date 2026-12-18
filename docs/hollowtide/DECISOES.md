@@ -153,6 +153,25 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 18/12/2026 — Route 12 River Bend (rota opcional), etapa 1: mapa
+- **Lugar:** a oeste da Route 5, na posição da ligação do GBA (deslocamento 15): colunas 30-69 e linhas 443-472 do
+  desenho, nas células (0-1, 13-14), que eram só árvores. A divisa é contínua, sem portão: a estrada da Route 12 continua
+  o tabuado do braço oeste da Route 5, que o mapa da Route 5 já trazia. _Por quê:_ é a ligação do GBA, e a Route 5 já
+  estava no lugar.
+- **Faixa leste:** as 6 colunas do leste da Route 12 (com a placa) caem nas células da Route 5. Ali o nome do lugar
+  continua "Route 5" até o jogador passar da 7ª coluna, e a placa fica na zona de eventos da Route 5. _Por quê:_ cada
+  célula de 32×32 tem um só header; é o mesmo caso da faixa sul de Pillarton.
+- **Header:** a Route 12 de Kanto (`MAP_R12`, área 14, a de Lavender). Ela já se chama "Route 12" no jogo, sem mexer no
+  texto. _Por quê:_ a área da Route 5 (Vermilion) não tem header livre. Esta tem as mesmas texturas de chão que o
+  gerador usa (grama, caminho, mato, rio, flores, árvores), então a divisa troca de área sem tile branco. A Route 12 de
+  Kanto também é a rota do rio e da pesca.
+- **Conversão fiel:** rio em S, tabuado, prados com mato alto, areia, flores e as duas pedras (blocos de rocha), sem
+  nenhum metatile novo na tabela. O tabuado vira caminho sobre o rio, como na Route 5. O rio sai pelas bordas norte e
+  sul, como no GBA. Ao sul ele segue 7 tiles pelas árvores, pela regra geral do gerador (a água continua além do mapa), e
+  acaba antes da Route 4.
+- **Fica para a etapa 2:** Artur, Bia, Nico, os três itens, o texto da placa e os encontros. Até lá, o mato alto usa
+  os selvagens da Route 12 de Kanto, e a música é a do header de Kanto.
+
 ## 18/12 Cap. 12 músicas
 - **Onde entram:** cinco sequências novas nas vagas vazias do SDAT do HGSS entre `SEQ_BGM_END` e os efeitos do Platinum
   (1362-1366, `SEQ_HT_*`, patch 0776), montadas na ROM pronta por `sdat_musica.py` a partir de `musica.json` (passo

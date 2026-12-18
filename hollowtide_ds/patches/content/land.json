@@ -34,7 +34,8 @@
    "Liga": 58,
    "StormTrail": 32,
    "StormRidge": 90,
-   "StormSummit": 90
+   "StormSummit": 90,
+   "Route12": 20
   },
   "padrao": 60,
   "modelos_area": [
@@ -366,6 +367,15 @@
     123,
     124,
     125
+   ],
+   "20": [
+    158,
+    159,
+    160,
+    163,
+    165,
+    161,
+    168
    ]
   },
   "substituir": {
@@ -444,7 +454,8 @@
   "_liga_por_que": "09/12: a ilha da Liga (parte alta de Ever Grande no GBA, CORTE 40x33) isolada na area vazia a oeste de Horizon: colunas 44-83, linhas 298-332, celulas (1,9), (2,9), (1,10) e (2,10), todas so dela. Header MAP_T10 (o Indigo Plateau, area 10): o nome do lugar, a musica, o banco de textos 521 e os warps da Liga (T10R0101) e da saida para o tunel ficam; os eventos vao para as posicoes do GBA (055_T10). A celula antiga do Plateau (28,6) fica no HGSS, sem acesso. Doadores: os blocos de Kanto da area 10 (Indigo 115, Route 2 116, Viridian 117-120, Route 22 121-122, Route 28 123-124: grama, arvores, flores e paredao). O predio da Liga e o pke_league do Plateau e os arcos laranja do GBA sao o pke_gate (no HGSS ele tambem fica nos degraus do caminho)",
   "_route11_por_que": "09/12: Route 11 original (PalmRoute11, a estrada da Liga, 48x36) a oeste de Tidemouth (ligacao \"left\", deslocamento 8): colunas 176-223, linhas 144-179, celulas (5,4), (6,4), (5,5) e (6,5). Header MAP_W21 (a Route 21 de Kanto, o mar entre Pallet e Cinnabar, area 18: a mesma de Tidemouth e da Route 10, entao a divisa com Tidemouth nao troca de conjunto de texturas e a lista de construcoes 17 continua a mesma). Banco de textos 743 e musica 1058 (a da Route 21) ficam. Doadores: os da Route 10 (Route 19 186-187, Route 20 188-189, Route 1 de Kanto 199-200: mato alto, ressalto e paredao). Mapa de dois patamares que o GBA desenha plano (TERRACOS): a escada do meio (30-31, 15-16) sobe da praia (nivel 1) para a estrada de cima (nivel 2); o planalto fechado de cima a esquerda fica no nivel 3 (NIVEL_FIXO). O tunel da Liga (warp 9,7) e a entrada do Underground de Kanto (kn_chika), acrescentada a lista 17",
   "_stormtrail_por_que": "17/12 (Cap. 12 etapa 1, CP-DS-12_PLANO.md): a Storm Trail original (PalmStormTrail, 40x50) no bloco livre das celulas (3-4, 8-11) (acima da Passway nao ha lugar: Tidemouth ocupa as linhas de cima): colunas 104-143, linhas 334-383. Header MAP_R28 (32, a Route 28, area 10, lista de construcoes 9, a mesma da Liga) nas celulas (3,11) e (4,11); as celulas (3,10) e (4,10), com as 18 linhas de cima da trilha, ficam com MAP_T31 (90, o Mt. Silver por fora, mesma area), que sera o header da crista (a cabana e a Protein caem nessa linha): o Max Revive (14,3) da trilha fica na zona do T31. Nenhum dos dois headers e usado em Lunia; as celulas originais (25-27,8) ficam sem acesso, como o Plateau. Mapsec dos dois: MAPSEC_MT_SILVER, que vira \"Storm Mountain\" (headers.json, place_names.json). Doadores: Route 28 (123-124), Mt. Silver (125) e os blocos de Kanto da area 10 (115-122: grama, mato, arvores, paredao). Mapa de montanha que o GBA desenha plano (TERRACOS): 3 paredoes com escada sobem da encosta de baixo (nivel 1) ao alto (nivel 4). A saida sul (a ligacao com a Passway) e PROVISORIA ate a decisao do diretor: setas para o sul (19-20, 49) levam a porta do Centro da Passway",
-  "_stormcrista_por_que": "17/12 (Cap. 12 etapa 1b, CP-DS-12_PLANO.md secoes 1, 2 e 5.1): a Storm Ridge original (PalmStormRidge, 36x46) acima da trilha (ligacao \"up\", deslocamento 0): colunas 104-139, linhas 288-333; o Storm Summit (PalmStormSummit, 24x22) acima da crista (ligacao \"up\", deslocamento 6): colunas 110-133, linhas 266-287. Header MAP_T31 (90, Mt. Silver por fora, area 10, lista 9) nos dois: as celulas (3-4, 8) e (3-4, 9) passam a ele; (3-4, 10) ja estavam (headers_celula). Doadores: os mesmos da trilha (115-125). Mapas de montanha que o GBA desenha planos (TERRACOS): a crista sobe tres paredoes com escada (niveis 4 a 7, ALTURA_BASE 3, o alto da trilha), o pe do cume continua o alto da crista (7) e o topo cercado de pedra fica em 8. O mar de Breezeport (que descia ate a linha 267) nao entra nas celulas do cume (SEM_MAR): com Surf o jogador sairia do cume"
+  "_stormcrista_por_que": "17/12 (Cap. 12 etapa 1b, CP-DS-12_PLANO.md secoes 1, 2 e 5.1): a Storm Ridge original (PalmStormRidge, 36x46) acima da trilha (ligacao \"up\", deslocamento 0): colunas 104-139, linhas 288-333; o Storm Summit (PalmStormSummit, 24x22) acima da crista (ligacao \"up\", deslocamento 6): colunas 110-133, linhas 266-287. Header MAP_T31 (90, Mt. Silver por fora, area 10, lista 9) nos dois: as celulas (3-4, 8) e (3-4, 9) passam a ele; (3-4, 10) ja estavam (headers_celula). Doadores: os mesmos da trilha (115-125). Mapas de montanha que o GBA desenha planos (TERRACOS): a crista sobe tres paredoes com escada (niveis 4 a 7, ALTURA_BASE 3, o alto da trilha), o pe do cume continua o alto da crista (7) e o topo cercado de pedra fica em 8. O mar de Breezeport (que descia ate a linha 267) nao entra nas celulas do cume (SEM_MAR): com Surf o jogador sairia do cume",
+  "_route12_por_que": "18/12 (rota opcional, etapa 1): Route 12 River Bend original (PalmRoute12, 40x30) a oeste da Route 5 (ligacao \"left\" da Route 5, deslocamento 15; divisa continua, sem portao): colunas 30-69, linhas 443-472. As celulas (0,13), (1,13), (0,14) e (1,14), so enchimento ate aqui, ficam com ela; as 6 colunas do leste (64-69, com a placa leste) caem nas celulas (2,13)-(2,14) da Route 5 (a maior parte delas e da Route 5) e ficam com o header dela, como a faixa sul de Pillarton. Header MAP_R12 (20, a Route 12 de Kanto, area 14: lista de construcoes 13, texturas de chao 14), sem uso em Lunia: a area 11 da Route 5 nao tem header livre (Vermilion, Route 6 e Route 11 ja usados), e o MAPSEC dele ja e MAPSEC_ROUTE_12, \"Route 12\" (o nome do lugar sai sem mexer em place_names). A Route 12 de Kanto tambem e a rota do rio e da pesca. As texturas que o gerador usa (grass01gs, road01, road01_r, egrass, sea_un, sea_on, sea_line02, pond_line, flower01, tree01gs, tree01_re, tree01_un, wall01_g) estao nos conjuntos 11 e 14: a divisa com a Route 5 troca o conjunto de area sem tile branco. Doadores: os blocos da Route 12 de Kanto (158-160: rio, margem, caminho, arvores), da Route 13 (161, 163: mato alto e flores), da Route 15 (165: mato alto) e da Route 14 (168). A celula antiga da Route 12 de Kanto (44, 8-10) fica sem acesso; os eventos e os encontros do header sao os de Kanto ate a etapa 2 (o mato alto da Route 12 usa a tabela 92, da Route 12 de Kanto)"
  },
  {
   "land": 313,

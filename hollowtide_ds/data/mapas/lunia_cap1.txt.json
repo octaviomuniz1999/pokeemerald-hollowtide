@@ -1836,5 +1836,19 @@
     "nota": "boca da caverna (kn_chika)"
    }
   ]
+ },
+ "Route12": {
+  "gba": "PalmRoute12",
+  "origem": [
+   30,
+   443
+  ],
+  "tam": [
+   40,
+   30
+  ],
+  "desconhecidos": {},
+  "warps": [],
+  "construcoes": []
  }
 }

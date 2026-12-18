@@ -2116,3 +2116,71 @@ montada com a ROM do Platinum presente (temas oficiais da Cynthia).
 
 **Pendente:** o sol depois do epílogo (precisa de gancho no hg-engine; hoje a trovoada continua depois de "The storm
 was gone."). **Próxima etapa:** rota opcional 12; ferrovia, estalagem e página do Hollowtide nos créditos.
+
+## Route 12 (18/12) — River Bend, rota opcional, etapa 1: mapa
+
+**Mapa (`gba2grade.py`):** `"Route12": ("PalmRoute12", -32, 422)`, a oeste da Route 5 (ligação "left" da Route 5 no
+GBA, deslocamento 15). No desenho ela ocupa as colunas 30-69 e as linhas 443-472, nas células (0,13), (1,13), (0,14) e
+(1,14), que até aqui eram só árvores.
+- **Divisa contínua:** a estrada das linhas 14-15 da Route 12 continua o tabuado do braço oeste da Route 5 (linhas
+  29-30 dela). O map.bin da Route 5 já trazia o tabuado (linhas 28-31), e a Route 5 do DS já o desenhava até a borda
+  oeste. Nada muda na Route 5: grade, alturas e colisão ficam idênticas.
+- **Conversão:** todos os metatiles já estavam na tabela, e o mapa é plano (sem `TERRACOS`).
+  - O rio em S, o remanso e a poça do sul são água.
+  - O tabuado sobre o rio (15-18, 14-15) vira caminho, como as pontes da Route 5.
+  - A areia vira caminho; os prados, mato alto; os canteiros, flores.
+  - As pedras (18,5) e (18,25) viram blocos de rocha.
+- **Bordas:** o rio sai pelas bordas norte e sul, como no GBA. Ao sul, a regra geral do gerador continua a água 7 tiles
+  pelas árvores (colunas 48-51, linhas 473-479). Ela acaba nas árvores de cima da Route 4, e só dá para chegar lá com
+  Surf.
+- **Placa:** `PLACA_MODELO` dá o `board_c` (placa de Kanto) à Route 12.
+
+**Header (`land.json`):** `"Route12": 20` (`MAP_R12`, a Route 12 de Kanto, área 14: lista de construções 13 e texturas
+de chão 14), com `_route12_por_que`.
+- **Por que este header:**
+  - A área 11 da Route 5 não tem header livre.
+  - Nenhum header da área 14 é usado em Lunia.
+  - O MAPSEC já é `MAPSEC_ROUTE_12`, "Route 12": o nome do lugar aparece ao cruzar a divisa (conferido na captura) sem
+    mexer em `place_names`.
+- **Texturas:** as que o gerador desenha estão nos conjuntos 11 e 14. São elas: `grass01gs`, `road01`, `road01_r`,
+  `egrass`, `sea_un`, `sea_on`, `sea_line02`, `pond_line`, `flower01`, `tree01gs`, `tree01_re`, `tree01_un` e
+  `wall01_g`. A divisa troca de área sem tile branco. A troca geral de `flower02`/`flower03` por `flower01` vale também
+  aqui.
+- **Doadores:** Route 12 de Kanto (158-160), Route 13 (161, 163), Route 15 (165) e Route 14 (168).
+- **Construções:** a lista 13 não precisou de modelo novo. `check_construcoes.py` ganhou `20: 13`.
+- **Faixa leste:** as colunas 64-69 da Route 12 (com a placa leste) caem nas células (2,13)-(2,14), que ficam com a Route
+  5 (a maior parte delas é dela). Ali o nome continua "Route 5", e os eventos são da zona da Route 5, como na faixa sul
+  de Pillarton.
+- **O que ainda é de Kanto:** a célula antiga da Route 12 de Kanto (44, 8-10) fica sem acesso. Os eventos de Kanto
+  ficam nas coordenadas de lá, fora de Lunia. Até a etapa 2, o mato alto usa a tabela de selvagens 92 (Route 12 de
+  Kanto), e a música é a do header (1060).
+
+**Posições para a etapa 2 (programador)** — tile do GBA → tile do desenho, e a zona onde cai:
+
+| Evento do GBA | GBA | Desenho | Zona (header) |
+|---|---|---|---|
+| Artur (Fisherman, visão 2, olha para a esquerda; vaga de Hoenn Barny) | (20,12) | (50,455) | 20 (Route 12) |
+| Bia (Picnicker, visão 1, olha para a direita; vaga Hailey) | (4,18) | (34,461) | 20 |
+| Nico (Camper, visão 1, olha para a direita; vaga Clark) | (29,20) | (59,463) | 20 |
+| Mystic Water (`FLAG_HT_R12_ITEM_1`) | (14,6) | (44,449) | 20 |
+| Water Stone (`FLAG_HT_R12_ITEM_2`) | (19,23) | (49,466) | 20 |
+| Big Pearl (`FLAG_HT_R12_ITEM_3`) | (33,25) | (63,468) | 20 |
+| placa leste (`Palm250_SignEast`) | (37,13) | (67,456) | 14 (Route 5) |
+
+- Encontros: em terra, surf e pesca, Lv 26-29 (AUDITORIA_GBA seção 34), na tabela 92 do header 20.
+- Atenção: a Route 10 já usa duas bolas copiadas da zona `017_R12`, com as flags `FLAG_HIDE_ITEMBALL_R12_CALCIUM` e
+  `FLAG_HIDE_ITEMBALL_R12_YELLOW_FLUTE`. Os itens da Route 12 não podem reusar essas flags.
+
+**Teste dirigido (`qa_route12.py`, 11/11):**
+- a divisa nos dois sentidos (Route 5 → Route 12 troca para o header 20, e a volta para o 14);
+- o tabuado da Route 12 e o da Route 5;
+- a água bloqueando a pé: as duas margens do rio, o rio embaixo do tabuado e o braço oeste da Route 5;
+- as bordas oeste, norte e sul.
+
+**Outras conferências:**
+- `check_colisao.py --antes` (contra a ROM da regressão 72): 873 tiles mudados, 845 na Route 12 e 28 na água além da
+  borda sul; nenhum em outro mapa.
+- `check_colisao.py`: Route 12 sem passagem nem bloqueio novo em relação ao GBA.
+- `check_construcoes.py`: ok.
+- `qa_route5` 11/11 e `qa_tradepost` 24/24.
+- Varredura visual `qa_visual.py Route12`: 12 capturas.

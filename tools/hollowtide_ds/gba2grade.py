@@ -539,7 +539,12 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # 288-333 (celulas 3-4, 9 e 14 linhas da 10); o cume acima da crista (ligacao "up", deslocamento 6): colunas
         # 110-133, linhas 266-287 (so a linha de celulas 8)
         "StormRidge": ("PalmStormRidge", 42, 267),
-        "StormSummit": ("PalmStormSummit", 48, 245)}
+        "StormSummit": ("PalmStormSummit", 48, 245),
+        # Route 12 River Bend (18/12, rota opcional, etapa 1): a esquerda da Route 5 (ligacao "left" da Route 5,
+        # deslocamento 15): colunas 30-69, linhas 443-472 (celulas 0-1 x 13-14, so enchimento ate aqui; as 6 colunas
+        # do leste, 64-69, com a placa, caem nas celulas 2,13-2,14 da Route 5). A estrada das linhas 14-15 continua o
+        # tabuado do braco oeste da Route 5 (linhas 29-30 dela, que o map.bin da Route 5 ja traz)
+        "Route12": ("PalmRoute12", -32, 422)}
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
@@ -577,7 +582,10 @@ PLACA_MODELO = {k: _KANTO for k in ("Tradepost", "Route5", "Pillarton", "Route6"
                                     # (09/12) a Liga: o Indigo Plateau usa o board_c (bloco 115, objeto 4)
                                     "Liga",
                                     # (17/12) Storm Mountain: headers da area 10 (lista 9), a mesma da Liga
-                                    "StormRidge")}
+                                    "StormRidge",
+                                    # (18/12) Route 12: header da Route 12 de Kanto (area 14, lista 13, que tem o
+                                    # board_c); a placa cai nas celulas da Route 5 (lista 10), tambem Kanto
+                                    "Route12")}
 PLACA_MODELO["Voltara"] = {"_": 0x1D, "Palm191_StationSign": 0x1F, "Palm191_DataSign": 0x1F, "Palm191_GymSign": 0x21}
 MODELO_LAMPIAO = {"gTileset_Lilycove": 0xF8,                  # as_light, o poste de Olivine
                   "gTileset_Rustboro": 0x5F}                  # ko_light, o poste de Goldenrod (Ferralia)
