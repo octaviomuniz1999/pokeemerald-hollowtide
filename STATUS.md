@@ -12,14 +12,14 @@ Atualizado em 18/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
 - A Liga inteira: guardas do saguão (8ª insígnia), Angelic, Riven, Du, Pkas, o campeão Doge, Hall da Fama, créditos
   e CONTINUE no quarto. O Voar leva à Liga e a 9 cidades de Lunia.
 - Pós-créditos: o PC do quarto apita com os dados de Hoc, Riven e Jade e a convocação do Doge.
-- Cap. 12 inteiro (testado; entrega junto com o pós-créditos, regressão 72, 50/50): passagem Passway→trilha com a
+- Cap. 12 inteiro (regressão 72, 50/50): passagem Passway→trilha com a
   tela escurecendo, Storm Trail (Steven, Leon), crista, cabana com Joy e Chansey, Cynthia (boneco e temas oficiais
   do Platinum), cume com Tavinho e Kyogre Primal, Doge entregando o Mega Ring, epílogo na Marine Cave e tela final;
   hóspede da pousada no pós-jogo. Músicas da montanha, caverna e epílogo convertidas do GBA.
-- Última entrega: Liga inteira + Voar (17/12, regressão 70, 44/44).
+- Última entrega: pós-créditos + Cap. 12 (18/12, regressão 72, 50/50; SHA-1 d4ee3798…). Anterior: Liga inteira +
+  Voar (17/12).
 
 ## Em andamento
-- Entrega do pós-créditos + Cap. 12 (ROM da regressão 72).
 - Perguntas ao diretor (sem resposta = manter): mar de Tidemouth no alto da escada da Passway; frase final antes da
   tela escurecer; Doge chegando por trás e cobrindo o Pokémon seguidor; caverna menor que no GBA, boca da caverna com
   cara de estação, cabana por dentro é casa comum, mar visível do cume; instrumentos com qualidade reduzida (luta da
