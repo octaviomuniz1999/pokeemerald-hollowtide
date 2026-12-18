@@ -31,6 +31,9 @@
 
 ## QA
 
+- `regressao.sh ROM_BASE HG_ENGINE PASTA_SAIDA` (`PY=` Python do QA; `SO="qa_x qa_y"` só alguns testes): regressão
+  completa (53 testes em 4 ROMs: conteúdo, + visual, + visual + porygon, + qa_forte), retomável pelos marcadores
+  `PASTA_SAIDA/NOME.ok`; logs em `PASTA_SAIDA/logs`, SHA-1 da ROM de conteúdo em `conteudo.sha1`. Leva horas: nohup.
 - `ds_driver.py`: DeSmuME sem tela (`py-desmume`, `SDL_VIDEODRIVER=dummy`): botões, toque, capturas das duas telas,
   savestates (com os ponteiros do jogo ao lado, em `.ptr`) e leitura de mapa/posição do jogador pelos ganchos
   `FieldSystem_FlagCheck` e `PlayerAvatar_GetXCoord` (endereços do `rom.ld` do hg-engine).
