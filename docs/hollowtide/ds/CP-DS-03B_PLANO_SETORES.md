@@ -2099,3 +2099,20 @@ inteira), e o `qa_tidemouth_ginasio` achava um 2º bloco de flags que era lixo d
 alinhado e igual ao que o jogo usa). Na retomada os dois passaram.
 
 **Próxima etapa:** o Cap. 12 (plano em `CP-DS-12_PLANO.md`).
+
+## Cap. 12 — Storm Mountain (17-18/12)
+
+Plano e detalhes em `CP-DS-12_PLANO.md` (seção 7) e `DECISOES.md` (seções de 17/12 e 18/12). Commits, todos aprovados
+pelo testador: mapas da trilha (b65db71c), crista/cume/cabana/caverna/câmara (a950945b), passagem Passway→trilha,
+copas no degrau e nome Marine Cave (586e99ad), eventos da trilha/cabana/Cynthia (3e594128), cume/Tavinho/Kyogre
+Primal/epílogo/Mega Ring/hóspede da pousada (a9aa8064), músicas definitivas (4d818950).
+**Copas no degrau:** o `build_mesh` do `mapa_grade.py` agora quebra a fileira de árvores onde a altura muda (258
+fileiras; só visual, a colisão não mudou). Por isso a regressão 72 foi completa.
+
+**Regressão 72 (50/50).** Entraram `qa_storm`, `qa_storm_mapas`, `qa_storm2`, `qa_storm3` e `qa_musica`. Tudo passou
+na 1ª passada, com o Cap. 1 inteiro e SAVE/CONTINUE. A execução foi cortada pelo limite de tempo depois de 35 testes e
+retomada pelos marcadores (o teste cortado foi refeito do zero). ROM de entrega `conteudo72.nds` (SHA-1 d4ee3798…),
+montada com a ROM do Platinum presente (temas oficiais da Cynthia).
+
+**Pendente:** o sol depois do epílogo (precisa de gancho no hg-engine; hoje a trovoada continua depois de "The storm
+was gone."). **Próxima etapa:** rota opcional 12; ferrovia, estalagem e página do Hollowtide nos créditos.

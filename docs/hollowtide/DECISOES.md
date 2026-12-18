@@ -181,6 +181,10 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   _Por quê:_ o texto anda de 4 em 4 quadros com pausas de 8; com a música nova o tempo mudou 2 quadros e a amostra única
   caía na pausa, dando "Will you turn back?" por pronta antes do fim (o menu SIM/NÃO do jogo aparece 8 quadros depois
   do texto nas duas versões; não é atraso do jogo).
+- **Levado ao diretor (18/12; sem resposta = manter como está):** (a) qualidade reduzida de algumas amostras na luta
+  da Cynthia e na trompa/cordas de Hoenn, ou trocar esses instrumentos pelos do HGSS; (b) tema de encontro da Cynthia
+  mais alto que as músicas de campo; (c) músicas do Tavinho e da cabana mantidas. WAVs enviados ao diretor.
+- **Regressão 72 (50/50)** com as músicas e as copas novas; registro em `CP-DS-03B_PLANO_SETORES.md`.
 
 ## 17/12 Cap. 12 etapa 2b
 - **Cume (Palm240_*):** Tavinho em (11,6) e Doge em (12,15), escondido até a cena (`FLAG_HT_HIDE_SUMMIT_DOGE`, ligada

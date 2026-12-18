@@ -71,3 +71,21 @@ paredões, crista 3, cume 1. Metatiles sem entrada no gerador: `0x088` e `0x00B`
 2. Música da montanha, da caverna e do epílogo (o GBA usa Route 120, Cave of Origin, Abnormal Weather).
 3. Bonecos de Cynthia e Leon, e se Metagross/Charizard entram com sprite de seguidor ou ficam de fora.
 4. Temas da Cynthia: os MIDIs do GBA viram música do DS ou fica uma música do HGSS?
+
+## 7. Estado (18/12) — Cap. 12 pronto
+- **Etapa 1 (mapas):** trilha, crista, cume, cabana, caverna do Steven e câmara do epílogo (Marine Cave); passagem
+  direta Passway→trilha com a tela escurecendo, aberta por `FLAG_HT_POSTGAME_DATA`; copas no degrau corrigidas no
+  gerador. Testes `qa_storm` e `qa_storm_mapas`.
+- **Etapa 2 (eventos):** Steven e Leon só em cena, como no GBA; Joy e Chansey na cabana; Cynthia (SIM recua, NÃO duas
+  vezes → luta → Joy cura → ela sai); Tavinho, Primal Kyogre, Medalhão, Doge com o Mega Ring
+  (`FLAG_MEGA_EVOLUTION_ENABLED`), epílogo na Marine Cave, volta ao cume e tela final; hóspede da pousada no pós-jogo;
+  itens, placa, montanhista e selvagens. Flags livres de mapas sem acesso (prova em `flags.py`). Testes `qa_storm2` e
+  `qa_storm3`.
+- **Músicas (18/12):** temas da Cynthia (encontro e luta) tirados da ROM do Platinum do diretor durante o build, sem
+  guardar nada do Platinum no repositório (sem a ROM, voltam as provisórias); Route 120, Cave of Origin e Abnormal
+  Weather convertidas dos MIDIs do GBA. Teste `qa_musica`.
+- **Regressão 72:** 50/50.
+- **Pendente:** sol depois do epílogo (gancho no hg-engine). Perguntas ao diretor sem resposta (manter como está): mar
+  de Tidemouth no alto da escada da Passway; frase final antes da tela escurecer; Doge chegando por trás e cobrindo o
+  Pokémon seguidor; qualidade reduzida de alguns instrumentos; volume do tema de encontro da Cynthia; músicas do
+  Tavinho e da cabana mantidas.
