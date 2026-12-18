@@ -172,6 +172,30 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
 - **Fica para a etapa 2:** Artur, Bia, Nico, os três itens, o texto da placa e os encontros. Até lá, o mato alto usa
   os selvagens da Route 12 de Kanto, e a música é a do header de Kanto.
 
+## 18/12/2026 — Route 12 River Bend, etapa 2: eventos
+- **Treinadores:** Artur (pescador), Bia (piquenique) e Nico (campista) nas posições, direções e visões do GBA (2, 1 e
+  1), com os times e as falas do GBA que o `0100` já tinha (slots 409, 454 e 417, as vagas de Barny, Hailey e Clark).
+  Ficam em três pescadores da Route 12 de Kanto, com os bonecos que Lunia já usa para essas classes (`SPRITE_FISHING_2`,
+  `SPRITE_PICNICGIRL_2`, `SPRITE_CAMPBOY_2`). _Por quê:_ o HGSS tem as três classes, então título e retrato de batalha
+  são os do GBA.
+- **O resto da Route 12 de Kanto sai:** os outros treinadores, o Cameron, o Snorlax, as árvores de corte e as duas
+  bolas ficam escondidos. As placas, o item escondido e as duas portas (portão da Route 11 e casa do pescador) saem. O
+  script de nível (Cameron e Snorlax) fica vazio. _Por quê:_ o mapa do GBA não tem nada disso.
+- **Itens com flags próprias:** as duas bolas da Route 12 de Kanto já são a Damp Rock e o Max Repel da Route 10, com as
+  flags delas. Os itens da River Bend usam três bolas das Seafoam Islands, que Lunia não alcança:
+  - a do Ice Heal vira a Mystic Water;
+  - a da Water Stone e a da Big Pearl ficam como estão.
+
+  As flags são as dessas bolas (`FLAG_HT_R12_ITEM_1-3`), provadas livres pelo `flags.py` (quarta faixa: todos os usos
+  em mapas que Lunia não alcança). _Por quê:_ reusar as flags da Route 12 de Kanto faria um item sumir quando o
+  jogador pegasse o outro.
+- **Placa leste:** cai nas células da Route 5, então é o script 005 do overlay da Route 5, com o texto do GBA no banco
+  334. Abre a janela de placa do HGSS, como a placa da Route 12 de Kanto. _Por quê:_ é uma placa de rota; as placas
+  novas abrem a janela de placa (como a da Storm Ridge).
+- **Selvagens:** a tabela da Route 12 de Kanto (92) passa a ter terra, surf e pesca do GBA, na conversão de sempre
+  (`convert_encounters.py`). O surf abre com a HM03 da Nami, como no GBA. _Por quê:_ fiel ao GBA.
+- **Música:** fica a do header da Route 12 de Kanto. Está em aberto com o diretor.
+
 ## 18/12 Cap. 12 músicas
 - **Onde entram:** cinco sequências novas nas vagas vazias do SDAT do HGSS entre `SEQ_BGM_END` e os efeitos do Platinum
   (1362-1366, `SEQ_HT_*`, patch 0776), montadas na ROM pronta por `sdat_musica.py` a partir de `musica.json` (passo

@@ -24,6 +24,7 @@
 
 // Hollowtide (01/12): header da Route 6 = Route 5 (PalmRoute05) e a faixa sul de Pillarton (y 32-43 do GBA, que cai
 // nas celulas da Route 5): placas da Route 5, o Tchum, a placa da cidade e as portas trancadas. Textos no banco 334.
+// (18/12) Tambem a placa leste da Route 12 (as 6 colunas do leste da Route 12 caem nas celulas da Route 5).
 
 // text archive to grab from: 334.txt
 
@@ -34,6 +35,7 @@ scrdef scr_seq_R06_001
 scrdef scr_seq_R06_002
 scrdef scr_seq_R06_003
 scrdef scr_seq_R06_004
+scrdef scr_seq_R06_005
 scrdef_end
 
 // Route 5: placa norte (Palm120_SignNorth)
@@ -93,6 +95,16 @@ scr_seq_R06_004:
 	wait_button
 	closemsg
 	releaseall
+	end
+
+// (18/12) Route 12: placa leste (Palm250_SignEast), na coluna 37 da Route 12, que cai nas celulas da Route 5; na janela
+// de placa do HGSS (como a placa da Route 12 de Kanto, scr_seq_R12_003)
+scr_seq_R06_005:
+	scrcmd_055 2, 0
+	scrcmd_057 3
+	scrcmd_058
+	trainer_tips 6, VAR_SPECIAL_RESULT
+	callstd std_signpost
 	end
 
 	.balign 4

@@ -150,7 +150,7 @@
  {STRVAR_1 3, 0, 0}’s Pokédex was upgraded\nwith the National Mode!
 --- a/data/text/custom/334.txt
 +++ b/data/text/custom/334.txt
-@@ -1,2 +1,6 @@
+@@ -1,2 +1,7 @@
 -The road is closed until the problem at\nthe Power Plant is solved.
 -Underground Path\rYou can go from Vermilion City to\nCerulean City through this path under\fSaffron City.
 +North: Pillarton City\n“The city of pillars and dams.”
@@ -159,6 +159,7 @@
 +You opened the valves and beat\nLela? You really rock!\r...Rock. Ground. Never mind.\nMy Gym opens soon. Be ready!
 +Pillarton City\n“The city of pillars and dams.”
 +The door is locked.
++Route 12 - River Bend\nEast: Route 5
 \ No newline at end of file
 --- a/data/text/custom/336.txt
 +++ b/data/text/custom/336.txt

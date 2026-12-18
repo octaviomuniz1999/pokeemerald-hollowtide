@@ -56,6 +56,12 @@ INALCANCAVEIS = {
     "FLAG_GOT_RAGECANDYBAR": ("T28",),                            # Mahogany
     "FLAG_GOT_MAGNET_FROM_SUNNY": ("R37",),                       # Route 37
     "FLAG_GOT_SHARP_BEAK_FROM_MONICA": ("W40",),                  # Route 40
+    # 18/12 (Route 12 etapa 2): as 3 bolas da Route 12 (Mystic Water, Water Stone, Big Pearl) usam as bolas das Seafoam
+    # Islands (D11R01xx, sem acesso em Lunia), que ja dao a Water Stone e a Big Pearl; as 2 bolas da Route 12 de Kanto
+    # ficam com a Route 10 (Damp Rock e Max Repel)
+    "FLAG_HIDE_ITEMBALL_D11R0102_ICE_HEAL": ("D11R0102",),
+    "FLAG_HIDE_ITEMBALL_D11R0103_WATER_STONE": ("D11R0103",),
+    "FLAG_HIDE_ITEMBALL_D11R0104_BIG_PEARL": ("D11R0104",),
 }
 # variaveis (VAR_HT_*), pela mesma prova: VAR_UNK_4086 so e zerada no script da Route 14 de Kanto
 VARS = {"VAR_UNK_4086": ("R14",)}

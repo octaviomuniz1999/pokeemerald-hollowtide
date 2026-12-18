@@ -1,6 +1,6 @@
 --- a/data/eventdata/zone_event/011_R06.json
 +++ b/data/eventdata/zone_event/011_R06.json
-@@ -5,8 +5,40 @@
+@@ -5,8 +5,48 @@
      {
        "script": "_EV_scr_seq_R06_001 + 1",
        "type": 1,
@@ -40,10 +40,18 @@
 +      "type": 1,
 +      "x": 112,
 +      "z": 418,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_R06_005 + 1",
++      "type": 1,
++      "x": 67,
++      "z": 456,
        "y": 0,
        "player_facing_dir": 4
      }
-@@ -14,70 +46,70 @@
+@@ -14,70 +54,70 @@
    "object_events": [
      {
        "id": "obj_R06_campboy_2",
@@ -163,7 +171,7 @@
        "y": 0
      },
      {
-@@ -85,7 +117,7 @@
+@@ -85,7 +125,7 @@
        "graphics_id": "SPRITE_GSMIDDLEMAN1",
        "movement_type": 15,
        "trainer_type": 0,
@@ -172,7 +180,7 @@
        "script": "_EV_scr_seq_R06_000 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -110,32 +142,91 @@
+@@ -110,32 +150,91 @@
        "param2": 0,
        "movement_range_x": 0,
        "movement_range_z": 0,

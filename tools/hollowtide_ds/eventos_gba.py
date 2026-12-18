@@ -74,6 +74,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0758-voltara-scripts.patch        (script de nivel de Saffron vazio)
   0762-route10-eventos-gba.patch    (zone_event/088_W19.json: Route 10 original, header da Route 19 de Kanto)
   0763-route10-itens.patch          (scr_seq_0141.s: Deep Sea Scale, Damp Rock e Max Repel)
+  0777-route12-eventos-gba.patch    (18/12: zone_event/017_R12.json: Route 12 River Bend, header da Route 12 de Kanto)
+  0778-route12-scripts.patch        (18/12: script de nivel da Route 12 de Kanto vazio; scr_seq_0141.s: a Mystic Water)
   0764-tidemouth-eventos-gba.patch (zone_event/054_T09.json: Tidemouth original, header de Cinnabar; saidas dos
                                    interiores)
   0765-tidemouth-scripts.patch     (event_T09.inc: scripts 005-016 do overlay; script de nivel de Cinnabar vazio;
@@ -457,7 +459,10 @@ ZONAS = {
         # GBA; o interior e a casa de Vermilion T06R0401, com a saida trocada no 0732)
         novos_bg_extra=[{"script": "_EV_scr_seq_R06_003 + 1", "type": 1, "mapa": "Pillarton", "gba": (18, 37), "player_facing_dir": 4},
                         {"script": "_EV_scr_seq_R06_004 + 1", "type": 1, "mapa": "Pillarton", "gba": (35, 34), "player_facing_dir": 4},
-                        {"script": "_EV_scr_seq_R06_004 + 1", "type": 1, "mapa": "Pillarton", "gba": (46, 34), "player_facing_dir": 4}],
+                        {"script": "_EV_scr_seq_R06_004 + 1", "type": 1, "mapa": "Pillarton", "gba": (46, 34), "player_facing_dir": 4},
+                        # (18/12, Route 12 etapa 2) a placa leste da Route 12 (37,13; Palm250_SignEast): as colunas 64-69 do
+                        # desenho caem nas celulas (2,13)-(2,14), que ficam com a Route 5 (script 005 do overlay 0184)
+                        {"script": "_EV_scr_seq_R06_005 + 1", "type": 1, "mapa": "Route12", "gba": (37, 13), "player_facing_dir": 4}],
         novos_warp=[((14, 34), "MAP_T06R0401", 0, "Pillarton")],
     ),
     # Pillarton (PalmPillarton), header da Route 11 (area 11), linhas 0-31 do GBA (a faixa sul esta na zona da Route 6).
@@ -1139,6 +1144,38 @@ ZONAS = {
         novos_obj=[{"de": "017_R12", "script": "std_itemball_r12_calcium", "mapa": "Route10", "gba": (7, 42)},      # Damp Rock
                    {"de": "017_R12", "script": "std_itemball_r12_yellow_flute", "mapa": "Route10", "gba": (26, 22)}],  # Max Repel
     ),
+    # Route 12 River Bend (PalmRoute12, 18/12, etapa 2), header da Route 12 de Kanto (MAP_R12, area 14). Tres pescadores da
+    # Route 12 viram o Artur (pescador), a Bia (piquenique) e o Nico (campista), parados e com a visao do GBA (2, 1, 1). Os
+    # outros treinadores, o Cameron, o Snorlax e os meninos, a mulher, as arvores de corte e as 2 bolas da Route 12 (as
+    # flags delas sao da Damp Rock e do Max Repel da Route 10) ficam escondidos; as placas, o item escondido e os warps
+    # (portao da Route 11 e casa do pescador) de Kanto saem. Itens: as bolas das Seafoam Islands (fora de Lunia), com as
+    # flags proprias (FLAG_HT_R12_ITEM_1-3, flags.py); a do Ice Heal vira a Mystic Water no scr_seq_0141 (0778). A placa
+    # leste (37,13) cai na celula da Route 5 (zona 011_R06, script 005 do overlay 0184)
+    "017_R12": dict(
+        origem=ORIGENS["Route12"],
+        objetos={"TRAINER_FISHERMAN_KYLE - 1 + _std_npc_trainer": ((20, 12), "esquerda", {                   # Artur
+                     "script": "409 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_FISHING_2", "param0": 2}),
+                 "TRAINER_FISHERMAN_MARTIN - 1 + _std_npc_trainer": ((4, 18), "direita", {                   # Bia
+                     "script": "454 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_PICNICGIRL_2", "param0": 1}),
+                 "TRAINER_FISHERMAN_STEPHEN - 1 + _std_npc_trainer": ((29, 20), "direita", {                 # Nico
+                     "script": "417 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_CAMPBOY_2", "param0": 1})},
+        esconder={"TRAINER_BIRD_KEEPER_GS_JUSTIN - 1 + _std_npc_trainer",
+                  "TRAINER_YOUNG_COUPLE_VIC_AND_TARA - 1 + _std_npc_trainer",
+                  "TRAINER_YOUNG_COUPLE_VIC_AND_TARA - 1 + _std_npc_trainer_2",
+                  "TRAINER_FISHERMAN_BARNEY - 1 + _std_npc_trainer", "TRAINER_BIRD_KEEPER_GS_GAIL - 1 + _std_npc_trainer",
+                  "TRAINER_FISHERMAN_KYLER - 1 + _std_npc_trainer", "std_itemball_r12_calcium",
+                  "std_itemball_r12_yellow_flute", "std_field_cut", "_EV_scr_seq_R12_000 + 1", 65535,
+                  "_EV_scr_seq_R12_005 + 1"},
+        placas={},
+        tirar_placas={"_EV_scr_seq_R12_002 + 1", "_EV_scr_seq_R12_003 + 1", "std_hiddenitem_r12_elixir"},
+        warps={}, coord={}, tirar_warps={"MAP_R11R0101", "MAP_R12R0101"},
+        novos_obj=[{"de": "408_D11R0102", "script": "std_itemball_d11r0102_ice_heal", "mapa": "Route12", "gba": (14, 6),
+                    "campos": {"hidden_flag": _FLAGS["FLAG_HT_R12_ITEM_1"]}},                                   # Mystic Water
+                   {"de": "409_D11R0103", "script": "std_itemball_d11r0103_water_stone", "mapa": "Route12", "gba": (19, 23),
+                    "campos": {"hidden_flag": _FLAGS["FLAG_HT_R12_ITEM_2"]}},                                   # Water Stone
+                   {"de": "410_D11R0104", "script": "std_itemball_d11r0104_big_pearl", "mapa": "Route12", "gba": (33, 25),
+                    "campos": {"hidden_flag": _FLAGS["FLAG_HT_R12_ITEM_3"]}}],                                  # Big Pearl
+    ),
     # interiores de Voltara (etapa 1: so as saidas, para os warps 0, 4, 5 e 6 da zona de Saffron acima); a escada da
     # casa de Saffron (T11R0802, o andar de cima) sai: a casa 2 do GBA tem um comodo so
     # (03/12, etapa 4b) os NPCs do GBA (Palm192_*): os do HGSS com fala simples ficam nos lugares deles, com a fala e o
@@ -1700,6 +1737,25 @@ def zona(hg, out, nome, arquivo):
     open(os.path.join(out, arquivo), "w").write(diff(rel, old, new))
 
 
+def route12(hg, out):
+    """Route 12 River Bend (18/12, etapa 2): eventos da Route 12 de Kanto nas posicoes do GBA (0777); o script de nivel
+    da Route 12 de Kanto (Cameron e Snorlax) vazio e a Mystic Water no script da bola do Ice Heal das Seafoam (0778). A
+    placa leste esta na zona da Route 5 (0728/0729)."""
+    zona(hg, out, "017_R12", "0777-route12-eventos-gba.patch")
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_R12_hdr.s"))
+    old = open(os.path.join(hg, rel)).read()
+    parts = [diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n")]
+    rel = "data/scr_seq/scr_seq_0141.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for scr, era, item, nota in (("222", 20, 243, "Mystic Water (PalmRoute12 14,6); era o Ice Heal das Seafoam Islands"),):
+        a_ = f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {era}\n"
+        assert a_ in new, scr
+        new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0778-route12-scripts.patch"), "w").write("".join(parts))
+
+
 def storm_trilha(hg, out):
     """Cap. 12 etapa 1 (17/12): a Storm Trail (0773): zonas 029_R28 e 087_T31 e os scripts de nivel dos dois headers
     vazios (a Route 28 zerava a VAR_UNK_4126 e o Mt. Silver mexia na FLAG_UNK_189 e no Cameron ao entrar)."""
@@ -1949,11 +2005,11 @@ def main(hg, out):
     # Route 5: eventos da Route 6 nas posicoes do GBA; as duas placas (banco 334) e os itens
     zona(hg, out, "011_R06", "0728-route5-eventos-gba.patch")
     # (01/12: o script da Route 6 virou overlay, scr_seq_0184_R06.s, com a faixa sul de Pillarton; os 002-004 entram
-    # no include)
+    # no include) (18/12: e o 005, a placa leste da Route 12)
     rel = "data/scr_seq/include/event_R06.inc"
     old = open(os.path.join(hg, rel)).read()
     k_ = old.index("\n.endif")
-    novos = "".join(f".equ _EV_scr_seq_R06_{n:03d}, {n}\n" for n in range(2, 5) if f"_EV_scr_seq_R06_{n:03d}," not in old)
+    novos = "".join(f".equ _EV_scr_seq_R06_{n:03d}, {n}\n" for n in range(2, 6) if f"_EV_scr_seq_R06_{n:03d}," not in old)
     parts = [diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:])]
     rel = "data/scr_seq/scr_seq_0141.s"
     old = open(os.path.join(hg, rel)).read()
@@ -2181,6 +2237,7 @@ def main(hg, out):
         assert a_ in new, scr
         new = new.replace(a_, f"scr_seq_0141_{scr}:\n\tsetvar VAR_SPECIAL_x8008, {item}   // Hollowtide: {nota}\n")
     open(os.path.join(out, "0763-route10-itens.patch"), "w").write(diff(rel, old, new))
+    route12(hg, out)
     # Voltara etapa 2 (03/12): o Data Center nos dois andares da Silph; os scripts de nivel deles saem
     parts = []
     for z_ in ("359_T11R0701", "360_T11R0702"):

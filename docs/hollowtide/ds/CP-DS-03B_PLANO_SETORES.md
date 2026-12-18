@@ -2184,3 +2184,65 @@ de chão 14), com `_route12_por_que`.
 - `check_construcoes.py`: ok.
 - `qa_route5` 11/11 e `qa_tradepost` 24/24.
 - Varredura visual `qa_visual.py Route12`: 12 capturas.
+
+## Route 12 (18/12) — River Bend, etapa 2: eventos
+
+**Eventos (zona `017_R12`, patch 0777; script de nível vazio e item no 0778; gerador `eventos_gba.py`, função
+`route12`):**
+
+| Evento do GBA | Posição (GBA) | Evento do DS | Boneco |
+|---|---|---|---|
+| Artur (Fisherman, slot 409, visão 2) | (20,12), olha para a esquerda | pescador Kyle da Route 12 de Kanto | `SPRITE_FISHING_2` |
+| Bia (Picnicker, slot 454, visão 1) | (4,18), olha para a direita | pescador Martin | `SPRITE_PICNICGIRL_2` |
+| Nico (Camper, slot 417, visão 1) | (29,20), olha para a direita | pescador Stephen | `SPRITE_CAMPBOY_2` |
+| Mystic Water (`FLAG_HT_R12_ITEM_1`) | (14,6) | bola do Ice Heal das Seafoam (D11R0102), item trocado no 0141 (222) | — |
+| Water Stone (`FLAG_HT_R12_ITEM_2`) | (19,23) | bola da Water Stone das Seafoam (D11R0103) | — |
+| Big Pearl (`FLAG_HT_R12_ITEM_3`) | (33,25) | bola da Big Pearl das Seafoam (D11R0104) | — |
+| placa leste (`Palm250_SignEast`) | (37,13) | zona da Route 5 (`011_R06`, 0728): script 005 do overlay 0184 (`.equ` no 0729) | — |
+
+- **Treinadores:** times, classes (Fisherman, Picnicker, Camper do HGSS) e falas do GBA já estavam no `0100` desde a
+  Fase 1; aqui só entram no mapa, parados e com a visão do GBA.
+- **Saem da Route 12 de Kanto** (escondidos com `FLAG_GOT_TRAINER_CARD`): os outros treinadores (6 bonecos), o Cameron, a mulher,
+  o Snorlax e os meninos, as árvores de corte e as 2 bolas (Calcium e Yellow Flute, que são a Damp Rock e o Max Repel
+  da Route 10). Tirados: as 2 placas, o Elixir escondido e os 2 warps (portão da Route 11 e casa do pescador, sem acesso
+  em Lunia). O script de nível (dia do Cameron e Snorlax) fica vazio.
+- **Flags dos itens:** `flags.py` ganhou as 3 flags das bolas das Seafoam na quarta faixa (`INALCANCAVEIS`). A prova roda
+  a cada execução: todos os usos nas zonas `D11R0102-0104`, nenhum desses mapas alcançável, nada no código C. As flags da
+  Route 10 (`FLAG_HIDE_ITEMBALL_R12_CALCIUM` e `_YELLOW_FLUTE`) não são usadas aqui.
+- **Placa:** texto do GBA no banco 334, mensagem 6 (`texts.json`), na janela de placa do HGSS (`trainer_tips 6` +
+  `std_signpost`, como a placa da Route 12 de Kanto). As placas antigas da Route 5 continuam na caixa de fala.
+- **Selvagens:** `map_bindings.json` liga `MAP_PALM_ROUTE12` à `ENCDATA_R12_ROUTE_12` (tabela 92 do header 20):
+  - terra Lv 26-29: Tympole, Ducklett, Corphish e Froakie;
+  - surf: Basculin, Ducklett e Corphish;
+  - pesca (vara velha, boa e super): Basculin e Corphish;
+  - taxas 20/4/30.
+
+  A conversão é a de sempre do `convert_encounters.py` (patch 0200).
+- **Música:** fica a do header (a da Route 12 de Kanto). No GBA é `MUS_ROUTE104`. A escolha está em aberto com o diretor.
+- **Regeneração:** com 0700-0774 desfeitos (e 0750 e 0753 reaplicados, porque o `storm_trilha` precisa do
+  `hollowtide_cabecalhos.s`), o `eventos_gba.py` só mudou o 0728 e o 0729 e criou o 0777 e o 0778. Os outros 64 patches
+  saíram iguais.
+
+**Teste dirigido (`qa_route12_eventos.py`, 23/23)**, na ROM com `provas/visual` e `provas/porygon`:
+- Arquivos:
+  - a placa no banco 334;
+  - os 3 times e falas no 0100;
+  - as 3 bolas no `scr_seq_0141`;
+  - a tabela 92 do `encounters.narc` igual à do GBA (taxas, terra, surf e as três varas).
+- Cada treinador, numa sessão só:
+  - antes: a flag de vencido desligada, e ele vê, vem e fala a abertura (páginas contadas);
+  - a luta: o time do slot (espécie e nível de cada Pokémon na memória da batalha);
+  - depois: a flag ligada, e a fala de depois sem nova luta.
+- Os 3 itens: a caixa aparece e a flag nova liga; as 2 flags da Route 10 continuam desligadas.
+- A placa leste abre a janela de placa (não a caixa de fala), no header da Route 5.
+- A tabela 92 inteira aparece na RAM depois de entrar na Route 12. No mato alto começa uma luta com um Pokémon da tabela
+  do GBA.
+
+**Outras conferências:**
+- Na ROM com `provas/visual` e `provas/porygon`:
+  - `qa_route12` 11/11;
+  - `qa_route5` 11/11;
+  - `qa_route10` 12/12 + sessão: as bolas da Route 10 que usam as flags da Route 12 de Kanto continuam dando a Damp
+    Rock e o Max Repel.
+- Na ROM só com `provas/visual`: `qa_tradepost` 24/24.
+- `flags.py`: sem nenhuma flag nova "deixou de ser exclusiva".

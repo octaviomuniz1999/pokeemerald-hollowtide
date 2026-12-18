@@ -1,0 +1,26 @@
+--- a/data/scr_seq/scr_seq_0444_R12_hdr.s
++++ b/data/scr_seq/scr_seq_0444_R12_hdr.s
+@@ -23,12 +23,5 @@
+ 
+ 
+ .data
+-
+-
+-	.byte 2
+-	.hword 2, 0
+-	.byte 4
+-	.hword 5, 0
+ 	.byte 0
+-
+ 	.balign 4
+--- a/data/scr_seq/scr_seq_0141.s
++++ b/data/scr_seq/scr_seq_0141.s
+@@ -1616,7 +1616,7 @@
+ 
+ 	.byte 0x02, 0x00
+ scr_seq_0141_222:
+-	setvar VAR_SPECIAL_x8008, 20
++	setvar VAR_SPECIAL_x8008, 243   // Hollowtide: Mystic Water (PalmRoute12 14,6); era o Ice Heal das Seafoam Islands
+ 	setvar VAR_SPECIAL_x8009, 1
+ 	goto scr_seq_0141_255
+ 
