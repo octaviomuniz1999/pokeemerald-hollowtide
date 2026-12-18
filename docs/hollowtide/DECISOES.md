@@ -153,6 +153,25 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 18/12/2026 — Ferrovia, estalagem e páginas do Hollowtide nos créditos
+- **Ferrovia e estalagem já estavam no DS** (nada refeito): as três estações com saguão, atendente que oferece as
+  outras duas cidades depois de `FLAG_HT_VOLTARA_DONE`, dois viajantes e funcionário (Voltara etapa 4, 03/12;
+  `qa_voltara_estacao`); a pousada da Passway com pernoite que cura (02/12; `qa_passway_interiores`) e a hóspede com as
+  duas variantes do GBA (17/12; `qa_storm3`).
+- **Créditos, como no GBA (`src/data/credits.h`):** o título do HeartGold ("Pokémon HeartGold Version / Staff Credits",
+  banco 440, mensagem 0) vira o do GBA, "POKéMON HOLLOWTIDE / Created by respectlol1"; logo depois entram duas páginas,
+  "Built on" e "A fan project — POKéMON belongs to / Nintendo, Creatures / and GAME FREAK"; os créditos do HeartGold
+  continuam todos, na mesma ordem.
+- **"Built on" no DS = "BluRosie / hg-engine".** _Por quê:_ o GBA diz "pret / pokeemerald, RHH /
+  pokeemerald-expansion", que é a base dele; o DS é feito sobre o hg-engine (da BluRosie). Os créditos do hg-engine
+  no repositório dele (`CREDITS.md`) não mudam. Citar também a base do GBA é pergunta ao diretor.
+- **Visual e tempo:** as páginas novas seguem o padrão do HeartGold (título em verde, nomes uma linha abaixo) e duram
+  o mesmo que o título (105). _Por quê:_ os créditos acabam junto com a música (quadro 4976); para caber, as 42 páginas
+  originais seguintes ficam cerca de 5% mais curtas (100 em vez de ~105), com as mesmas folgas entre elas.
+- **Como:** passo novo do build, `tools/hollowtide_ds/creditos.py` com `patches/content/creditos.json`: lê as tabelas
+  do overlay 76 na ROM, põe as novas no fim do overlay e troca os ponteiros e os limites (45 páginas, 255 linhas;
+  a linha é um u8, então cabem no máximo 4 linhas novas). Nada da Nintendo vai para o git.
+
 ## 18/12/2026 — Route 12 River Bend (rota opcional), etapa 1: mapa
 - **Lugar:** a oeste da Route 5, na posição da ligação do GBA (deslocamento 15): colunas 30-69 e linhas 443-472 do
   desenho, nas células (0-1, 13-14), que eram só árvores. A divisa é contínua, sem portão: a estrada da Route 12 continua

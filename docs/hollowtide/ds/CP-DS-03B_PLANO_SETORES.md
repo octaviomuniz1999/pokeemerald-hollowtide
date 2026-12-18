@@ -2254,3 +2254,52 @@ execução foi cortada pelo limite de tempo e retomada pelos marcadores. ROM de 
 ad7e216b…), com a ROM do Platinum presente.
 
 **Próxima etapa:** ferrovia, estalagem e página do Hollowtide nos créditos.
+
+## Ferrovia, estalagem e páginas do Hollowtide nos créditos (18/12)
+
+**Levantamento (GBA, `AUDITORIA_GBA_2026-11-18.md` seção 30):**
+
+| Item do GBA | No DS | Onde |
+|---|---|---|
+| Ferrovia: estações de Voltara, Tradepost e Ferralia com saguão, bilheteira (as outras duas cidades), dois viajantes, funcionário; trens suspensos até `FLAG_HT_VOLTARA_DONE` | já estava | Voltara etapa 4a (03/12), interiores de Ferralia e Tradepost (30/11); `qa_voltara_estacao` |
+| Estalagem da Passway: pernoite que cura | já estava | Passway (02/12), overlay 0771; `qa_passway_interiores` |
+| Hóspede acompanhando a história (trens depois de Voltara; trilha do cume no pós-jogo) | já estava | Cap. 12 etapa 2b (17/12); `qa_storm3` |
+| Créditos: título do Hollowtide e duas páginas depois dele; os originais continuam | **faltava** | esta etapa |
+
+**Créditos (o staff roll do HeartGold é o overlay 76):**
+- Título (banco 440, mensagem 0): "POKéMON HOLLOWTIDE / Created by respectlol1", no lugar de "Pokémon HeartGold Version /
+  Staff Credits" (o GBA troca o título do Emerald do mesmo jeito).
+- Páginas 1 e 2, novas: "Built on" / "BluRosie / hg-engine" e "A fan project" / "POKéMON belongs to / Nintendo,
+  Creatures / and GAME FREAK" (mensagens 253-256 do banco 440, vazias no HGSS). Título verde em x 20, nomes em x 40,
+  como as páginas do HeartGold. O "Built on" do GBA (pret / pokeemerald, RHH / pokeemerald-expansion) vira o hg-engine
+  (`DECISOES.md`, 18/12).
+- As 42 páginas do HeartGold seguem, todas, na mesma ordem (agora páginas 3-44).
+- **Tempo:** os créditos acabam no quadro 4976, com a música. As páginas novas duram 105 (como o título). As originais
+  seguintes ficam cerca de 5% mais curtas (×0,953: 100 em vez de ~105), com as mesmas folgas entre elas; a última
+  termina no mesmo quadro de antes (4987).
+- **Ferramenta:** `creditos.py` (passo novo do `build.sh`, depois das músicas) com `patches/content/creditos.json`.
+  - Lê as duas tabelas do overlay 76 na ROM: tempos (43 × início/duração) e linhas (251 × página, x, y, mensagem).
+  - Grava as novas no fim do overlay, que cresce de 0x2EA0 para 0x374C bytes e vai sem compressão. Nenhum overlay
+    começa nessa faixa.
+  - Troca os três ponteiros e os três limites: 45 páginas e 255 linhas. A linha é um u8, então este é o máximo.
+  - Nada da Nintendo vai para o git: as tabelas saem da ROM a cada build.
+
+**Teste dirigido (`qa_creditos.py`, 13 conferências, na ROM de conteúdo + `provas/visual` + `provas/porygon`):**
+- textos do banco 440;
+- tabelas na ROM: 45/255, as páginas novas, as 251 linhas do HGSS mantidas, o fim e as folgas;
+- com o `hof_credits` posto pelo PC da prova:
+  - os ponteiros e os limites na RAM;
+  - as 45 páginas em ordem, cada uma no seu quadro (lido da estrutura dos créditos);
+  - a última linha lida, a 255;
+  - capturas das duas telas de cada página (o texto troca de tela com a cena);
+- o CONTINUE de volta ao quarto.
+
+As capturas foram revistas: título, "Built on", "A fan project", "Director" e a última página ("Executive Producer /
+Tsunekazu Ishihara", na tela de baixo).
+
+**Testes vizinhos** (mesma ROM, novo estado do quarto): `qa_creditos` ok, `qa_liga3` ok (Hall da Fama, créditos e
+CONTINUE) e `qa_poscreditos` ok. Logs em `$S/fer`. A ferrovia e a estalagem não mudaram e não foram testadas de novo.
+
+**Perguntas ao diretor:**
+1. Citar também a base do jogo original no "Built on" ("pret / pokeemerald, RHH / pokeemerald-expansion")?
+2. Manter as páginas do HeartGold 5% mais curtas, ou deixar as páginas novas mais curtas?

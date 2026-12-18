@@ -85,4 +85,9 @@ for d in "${PATCH_DIRS[@]}"; do [ -e "$d/trades.json" ] && TRADES+=("$d/trades.j
 MUSICA=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/musica.json" ] && MUSICA+=("$d/musica.json"); done
 [ ${#MUSICA[@]} -gt 0 ] && python3 "$HERE/sdat_musica.py" test.nds "$HG" "${MUSICA[@]}" --rom-hg "$ROM"
+# paginas novas nos creditos (o staff roll, overlay 76): creditos.json (uma pasta so; o apply recusa repetir)
+CREDITOS=()
+for d in "${PATCH_DIRS[@]}"; do [ -e "$d/creditos.json" ] && CREDITOS+=("$d/creditos.json"); done
+[ ${#CREDITOS[@]} -gt 1 ] && { echo "creditos.json em mais de uma pasta"; exit 1; }
+[ ${#CREDITOS[@]} -gt 0 ] && python3 "$HERE/creditos.py" apply test.nds "${CREDITOS[0]}"
 echo "ok: $HG/test.nds"

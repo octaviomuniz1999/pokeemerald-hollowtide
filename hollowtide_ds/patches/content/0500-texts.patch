@@ -346,6 +346,29 @@
  MILTANK: Mooo!
  Baoba: ...Ohh!\nWhat you are holding is...\fwhat they call...a Pokédex!\fHaven’t seen one of those in ages.\rMy name is Baoba!\rI used to run a Safari Zone in\nFuchsia City, but it was becoming\fout of date with new entertainment\foptions coming out.\rI decided to go overseas to learn\nthe newest technology and open a\fstate-of-the-art Safari Zone\fin Cianwood.\rIt may be more than a coincidence\nthat we are chatting.\rWhy don’t we register each other’s\nnumbers in the Pokégear?\rI can give you a call once the Safari\nZone is open before I call anyone else!\r
  Do you want to register? {YESNO 0}
+--- a/data/text/custom/440.txt
++++ b/data/text/custom/440.txt
+@@ -1,4 +1,4 @@
+-{COLOR 1}{ALN_CENTER} Pokémon HeartGold Version\n{COLOR 0}\n{ALN_CENTER} Staff Credits\n\n
++{COLOR 1}{ALN_CENTER} POKéMON HOLLOWTIDE\n{COLOR 0}\n{ALN_CENTER} Created by respectlol1\n\n
+ {COLOR 1}{ALN_CENTER} Pokémon SoulSilver Version\n{COLOR 0}\n{ALN_CENTER} Staff Credits\n\n
+ Staff Credits
+ {COLOR 2}Director{COLOR 0}
+@@ -251,10 +251,10 @@
+ Satoru Iwata
+ {COLOR 2}Executive Producer{COLOR 0}
+ Tsunekazu Ishihara
+-
+-
+-
+-
++{COLOR 2}Built on{COLOR 0}
++BluRosie / hg-engine
++{COLOR 2}A fan project{COLOR 0}
++POKéMON belongs to\nNintendo, Creatures\nand GAME FREAK
+ 
+ 
+ 
 --- a/data/text/custom/453.txt
 +++ b/data/text/custom/453.txt
 @@ -1,2 +1,2 @@

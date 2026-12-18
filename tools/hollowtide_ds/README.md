@@ -16,6 +16,10 @@
   (0x020F9E80, 30 entradas na ordem de `SPAWN_*`); o `build.sh` aplica o `voo.json` de cada pasta de patches.
   `qa_voo.py ROM ESTADO PASTA [--todas]`: confere os dados do Voar de todas as cidades e voa de verdade para
   Dawnmere, Ferralia e Tidemouth (ROM de conteudo + provas/visual + provas/porygon).
+- `creditos.py apply ROM creditos.json` / `creditos.py show ROM`: paginas novas nos creditos (overlay 76: tabelas de
+  tempos e de linhas do banco 440, lidas da ROM e postas no fim do overlay); o `build.sh` aplica o `creditos.json` da
+  pasta de patches. `qa_creditos.py ROM ESTADO PASTA`: textos, tabelas, as 45 paginas na hora e o CONTINUE depois
+  (ROM de conteudo + provas/visual + provas/porygon; o `hof_credits` entra pelo PC da prova).
 - `nsbmd.py`, `bdhc.py`, `g3d_dict.py`: modelo 3D, alturas e dicionários G3D (ida e volta byte a byte nos 676
   blocos); `nsbmd.compose` monta um modelo com materiais de vários blocos doadores da mesma área.
 - `mapa_grade.py`: **gerador de setor a partir de uma grade de texto** (ver abaixo); `land.json` com

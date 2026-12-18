@@ -2898,5 +2898,26 @@
    "gba": "Palm231_TextChansey",
    "_por_que": "Cap. 12 etapa 2a (17/12): a cabana da Joy (MAP_R26R0101, overlay 0219); troca as falas do HGSS (0 e 1, a mulher que curava; 2, uma Chansey sem objeto): a Chansey (001)"
   }
+ },
+ "440": {
+  "_": "Creditos (staff roll, overlay 76; tools/hollowtide_ds/creditos.py e patches/content/creditos.json): o titulo e as duas paginas do Hollowtide depois dele",
+  "_por_que": "Creditos (18/12): as paginas do GBA (src/data/credits.h, 23ap): titulo POKéMON HOLLOWTIDE / Created by respectlol1 (DECISOES: creditos 'Created by respectlol1'), 'Built on' e 'A fan project'. O DS e feito sobre o hg-engine, nao sobre o pokeemerald/expansion: 'Built on' cita BluRosie / hg-engine (DECISOES 18/12). Mensagens 253-256 eram vazias no HGSS",
+  "0": {
+   "hgss_replace": [
+    [
+     "Pokémon HeartGold Version",
+     "POKéMON HOLLOWTIDE"
+    ],
+    [
+     "Staff Credits",
+     "Created by respectlol1"
+    ]
+   ],
+   "_por_que": "Creditos (18/12): o titulo dos creditos do GBA (sCreditsText_PkmnEmeraldVersion / sCreditsText_Credits) no lugar do titulo do HeartGold"
+  },
+  "253": "{COLOR 2}Built on{COLOR 0}",
+  "254": "BluRosie / hg-engine",
+  "255": "{COLOR 2}A fan project{COLOR 0}",
+  "256": "POKéMON belongs to\\nNintendo, Creatures\\nand GAME FREAK"
  }
 }
