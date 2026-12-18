@@ -219,7 +219,10 @@ def _sessao_porta(v, pasta):
     # ate o elevador (7,3) pela linha 4 (o Vega fica em 7,5) e sobe nele
     goto(d, v.rom, (7, 3), [(0, 0)], ANDAR2, pasta, "andar2", matrix=matriz(v.rom, ANDAR2), avoid={(7, 5), (4, 6)})
     walk(d, ["UP"]); d.wait(240)
-    espera_luta(d, 8)                                                  # o recruta 2 do saguao
+    # o recruta 2 do saguao (6,3) ve o jogador na chegada (3,3): "!", anda ate ele e so entao abre a fala, uns 390
+    # quadros depois do passo no elevador (18/12, regressao 73: com espera_luta(d, 8) a espera acabava aos 360 quadros,
+    # a luta comecava dentro do goto do saguao, com o fight() do qa_cap1, e a derrota nao era vista)
+    espera_luta(d)
     advance(d, 6); d.wait(60)
     saguao = d.where()
     if saguao is None or saguao[0] != SAGUAO:                          # perdeu para o recruta 2: acordou fora do saguao
@@ -229,7 +232,9 @@ def _sessao_porta(v, pasta):
     walk(d, ["DOWN"]); walk(d, ["DOWN"]); d.wait(240)
     advance(d, 8); d.wait(90)          # a prova nao liga FLAG_HT_VOLTARA_HOC_MET: o recruta da porta fala e devolve
     fora = d.where()
-    x0, z0 = L.gba("Voltara", 0, 0)
+    if fora is None or fora[0] != VOLTARA:                             # nao saiu do saguao: motivo e False, sem goto
+        print(f"sessao porta: vega {venceu} reles {r1} {r2} {r3} saguao {saguao} fora {fora}: nao saiu para Voltara")
+        return False
     alvo = L.gba("Voltara", 41, 31)
     celulas = [(bx, by) for bx in range(7, 9) for by in range(1, 3)]
     npcs = {L.gba("Voltara", *p) for p in ((27, 18), (12, 20), (40, 20), (20, 26), (32, 40), (50, 37))}

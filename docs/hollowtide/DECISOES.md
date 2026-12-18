@@ -195,6 +195,12 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
 - **Selvagens:** a tabela da Route 12 de Kanto (92) passa a ter terra, surf e pesca do GBA, na conversão de sempre
   (`convert_encounters.py`). O surf abre com a HM03 da Nami, como no GBA. _Por quê:_ fiel ao GBA.
 - **Música:** fica a do header da Route 12 de Kanto. Está em aberto com o diretor.
+- **Teste (`qa_voltara_ginasio.py`, regressão 73):** na sessão da porta, o teste agora espera até 540 quadros pela luta
+  com o recruta 2 do saguão, depois de descer pelo elevador (antes eram 360). Se o jogador não sair para Voltara, o
+  teste falha com o motivo, em vez de dar erro no `goto`. O jogo não mudou. _Por quê:_ o recruta (6,3) vê o jogador
+  chegar em (3,3), anda até ele e só abre a fala uns 390 quadros depois do passo no elevador. Com a espera curta, a luta
+  começava dentro do `goto` do saguão, com o `fight()` do `qa_cap1`, que perdeu. O jogador acordava em casa e o `goto`
+  de Voltara dava `KeyError`. Nenhuma conferência saiu.
 
 ## 18/12 Cap. 12 músicas
 - **Onde entram:** cinco sequências novas nas vagas vazias do SDAT do HGSS entre `SEQ_BGM_END` e os efeitos do Platinum
