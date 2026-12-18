@@ -153,6 +153,40 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 17/12 Cap. 12 etapa 2b
+- **Cume (Palm240_*):** Tavinho em (11,6) e Doge em (12,15), escondido até a cena (`FLAG_HT_HIDE_SUMMIT_DOGE`, ligada
+  pelo header ao carregar o mapa antes do epílogo). Os gatilhos (11-12,9) fazem a cena do GBA: o jogador olha para cima,
+  o Tavinho fala, o Kyogre grita e vem a luta com o slot 476 (o time do GBA; o Kyogre com a Blue Orb vira Primal ao
+  entrar, recurso do próprio hg-engine). Depois: Medalhão de Atlas, o Doge chega, a entrega, `VAR_HT_EPILOGUE` = 1 e
+  warp para a câmara do epílogo. Falando com o Tavinho antes da luta, ele só olha (como no GBA).
+- **Vento:** o gatilho (7,14) na frente da boca da caverna mostra a fala do GBA e faz o jogador descer um passo até
+  `FLAG_HT_SUMMIT_DONE`. _Por quê:_ `Palm242_HollowWind`.
+- **Epílogo ("Marine Cave", `D52R0103`):** o Rayquaza vira o Kyogre (boneco parado do HGSS, no lugar onde a câmara do
+  Kyogre o mostra) e o Doge fica 5 tiles abaixo, como no GBA. A cena roda pela tabela de quadros do header
+  (`VAR_HT_EPILOGUE` = 1): o jogador fica invisível (e o Pokémon que o segue, se houver), as três falas, o brilho da orbe
+  (`SEQ_SE_GS_TAMA`, o equivalente do `SE_ORB`/`SE_TAMA`), o Kyogre some, `VAR_HT_EPILOGUE` = 2 e a volta ao cume (11,8).
+- **Fim (Palm240_Ending):** tabela de quadros do cume com `VAR_HT_EPILOGUE` = 2: as falas da volta, a tela final e o
+  Mega Ring; a variável vai a 3. Depois o Doge fica em (12,7) olhando para baixo (script do header).
+- **Tela escura com texto:** no GBA a entrega e a frase final aparecem com a tela já escura. No HGSS o escurecimento é
+  o brilho das duas telas inteiras e apaga também a caixa de texto (testado: tela toda preta e o script parado na fala).
+  A fala vem logo antes de escurecer; na tela final a tela fica escura ~1,5 s e volta. _Por quê:_ sem comando de script
+  para escurecer só o mapa; mostrar texto no preto pediria código novo no hg-engine.
+- **Mega Ring:** quem entrega é o Doge, no fim, com a dica da caverna, e pela fala dele se o jogador sair antes (decisão
+  do diretor registrada no GBA, auditoria seção 33). O item é o `ITEM_MEGA_RING` do hg-engine; além dele, a cena liga a
+  `FLAG_MEGA_EVOLUTION_ENABLED` (2518). _Por quê:_ no GBA ter o Mega Ring libera a Mega Evolução; no hg-engine quem
+  libera o botão é essa flag (reservada pelo próprio hg-engine, sem uso no HGSS).
+- **Bonecos provisórios:** Doge = o da Liga (`SPRITE_WATARU`) no cume e no epílogo; Tavinho = o Red do HGSS
+  (`SPRITE_RED`), o mesmo do retrato de batalha dele (classe `PKMN_TRAINER_RED`, slot 476).
+- **Músicas provisórias (pontos de troca):** antes da luta, `HT_MUS_TAVINHO` no overlay 0949 = `SEQ_GS_VS_KODAI` (a luta
+  contra Kyogre/Groudon do HGSS; no GBA `MUS_VS_KYOGRE_GROUDON`); a luta segue a classe do slot 476; epílogo,
+  `HT_MUS_EPILOGO` no overlay 0135 = a do header da câmara (no GBA `MUS_ABNORMAL_WEATHER`); montanha, a dos headers 32
+  e 90 (`armips/asm/hollowtide_cabecalhos.s`).
+- **Clima:** trilha, crista e cume com trovoada (byte do clima dos headers 32 e 90 = 4), como o
+  `WEATHER_RAIN_THUNDERSTORM` do GBA. **Pendente:** o sol depois do epílogo (`Palm24x_Sunny`). O HGSS não tem comando de
+  script para trocar o clima; pediria um gancho no hg-engine. Até lá a trovoada continua depois do epílogo.
+- **Hóspede da pousada:** as duas variantes do GBA (`Palm182_InnGuest`): os trens depois de Voltara e a trilha do cume
+  no pós-jogo (esta vale primeiro).
+
 ## 17/12 Cap. 12 etapa 2a
 - **Flags livres de verdade:** as 8 bolas da montanha usavam flags de bolas de outros mapas (Mt. Silver de dentro,
   Diglett's Cave, Mt. Mortar, Bell Tower). Agora têm flags próprias em `flags.json` (`FLAG_HT_STORM_TRAIL_ITEM_1-3`,

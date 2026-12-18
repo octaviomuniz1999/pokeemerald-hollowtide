@@ -65,6 +65,15 @@
 +Nami: Teach Surf to a Pokémon\nthat can swim, and the lakes and\rthe sea are yours to explore.\rRivers, coves, the lake at Horizon…\nThere’s a lot out there to see!
  The door’s closed...\rIt needs two passwords\nto open it.
  The door’s closed...\r{STRVAR_1 3, 0, 0} entered the\ntwo passwords.\rThe door opened!\r
+--- a/data/text/custom/150.txt
++++ b/data/text/custom/150.txt
+@@ -1,3 +1,3 @@
+-RAYQUAZA: Kiyuryursheeah!\r
+-RAYQUAZA disappeared...
+-RAYQUAZA: Kiyuryursheeah!
++Marine Cave, Hoenn.
++Doge: Rest, big guy.\rWe’ll take care of the rest.
++Kyogre returned to the depths of the\nMarine Cave, sealed with the Blue Orb.
 --- a/data/text/custom/190.txt
 +++ b/data/text/custom/190.txt
 @@ -1,9 +1,9 @@
@@ -538,7 +547,7 @@
  The Director of the Radio Station\nsure was happy.\rHe said they’re back on the air,\nbecause the Power Plant is running\fsmoothly again.
 --- a/data/text/custom/478.txt
 +++ b/data/text/custom/478.txt
-@@ -1,5 +1,8 @@
+@@ -1,5 +1,10 @@
 -Mr. Fuji does live here, but he’s\naway now.\rHe should be at the House of Memories.
 -Can you believe it?\rSome people get bored with taking\ncare of Pokémon.\rGrandpa takes in such poor homeless\nPokémon and takes care of them.
 +Welcome to the Passway Inn!\rTravelers have slept under this roof\nsince before the roads were paved.
@@ -549,6 +558,8 @@
 +Would you like to rest for the night?\nIt’s on the house for young trainers.
 +Good morning! You and your Pokémon\nlook well rested.\rSafe travels!
 +The door is always open. Come back\nwhenever you’re tired.
++Voltara has power again, and the\ntrains are running!\rI’ll ride all the way to Ferralia.
++They opened the trail to the summit.\rLook at those clouds… I’ll stay right\nhere by the fire, thank you.
 \ No newline at end of file
 --- a/data/text/custom/479.txt
 +++ b/data/text/custom/479.txt
@@ -1615,7 +1626,7 @@
  Water-type Pokémon aren’t found\nin the sea alone.\fThey go wherever there is water.
 --- a/data/text/custom/636.txt
 +++ b/data/text/custom/636.txt
-@@ -1 +1,12 @@
+@@ -1 +1,27 @@
  Mt. Silver
 +Pokémon League Field Post\nMedical care for trainers and Pokémon.
 +Hiker: Whew! The storm’s gone, and the\nmountain’s Pokémon came back.\rThe ones in this cave are the toughest\nI’ve ever seen. Salamence, Garchomp…\rIf you want to get stronger,\nthis is the place. Just don’t\rpush too far from the exit!
@@ -1628,6 +1639,21 @@
 +Nurse Joy hurried up from the post\nand healed your Pokémon!\rJoy: There, all better. Rest a moment\nbefore you go up.
 +Cynthia: The summit is at the top of\nthis staircase.\rThere’s no one else on the way.\nWhatever you find up there… don’t\rface it alone in your heart.
 +Leon: Past the gorge, there’s a nurse\nfrom the League.\rShe came all the way up here to look\nafter the Champions’ teams.
++???: …So the League sent someone else.\rTavinho: I’m Tavinho. I used to be\nthe Champion.\rI caught Kyogre. I stopped those\npeople from using it.\rI thought I could master the orb.\rThere was always something that needed\nprotecting. I just had to be stronger.
++Tavinho: If I can’t protect everyone…\nwho will?\rTurn back… or show me you can carry\nthis weight better than I can!
++{STRVAR_1 3, 0, 0}’s Atlas Medallion slipped out\nand caught the last light of the storm.\rTavinho: That dog… Atlas.\rThe one who walks beside anyone who\nneeds company on the road.\rYour mom gave you that, didn’t she?\nSo you’d never walk alone.
++Tavinho: I spent so long trying to be\nstrong for everyone…\rthat I forgot I could need someone\ntoo.
++Doge: Tavinho!\rYou were always there when we needed\nyou. Now it’s our turn.
++Tavinho: Doge…\rNo one has to carry the world\nalone… I used to say that myself.
++Tavinho handed Kyogre’s Poké Ball and\nthe Blue Orb to Doge.\rDoge climbed onto his Mega Latios\nand flew south, toward Hoenn…
++Hours later, Doge came back to the\nsummit.\rThe storm was gone.
++Doge: Kyogre is resting in the Marine\nCave, sealed with the orb.\rAnd you, Tavinho… next time, try\ntalking to us before catching a\rlegendary that can destroy the world.\rHAHAHA!
++No one has to carry the world alone.
++Tavinho: Thank you, {STRVAR_1 3, 0, 0}.\rI’ll come down from the mountain soon.\nI have a lot of people to apologize to.
++Doge: A friendly rematch someday?\nYou, me and Tavinho.\rJust not in a storm. HAHAHA!
++Doge: Oh, one more thing, {STRVAR_1 3, 0, 0}.\rTake this. It’s a Mega Ring, with a\nKey Stone set in it.\rYou saw what Pkas’s Charizard\nand my Latios can do. A\rChampion should have one too.
++Doge: A Key Stone needs a Mega Stone\nheld by the right Pokémon.\rThe strongest Pokémon of this mountain\nlive in the cave beside the summit. They\rsay a few stones are hidden in there… if\nyou can handle the climb.
++A fierce wind howls out of the cave.\rIt’s impossible to go in while the\nstorm is raging.
 \ No newline at end of file
 --- a/data/text/custom/740.txt
 +++ b/data/text/custom/740.txt

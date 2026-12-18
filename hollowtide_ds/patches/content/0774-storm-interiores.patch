@@ -182,16 +182,43 @@
 \ No newline at end of file
 --- a/data/eventdata/zone_event/478_D52R0103.json
 +++ b/data/eventdata/zone_event/478_D52R0103.json
-@@ -7,7 +7,7 @@
-       "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_RAYQUAZA",
+@@ -4,10 +4,10 @@
+   "object_events": [
+     {
+       "id": "obj_D52R0103_follower_mon_static_rayquaza",
+-      "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_RAYQUAZA",
++      "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_KYOGRE",
        "movement_type": 0,
        "trainer_type": 0,
 -      "hidden_flag": "FLAG_HIDE_EMBEDDED_TOWER_RAYQUAZA",
-+      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
++      "hidden_flag": "FLAG_NOTHING",
        "script": "_EV_scr_seq_D52R0103_000 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -24,9 +24,11 @@
+@@ -18,15 +18,34 @@
+       "x": 16,
+       "z": 11,
+       "y": 0
++    },
++    {
++      "id": 1,
++      "graphics_id": "SPRITE_WATARU",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": "FLAG_NOTHING",
++      "script": "_EV_scr_seq_D52R0103_002 + 1",
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 0,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 16,
++      "z": 16,
++      "y": 0
+     }
+   ],
+   "warp_events": [
      {
        "x": 16,
        "z": 29,
@@ -222,28 +249,34 @@
  	.balign 4
 --- a/data/scr_seq/scr_seq_0396_D52R0103_hdr.s
 +++ b/data/scr_seq/scr_seq_0396_D52R0103_hdr.s
-@@ -23,18 +23,5 @@
+@@ -22,19 +22,15 @@
+ .include "data/scr_seq/include/event_D52R0103.inc"
  
  
++.include "data/scr_seq/include/hollowtide_flags.inc"
++
  .data
 -
 -
--	.byte 1
+ 	.byte 1
 -	.word scr_seq_D52R0103_map_scripts_2-.-4
 -	.byte 4
 -	.hword 3, 0
 -	.byte 2
 -	.hword 4, 0
++	.word scr_seq_D52R0103_map_scripts_1-.-4
  	.byte 0
--
+ 
 -scr_seq_D52R0103_map_scripts_2:
 -	.hword VAR_SCENE_EMBEDDED_TOWER, 5, 2
--	.hword 0
--
++scr_seq_D52R0103_map_scripts_1:
++	.hword VAR_HT_EPILOGUE, 1, 2
+ 	.hword 0
+ 
  	.balign 4
 --- a/data/scr_seq/include/event_T31.inc
 +++ b/data/scr_seq/include/event_T31.inc
-@@ -4,6 +4,11 @@
+@@ -4,6 +4,17 @@
  .equ _EV_scr_seq_T31_000, 0
  .equ _EV_scr_seq_T31_001, 1
  .equ _EV_scr_seq_T31_002, 2
@@ -252,6 +285,12 @@
 +.equ _EV_scr_seq_T31_005, 5
 +.equ _EV_scr_seq_T31_006, 6
 +.equ _EV_scr_seq_T31_007, 7
++.equ _EV_scr_seq_T31_008, 8
++.equ _EV_scr_seq_T31_009, 9
++.equ _EV_scr_seq_T31_010, 10
++.equ _EV_scr_seq_T31_011, 11
++.equ _EV_scr_seq_T31_012, 12
++.equ _EV_scr_seq_T31_013, 13
  
  .equ obj_T31_monstarball, 0
  .equ obj_T31_gsmiddleman1, 1
@@ -298,15 +337,17 @@
  
 --- a/armips/asm/hollowtide_cabecalhos.s
 +++ b/armips/asm/hollowtide_cabecalhos.s
-@@ -7,6 +7,7 @@
+@@ -7,6 +7,9 @@
  MAP_HEADERS equ 0x020F6BE0
  MAP_HEADER_SIZE equ 24
  MAP_R16R0301 equ 422
 +MAP_D41R0105 equ 462
++MAP_R28 equ 32
++MAP_T31 equ 90
  
  .open "base/arm9.bin", 0x02000000
  
-@@ -19,4 +20,11 @@
+@@ -19,4 +22,18 @@
  .halfword 1021
  .halfword 1021
  
@@ -316,5 +357,12 @@
 +// 636, o do MAP_T31 (crista e cume), onde fica a fala do montanhista (texts.json)
 +.org MAP_HEADERS + MAP_D41R0105 * MAP_HEADER_SIZE + 10
 +.halfword 636
++
++// Storm Mountain (17/12, Cap. 12 etapa 2b): chuva com trovoes na trilha (MAP_R28) e na crista e no cume
++// (MAP_T31), como no GBA (WEATHER_RAIN_THUNDERSTORM): +20 = clima do header, 4 = trovoada
++.org MAP_HEADERS + MAP_R28 * MAP_HEADER_SIZE + 20
++.byte 4
++.org MAP_HEADERS + MAP_T31 * MAP_HEADER_SIZE + 20
++.byte 4
 +
  .close

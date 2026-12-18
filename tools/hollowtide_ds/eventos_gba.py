@@ -106,6 +106,10 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                    script 006 do overlay 0949 (Cynthia de lado); a Joy e a Chansey na cabana (0774);
                                    .equ dos scripts novos do R28 e do T31. Os scripts: overlays 0223 (trilha), 0949
                                    (crista), 0219 (cabana). A musica da luta da Cynthia: 0775, feito a mao)
+                                   (17/12, etapa 2b: Tavinho, Doge, a cena e o vento no cume (0773); o header do T31
+                                   ganha o tipo 2 (Doge escondido) e a tabela de quadros do fim; o epilogo com o Kyogre,
+                                   o Doge e a tabela de quadros da cena (0774); trovoada nos headers 32 e 90. Scripts:
+                                   overlays 0949 (cume) e 0135 (epilogo))
 Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
@@ -1498,9 +1502,28 @@ ZONAS = {
                                {"de": "087_T31", "script": "std_itemball_t31_reaper_cloth", "mapa": "StormTrail",
                                 "gba": (10, 18), "lado": "baixo", "campos": {"script": "_EV_scr_seq_T31_007 + 1",
                                                                            "graphics_id": "SPRITE_GSMAN3",
-                                                                           "hidden_flag": "FLAG_NOTHING"}}],
+                                                                           "hidden_flag": "FLAG_NOTHING"}},
+                               # (17/12, etapa 2b) o cume (Palm240_*): o Tavinho (11,6, olhando para baixo; objeto 7,
+                               # script 008) com o boneco provisorio do Red (o retrato de batalha dele no GBA e no DS
+                               # e o do Red), e o Doge (12,15, olhando para cima; objeto 8, script 009) com o provisorio
+                               # da Liga (SPRITE_WATARU), escondido pela FLAG_HT_HIDE_SUMMIT_DOGE ate a cena (o header
+                               # liga a flag antes do epilogo e desliga depois, script 012)
+                               {"de": "087_T31", "script": "std_itemball_t31_reaper_cloth", "mapa": "StormSummit",
+                                "gba": (11, 6), "lado": "baixo", "campos": {"script": "_EV_scr_seq_T31_008 + 1",
+                                                                          "graphics_id": "SPRITE_RED",
+                                                                          "hidden_flag": "FLAG_NOTHING"}},
+                               {"de": "087_T31", "script": "std_itemball_t31_reaper_cloth", "mapa": "StormSummit",
+                                "gba": (12, 15), "lado": "cima", "campos": {"script": "_EV_scr_seq_T31_009 + 1",
+                                                                          "graphics_id": "SPRITE_WATARU",
+                                                                          "hidden_flag": _FLAGS["FLAG_HT_HIDE_SUMMIT_DOGE"]}}],
                     novos_coord=[{"script": "_EV_scr_seq_T31_004 + 1", "mapa": "StormRidge", "gba": (17, 14), "width": 2,
-                                  "length": 1, "value": 0, "var": "VAR_TEMP_x4005"}],                   # Cynthia
+                                  "length": 1, "value": 0, "var": "VAR_TEMP_x4005"},                   # Cynthia
+                                 # (17/12, etapa 2b) a cena do Tavinho (11-12,9; Palm240_Scene, script 010) e o vento na
+                                 # frente da boca da caverna (7,14; Palm242_HollowWind, script 011)
+                                 {"script": "_EV_scr_seq_T31_010 + 1", "mapa": "StormSummit", "gba": (11, 9), "width": 2,
+                                  "length": 1, "value": 0, "var": "VAR_TEMP_x4005"},
+                                 {"script": "_EV_scr_seq_T31_011 + 1", "mapa": "StormSummit", "gba": (7, 14), "width": 1,
+                                  "length": 1, "value": 0, "var": "VAR_TEMP_x4005"}],
                     novos_bg=[{"script": "_EV_scr_seq_T31_003 + 1", "type": 1, "mapa": "StormRidge", "gba": (16, 37),
                                "player_facing_dir": 4}],
                     novos_warp=[((13, 37), "MAP_R26R0101", 0, "StormRidge"), ((7, 13), "MAP_D41R0105", 0, "StormSummit")]),
@@ -1543,8 +1566,19 @@ ZONAS = {
     # epilogo (PalmMarineEpilogue, a cena do Kyogre) = a camara da Embedded Tower (D52R0103, onde o HGSS mostra o Kyogre e
     # o Groudon). O Rayquaza sai; o Kyogre, o Doge e a cena sao da etapa 2 (no GBA entra e sai por warpsilent do cume). A
     # porta do corredor (16,29), que o GBA nao tem, volta para a boca da caverna do cume (warp 3 do MAP_T31)
-    "478_D52R0103": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
-                         esconder={"_EV_scr_seq_D52R0103_000 + 1"}, destinos={0: ("MAP_T31", 3)}),
+    # (17/12, etapa 2b) a cena (Palm241_Scene): o objeto do Rayquaza vira o Kyogre (o boneco parado do HGSS, o mesmo da
+    # camara do Kyogre, D52R0102, no mesmo lugar: 16,11), e o Doge (provisorio da Liga, SPRITE_WATARU) fica 5 abaixo
+    # (16,16), olhando para cima, como no GBA (Kyogre 9,22, Doge 9,27). O jogador chega 3 a direita e 1 acima do Doge
+    # (19,15; no GBA 12,26) e fica invisivel; a cena e o script 001 do overlay 0135, pela tabela de quadros do header
+    # (VAR_HT_EPILOGUE = 1)
+    "478_D52R0103": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                         objetos={"_EV_scr_seq_D52R0103_000 + 1": ((16, 11), None, {
+                             "graphics_id": "SPRITE_FOLLOWER_MON_STATIC_KYOGRE", "hidden_flag": "FLAG_NOTHING"})},
+                         novos_obj=[{"de": "087_T31", "script": "std_itemball_t31_reaper_cloth", "pos": (16, 16),
+                                     "lado": "cima", "campos": {"script": "_EV_scr_seq_D52R0103_002 + 1",
+                                                                "graphics_id": "SPRITE_WATARU",
+                                                                "hidden_flag": "FLAG_NOTHING"}}],
+                         destinos={0: ("MAP_T31", 3)}),
     # Liga etapa 2 (16/12): o saguao da Liga (GBA EverGrandeCity_PokemonLeague_1F) no saguao do Indigo Plateau. O GBA tem
     # dois guardas na porta das salas; o HGSS tem um (counterm, na frente da porta, 11,8): o 2o e uma copia dele ao lado
     # (12,8; objeto 9, usado pelo script 008 do overlay 0819). Saem o gatilho do rival (o canone nao tem rival) e ficam
@@ -1675,10 +1709,20 @@ def storm_trilha(hg, out):
     os.remove(os.path.join(out, "0773.tmp"))
     # (17/12, etapa 2a) o header do T31 roda o script 006 do overlay 0949 a cada carga dos objetos (tipo 3, como o
     # D02R0103 do HGSS, que move objetos ao carregar): com a Cynthia vencida, ela fica de lado (Palm230_OnTransition)
-    for suf, tab in (("_R28_hdr.s", ""), ("_T31_hdr.s", "\t.byte 3\n\t.hword 7, 0\n")):
+    # (17/12, etapa 2b) e, como o Palm240_OnTransition/OnFrame do cume: o 012 ao carregar o mapa, antes dos objetos
+    # (tipo 2, como o do Mt. Silver do HGSS): antes do epilogo liga a FLAG_HT_HIDE_SUMMIT_DOGE, depois desliga; o 006
+    # tambem poe o Doge em (12,7) olhando para baixo depois do epilogo; a tabela de quadros (tipo 1) roda o 013 (o fim,
+    # Palm240_Ending) com VAR_HT_EPILOGUE = 2, na volta do epilogo
+    t31 = ("\t.byte 1\n\t.word scr_seq_T31_map_scripts_1-.-4\n\t.byte 2\n\t.hword 13, 0\n\t.byte 3\n\t.hword 7, 0\n"
+           "\t.byte 0\n\nscr_seq_T31_map_scripts_1:\n\t.hword VAR_HT_EPILOGUE, 2, 14\n\t.hword 0\n\n")
+    inc = '.include "data/scr_seq/include/hollowtide_flags.inc"\n\n'
+    for suf, tab, extra in (("_R28_hdr.s", "", ""), ("_T31_hdr.s", t31, inc)):
         rel = next(f"data/scr_seq/{n}" for n in sorted(os.listdir(os.path.join(hg, "data/scr_seq"))) if n.endswith(suf))
         old = open(os.path.join(hg, rel)).read()
-        parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n" + tab + "\t.byte 0\n\t.balign 4\n"))
+        k_ = old.index(".data\n")
+        cab = old[:k_] + extra
+        corpo = tab + "\t.balign 4\n" if tab.endswith("\n\n") else tab + "\t.byte 0\n\t.balign 4\n"
+        parts.append(diff(rel, old, cab + ".data\n" + corpo))
     open(os.path.join(out, "0773-storm-trilha-eventos.patch"), "w").write("".join(parts))
     storm_interiores(hg, out)
 
@@ -1692,13 +1736,19 @@ def storm_interiores(hg, out):
     for z_ in ("267_R26R0101", "416_D41R0105", "478_D52R0103"):
         zona(hg, out, z_, "0774.tmp"); parts.append(open(os.path.join(out, "0774.tmp")).read())
     os.remove(os.path.join(out, "0774.tmp"))
-    for suf in ("_D41R0105_hdr.s", "_D52R0103_hdr.s"):
+    # (17/12, etapa 2b) o header do epilogo ganha a tabela de quadros: com VAR_HT_EPILOGUE = 1 (vindo do cume) roda o
+    # script 001 do overlay 0135, a cena do Kyogre (Palm241_OnFrame)
+    epi = ("\t.byte 1\n\t.word scr_seq_D52R0103_map_scripts_1-.-4\n\t.byte 0\n\n"
+           "scr_seq_D52R0103_map_scripts_1:\n\t.hword VAR_HT_EPILOGUE, 1, 2\n\t.hword 0\n\n\t.balign 4\n")
+    for suf, corpo, extra in (("_D41R0105_hdr.s", "\t.byte 0\n\t.balign 4\n", ""),
+                              ("_D52R0103_hdr.s", epi, '.include "data/scr_seq/include/hollowtide_flags.inc"\n\n')):
         rel = next(f"data/scr_seq/{n}" for n in sorted(os.listdir(os.path.join(hg, "data/scr_seq"))) if n.endswith(suf))
         old = open(os.path.join(hg, rel)).read()
-        parts.append(diff(rel, old, old[:old.index(".data\n")] + ".data\n\t.byte 0\n\t.balign 4\n"))
+        k_ = old.index(".data\n")
+        parts.append(diff(rel, old, old[:k_] + extra + ".data\n" + corpo))
     # scripts novos: T31 003 (placa) e D41R0105 002 (montanhista), etapa 1b; (17/12, etapa 2a) T31 004-006 (Cynthia), 007 (Leon) e
-    # R28 002-005 (cenas e falas do Steven e do Leon)
-    for mapa_, n0, n1 in (("T31", 3, 7), ("D41R0105", 2, 2), ("R28", 2, 5)):
+    # R28 002-005 (cenas e falas do Steven e do Leon); (17/12, etapa 2b) T31 008-013 (Tavinho, Doge, cena, vento, header, fim)
+    for mapa_, n0, n1 in (("T31", 3, 13), ("D41R0105", 2, 2), ("R28", 2, 5)):
         rel = f"data/scr_seq/include/event_{mapa_}.inc"
         old = open(os.path.join(hg, rel)).read()
         k_ = old.index(f".equ _EV_scr_seq_{mapa_}_{n0 - 1:03d}, {n0 - 1}\n") + len(f".equ _EV_scr_seq_{mapa_}_{n0 - 1:03d}, {n0 - 1}\n")
@@ -1720,7 +1770,14 @@ def storm_interiores(hg, out):
           "// 636, o do MAP_T31 (crista e cume), onde fica a fala do montanhista (texts.json)\n"
           ".org MAP_HEADERS + MAP_D41R0105 * MAP_HEADER_SIZE + 10\n.halfword 636\n")
     assert a_ in old and "\n.close" in old
-    new = old.replace(a_, a_ + "MAP_D41R0105 equ 462\n")
+    # (17/12, etapa 2b) o clima da Storm Mountain: chuva com trovoes (GBA WEATHER_RAIN_THUNDERSTORM nos tres mapas) nos
+    # headers da trilha (MAP_R28) e da crista/cume (MAP_T31): byte +20 do header = 4 (trovoada do HGSS; o 2 e a chuva
+    # da Route 33). O sol depois do epilogo (Palm24x_Sunny) nao tem comando de script no HGSS: fica pendente
+    b_ += ("\n// Storm Mountain (17/12, Cap. 12 etapa 2b): chuva com trovoes na trilha (MAP_R28) e na crista e no cume\n"
+           "// (MAP_T31), como no GBA (WEATHER_RAIN_THUNDERSTORM): +20 = clima do header, 4 = trovoada\n"
+           ".org MAP_HEADERS + MAP_R28 * MAP_HEADER_SIZE + 20\n.byte 4\n"
+           ".org MAP_HEADERS + MAP_T31 * MAP_HEADER_SIZE + 20\n.byte 4\n")
+    new = old.replace(a_, a_ + "MAP_D41R0105 equ 462\nMAP_R28 equ 32\nMAP_T31 equ 90\n")
     k_ = new.rindex("\n.close")
     new = new[:k_] + "\n" + b_.rstrip("\n") + "\n" + new[k_:]
     parts.append(diff(rel, old, new))

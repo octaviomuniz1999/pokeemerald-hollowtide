@@ -1938,6 +1938,14 @@
   "7": {
    "gba": "Palm182_InnNo_Text",
    "_por_que": "Passway etapa 2 (02/12): fala do GBA (o estalajadeiro: overlay 0771, descanso que cura o time)"
+  },
+  "8": {
+   "gba": "Palm182_InnGuestTrains_Text",
+   "_por_que": "Cap. 12 etapa 2b (17/12): fala do GBA (a hospede depois de Voltara, FLAG_HT_VOLTARA_DONE; overlay 0771, script 001)"
+  },
+  "9": {
+   "gba": "Palm182_InnGuestStorm_Text",
+   "_por_que": "Cap. 12 etapa 2b (17/12): fala do GBA (a hospede no pos-jogo, FLAG_HT_POSTGAME_DATA: a trilha do cume aberta; vale antes da de Voltara, como no GBA)"
   }
  },
  "479": {
@@ -2727,6 +2735,21 @@
    "_por_que": "Liga etapa 3 (17/12): 2a fala do GBA de Doge no Hall da Fama (o registro), no lugar da 2a versao (genero) da do Lance"
   }
  },
+ "150": {
+  "_": "Epilogo do Cap. 12, \"Marine Cave\" (MAP_D52R0103, a camara da Embedded Tower; scripts 135 no overlay)",
+  "0": {
+   "gba": "Palm241_TextHoenn",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o epilogo (MAP_D52R0103, overlay 0135, script 001; troca as falas do Rayquaza do HGSS): o letreiro do lugar"
+  },
+  "1": {
+   "gba": "Palm241_TextDoge",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o epilogo (MAP_D52R0103, overlay 0135, script 001; troca as falas do Rayquaza do HGSS): o Doge com o Kyogre"
+  },
+  "2": {
+   "gba": "Palm241_TextSealed",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o epilogo (MAP_D52R0103, overlay 0135, script 001; troca as falas do Rayquaza do HGSS): o Kyogre selado"
+  }
+ },
  "636": {
   "_": "Storm Mountain (header MAP_T31, scripts 949 no overlay; tambem o banco da caverna MAP_D41R0105, scripts 106)",
   "1": {
@@ -2772,6 +2795,66 @@
   "11": {
    "gba": "Palm220_TextLeonAfter",
    "_por_que": "Cap. 12 etapa 2a (17/12): o Leon visto do alto da trilha (copia do objeto na zona do MAP_T31, script 007 do overlay 0949; a mesma fala do banco 371/4)"
+  },
+  "12": {
+   "gba": "Palm240_TextIntro",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 010): a cena, o Tavinho se apresenta"
+  },
+  "13": {
+   "gba": "Palm240_TextBattle",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 010): depois do grito do Kyogre, antes da luta (slot 476)"
+  },
+  "14": {
+   "gba": "Palm240_TextMedallion",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 010): o Medalhao de Atlas do jogador, depois da luta"
+  },
+  "15": {
+   "gba": "Palm240_TextTavinho1",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 010): o Tavinho, depois do Medalhao"
+  },
+  "16": {
+   "gba": "Palm240_TextDoge1",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 010): o Doge chega"
+  },
+  "17": {
+   "gba": "Palm240_TextTavinho2",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 010): a resposta do Tavinho"
+  },
+  "18": {
+   "gba": "Palm240_TextHandOver",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 010): a entrega da bola do Kyogre e da Blue Orb, com a tela escura"
+  },
+  "19": {
+   "gba": "Palm240_TextReturn",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 013): a volta do epilogo, horas depois"
+  },
+  "20": {
+   "gba": "Palm240_TextDoge2",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 013): o Doge conta do Kyogre selado"
+  },
+  "21": {
+   "gba": "Palm240_TextFinal",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 013): a tela final"
+  },
+  "22": {
+   "gba": "Palm240_TextTavinhoAfter",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 008): falar com o Tavinho depois"
+  },
+  "23": {
+   "gba": "Palm240_TextDogeAfter",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 009): falar com o Doge depois do Mega Ring"
+  },
+  "24": {
+   "gba": "Palm240_TextKeyStone",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, scripts 009 e 013): o Doge entrega o Mega Ring (decisao do diretor no GBA, auditoria secao 33)"
+  },
+  "25": {
+   "gba": "Palm240_TextKeyStoneHint",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, scripts 009 e 013): a dica da caverna, depois do Mega Ring"
+  },
+  "26": {
+   "gba": "Palm242_TextWind",
+   "_por_que": "Cap. 12 etapa 2b (17/12): o cume da Storm Mountain (overlay 0949, script 011): o vento na boca da caverna (7,14) antes do Tavinho"
   }
  },
  "371": {

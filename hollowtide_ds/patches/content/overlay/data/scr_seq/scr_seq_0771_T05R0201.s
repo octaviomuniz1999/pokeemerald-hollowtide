@@ -20,12 +20,15 @@
 #include "constants/species.h"
 
 .include "data/scr_seq/include/event_T05R0201.inc"
+.include "data/scr_seq/include/hollowtide_flags.inc"
 
 
 // Hollowtide (02/12, Passway etapa 2): a casa 1 de Lavender = a pousada de Passway (GBA PacifidlogTown_House1). O
 // estalajadeiro oferece descanso, que cura o time (Palm182_Innkeeper); a hospede (Palm182_InnGuest) diz a fala base: as
 // variantes dela (depois de Voltara e no pos-jogo) esperam as flags dessas partes. Os scripts 002-004 (os Pokemon da
 // casa de Lavender) ficam, mas os objetos saem da sala. Textos no banco 478.
+// (17/12, Cap. 12 etapa 2b) as variantes da hospede, como no GBA: depois de Voltara (FLAG_HT_VOLTARA_DONE) os trens,
+// no pos-jogo (FLAG_HT_POSTGAME_DATA, a trilha do cume aberta) as nuvens; a do pos-jogo vale primeiro.
 
 // text archive to grab from: 478.txt
 
@@ -71,8 +74,19 @@ _HT_InnNo:
 	releaseall
 	end
 
+// a hospede (Palm182_InnGuest)
 scr_seq_T05R0201_001:
+	goto_if_set FLAG_HT_POSTGAME_DATA, _HT_GuestStorm
+	goto_if_set FLAG_HT_VOLTARA_DONE, _HT_GuestTrains
 	simple_npc_msg 1
+	end
+
+_HT_GuestTrains:
+	simple_npc_msg 8
+	end
+
+_HT_GuestStorm:
+	simple_npc_msg 9
 	end
 
 scr_seq_T05R0201_002:
