@@ -2246,3 +2246,11 @@ de chão 14), com `_route12_por_que`.
     Rock e o Max Repel.
 - Na ROM só com `provas/visual`: `qa_tradepost` 24/24.
 - `flags.py`: sem nenhuma flag nova "deixou de ser exclusiva".
+
+**Regressão 73 (52/52).** Entraram `qa_route12` e `qa_route12_eventos`. O `qa_voltara_ginasio` falhou três vezes
+igual: o recruta 2 do saguão do Data Center leva ~390 quadros para chegar e falar, e o teste só esperava 360, então a
+luta caía no meio do caminho e era perdida. Corrigido só o teste (8cbc786c; o jogo não mudou) e o teste passou. A
+execução foi cortada pelo limite de tempo e retomada pelos marcadores. ROM de entrega `conteudo73.nds` (SHA-1
+ad7e216b…), com a ROM do Platinum presente.
+
+**Próxima etapa:** ferrovia, estalagem e página do Hollowtide nos créditos.

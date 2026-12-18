@@ -16,18 +16,21 @@ Atualizado em 18/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   tela escurecendo, Storm Trail (Steven, Leon), crista, cabana com Joy e Chansey, Cynthia (boneco e temas oficiais
   do Platinum), cume com Tavinho e Kyogre Primal, Doge entregando o Mega Ring, epílogo na Marine Cave e tela final;
   hóspede da pousada no pós-jogo. Músicas da montanha, caverna e epílogo convertidas do GBA.
-- Última entrega: pós-créditos + Cap. 12 (18/12, regressão 72, 50/50; SHA-1 d4ee3798…). Anterior: Liga inteira +
-  Voar (17/12).
+- Route 12 River Bend (rota opcional a oeste da Route 5): mapa do GBA, Artur, Bia, Nico, itens, placa e selvagens em
+  terra, surf e pesca (regressão 73, 52/52).
+- Última entrega: Route 12 (18/12, regressão 73, 52/52; SHA-1 ad7e216b…). Anterior: pós-créditos + Cap. 12 (18/12).
 
 ## Em andamento
 - Perguntas ao diretor (sem resposta = manter): mar de Tidemouth no alto da escada da Passway; frase final antes da
   tela escurecer; Doge chegando por trás e cobrindo o Pokémon seguidor; caverna menor que no GBA, boca da caverna com
   cara de estação, cabana por dentro é casa comum, mar visível do cume; instrumentos com qualidade reduzida (luta da
   Cynthia, trompa e cordas de Hoenn) ou trocar pelos do HeartGold; volume do encontro da Cynthia; músicas do Tavinho
-  e da cabana mantidas.
+  e da cabana mantidas; música da Route 12 (HeartGold ou Route 104 do original); rio da Route 12 continuando ao sul
+  até perto da Route 4; placas antigas da Route 5 com caixa de fala comum.
+- Pedido ao diretor: licença para apagar ROMs de teste antigas (disco quase cheio).
 
 ## Falta (ordem da história)
-1. Rota opcional 12; ferrovia, estalagem e página do Hollowtide nos créditos.
+1. Ferrovia, estalagem e página do Hollowtide nos créditos.
 2. Laboratório do Prof. Alex (deixado de lado por ordem do diretor).
 
 ## Problemas conhecidos
