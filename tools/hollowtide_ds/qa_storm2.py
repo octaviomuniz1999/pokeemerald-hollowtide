@@ -130,23 +130,56 @@ class Teste(Sessao):
         o = L.ORIGENS[mapa]
         return (w[1] - o[0], w[2] - o[1])
 
+    def parada(self, im):
+        """Espera o texto da caixa parar; devolve a ultima captura. Parado = duas amostras seguidas iguais (16 quadros):
+        o texto anda de 4 em 4 quadros com pausas de 8 (espacos), e uma amostra so de 8 em 8 podia cair na pausa e dar
+        a pagina por pronta no meio."""
+        d, iguais = self.d, 0
+        for _ in range(40):
+            d.wait(8)
+            im2 = d.emu.screenshot()
+            iguais = iguais + 1 if im2.crop(d.BOX).tobytes() == im.crop(d.BOX).tobytes() else 0
+            im = im2
+            if iguais >= 2:
+                break
+        return im
+
     def pagina(self, ultimo, limite=80):
         """Espera uma pagina nova (texto parado e diferente da ultima); devolve o recorte ou None."""
         d = self.d
         for _ in range(limite):
             im = d.emu.screenshot()
             if d.box_visible(im):
-                for _ in range(40):
-                    d.wait(8)
-                    im2 = d.emu.screenshot()
-                    if im2.crop(d.BOX).tobytes() == im.crop(d.BOX).tobytes():
-                        break
-                    im = im2
+                im = self.parada(im)
                 crop = im.crop(d.BOX).tobytes()
                 if crop != ultimo and d.box_visible(im):
                     return crop
             d.wait(10)
         return None
+
+    def falas(self, nome, limite=80, tecla="A"):
+        """Sessao.falas (qa_liga2) com a espera de texto parado de parada()."""
+        d = self.d
+        n, ultimo, calmo = 0, None, 0
+        for _ in range(limite):
+            im = d.emu.screenshot()
+            if d.box_visible(im):
+                calmo = 0
+                im = self.parada(im)
+                crop = im.crop(d.BOX).tobytes()
+                if crop != ultimo and d.box_visible(im):
+                    ultimo = crop
+                    n += 1
+                    im.crop((0, 0, 256, 192)).save(f"{self.pasta}/{nome}_p{n:02d}.png")
+                d.press(tecla, 4, 30)
+                continue
+            if not d.top_is_field():
+                break                                   # comecou a batalha
+            calmo += 1
+            if calmo >= 6:
+                break
+            d.wait(20)
+        return n
 
     def ler(self, nome, n, ultimo=None, k0=0):
         """Le n paginas (apertando A depois de cada). Devolve (lidas, ultima)."""

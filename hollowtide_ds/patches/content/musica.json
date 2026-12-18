@@ -1,0 +1,15 @@
+{"sequencias": [
+ {"seq": "SEQ_HT_CYNTHIA_ENCONTRO", "modelo": "SEQ_GS_E_MINAKI", "orcamento": 50000, "platinum": "SEQ_EYE_CHAMP",
+  "_por_que": "18/12 (diretor, 17/12 itens 5 e complemento): o tema de encontro da Cynthia e o oficial do Platinum (SEQ_EYE_CHAMP do pl_sound_data.sdat), tocado no aviso da Storm Ridge (overlay 0949, play_bgm). Player e prioridades do tema do Eusine (o provisorio de 17/12, que volta se a ROM do Platinum faltar). Ondas que o HGSS ja tem identicas na WAVE_ARC_BASIC ficam la; as outras vao num SWAR novo, inteiras se couberem no heap de som"},
+ {"seq": "SEQ_HT_VS_CYNTHIA", "modelo": "SEQ_GS_VS_CHAMP", "orcamento": 68000, "platinum": "SEQ_BA_CHANP",
+  "_por_que": "18/12 (diretor): o tema de luta da Cynthia e o oficial do Platinum (SEQ_BA_CHANP), pela classe TRAINERCLASS_CHAMPION_CYNTHIA (0775). As ondas do Platinum que faltam no HGSS (~106 KB) nao cabem no heap de som da luta (~78 KB livres para a musica na luta da crista, medido no QA de 18/12; orcamento de 68 KB com folga): as maiores sao reduzidas (metade da taxa ou menos, as de taxa alta) ate caber; a sequencia (notas, arranjo, instrumentos) e a oficial. Sem a ROM do Platinum: a luta do campeao do HGSS (a provisoria de 17/12)"},
+ {"seq": "SEQ_HT_ROUTE120", "modelo": "SEQ_GS_CHAMPROAD", "orcamento": 54000,
+  "midi": "sound/songs/midi/mus_route120.mid", "voicegroup": "route120", "volume_mestre": 80, "volume": 112,
+  "_por_que": "18/12 (diretor, 17/12 item 3): a musica da montanha e a do GBA (MUS_ROUTE120 na trilha, na crista e no cume), convertida do MIDI do repositorio com as amostras do proprio voicegroup do GBA (route120), nao um banco do HGSS. Player de campo (o da Champion Road, a provisoria de antes); as amostras maiores viram ADPCM e, se preciso, metade da taxa, para caber no heap de som do campo"},
+ {"seq": "SEQ_HT_CAVE_OF_ORIGIN", "modelo": "SEQ_GS_CHAMPROAD", "orcamento": 54000,
+  "midi": "sound/songs/midi/mus_cave_of_origin.mid", "voicegroup": "cave_of_origin", "volume_mestre": 80, "volume": 112,
+  "_por_que": "18/12 (diretor): a caverna do Steven (PalmStormHollow) toca MUS_CAVE_OF_ORIGIN no GBA; convertida do MIDI com o voicegroup cave_of_origin"},
+ {"seq": "SEQ_HT_ABNORMAL_WEATHER", "modelo": "SEQ_GS_CHAMPROAD", "orcamento": 54000,
+  "midi": "sound/songs/midi/mus_abnormal_weather.mid", "voicegroup": "abnormal_weather", "volume_mestre": 80, "volume": 112,
+  "_por_que": "18/12 (diretor): o epilogo do Kyogre (PalmMarineEpilogue) toca MUS_ABNORMAL_WEATHER no GBA (header do mapa); convertida do MIDI com o voicegroup abnormal_weather; no DS, header 526 e a cena (overlay 0135)"}
+]}

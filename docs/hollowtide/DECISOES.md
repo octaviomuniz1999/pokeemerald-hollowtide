@@ -153,6 +153,35 @@ GBA e DS compartilham cânone, personagens, narrativa e progressão; diferenças
   os ids dos objetos e dos scripts continuam válidos.
 - Depois da Jay, a saída oeste de Breezeport leva à Route 3 a pé; a ponte provisória para a Route 39 saiu.
 
+## 18/12 Cap. 12 músicas
+- **Onde entram:** cinco sequências novas nas vagas vazias do SDAT do HGSS entre `SEQ_BGM_END` e os efeitos do Platinum
+  (1362-1366, `SEQ_HT_*`, patch 0776), montadas na ROM pronta por `sdat_musica.py` a partir de `musica.json` (passo
+  novo do `build.sh`). Os bancos novos ficam nas vagas 739-743. _Por quê:_ nenhuma música usada em Lunia é trocada; um
+  banco acrescentado no fim da lista (≥ 778) não carrega no jogo (testado).
+- **Cynthia (encontro e luta):** as sequências oficiais do Platinum EUA (`SEQ_EYE_CHAMP` no aviso da Storm Ridge,
+  `SEQ_BA_CHANP` na luta, pela classe `TRAINERCLASS_CHAMPION_CYNTHIA` com a combinação nova
+  `ANIM_MUSIC_COMBO_HT_CYNTHIA`; a animação de entrada continua a do campeão). O build tira as sequências e as ondas da
+  ROM do Platinum do diretor (`HT_PLATINUM_ROM` ou `../platinum/platinum_us.nds` ao lado da pasta da ROM do HeartGold,
+  SHA-1 conferido); nada do Platinum vai para o git. Sem a ROM, as vagas recebem as provisórias de 17/12 (tema do
+  Eusine e luta do campeão do HGSS) e o build segue com aviso.
+- **Memória do som:** o HGSS deixa ~430 KB de amostras comuns e os efeitos sonoros sempre carregados; para a música do
+  momento sobram ~62 KB no campo e ~78 KB na luta da crista (medido). As ondas do Platinum que o HGSS já tem iguais
+  ficam com as dele; o tema de encontro cabe inteiro; o de luta precisa de ~106 KB de ondas que o HGSS não tem, então
+  as maiores tocam com metade da taxa (algumas, de taxa alta, com 1/4 ou 1/8). Notas, arranjo e instrumentos são os do
+  Platinum. _Por quê:_ é o único jeito de a luta ter som sem tirar efeitos sonoros do jogo.
+- **Hoenn (Route 120, Cave of Origin, Abnormal Weather):** convertidas dos MIDIs do repositório GBA com as amostras do
+  próprio voicegroup de cada música (não com um banco do HGSS): Route 120 na trilha, na crista e no cume (headers 32 e
+  90), Cave of Origin na caverna do Steven (462) e Abnormal Weather no epílogo (header 526 e a cena, overlay 0135), como
+  no GBA. Volume do MIDI corrigido para a escala do DS; as vozes do Game Boy (quadrada, onda, ruído) viram amostras curtas.
+  Para caber na memória do campo, algumas amostras grandes viram ADPCM e poucas (trompa, cordas) tocam com metade ou 1/4
+  da taxa. _Por quê:_ decisão do diretor (17/12, item 3): as músicas do jogo original, não equivalentes do HeartGold.
+- **Fica como estava:** a música do Tavinho antes da luta (`SEQ_GS_VS_KODAI`, o arranjo do HGSS do mesmo tema do GBA) e a
+  da cabana da Joy (header do HGSS).
+- **Teste (`qa_storm2.py`):** a página só conta como pronta com o texto parado por duas amostras seguidas (16 quadros).
+  _Por quê:_ o texto anda de 4 em 4 quadros com pausas de 8; com a música nova o tempo mudou 2 quadros e a amostra única
+  caía na pausa, dando "Will you turn back?" por pronta antes do fim (o menu SIM/NÃO do jogo aparece 8 quadros depois
+  do texto nas duas versões; não é atraso do jogo).
+
 ## 17/12 Cap. 12 etapa 2b
 - **Cume (Palm240_*):** Tavinho em (11,6) e Doge em (12,15), escondido até a cena (`FLAG_HT_HIDE_SUMMIT_DOGE`, ligada
   pelo header ao carregar o mapa antes do epílogo). Os gatilhos (11-12,9) fazem a cena do GBA: o jogador olha para cima,

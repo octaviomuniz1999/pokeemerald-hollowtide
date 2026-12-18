@@ -1,20 +1,37 @@
 --- a/src/music_tables.c
 +++ b/src/music_tables.c
-@@ -91,6 +91,10 @@
+@@ -53,6 +53,10 @@
+     [ANIM_MUSIC_COMBO_JOHTO_WILD_THEME] = { 0xFFFF, SEQ_GS_VS_NORAPOKE },
+     [ANIM_MUSIC_COMBO_KIMONO_GIRL] = { 0x2D, SEQ_GS_VS_TRAINER },
+     [ANIM_MUSIC_COMBO_RED] = { 0x2E, SEQ_GS_VS_CHAMP },
++    // Hollowtide (18/12, Cap. 12): a luta da Cynthia na Storm Ridge = o tema de luta do Platinum (SEQ_HT_VS_CYNTHIA,
++    // copiado do Platinum no build por tools/hollowtide_ds/sdat_musica.py; sem a ROM do Platinum a vaga recebe a
++    // musica do campeao do HGSS). A animacao de entrada fica a do campeao (0x21), como na provisoria de 17/12
++    [ANIM_MUSIC_COMBO_HT_CYNTHIA] = { 0x21, SEQ_HT_VS_CYNTHIA },
+     // (***END OF VANILLA ENTRIES***)
+ };
+ 
+@@ -91,6 +95,9 @@
      { TRAINERCLASS_TEAM_ROCKET_F, ANIM_MUSIC_COMBO_ROCKET_GRUNTS * 4 },
      { TRAINERCLASS_KIMONO_GIRL, ANIM_MUSIC_COMBO_KIMONO_GIRL * 4 },
      { TRAINERCLASS_PKMN_TRAINER_RED, ANIM_MUSIC_COMBO_RED * 4 },
-+    // Hollowtide (17/12, Cap. 12 etapa 2a): luta da Cynthia na Storm Ridge (slot 503). PROVISORIO: a musica do campeao
-+    // do HGSS (a do Lance); a definitiva (tema de luta do Platinum) troca esta linha. Ponto de troca anotado no
-+    // overlay 0949 (HT_MUS_CYNTHIA_ENCONTRO, a do encontro)
-+    { TRAINERCLASS_CHAMPION_CYNTHIA, ANIM_MUSIC_COMBO_LANCE * 4 },
++    // Hollowtide (17/12, Cap. 12 etapa 2a): luta da Cynthia na Storm Ridge (slot 503). 18/12: a combinacao nova
++    // ANIM_MUSIC_COMBO_HT_CYNTHIA (o tema de luta do Platinum); a do encontro e SEQ_HT_CYNTHIA_ENCONTRO (overlay 0949)
++    { TRAINERCLASS_CHAMPION_CYNTHIA, ANIM_MUSIC_COMBO_HT_CYNTHIA * 4 },
      // (***END OF VANILLA ENTRIES***)
  };
  
 --- a/bytereplacement
 +++ b/bytereplacement
-@@ -413,7 +413,8 @@
- arm9 080517D4 2D
+@@ -409,11 +409,13 @@
+ 
+ #ifdef EXPAND_MUSIC_TABLES
+ # MainMusicComboTable combo range
+-arm9 080517AA 2D
+-arm9 080517D4 2D
++# Hollowtide (18/12, Cap. 12): 45 + 1 (ANIM_MUSIC_COMBO_HT_CYNTHIA, src/music_tables.c)
++arm9 080517AA 2E
++arm9 080517D4 2E
  
  # TrainerClassToMusicCombo table range
 -arm9 08051886 20

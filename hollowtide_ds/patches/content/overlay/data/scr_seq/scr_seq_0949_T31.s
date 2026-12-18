@@ -22,11 +22,11 @@
 .include "data/scr_seq/include/event_T31.inc"
 .include "data/scr_seq/include/hollowtide_flags.inc"
 
-// (17/12, etapa 2a) MUSICA DA CYNTHIA -- ponto de troca: a do encontro e esta constante (provisoria: o tema do
-// Eusine, SEQ_GS_E_MINAKI, o do HGSS mais proximo do tema de encontro do Platinum); a da luta vem da classe
-// TRAINERCLASS_CHAMPION_CYNTHIA em src/music_tables.c (0775, provisoria: a do campeao do HGSS). A definitiva
-// (sequencias do Platinum) entra numa etapa separada trocando so estas duas linhas.
-.equ HT_MUS_CYNTHIA_ENCONTRO, SEQ_GS_E_MINAKI
+// (17/12, etapa 2a) MUSICA DA CYNTHIA: a do encontro e esta constante; a da luta vem da classe
+// TRAINERCLASS_CHAMPION_CYNTHIA em src/music_tables.c (0775). 18/12: as definitivas, os temas do Platinum
+// (SEQ_EYE_CHAMP e SEQ_BA_CHANP, copiados da ROM do Platinum no build: sdat_musica.py, musica.json); sem a ROM do
+// Platinum as vagas recebem as provisorias de 17/12 (o tema do Eusine e a luta do campeao do HGSS).
+.equ HT_MUS_CYNTHIA_ENCONTRO, SEQ_HT_CYNTHIA_ENCONTRO
 // (17/12, etapa 2b) MUSICA DO TAVINHO -- ponto de troca: o GBA toca MUS_VS_KYOGRE_GROUDON antes da luta (playbgm do
 // Palm240_Scene); provisoria: a luta contra o Kyogre/Groudon do HGSS (SEQ_GS_VS_KODAI, o arranjo do HGSS do mesmo
 // tema). A da luta vem da classe do slot 476 (PKMN_TRAINER_RED, 0100). A musica do mapa (montanha) e a do header.

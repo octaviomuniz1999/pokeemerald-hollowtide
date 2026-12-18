@@ -30,9 +30,9 @@
 // 000 (o Kyogre) e 002 (o Doge): so por seguranca, o jogador nao fala com eles (fica travado e invisivel). 003: nada.
 // Textos no banco 150 (o da camara no HGSS).
 
-// (17/12, etapa 2b) MUSICA DO EPILOGO -- ponto de troca: no GBA, MUS_ABNORMAL_WEATHER (header do PalmMarineEpilogue);
-// provisoria: a do proprio header da camara no HGSS (SEQ_GS_D_CHIKATSUURO). A definitiva troca so esta linha.
-.equ HT_MUS_EPILOGO, SEQ_GS_D_CHIKATSUURO
+// (17/12, etapa 2b) MUSICA DO EPILOGO: no GBA, MUS_ABNORMAL_WEATHER (header do PalmMarineEpilogue). 18/12: a do GBA
+// (SEQ_HT_ABNORMAL_WEATHER, MIDI + voicegroup do repositorio, sdat_musica.py), tambem no header 526 (headers.json).
+.equ HT_MUS_EPILOGO, SEQ_HT_ABNORMAL_WEATHER
 
 // text archive to grab from: 150.txt
 

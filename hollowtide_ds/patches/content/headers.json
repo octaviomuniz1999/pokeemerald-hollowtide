@@ -5,12 +5,14 @@
   "_por_que": "Rocket Hideout B2F = complexo oceanico (GBA PalmOceanComplex1F, region_map_section de Tidemouth)"},
  {"header": 249, "mapsec": "MAPSEC_CINNABAR_ISLAND",
   "_por_que": "Rocket Hideout B3F = nucleo do complexo (GBA PalmOceanComplexCore, region_map_section de Tidemouth)"},
- {"header": 32, "mapsec": "MAPSEC_MT_SILVER",
-  "_por_que": "17/12 (Cap. 12): MAP_R28 = Storm Trail (GBA PalmStormTrail, MAPSEC_MT_CHIMNEY, que o Hollowtide chama STORM MOUNTAIN): o mesmo mapsec do MAP_T31 (crista), MAPSEC_MT_SILVER, que vira \"Storm Mountain\" (place_names.json)"},
+ {"header": 32, "mapsec": "MAPSEC_MT_SILVER", "musica": "SEQ_HT_ROUTE120",
+  "_por_que": "18/12: musica do GBA (PalmStormTrail: MUS_ROUTE120), convertida do MIDI (sdat_musica.py; antes, a da Champion Road do HGSS). 17/12 (Cap. 12): MAP_R28 = Storm Trail (GBA PalmStormTrail, MAPSEC_MT_CHIMNEY, que o Hollowtide chama STORM MOUNTAIN): o mesmo mapsec do MAP_T31 (crista), MAPSEC_MT_SILVER, que vira \"Storm Mountain\" (place_names.json)"},
  {"header": 296, "mapsec": "MAPSEC_MT_SILVER",
   "_por_que": "17/12 (Cap. 12 etapa 1b): MAP_R26R0101 (a casa de descanso da Route 26) = a cabana da Joy (GBA PalmStormCabin, MAPSEC_MT_CHIMNEY): Storm Mountain, como a crista"},
- {"header": 462, "mapsec": "MAPSEC_MT_SILVER",
-  "_por_que": "17/12 (Cap. 12 etapa 1b): MAP_D41R0105 (a caverna do Moltres no Mt. Silver) = a caverna do Steven (GBA PalmStormHollow, MAPSEC_MT_CHIMNEY): Storm Mountain (o nome do HGSS era Mt. Silver Cave)"},
- {"header": 526, "mapsec": "MAPSEC_EMBEDDED_TOWER",
-  "_por_que": "17/12 (Cap. 12 etapa 1b): MAP_D52R0103 (a camara da Embedded Tower) = o epilogo do Kyogre (GBA PalmMarineEpilogue, MAPSEC_MARINE_CAVE). 17/12 (diretor): o nome e o do GBA, \"Marine Cave\": o header volta ao MAPSEC dele (Embedded Tower, sem outro uso em Lunia; os headers 524 e 525 da torre nao sao celula nem destino de warp), que vira \"Marine Cave\" (place_names.json)"}
+ {"header": 462, "mapsec": "MAPSEC_MT_SILVER", "musica": "SEQ_HT_CAVE_OF_ORIGIN",
+  "_por_que": "18/12: musica do GBA (PalmStormHollow: MUS_CAVE_OF_ORIGIN), convertida do MIDI. 17/12 (Cap. 12 etapa 1b): MAP_D41R0105 (a caverna do Moltres no Mt. Silver) = a caverna do Steven (GBA PalmStormHollow, MAPSEC_MT_CHIMNEY): Storm Mountain (o nome do HGSS era Mt. Silver Cave)"},
+ {"header": 526, "mapsec": "MAPSEC_EMBEDDED_TOWER", "musica": "SEQ_HT_ABNORMAL_WEATHER",
+  "_por_que": "18/12: musica do GBA (PalmMarineEpilogue: MUS_ABNORMAL_WEATHER), convertida do MIDI; a cena do epilogo (overlay 0135) toca a mesma. 17/12 (Cap. 12 etapa 1b): MAP_D52R0103 (a camara da Embedded Tower) = o epilogo do Kyogre (GBA PalmMarineEpilogue, MAPSEC_MARINE_CAVE). 17/12 (diretor): o nome e o do GBA, \"Marine Cave\": o header volta ao MAPSEC dele (Embedded Tower, sem outro uso em Lunia; os headers 524 e 525 da torre nao sao celula nem destino de warp), que vira \"Marine Cave\" (place_names.json)"},
+ {"header": 90, "musica": "SEQ_HT_ROUTE120",
+  "_por_que": "18/12 (Cap. 12): MAP_T31 = Storm Ridge, Storm Summit e o alto da Storm Trail; no GBA as tres tocam MUS_ROUTE120 (PalmStormRidge, PalmStormSummit, PalmStormTrail), convertida do MIDI (sdat_musica.py; antes, a da Champion Road do HGSS)"}
 ]

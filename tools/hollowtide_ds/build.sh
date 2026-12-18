@@ -80,4 +80,9 @@ for d in "${PATCH_DIRS[@]}"; do [ -e "$d/land.json" ] && LAND+=("$d/land.json");
 TRADES=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/trades.json" ] && TRADES+=("$d/trades.json"); done
 [ ${#TRADES[@]} -gt 0 ] && python3 "$HERE/npc_trades.py" apply test.nds "${TRADES[@]}"
+# musicas novas no SDAT (sdat_musica.py): musica.json de cada pasta. Os temas da Cynthia vem da ROM do Platinum EUA:
+# HT_PLATINUM_ROM, ou ../platinum/platinum_us.nds ao lado da pasta da ROM do HeartGold; sem ela, as provisorias
+MUSICA=()
+for d in "${PATCH_DIRS[@]}"; do [ -e "$d/musica.json" ] && MUSICA+=("$d/musica.json"); done
+[ ${#MUSICA[@]} -gt 0 ] && python3 "$HERE/sdat_musica.py" test.nds "$HG" "${MUSICA[@]}" --rom-hg "$ROM"
 echo "ok: $HG/test.nds"

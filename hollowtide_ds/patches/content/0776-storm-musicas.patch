@@ -1,0 +1,40 @@
+--- a/asm/include/soundeffects.inc
++++ b/asm/include/soundeffects.inc
+@@ -366,6 +366,12 @@
+ .equ SEQ_AIF_DUNGEON, 1359
+ .equ SEQ_AIF_BATTLE, 1360
+ .equ SEQ_BGM_END, 1361
++// Hollowtide (18/12, Cap. 12): musicas novas (include/constants/sndseq.h)
++.equ SEQ_HT_CYNTHIA_ENCONTRO, 1362
++.equ SEQ_HT_VS_CYNTHIA, 1363
++.equ SEQ_HT_ROUTE120, 1364
++.equ SEQ_HT_CAVE_OF_ORIGIN, 1365
++.equ SEQ_HT_ABNORMAL_WEATHER, 1366
+ .equ SEQ_SE_PL_W012, 1372
+ .equ SEQ_SE_PL_W097, 1373
+ .equ SEQ_SE_PL_W460B, 1374
+--- a/include/constants/sndseq.h
++++ b/include/constants/sndseq.h
+@@ -366,6 +366,14 @@
+ #define SEQ_AIF_DUNGEON               1359
+ #define SEQ_AIF_BATTLE                1360
+ #define SEQ_BGM_END                   1361
++// Hollowtide (18/12, Cap. 12): musicas novas nas vagas vazias do SDAT entre SEQ_BGM_END e os efeitos do Platinum
++// (1362-1371 sem arquivo no HGSS). O conteudo entra na ROM pronta (tools/hollowtide_ds/sdat_musica.py, musica.json):
++// os temas da Cynthia do Platinum e tres musicas do GBA (MIDI + voicegroup do repositorio)
++#define SEQ_HT_CYNTHIA_ENCONTRO       1362
++#define SEQ_HT_VS_CYNTHIA             1363
++#define SEQ_HT_ROUTE120               1364
++#define SEQ_HT_CAVE_OF_ORIGIN         1365
++#define SEQ_HT_ABNORMAL_WEATHER       1366
+ #define SEQ_SE_PL_W012                1372
+ #define SEQ_SE_PL_W097                1373
+ #define SEQ_SE_PL_W460B               1374
+@@ -1422,6 +1430,7 @@
+     ANIM_MUSIC_COMBO_JOHTO_WILD_THEME,
+     ANIM_MUSIC_COMBO_KIMONO_GIRL,
+     ANIM_MUSIC_COMBO_RED,
++    ANIM_MUSIC_COMBO_HT_CYNTHIA, // Hollowtide (18/12): a luta da Cynthia (SEQ_HT_VS_CYNTHIA, src/music_tables.c)
+ };
+ 
+ #endif // POKEHEARTGOLD_CONSTANTS_SNDSEQ_H
