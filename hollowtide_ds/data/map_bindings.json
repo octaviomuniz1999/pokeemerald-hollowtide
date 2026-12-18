@@ -92,5 +92,11 @@
   "encdata": "ENCDATA_D41R0105_MT_SILVER_MOLTRES_ROOM",
   "lunia": "Storm Mountain (caverna do Steven)",
   "_por_que": "17/12, Cap. 12 etapa 2a: a caverna do Steven e a caverna do Moltres do Mt. Silver (MAP_D41R0105)"
+ },
+ "MAP_PALM_ROUTE12": {
+  "hgss_map": "MAP_R12",
+  "encdata": "ENCDATA_R12_ROUTE_12",
+  "lunia": "Route 12",
+  "_por_que": "18/12, Route 12 etapa 2: a River Bend usa o header MAP_R12 (a Route 12 de Kanto, etapa 1); a tabela 92 dele passa a ter terra, surf e pesca do GBA (Lv 26-29 em terra), no lugar dos de Kanto"
  }
 }

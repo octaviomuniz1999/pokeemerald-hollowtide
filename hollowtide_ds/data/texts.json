@@ -1140,6 +1140,10 @@
   "5": {
    "gba": "Palm280_TextDoorLocked",
    "_por_que": "Pillarton original (01/12): faixa sul da cidade nas celulas da Route 5 (overlay 0184 da Route 6) (portas das casas)"
+  },
+  "6": {
+   "gba": "Palm250_SignEast_Text",
+   "_por_que": "Route 12 etapa 2 (18/12): a placa leste da Route 12 (37,13 do GBA) cai nas celulas da Route 5, entao e o script 005 do overlay 0184, na janela de placa do HGSS"
   }
  },
  "346": {
