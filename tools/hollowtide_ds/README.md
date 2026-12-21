@@ -42,6 +42,9 @@
   toque, warp para a Route 29, encontro selvagem).
 
 - `qa_cap1.py`, `qa_cap2.py`: Cap. 1 (quarto → Nevard → Breezeport) e Cap. 2 (Breezeport → Jay → saída norte).
+- `qa_exp_share.py ROM ESTADO_QUARTO PASTA [--jogo]`: Exp. Share coletivo (0080): XP lida da RAM antes e depois de
+  cada luta contra a conta da regra (equipe de 1 e de 6, troca, ovo, desmaiado, nível 100, evolução e golpe no meio,
+  treinador, SAVE/CONTINUE) com `provas/exp_share`; `--jogo` na ROM de conteúdo: inicial, captura e reserva.
 - `qa_breezeport_portas.py ROM (ESTADO|--continue) PASTA [--de-nevard] [--festival] [--salvar]`: todas as portas de
   Breezeport (exterior → interior → exterior, passos, entra de novo), antes e depois da Jay; `--salvar` grava pelo menu
   e fecha o emulador; `--continue` reabre pelo CONTINUE (20/12, saída das casas para o vazio).

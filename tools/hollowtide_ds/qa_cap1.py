@@ -64,16 +64,43 @@ def route_path(rom_path, start, goal, cells, avoid=(), matrix=0):
 MOVES = [(64, 48), (192, 48), (64, 120), (192, 120)]      # os 4 botoes de golpe na tela de baixo
 
 
+def pergunta(d):
+    """Pergunta de dois botoes da batalha (vermelho em cima, azul embaixo): "Will you switch your Pokemon?",
+    "Make it forget another move?" e "Should this Pokemon give up on learning this new move?"."""
+    im = d.emu.screenshot()
+    return im.getpixel((60, 250))[:3] == (232, 56, 56) and \
+        all(im.getpixel(p)[:3] == (40, 144, 200) for p in [(60, 322), (200, 322)])
+
+
+def responde_pergunta(d):
+    """Botao de baixo ("Keep battling" / "Keep old moves"); se logo depois vier outra pergunta, e a de desistir do
+    golpe novo: botao de cima ("Give up on ..."). So com B a reserva que sobe de nivel com 4 golpes fica presa no
+    vai e volta "Keep old moves" / "Don't give up" (B e o botao de baixo nas duas)."""
+    d.touch(128, 140, 6, 30)
+    for _ in range(40):                                  # sem apertar nada: um B aqui responderia a 2a pergunta
+        d.wait(10)
+        if pergunta(d):
+            d.touch(128, 68, 6, 60)
+            return
+
+
 def fight(d, max_turns=25):
     """Luta alternando os 4 golpes (um deles pode nao causar dano) ate voltar ao campo."""
+    def b(n, after):
+        for _ in range(n):
+            if pergunta(d):
+                responde_pergunta(d)
+                continue
+            d.press("B", 4, after)
     for t in range(max_turns):
-        for _ in range(6):
-            d.press("B", 4, 30)
+        b(6, 30)
         if d.top_is_field():
             return True
+        if pergunta(d):
+            responde_pergunta(d)
+            continue
         d.touch(128, 90, 6, 60); d.touch(*MOVES[t % 4], 6, 60)
-        for _ in range(10):
-            d.press("B", 4, 40)
+        b(10, 40)
         if d.top_is_field():
             return True
     return False

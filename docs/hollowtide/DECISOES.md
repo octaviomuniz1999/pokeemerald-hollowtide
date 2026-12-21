@@ -1036,3 +1036,16 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   finas da V03 já estavam corrigidas; V05 é a máquina das Poké Balls do HGSS (intencional).
 - Colisão igual à da conteudo74 (`check_colisao.py --antes`: 0 tiles). Pendente com o diretor: dois pontos perto do
   laboratório onde o jogador desce um penhasco desenhado (bloqueado no GBA).
+
+## 20/12/2026 — Exp. Share coletivo (regra do diretor, 1ª versão)
+- Ligado para a equipe toda desde a primeira batalha que dá experiência, sem segurar item
+  (`0080-exp-share-coletivo.patch`: `include/config.h` + `src/battle/battle_script_commands.c` do hg-engine).
+- Base de cálculo, por Pokémon adversário derrotado (ou capturado): R = fórmula atual do hg-engine
+  (`EXPERIENCE_FORMULA_GEN` 5+, escalada pelo nível de quem recebe). Participante de pé: floor(R / participantes de pé),
+  mínimo 1 (o ganho normal, igual ao de antes). Reserva apta (de pé, não é ovo, abaixo do nível 100/limite de nível, não
+  lutou): floor(ganho normal × `HT_EXP_SHARE_RESERVA_PCT` / 100), mínimo 1; o 50 % é o único `#define` a ajustar.
+  Depois entram os bônus de sempre (Lucky Egg, treinador, Pokémon de troca: ×1,5 ou ×1,7, floor).
+- Sem duplicar: cada Pokémon recebe uma parte só (participante ou reserva); com troca, os participantes continuam
+  dividindo R; o item Exp. Share continua existindo, mas não soma nada. As reservas também ganham os pontos de esforço
+  (como o Exp. Share das gerações novas).
+  _por_que_: regra do diretor; o hg-engine só tinha o Exp. Share de item (metade dividida entre quem segura).

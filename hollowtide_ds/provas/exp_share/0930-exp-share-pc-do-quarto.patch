@@ -1,0 +1,55 @@
+--- a/data/scr_seq/scr_seq_0846_T20R0202.s
++++ b/data/scr_seq/scr_seq_0846_T20R0202.s
+@@ -45,6 +45,52 @@
+ scr_seq_T20R0202_000:
+ 	scrcmd_609
+ 	lockall
++	get_party_count VAR_SPECIAL_x8004   // prova exp_share (so QA): 1o uso, equipe de 1; depois, o robo escolhe o modo
++	compare VAR_SPECIAL_x8004, 0
++	goto_if_ne _HT_ExpModo
++	give_mon SPECIES_TYRANITAR, 60, 0, 0, 0, VAR_SPECIAL_RESULT
++	set_mon_move 0, 0, MOVE_CRUNCH
++	releaseall
++	end
++
++_HT_ExpModo:
++	wait 20, VAR_SPECIAL_x800A   // o robo troca na RAM o 3333 (modo), o 1111/77 (selvagem) e o 2222 (treinador)
++	setvar VAR_SPECIAL_x8004, 3333
++	compare VAR_SPECIAL_x8004, 1
++	goto_if_eq _HT_ExpSelvagem
++	compare VAR_SPECIAL_x8004, 2
++	goto_if_eq _HT_ExpTreinador
++	give_mon SPECIES_GARCHOMP, 50, ITEM_EXP_SHARE, 0, 0, VAR_SPECIAL_RESULT
++	set_mon_move 1, 0, MOVE_EARTHQUAKE
++	give_mon SPECIES_CATERPIE, 6, 0, 0, 0, VAR_SPECIAL_RESULT
++	give_egg SPECIES_TOGEPI, 14
++	give_mon SPECIES_PIKACHU, 100, 0, 0, 0, VAR_SPECIAL_RESULT
++	give_mon SPECIES_MAGIKARP, 10, 0, 0, 0, VAR_SPECIAL_RESULT
++	releaseall
++	end
++
++_HT_ExpSelvagem:
++	wild_battle 1111, 77, 0
++	check_battle_won VAR_SPECIAL_RESULT
++	compare VAR_SPECIAL_RESULT, 0
++	goto_if_eq _HT_ExpPerdeu
++	releaseall
++	end
++
++_HT_ExpTreinador:
++	trainer_battle 2222, 0, 0, 0
++	check_battle_won VAR_SPECIAL_RESULT
++	compare VAR_SPECIAL_RESULT, 0
++	goto_if_eq _HT_ExpPerdeu
++	releaseall
++	end
++
++_HT_ExpPerdeu:
++	white_out
++	releaseall
++	end
++
++_HT_PcOriginal:
+ 	play_se SEQ_SE_DP_PC_ON
+ 	buffer_players_name 0
+ 	npc_msg 0

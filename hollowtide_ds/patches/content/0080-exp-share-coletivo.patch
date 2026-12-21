@@ -1,0 +1,275 @@
+--- a/include/config.h
++++ b/include/config.h
+@@ -65,6 +65,19 @@
+ // commenting this line out disables capture experience
+ #define IMPLEMENT_CAPTURE_EXPERIENCE
+ 
++// Hollowtide: Exp. Share coletivo, sempre ligado desde o inicio (regra do diretor, 20/12/2026; DECISOES.md).
++// Em cada Pokemon adversario derrotado (ou capturado, com IMPLEMENT_CAPTURE_EXPERIENCE):
++// - R = a experiencia da formula do hg-engine (EXPERIENCE_FORMULA_GEN) calculada para o nivel de quem recebe;
++// - participante (lutou contra o adversario e esta de pe): floor(R / participantes de pe), minimo 1 -- o ganho normal;
++// - reserva apta (de pe, nao e ovo, abaixo do nivel 100/limite de nivel, nao participou):
++//   floor(ganho normal * HT_EXP_SHARE_RESERVA_PCT / 100), minimo 1;
++// - depois, os bonus de sempre do jogo (Lucky Egg, batalha de treinador, Pokemon de troca: x1,5 ou x1,7, floor).
++// Cada Pokemon recebe uma parte so: participante ou reserva. O item Exp. Share continua existindo, mas nao soma nada.
++// Comentar HT_EXP_SHARE_COLETIVO volta ao calculo original do hg-engine.
++#define HT_EXP_SHARE_COLETIVO
++// HT_EXP_SHARE_RESERVA_PCT: porcentagem do ganho normal que cada reserva apta recebe (hipotese ajustavel do diretor)
++#define HT_EXP_SHARE_RESERVA_PCT 50
++
+ // IMPLEMENT_CRITICAL_CAPTURE defines whether or not throwing a poké ball has a certain percent chance of a guaranteed capture called a critical throw
+ // commenting this line out disables critical captures
+ #define IMPLEMENT_CRITICAL_CAPTURE
+--- a/src/battle/battle_script_commands.c
++++ b/src/battle/battle_script_commands.c
+@@ -1438,6 +1438,87 @@
+ #define monCountFromItem     scratchpad[1]
+ #define trackPartyExperience scratchpad[2]
+ 
++#ifdef HT_EXP_SHARE_COLETIVO
++
++/**
++ *  @brief Hollowtide (Exp. Share coletivo): party slots that get the reserve share for this KO
++ *
++ *  alive, not an egg and not a participant (obtained_exp_right_flag).  the level check (100 or the level cap) stays
++ *  in the vanilla task, so the mask does not change while a slot is in the middle of its level up/move learn states.
++ *
++ *  @param expcalc exp calculator structure
++ *  @param client_no side of the fainted battler ((fainting_client >> 1) & 1)
++ *  @return bit mask of party slots
++ */
++static u32 HT_ExpShareReserveMask(struct EXP_CALCULATOR *expcalc, int client_no)
++{
++    u32 mask = 0;
++    int count = BattleWorkPokeCountGet(expcalc->bw, 0);
++
++    for (int i = 0; i < count; i++) {
++        struct PartyPokemon *pp = BattleWorkPokemonParamGet(expcalc->bw, 0, i);
++        if (pp == NULL) {
++            break;
++        }
++        if (expcalc->sp->obtained_exp_right_flag[client_no] & No2Bit(i)) {
++            continue;
++        }
++        if (GetMonData(pp, MON_DATA_SPECIES, NULL) == 0 || GetMonData(pp, MON_DATA_IS_EGG, NULL) || GetMonData(pp, MON_DATA_HP, NULL) == 0) {
++            continue;
++        }
++        mask |= No2Bit(i);
++    }
++    return mask;
++}
++
++/**
++ *  @brief Hollowtide (Exp. Share coletivo): count the participants still standing (monCount)
++ */
++static void HT_ExpShareCountParticipants(struct EXP_CALCULATOR *expcalc, int client_no)
++{
++    struct Party *party = BattleWorkPokePartyGet(expcalc->bw, 0);
++
++    monCount = 0;
++    monCountFromItem = 0; // the held Exp. Share does not count anymore
++    for (int i = 0; i < party->count; i++) {
++        struct PartyPokemon *pploop = BattleWorkPokemonParamGet(expcalc->bw, 0, i);
++        if ((GetMonData(pploop, MON_DATA_SPECIES, NULL)) && (GetMonData(pploop, MON_DATA_HP, NULL))) {
++            if (expcalc->sp->obtained_exp_right_flag[client_no] & No2Bit(i)) {
++                monCount++;
++            }
++        }
++    }
++}
++
++/**
++ *  @brief Hollowtide (Exp. Share coletivo): experience for the selected slot
++ *
++ *  participant: floor(totalexp / participants), at least 1.  reserve: floor(that * HT_EXP_SHARE_RESERVA_PCT / 100),
++ *  at least 1.  exp_share_obtained_exp is always 0, so the held item never adds on top.
++ *
++ *  @param sp global battle structure
++ *  @param totalexp experience of the formula for this receiver, before splitting
++ *  @param participant TRUE if the slot fought the fainted battler
++ */
++static void HT_ExpShareSetObtainedExp(struct BattleStruct *sp, u32 totalexp, BOOL participant)
++{
++    u32 share = totalexp / (monCount ? monCount : 1);
++
++    if (share == 0) {
++        share = 1;
++    }
++    if (!participant) {
++        share = (share / 100) * HT_EXP_SHARE_RESERVA_PCT + ((share % 100) * HT_EXP_SHARE_RESERVA_PCT) / 100; // floor(share * pct / 100) without overflow
++        if (share == 0) {
++            share = 1;
++        }
++    }
++    sp->obtained_exp = share;
++    sp->exp_share_obtained_exp = 0;
++}
++
++#endif // HT_EXP_SHARE_COLETIVO
++
+ /**
+  *  @brief task to distribute experience
+  *
+@@ -1457,6 +1538,13 @@
+ 
+     client_no = (sp->fainting_client >> 1) & 1;
+ 
++#ifdef HT_EXP_SHARE_COLETIVO
++    // the vanilla task only visits slots with the participant flag (or holding the Exp. Share): the reserves get the
++    // flag just while it runs (see _skipAllThis) and htParticipants keeps the real participants
++    u32 htParticipants = sp->obtained_exp_right_flag[client_no];
++    u32 htReceivers = htParticipants | HT_ExpShareReserveMask(expcalc, client_no);
++#endif
++
+     if (expcalc->seq_no < 37) {
+         // grab the pokémon that is actually gaining the experience
+         for (sel_mons_no = expcalc->work[6]; sel_mons_no < BattleWorkPokeCountGet(expcalc->bw, exp_client_no); sel_mons_no++) {
+@@ -1467,7 +1555,11 @@
+             item = GetMonData(pp, MON_DATA_HELD_ITEM, NULL);
+             eqp = GetItemData(item, ITEM_PARAM_HOLD_EFFECT, 5);
+ 
++#ifdef HT_EXP_SHARE_COLETIVO
++            if ((eqp == HOLD_EFFECT_EXP_SHARE) || (htReceivers & No2Bit(sel_mons_no))) {
++#else
+             if ((eqp == HOLD_EFFECT_EXP_SHARE) || (sp->obtained_exp_right_flag[client_no] & No2Bit(sel_mons_no))) {
++#endif
+                 break;
+             }
+         }
+@@ -1481,6 +1573,10 @@
+ 
+     // count how many pokémon are getting experience
+     if (!expcalc->work[6]) {
++#ifdef HT_EXP_SHARE_COLETIVO
++        HT_ExpShareCountParticipants(expcalc, client_no);
++        (void)party;
++#else
+         monCount = 0;
+         monCountFromItem = 0;
+         for (int i = 0; i < party->count; i++) {
+@@ -1498,6 +1594,7 @@
+                 }
+             }
+         }
++#endif
+     }
+ 
+     if (expcalc->seq_no < 37) // either this or switch to below.  this prevents NULL access though (ideally)
+@@ -1531,6 +1628,9 @@
+ 
+             // debug_printf("[Task_DistributeExp_Extend] L = %d, Lp = %d, b = %d, top = %d, bottom = %d, exp = %d\n", level, Lp, base, top, bottom, totalexp);
+ 
++#ifdef HT_EXP_SHARE_COLETIVO
++            HT_ExpShareSetObtainedExp(sp, totalexp, (htParticipants & No2Bit(sel_mons_no)) != 0);
++#else
+             if (monCountFromItem) {
+                 sp->obtained_exp = (totalexp / 2) / monCount;
+                 if (sp->obtained_exp == 0) {
+@@ -1547,6 +1647,7 @@
+                 }
+                 sp->exp_share_obtained_exp = 0;
+             }
++#endif // HT_EXP_SHARE_COLETIVO
+         }
+     }
+ 
+@@ -1568,6 +1669,10 @@
+ 
+         // count how many pokémon are getting experience
+         if (!expcalc->work[6]) {
++#ifdef HT_EXP_SHARE_COLETIVO
++            HT_ExpShareCountParticipants(expcalc, client_no);
++            (void)party;
++#else
+             monCount = 0;
+             monCountFromItem = 0;
+             for (int i = 0; i < party->count; i++) {
+@@ -1585,10 +1690,14 @@
+                     }
+                 }
+             }
++#endif // HT_EXP_SHARE_COLETIVO
+         }
+         // multiply by 255/390 (map audino to 255) to not get massively inflated experience rates
+         totalexp = 255 * GetSpeciesBaseExp(sp->battlemon[sp->fainting_client].species, sp->battlemon[sp->fainting_client].form_no) / 390; // PokePersonalParaGet(sp->battlemon[sp->fainting_client].species, PERSONAL_EXP_YIELD);
+         totalexp = (totalexp * sp->battlemon[sp->fainting_client].level) / 7;
++#ifdef HT_EXP_SHARE_COLETIVO
++        HT_ExpShareSetObtainedExp(sp, totalexp, sel_mons_no < BattleWorkPokeCountGet(expcalc->bw, exp_client_no) && (htParticipants & No2Bit(sel_mons_no)));
++#else
+         if (monCountFromItem) {
+             sp->obtained_exp = (totalexp / 2) / monCount;
+             if (sp->obtained_exp == 0) {
+@@ -1605,6 +1714,7 @@
+             }
+             sp->exp_share_obtained_exp = 0;
+         }
++#endif // HT_EXP_SHARE_COLETIVO
+     }
+ 
+ #ifdef DEBUG_PRINT_EXPERIENCE_VALUES
+@@ -1616,7 +1726,12 @@
+ 
+     // distribute effort values to level_cap pokémon who would otherwise not get it
+     // 把基础点数分配给已经到达等级上限的宝可梦。
++#ifdef HT_EXP_SHARE_COLETIVO
++    // reserves at the level cap are not eligible: only the participants keep getting effort values there
++    if (expcalc->seq_no == 0 && sel_mons_no < BattleWorkPokeCountGet(expcalc->bw, exp_client_no) && (htParticipants & No2Bit(sel_mons_no)) && GetMonData(BattleWorkPokemonParamGet(expcalc->bw, exp_client_no, sel_mons_no), MON_DATA_LEVEL, NULL) == GetLevelCap()) {
++#else
+     if (expcalc->seq_no == 0 && sel_mons_no < BattleWorkPokeCountGet(expcalc->bw, exp_client_no) && GetMonData(BattleWorkPokemonParamGet(expcalc->bw, exp_client_no, sel_mons_no), MON_DATA_LEVEL, NULL) == GetLevelCap()) {
++#endif
+         DistributeEffortValues(BattleWorkPokePartyGet(expcalc->bw, exp_client_no),
+             sel_mons_no,
+             sp->battlemon[sp->fainting_client].species,
+@@ -1624,7 +1739,15 @@
+     }
+ 
+ _skipAllThis:
++#ifdef HT_EXP_SHARE_COLETIVO
++    // the reserves are flagged only during the vanilla step, so it visits them too; afterwards only the real
++    // participants keep the flag (the vanilla step clears the flag of each slot it finishes)
++    sp->obtained_exp_right_flag[client_no] = htReceivers;
++    Task_DistributeExp(arg0, work); // may free expcalc when it is done: only sp and client_no are used below
++    sp->obtained_exp_right_flag[client_no] &= htParticipants;
++#else
+     Task_DistributeExp(arg0, work);
++#endif
+ }
+ 
+ #ifdef IMPLEMENT_CAPTURE_EXPERIENCE
+@@ -1675,6 +1798,14 @@
+         int sel_mons_no, item, eqp;
+         struct PartyPokemon *pp;
+ 
++#ifdef HT_EXP_SHARE_COLETIVO
++        if (trackPartyExperience == 0) {
++            // start of the capture distribution: the first slot may not be 0 (Task_DistributeExp_Extend only counts
++            // with work[6] == 0), so count the participants here
++            HT_ExpShareCountParticipants(expcalc, (expcalc->sp->fainting_client >> 1) & 1);
++        }
++#endif
++
+         // grab the pokémon that is actually gaining the experience, factor in experience share here because i don't want to expose the whole main task
+         for (sel_mons_no = 0; sel_mons_no < BattleWorkPokeCountGet(expcalc->bw, 0); sel_mons_no++) {
+             if (!(trackPartyExperience & No2Bit(sel_mons_no))) // if party index has not already been looped over
+@@ -1687,7 +1818,11 @@
+                 item = GetMonData(pp, MON_DATA_HELD_ITEM, NULL);
+                 eqp = GetItemData(item, ITEM_PARAM_HOLD_EFFECT, 5);
+ 
++#ifdef HT_EXP_SHARE_COLETIVO
++                if ((eqp == HOLD_EFFECT_EXP_SHARE) || ((expcalc->sp->obtained_exp_right_flag[(expcalc->sp->fainting_client >> 1) & 1] | HT_ExpShareReserveMask(expcalc, (expcalc->sp->fainting_client >> 1) & 1)) & No2Bit(sel_mons_no))) {
++#else
+                 if ((eqp == HOLD_EFFECT_EXP_SHARE) || (expcalc->sp->obtained_exp_right_flag[(expcalc->sp->fainting_client >> 1) & 1] & No2Bit(sel_mons_no))) {
++#endif
+                     expcalc->work[6] = sel_mons_no;
+                     trackPartyExperience |= No2Bit(sel_mons_no);
+                     break;
+@@ -1707,6 +1842,9 @@
+     {
+         ret = TRUE;
+ 
++        // trackPartyExperience stays set: this hook keeps being called while the capture scene waits, and the
++        // tracked slots are what stops a second distribution (the reserves would qualify again).  it starts at 0 in
++        // every battle, because the battle extension overlay (and its data) is loaded again with each battle
+         store_current_exp_step = 0;
+         for (int i = 0; i < (s32)NELEMS(store_work_params); i++) // reset and pass back to main func
+         {
