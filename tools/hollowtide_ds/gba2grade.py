@@ -551,6 +551,16 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
 # Setas de warp (> leste, < oeste) no fim das estradas que levam a uma casa de portao (tile do mapa do GBA):
 # Ferralia -> portao (R31R0101) -> Route 4, onde o GBA liga os dois mapas direto. Em Ferralia a seta fica na coluna 70:
 # a 71 (x 96 do desenho) cai na celula da Route 2, e o warp do header de Ferralia nao vale la
+# Bordas de penhasco fechadas como no GBA (21/12, autorizado pelo diretor): no GBA o passo entre o patamar (elevacao 4)
+# e o chao (3) e bloqueado pela elevacao; no DS o jogador descia o penhasco desenhado. Cada tile andavel ganha o bloqueio
+# so na direcao do degrau (mapa_grade.BORDA; o desenho nao muda). Dawnmere: patio do laboratorio, (9,9)<->(9,10) e
+# (17,9)<->(18,9); dos dois lados, para nao descer nem subir. Depois (21/12) a beirada inteira do patio, so as arestas
+# que o GBA fecha (andavel dos dois lados, elevacoes 4 e 3): linha 2 e 3, colunas 8-9 e 17-18, e (9-10, 9-10). Fica
+# aberto o acesso normal: a escada (13,9)-(14,9) (o (13,9) e beirada no GBA, mas no DS a escada passou para ele)
+_LAB = ([(x, 2, "S") for x in range(9, 18)] + [(9, 3, "NO")] + [(x, 3, "N") for x in range(10, 17)] + [(17, 3, "NL")] +
+        [(8, y, "L") for y in range(3, 10)] + [(9, y, "O") for y in range(4, 9)] + [(9, 9, "SO"), (10, 9, "S")] +
+        [(17, y, "L") for y in range(4, 10)] + [(18, y, "O") for y in range(3, 10)] + [(9, 10, "N"), (10, 10, "N")])
+BORDAS = {"Dawnmere": _LAB}
 SETAS = {"Ferralia": [(70, 40, ">"), (70, 41, ">")], "Route4": [(0, 16, "<"), (0, 17, "<")],
          # (02/12) Passway -> portao (R07R0101) -> Route 9: a estrada leste da vila e o comeco da Route 9
          "Passway": [(35, 18, ">"), (35, 19, ">"), (17, 0, "^"), (18, 0, "^")], "Route9": [(0, 18, "<"), (0, 19, "<")],
@@ -1145,5 +1155,7 @@ if __name__ == "__main__":
         print(k, r["gba"], "origem", r["origem"], "tam", r["tam"], "metatiles sem tabela:", r["desconhecidos"])
     out = ["; desenho global de Dawnmere + Route 1 + Harvestvale, convertido do GBA por gba2grade.py (nao editar a mao)",
            "[doadores]", "2 0 5 4", "[tamanho]", f"{len(grid[0])} {len(grid)}", "[tiles]"] + ["".join(r) for r in grid] + ["[alturas]"] + ["".join(r) for r in alt] + ["[objetos]"] + objetos
+    out += ["[bordas]"] + [f"{report[k]['origem'][0] + x} {report[k]['origem'][1] + y} {d}"
+                           for k, lst in BORDAS.items() for x, y, d in lst]
     open(sys.argv[1], "w").write("\n".join(out) + "\n")
     json.dump(report, open(sys.argv[1] + ".json", "w"), indent=1)

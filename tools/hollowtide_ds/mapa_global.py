@@ -36,6 +36,8 @@ def subgrid(g, bx, by):
     return {"tiles": [r[bx * 32:bx * 32 + 32] for r in g["tiles"][by * 32:by * 32 + 32]],
             "alturas": [r[bx * 32:bx * 32 + 32] for r in g["alturas"][by * 32:by * 32 + 32]],
             "doadores": g["doadores"], "tamanho": (32, 32),
+            "bordas": [(x - bx * 32, z - by * 32, d) for x, z, d in g.get("bordas", ())
+                       if bx * 32 <= x < bx * 32 + 32 and by * 32 <= z < by * 32 + 32],
             "objetos": [(m, x - bx * 32, z - by * 32, dy) for m, x, z, dy in g["objetos"]
                         if bx * 32 <= x < bx * 32 + 32 and by * 32 <= z < by * 32 + 32]}
 

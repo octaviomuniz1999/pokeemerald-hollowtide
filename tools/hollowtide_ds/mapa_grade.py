@@ -63,7 +63,7 @@ SEA_LINE = [(-0.55, 0.40, 1024), (-0.16, 0.91, 640)]
 
 
 def load(path):
-    sec, out = None, {"doadores": [], "tiles": [], "alturas": [], "objetos": [], "tamanho": (32, 32)}
+    sec, out = None, {"doadores": [], "tiles": [], "alturas": [], "objetos": [], "bordas": [], "tamanho": (32, 32)}
     for line in open(path, encoding="utf-8"):
         line = line.rstrip("\n")
         if line.startswith("[") and line.endswith("]"):
@@ -77,6 +77,9 @@ def load(path):
         elif sec in ("tiles", "alturas"):
             assert len(line) == out["tamanho"][0], f"{sec}: linha com {len(line)} colunas: {line!r}"
             out[sec].append(line)
+        elif sec == "bordas":
+            f = line.split()                             # x z DIR: tile andavel que nao deixa sair para DIR (N S L O)
+            out["bordas"].append((int(f[0]), int(f[1]), f[2]))
         elif sec == "objetos":
             f = line.split()                             # modelo x z [dy]: x, z em tiles (podem ter fracao)
             out["objetos"].append((int(f[0]), float(f[1]), float(f[2]), float(f[3]) if len(f) > 3 else 0.0))
@@ -657,8 +660,20 @@ def build_bdhc(g, H, ramps):
     return bdhc.build(plates)
 
 
+# (21/12) bordas de penhasco que o GBA fecha pela elevacao (passo entre elevacoes diferentes) e o DS nao: o tile continua
+# andavel e ganha o comportamento de bloqueio numa direcao (0x30 leste, 0x31 oeste, 0x32 norte, 0x33 sul), como as
+# cercas e beiradas do HGSS; o desenho nao muda
+# (quina do patamar: duas direcoes, 0x34 norte+leste, 0x35 norte+oeste, 0x36 sul+leste, 0x37 sul+oeste)
+BORDA = {"L": 0x30, "O": 0x31, "N": 0x32, "S": 0x33, "NL": 0x34, "NO": 0x35, "SL": 0x36, "SO": 0x37}
+
+
 def perms(g):
-    return [PERM.get(g["tiles"][z][x], 0) for z in range(GH) for x in range(GW)]
+    p = [PERM.get(g["tiles"][z][x], 0) for z in range(GH) for x in range(GW)]
+    for x, z, d in g.get("bordas", ()):
+        if 0 <= x < GW and 0 <= z < GH:
+            assert p[z * GW + x] in (0, 0x0002), ("borda em tile bloqueado ou especial", x, z, hex(p[z * GW + x]))
+            p[z * GW + x] = BORDA[d]
+    return p
 
 
 def gerar(block, blocos, arquivo):

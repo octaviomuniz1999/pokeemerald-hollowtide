@@ -1049,3 +1049,12 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   dividindo R; o item Exp. Share continua existindo, mas não soma nada. As reservas também ganham os pontos de esforço
   (como o Exp. Share das gerações novas).
   _por_que_: regra do diretor; o hg-engine só tinha o Exp. Share de item (metade dividida entre quem segura).
+
+## 21/12/2026 — Pátio do laboratório de Dawnmere fechado como no GBA (decisão do diretor)
+- O diretor mandou bloquear os pontos onde o jogador descia o penhasco desenhado perto do laboratório ("igual ao
+  original"; "coesão dos landscapes, sempre, principalmente nos corners"). Fechada toda a beirada que o GBA bloqueia:
+  47 tiles (linhas 2 e 3, x 9–17; colunas 8, 9, 17 e 18, linhas 3–9; (10,9), (9,10), (10,10)), menos a escada de 2
+  tiles (13,9)–(14,9), que é o acesso.
+- Método: bloqueio só na direção do degrau (comportamento de tile do HGSS), pela tabela `BORDAS` do `gba2grade.py` →
+  seção `[bordas]` do `lunia_cap1.txt` → `mapa_global.py`/`mapa_grade.py`. O desenho não muda; a colisão muda só
+  nesses 47 tiles (`check_colisao.py --antes`).
