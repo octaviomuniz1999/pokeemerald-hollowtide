@@ -378,3 +378,51 @@
        "y": 0,
        "value": 1,
        "var": "VAR_UNK_4078"
+--- a/data/eventdata/zone_event/214_T26R0301.json
++++ b/data/eventdata/zone_event/214_T26R0301.json
+@@ -7,8 +7,10 @@
+       "x": 4,
+       "z": 8,
+       "dest_header_id": "MAP_T26",
+-      "dest_warp_id": 6,
++      "dest_warp_id": 5,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/215_T26R0501.json
++++ b/data/eventdata/zone_event/215_T26R0501.json
+@@ -42,8 +42,10 @@
+       "x": 4,
+       "z": 8,
+       "dest_header_id": "MAP_T26",
+-      "dest_warp_id": 7,
++      "dest_warp_id": 6,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file
+--- a/data/eventdata/zone_event/216_T26R0601.json
++++ b/data/eventdata/zone_event/216_T26R0601.json
+@@ -25,8 +25,10 @@
+       "x": 4,
+       "z": 8,
+       "dest_header_id": "MAP_T26",
+-      "dest_warp_id": 4,
++      "dest_warp_id": 3,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file

@@ -15,7 +15,8 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0703-harvestvale-eventos-gba.patch (zone_event/064_T21.json)
   0704-harvestvale-saida-sul.patch  (scr_seq_0850_T21.s: a saida para a Route 2 e a do sul, como no GBA)
   0706-route2-r30-eventos-gba.patch (zone_event/031_R30.json: Route 2, linhas 0-31 do GBA)
-  0710-breezeport-eventos-gba.patch (zone_event/074_T26.json: Breezeport, mais o fim da Route 2 na linha dividida)
+  0710-breezeport-eventos-gba.patch (zone_event/074_T26.json: Breezeport, mais o fim da Route 2 na linha dividida;
+                                    20/12: as saidas das casas R0301, R0501 e R0601 nos ids certos)
   0711-breezeport-scripts.patch     (scr_seq_0911_T26.s: placa e porta da Route 2, saida oeste para a Route 3, a pe)
   0714-route3-eventos-gba.patch     (zone_event/040_R39.json: Route 3 original, header da Route 39)
   0715-route3-placas.patch          (scr_seq_0249_R39.s: as 3 placas da Route 3)
@@ -231,6 +232,16 @@ ZONAS = {
         novos_obj=[{"de": "032_R31", "script": "490 - 1 + _std_npc_trainer", "mapa": "Route2", "gba": (21, 35),
                     "lado": "esquerda"}],   # Qin
     ),
+    # saidas das casas de Breezeport (20/12, saida para o "limbo"): o 0690 tirou os warps do farol (3) e do porto (8) de
+    # Olivine e os ids dos outros mudaram (casas 6, 7, 4 -> 5, 6, 3), mas as casas continuavam saindo nos ids antigos: a
+    # R0501 saia no warp 7, que nao existe mais (o jogador caia no vazio), a R0301 saia na porta da R0501 e a R0601 na
+    # porta decorativa da loja (warp 4, tile bloqueado). Agora cada casa sai na propria porta (main confere os ids)
+    "214_T26R0301": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T26", 5)}),
+    "215_T26R0501": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T26", 6)}),
+    "216_T26R0601": dict(origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+                         destinos={0: ("MAP_T26", 3)}),
     # Route 3 (PalmRoute03), header da Route 39 (a Route 3 do prototipo, area de Olivine). Os eventos do HGSS que nao
     # existem em Lunia (Miltanks, fazendeiro, Cameron, Jasmine, a arvore de Apricorn) ficam escondidos; os 4
     # treinadores da Route 39 viram 4 dos 5 da Route 3 (ids ja convertidos no 0100) e o 5o e um objeto novo
@@ -1847,7 +1858,16 @@ def main(hg, out):
     zona(hg, out, "030_R29", "0702-route1-eventos-gba.patch")
     zona(hg, out, "064_T21", "0703-harvestvale-eventos-gba.patch")
     zona(hg, out, "031_R30", "0706-route2-r30-eventos-gba.patch")
-    zona(hg, out, "074_T26", "0710-breezeport-eventos-gba.patch")
+    # (20/12) com as saidas das casas de Breezeport: o id de cada uma tem de ser o do warp da zona 077 que entra nela
+    t26 = json.load(open(os.path.join(hg, "data/eventdata/zone_event/074_T26.json")))
+    ids = {wp["dest_header_id"]: i for i, wp in enumerate(t26["warp_events"])}
+    parts = []
+    for z_ in ("074_T26", "214_T26R0301", "215_T26R0501", "216_T26R0601"):
+        if z_ != "074_T26":
+            assert ZONAS[z_]["destinos"][0] == ("MAP_T26", ids["MAP_" + z_.split("_", 1)[1]]), z_
+        zona(hg, out, z_, "0710.tmp"); parts.append(open(os.path.join(out, "0710.tmp")).read())
+    os.remove(os.path.join(out, "0710.tmp"))
+    open(os.path.join(out, "0710-breezeport-eventos-gba.patch"), "w").write("".join(parts))
     # Breezeport: placa sul e porta trancada da Route 2 (zona de Breezeport); a saida para a Route 3 e a borda oeste
     # (passo de volta para leste) e, depois da Jay, a ponte provisoria para a Route 39 (a Route 3 do prototipo)
     rel = "data/scr_seq/scr_seq_0911_T26.s"

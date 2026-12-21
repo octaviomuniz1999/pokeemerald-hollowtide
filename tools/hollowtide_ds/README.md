@@ -42,6 +42,9 @@
   toque, warp para a Route 29, encontro selvagem).
 
 - `qa_cap1.py`, `qa_cap2.py`: Cap. 1 (quarto → Nevard → Breezeport) e Cap. 2 (Breezeport → Jay → saída norte).
+- `qa_breezeport_portas.py ROM (ESTADO|--continue) PASTA [--de-nevard] [--festival] [--salvar]`: todas as portas de
+  Breezeport (exterior → interior → exterior, passos, entra de novo), antes e depois da Jay; `--salvar` grava pelo menu
+  e fecha o emulador; `--continue` reabre pelo CONTINUE (20/12, saída das casas para o vazio).
 - `qa_cp01.py ROM ESTADO_BASE PASTA`: prova de edição de mapa do CP-DS-01 (placa nova em Dawnmere: modelo, colisão
   dos dois lados, leitura, divisa com a Route 1 nos dois sentidos, salvar pelo menu, reiniciar, CONTINUE).
 - `audit_dialogos.py HG_ENGINE ROM SAIDA.md`: auditoria das mensagens chamadas pelos scripts dos mapas jogáveis

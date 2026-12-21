@@ -155,7 +155,10 @@ CONSTRUCOES = {
         dict(rect=(10, 4, 16, 8), modelo=0x13A, porta=(13, 8), warp=True, altura=2,
              nota="laboratorio do Prof. Alex: o unico laboratorio do HGSS que cabe na planta do GBA (colunas 10-16) tem a "
                   "porta no centro, 1 tile a oeste do warp do GBA (14,8); a escada vai junto (14,9 -> 13,9)",
-             ajustes=[((13, 9), "=", "r"), ((14, 9), "=", "2"), ((15, 9), "S", "2")]),
+             ajustes=[((13, 9), "=", "r"), ((14, 9), "=", "r"), ((15, 9), "S", "2")]),
+        # (20/12, V06 do diretor) a escada tem 2 tiles (13 e 14): o caminho de baixo tem 3 de largura e o (14,9) ja era
+        # andavel para o (14,10) (o DS nao bloqueia desnivel); no nivel 2 ele saia como um degrau de penhasco cortando o
+        # caminho bem diante da porta, que o jogador atravessava descendo
         dict(rect=(19, 12, 23, 16), modelo=0x14, porta=(20, 16), warp=True, altura=1, nota="casa do warp MAYS_HOUSE"),
         dict(rect=(1, 7, 4, 9), modelo=0x16, porta=(2, 9), warp=True, altura=1, nota="casa do warp BRENDANS_HOUSE"),
         dict(rect=(6, 19, 10, 23), modelo=0x25, porta=(8, 23), warp=False, altura=1, nota="casa sem porta no GBA"),
@@ -823,6 +826,10 @@ ALTURA_BASE = {"Ferralia": 3, "Passway": 3, "StormRidge": 3, "StormSummit": 6}
 # colunas 2 e 22 e pelo da linha 5-6, nao tem escada nem passagem: os patamares o deixavam no nivel 1, um buraco abaixo
 # da estrada (nivel 2). No GBA ele e o alto do paredao: nivel 3
 NIVEL_FIXO = {"Route11": [((3, 0, 21, 4), 3)],
+              # Dawnmere (20/12, V04 do diretor): a cerca do fundo da lagoa cercada (x 22-29, linha 1) tem elevacao 0 no
+              # GBA e herdava o nivel 1 da grama de fora; atras da beirada do patamar (nivel 2) so apareciam as pontas
+              # das estacas. Ela fecha o patamar: nivel 2, como as quinas de pedra (21,1) e (30,1)
+              "Dawnmere": [((22, 1, 29, 1), 2)],
               # Liga (09/12): no GBA a ilha e toda plana (elevacao 7) e as muretas separam tres patamares: o largo da Liga
               # com os jardins (alto, 3), o patamar do meio com o corredor ate a escada branca (2) e o largo do tunel (1).
               # Os patamares sozinhos nao achavam os niveis: a faixa de flores da direita (coluna 31, linhas 11-32) e os
@@ -866,6 +873,31 @@ def heights(w, h, elev, tiles=None):
                 if nb:
                     H[i] = max(set(nb), key=nb.count)
     if tiles:
+        # (20/12, V04 do diretor) agua de elevacao diferente no meio de uma lagoa (ate 4 tiles, cercados so por agua
+        # de uma altura so): no GBA nao aparece, mas no DS saia um buraco escuro com faces de penhasco no meio da agua
+        # (lagoa cercada de Dawnmere, tile 26,5 com elevacao 3 numa lagoa de elevacao 4). A colisao continua agua
+        vistos = set()
+        for i in range(w * h):
+            if i in vistos or tiles[i] != "~":
+                continue
+            comp, pilha, fora = [], [i], []
+            vistos.add(i)
+            while pilha:
+                k = pilha.pop(); comp.append(k)
+                x, y = k % w, k // w
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    xx, yy = x + dx, y + dy
+                    if not (0 <= xx < w and 0 <= yy < h):
+                        fora.append(None); continue
+                    j = yy * w + xx
+                    if tiles[j] == "~" and H[j] == H[i]:
+                        if j not in vistos:
+                            vistos.add(j); pilha.append(j)
+                    else:
+                        fora.append(H[j] if tiles[j] == "~" else None)
+            if len(comp) <= 4 and fora and None not in fora and len(set(fora)) == 1:
+                for k in comp:
+                    H[k] = fora[0]
         # "poco": grupo de tiles de grama/flor/arvore/mato numa altura so, cercado (fora rocha, cerca e construcao)
         # so por tiles mais altos, sobe para a menor altura em volta. Os elevados do GBA tem arvores e flores com
         # elevacao 3 no meio do patamar 4 (lagoa cercada de Dawnmere): no DS saia uma face de penhasco solta em volta

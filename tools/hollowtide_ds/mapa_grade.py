@@ -408,7 +408,9 @@ def build_mesh(g):
     road_strips = []
     # tiles de grama que recebem a borda: grama, flores, mato alto, arvore, cerca, ressalto, bloqueado (a borda fica
     # por baixo das flores, do mato e das arvores; sem ela o caminho terminava num corte reto junto a esses tiles)
-    soft = {".", "f", "g", "h", "e", "T", "c", "v", "#", "S"}
+    # (20/12, V03/V07 do diretor) e a planta de construcao com chao de grama ('B'): o caminho que encostava na frente
+    # ou no canto de uma casa acabava num corte reto, e a porta (chao de terra) saia como um quadrado de terra na grama
+    soft = {".", "f", "g", "h", "e", "T", "c", "v", "#", "S", "B"}
     def ccw(q):                                  # mesmo sentido dos quads do HGSS (area com sinal negativa em x-z)
         a = sum(q[i][0] * q[(i + 1) % 4][2] - q[(i + 1) % 4][0] * q[i][2] for i in range(4))
         return q if a < 0 else q[::-1]
@@ -438,7 +440,23 @@ def build_mesh(g):
             h = H[z][x] + 0.008
             same = lambda xx, zz: (xx, zz) in road and H[zz][xx] == H[z][x]
             dirs = [d for d in ((0, -1), (0, 1), (-1, 0), (1, 0)) if same(x + d[0], z + d[1])]
-            if len(dirs) == 1:                           # borda reta: faixa de 1 tile (juntada com as vizinhas abaixo)
+            # (20/12, V01 do diretor) caminho so na diagonal, do lado oposto ao das bordas retas: a ponta de uma ilha
+            # de caminho ou de um trecho que termina em quina. Sem a peca de canto, o tile so recebia a faixa reta e a
+            # quina do caminho saia como um recorte quadrado de grama
+            diag = [(sx, sz) for sx, sz in ((1, -1), (1, 1), (-1, -1), (-1, 1))
+                    if same(x + sx, z + sz) and not same(x + sx, z) and not same(x, z + sz)]
+
+            def quina(sx, sz):
+                """Peca de canto (caminho so na diagonal) num quarto do tile, junto da quina; as faixas retas do tile
+                contornam esse quarto (nao se sobrepoem a ela)."""
+                nx, nz = x + (1 if sx > 0 else 0), z + (1 if sz > 0 else 0)
+                mx, mz = nx - 0.5 * sx, nz - 0.5 * sz
+                q = [(nx, h, nz, 259, 259), (mx, h, nz, 259, 383.5), (mx, h, mz, 382, 383.5), (nx, h, mz, 382, 259)]
+                m.quad("road01_r", ccw(q))
+            if diag and (dirs or len(diag) > 1):
+                for sx, sz in diag:
+                    quina(sx, sz)
+            if len(dirs) == 1 and not diag:              # borda reta: faixa de 1 tile (juntada com as vizinhas abaixo)
                 dx, dz = dirs[0]
                 if dz:
                     zi, zo = (z, z + 1) if dz < 0 else (z + 1, z)
@@ -460,14 +478,27 @@ def build_mesh(g):
                         poly = clip(poly, lambda p: p[0] - p[1])
                     if hi in dirs:
                         poly = clip(poly, lambda p: (1 - p[0]) - p[1])
-                    if len(poly) < 3:
-                        continue
-                    pts = []
-                    for aa, dd in poly:
-                        wx, wz = f(x, z, aa, dd)
-                        pts.append((wx, h, wz, 250 - 244 * dd, sv * (wx if axis == "x" else wz)))
-                    for k in range(1, len(pts) - 1):     # leque de triangulos (quad com o ultimo vertice repetido)
-                        m.quad("road01_r", ccw([pts[0], pts[k], pts[k + 1], pts[k + 1]]))
+                    pecas = [poly]
+                    for sx, sz in diag:                  # a faixa contorna o quarto da peca de canto (forma de L)
+                        mx = x + (1 if sx > 0 else 0) - 0.5 * sx
+                        mz = z + (1 if sz > 0 else 0) - 0.5 * sz
+                        gx = lambda p, f=f, mx=mx, sx=sx: sx * (mx - f(x, z, *p)[0])
+                        gz = lambda p, f=f, mz=mz, sz=sz: sz * (mz - f(x, z, *p)[1])
+                        pecas = [r for pc in pecas for r in (clip(pc, gx), clip(clip(pc, lambda p, gx=gx: -gx(p)), gz))]
+                    for poly in pecas:
+                        if len(poly) < 3:
+                            continue
+                        pts = []
+                        for aa, dd in poly:
+                            wx, wz = f(x, z, aa, dd)
+                            pts.append((wx, h, wz, 250 - 244 * dd, sv * (wx if axis == "x" else wz)))
+                        area = sum(pts[i][0] * pts[i - 1][2] - pts[i - 1][0] * pts[i][2] for i in range(len(pts)))
+                        if abs(area) < 1e-6:
+                            continue
+                        for k in range(1, len(pts) - 1):     # leque de triangulos (quad com o ultimo vertice repetido)
+                            m.quad("road01_r", ccw([pts[0], pts[k], pts[k + 1], pts[k + 1]]))
+                continue
+            if len(diag) > 1:                            # caminho em duas ou mais diagonais: um quarto de tile cada
                 continue
             for sx, sz in ((1, -1), (1, 1), (-1, -1), (-1, 1)):
                 if same(x + sx, z + sz):

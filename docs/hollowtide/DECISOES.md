@@ -1020,3 +1020,19 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 6. **Angelic, Pkas e Doge:** seguem com bonecos provisórios por enquanto (os atuais).
 - 17/12 (complemento): o diretor forneceu o Platinum US para os temas da Cynthia (encontro e luta) — usar as sequências oficiais do DS em vez de converter os MIDIs do GBA (mesma música, mais fiel). As três músicas de Hoenn (Route 120, Cave of Origin, Abnormal Weather) serão convertidas dos MIDIs do GBA; o diretor autorizou instalar o conversor. A ROM do Platinum fica só no scratchpad e nunca é commitada.
   _por_que_: nenhum jogo de DS tem as músicas de Hoenn; a Cynthia já existe em formato DS no Platinum.
+
+## 20/12/2026 — Breezeport: saída das casas para o vazio (correção, sem mudança criativa)
+- Causa: o 0690 tirou dois warps de Olivine (farol e porto); os ids dos warps seguintes caíram um ou dois números, mas
+  as três casas continuavam saindo nos ids antigos. A casa R0501 saía no warp 7, que não existe mais (o jogador caía na
+  "Mystery Zone"); a R0301 saía na porta da R0501; a R0601 saía na porta decorativa da loja.
+- Ajuste: cada casa sai na própria porta (warps 5, 6 e 3 da zona 077), no gerador (`eventos_gba.py`, zonas
+  `214_T26R0301`, `215_T26R0501` e `216_T26R0601`, com conferência dos ids) → `0710-breezeport-eventos-gba.patch`.
+  Prova: `qa_breezeport_portas.py`.
+
+## 21/12/2026 — Acabamento das cenas V01–V07 do diretor (correção, sem mudança criativa)
+- V01 (Route 1, cruzamento): canto de caminho em diagonal ganhou peça de canto (`mapa_grade.py`). V03/V07 (Dawnmere,
+  casas): a planta das casas recebe a borda do caminho. V04 (lagoa de Dawnmere): tile de água isolado pega a altura da
+  lagoa; a cerca sobe ao nível 2. V06 (entrada do laboratório): escada com 2 tiles (`gba2grade.py`). V02 e as linhas
+  finas da V03 já estavam corrigidas; V05 é a máquina das Poké Balls do HGSS (intencional).
+- Colisão igual à da conteudo74 (`check_colisao.py --antes`: 0 tiles). Pendente com o diretor: dois pontos perto do
+  laboratório onde o jogador desce um penhasco desenhado (bloqueado no GBA).
