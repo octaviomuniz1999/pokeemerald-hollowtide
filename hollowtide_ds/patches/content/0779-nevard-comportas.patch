@@ -1,0 +1,184 @@
+--- a/hooks
++++ b/hooks
+@@ -670,3 +670,6 @@
+ 0012 PlayerTrainerVictoryBGM_hook 0224DA9E 3
+ 
+ arm9 FieldSystem_RestoreMapObjectsFromSave 0203B9F4 1
++
++# Hollowtide (ginasio do Nevard, comportas): troca de bloco de mapa por flag (src/ht_matrix.c)
++arm9 HT_MapMatrix_Load 0203AFB4 3
+--- /dev/null
++++ b/src/ht_matrix.c
+@@ -0,0 +1,54 @@
++#include "config.h"
++#include "types.h"
++#include "save.h"
++
++// Hollowtide (21/12, ginasio do Nevard): troca de bloco de mapa por flag ao carregar a matriz.
++// Substitui MapMatrix_Load (0x0203AFB4, chamada no inicio do campo e em cada troca de mapa): carrega a matriz como o
++// original e troca o bloco (land_data, a/0/6/5) das celulas cujas flags estao ligadas. O bloco carrega modelo 3D, alturas
++// e colisao, entao a colisao acompanha. O SetMatrixAlternativeMap (scrcmd 530) do HGSS so serve a matriz 0 (celulas
++// fixas), por isso este gancho.
++// A tabela sai zerada da compilacao (inerte) e e preenchida na ROM pronta por tools/hollowtide_ds/comportas.py (build.sh):
++// numeros dos blocos novos (o primeiro indice livre de a/0/6/5, calculado na hora) e das flags (hollowtide_flags.inc).
++// As entradas sao aplicadas em ordem; numa mesma celula a ultima que casar vale (prioridade).
++
++typedef u16 (*HT_GetMatrixId)(u32 mapId);
++typedef void (*HT_LoadMatrixData)(void *data, u16 matrixId, u32 mapId);
++
++struct HT_AltBlock {
++    u16 matrixId;
++    u16 cell;      // indice y * largura + x
++    u16 flag;      // flag que liga a troca
++    u16 flagOr;    // ou esta (0 = nenhuma)
++    u16 altLand;   // bloco novo
++    u16 pad;
++};
++
++#define HT_ALT_MAX 8
++
++struct HT_AltTable {
++    char magic[8];  // "HTALTBK1": comportas.py acha a tabela na ROM por aqui
++    u32 count;
++    struct HT_AltBlock e[HT_ALT_MAX];
++};
++
++// volatile: o compilador nao pode dobrar a tabela zerada (ela muda depois, na ROM)
++__attribute__((used)) const volatile struct HT_AltTable sHTAltBlocks = { "HTALTBK1", 0, {{0}} };
++
++void LONG_CALL HT_MapMatrix_Load(u32 mapId, u8 *matrix)
++{
++    u16 matrixId = ((HT_GetMatrixId)0x0203B2AD)(mapId);
++    ((HT_LoadMatrixData)0x0203AEAD)(matrix + 4, matrixId, mapId);
++    matrix[2] = (u8)matrixId;
++    matrix[1] = matrix[4];
++    matrix[0] = matrix[5];
++    u32 n = sHTAltBlocks.count;
++    if (n > HT_ALT_MAX)
++        n = HT_ALT_MAX;
++    for (u32 i = 0; i < n; i++) {
++        if (sHTAltBlocks.e[i].matrixId != matrixId)
++            continue;
++        u16 f2 = sHTAltBlocks.e[i].flagOr;
++        if (CheckScriptFlag(sHTAltBlocks.e[i].flag) || (f2 != 0 && CheckScriptFlag(f2)))
++            ((u16 *)(matrix + 0x964))[sHTAltBlocks.e[i].cell] = sHTAltBlocks.e[i].altLand;
++    }
++}
+--- a/data/eventdata/zone_event/352_T07GYM0101.json
++++ b/data/eventdata/zone_event/352_T07GYM0101.json
+@@ -3,20 +3,28 @@
+   "eventId": "352",
+   "bg_events": [
+     {
+-      "script": "_EV_scr_seq_T07GYM0101_001 + 1",
++      "script": "_EV_scr_seq_T07GYM0101_003 + 1",
+       "type": 0,
+-      "x": 5,
+-      "z": 44,
++      "x": 1,
++      "z": 36,
+       "y": 0,
+-      "player_facing_dir": 0
++      "player_facing_dir": 2
+     },
+     {
+-      "script": "_EV_scr_seq_T07GYM0101_001 + 1",
++      "script": "_EV_scr_seq_T07GYM0101_004 + 1",
+       "type": 0,
+-      "x": 9,
+-      "z": 44,
++      "x": 19,
++      "z": 24,
++      "y": 0,
++      "player_facing_dir": 1
++    },
++    {
++      "script": "_EV_scr_seq_T07GYM0101_005 + 1",
++      "type": 0,
++      "x": 1,
++      "z": 12,
+       "y": 0,
+-      "player_facing_dir": 0
++      "player_facing_dir": 2
+     }
+   ],
+   "object_events": [
+@@ -33,8 +41,8 @@
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 13,
+-      "z": 34,
++      "x": 10,
++      "z": 26,
+       "y": 0
+     },
+     {
+@@ -50,8 +58,8 @@
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 7,
+-      "z": 17,
++      "x": 10,
++      "z": 16,
+       "y": 0
+     },
+     {
+@@ -67,8 +75,8 @@
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 10,
+-      "z": 17,
++      "x": 17,
++      "z": 8,
+       "y": 0
+     },
+     {
+@@ -84,15 +92,29 @@
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 7,
+-      "z": 3,
++      "x": 10,
++      "z": 2,
+       "y": 0
+     }
+   ],
+   "warp_events": [
+     {
+-      "x": 7,
+-      "z": 46,
++      "x": 10,
++      "z": 44,
++      "dest_header_id": "MAP_T21",
++      "dest_warp_id": 3,
++      "y": 0
++    },
++    {
++      "x": 9,
++      "z": 44,
++      "dest_header_id": "MAP_T21",
++      "dest_warp_id": 3,
++      "y": 0
++    },
++    {
++      "x": 11,
++      "z": 44,
+       "dest_header_id": "MAP_T21",
+       "dest_warp_id": 3,
+       "y": 0
+--- a/data/scr_seq/include/event_T07GYM0101.inc
++++ b/data/scr_seq/include/event_T07GYM0101.inc
+@@ -4,6 +4,9 @@
+ .equ _EV_scr_seq_T07GYM0101_000, 0
+ .equ _EV_scr_seq_T07GYM0101_001, 1
+ .equ _EV_scr_seq_T07GYM0101_002, 2
++.equ _EV_scr_seq_T07GYM0101_003, 3
++.equ _EV_scr_seq_T07GYM0101_004, 4
++.equ _EV_scr_seq_T07GYM0101_005, 5
+ 
+ .equ obj_T07GYM0101_tree, 0
+ .equ obj_T07GYM0101_tree_2, 1

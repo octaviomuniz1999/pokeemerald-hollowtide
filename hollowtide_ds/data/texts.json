@@ -195,6 +195,35 @@
   },
   "6": {
    "gba": "RustboroCity_Gym_Text_GymStatue"
+  },
+  "7": {
+   "gba": "Palm065_Text1"
+  },
+  "8": {
+   "gba": "Palm065_Text2"
+  },
+  "9": {
+   "gba": "Palm065_Text3"
+  },
+  "10": {
+   "gba": "Palm065_TextOpen"
+  },
+  "11": {
+   "gba": "Palm065_TextWait"
+  },
+  "12": {
+   "gba": "Palm066_TextBattle1",
+   "replace": [
+    ["beside the\\nfield on the right.", "on the\\ncenter path."]
+   ],
+   "_por_que": "diretor 22/12: na estufa nova o treinador fica no corredor do meio, não ao lado do canteiro"
+  },
+  "13": {
+   "gba": "Palm066_TextBattle2",
+   "replace": [
+    ["beside the\\nfield on the left.", "on the\\ncenter path."]
+   ],
+   "_por_que": "diretor 22/12: na estufa nova o treinador fica no corredor do meio, não ao lado do canteiro"
   }
  },
  "553": {

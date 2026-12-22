@@ -127,7 +127,9 @@ def main(rom, state, out):
     walk(d, ["UP"] * 3, stop_map=GYM); d.wait(200)
     step("25_ginasio_aberto")
     if CAP1:                                              # build de conteudo (etapa 6): Nevard, ponte e Route 2
-        b, _ = goto(d, rom, (7, 4), GYM_CELLS, GYM, out, "gym", avoid=GYM_NPCS, matrix=GYM_MATRIX, max_steps=600)
+        # estufa do Nevard (21/12): comportas na ordem do GBA (roda 1, Josh, roda 2, Tommy, roda 3) ate o Nevard
+        import qa_nevard_ginasio as QN
+        b, _ = QN.abrir_ate_o_nevard(d, rom, out, "gym")
         face(d, "UP"); d.press("A", 4, 60)
         for _ in range(12):
             d.press("A", 4, 45)
@@ -138,8 +140,7 @@ def main(rom, state, out):
             fight(d, 40)
         advance(d, 36)
         step("27_depois_do_nevard")
-        goto(d, rom, (7, 46), GYM_CELLS, GYM, out, "gym", avoid=GYM_NPCS, matrix=GYM_MATRIX, max_steps=600)
-        d.press("DOWN", 16, 24); d.wait(200)
+        QN.sair(d, QN.Gym(rom), out, "gym", {1, 2, 3}, avoid=QN.VISAO | {QN.TOMMY_VEIO})
         step("28_saida_do_ginasio", "esperado desenho (42, 94): abaixo da porta do GBA")
         d.wait(30); d.save(f"{out}/depois_do_nevard.dst")      # ponto de partida para testar so a Route 2
         # Route 2 original (PalmRoute02): Harvestvale -> Route 2 a pe, sem warp

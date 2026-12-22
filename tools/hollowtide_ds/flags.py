@@ -63,6 +63,15 @@ INALCANCAVEIS = {
     "FLAG_HIDE_ITEMBALL_D11R0103_WATER_STONE": ("D11R0103",),
     "FLAG_HIDE_ITEMBALL_D11R0104_BIG_PEARL": ("D11R0104",),
 }
+# 21/12 (ginasio do Nevard, comportas): as quatro faixas acabaram. Quinta faixa: flags sem nenhum uso no HGSS, no fim do
+# bloco das bolas de item (a ultima do HGSS e a 1310, FLAG_HIDE_ITEMBALL_T26_TM57) e antes das de treinador (1360). Ficam
+# dentro de NUM_FLAGS (2912), entao vao no save; fora das que zeram (MAPTEMP 1-64, TEMP 0x4000+, diarias 2720-2911) e das
+# de sistema (2400-2719, usadas pelo codigo do jogo). Conferido a cada execucao: o nome nao aparece em script/zona/codigo C
+# e o numero nao aparece como flag (setflag/checkflag/hidden_flag/#define) nem nos scripts nem no hg-engine. Conferido uma
+# vez no binario do HeartGold EUA (arm9 e overlays): o numero nao aparece como constante de 32 bits (literal de ldr) --
+# ficam so os sem nenhuma ocorrencia e que nao se montam com mov+lsl de 8 bits
+FAIXA5 = ("FLAG_UNK_52D", "FLAG_UNK_52E", "FLAG_UNK_52F", "FLAG_UNK_531", "FLAG_UNK_533", "FLAG_UNK_535", "FLAG_UNK_537",
+          "FLAG_UNK_539", "FLAG_UNK_53B", "FLAG_UNK_53D", "FLAG_UNK_53E", "FLAG_UNK_53F", "FLAG_UNK_541", "FLAG_UNK_543")
 # variaveis (VAR_HT_*), pela mesma prova: VAR_UNK_4086 so e zerada no script da Route 14 de Kanto
 VARS = {"VAR_UNK_4086": ("R14",)}
 
@@ -128,7 +137,18 @@ def pool(hg):
                               + glob.glob(os.path.join(hg, f"data/eventdata/zone_event/*_{ms}.json"))}
         return (u and all(any(re.search(rf"_{ms}(_hdr)?\.(s|json)$", f) for ms in mapas) for f in u)
                 and not any(f"MAP_{ms}" in alc for ms in mapas) and k not in ccode and not (arquivos_dos_mapas & nossos))
+    todos = "".join(open(f, errors="ignore").read() for f in glob.glob(os.path.join(hg, "data/scr_seq/*.s"))
+                    + glob.glob(os.path.join(hg, "data/eventdata/zone_event/*.json")))
+    def quinta(k, v):
+        num = rf"(?:{v}|0x0*{v:x}|0x0*{v:X})\b"
+        como_flag = re.compile(rf"(?:setflag|clearflag|checkflag|goto_if_(?:un)?set|call_if_(?:un)?set)\s+{num}|hidden_flag\"\s*:\s*{num}|#define\s+\w*FLAG\w*\s+{num}")
+        return (1311 <= v < 1360 and not uses.get(k) and k not in ccode and k not in todos
+                and not como_flag.search(todos) and not como_flag.search(ccode))
     for k, v in flags.items():
+        if k in FAIXA5:
+            if quinta(k, v):
+                out.append((50000 + v, k, "sem uso no HGSS (quinta faixa)"))
+            continue
         if k in INALCANCAVEIS:
             if quarta(k, INALCANCAVEIS[k]):
                 out.append((30000 + v, k, ", ".join(sorted(os.path.basename(f) for f in uses[k]))))

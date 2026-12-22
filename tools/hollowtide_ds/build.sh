@@ -28,7 +28,7 @@ git checkout -q -f "$COMMIT"
 git submodule update --init --recursive -q
 # limpa edicoes e despejos de builds anteriores (build/ fica, para recompilar so o que mudou)
 git checkout -q -- .
-git clean -q -fd data/scr_seq data/eventdata data/text armips/asm   # armips/asm: arquivos novos dos patches (0750)
+git clean -q -fd data/scr_seq data/eventdata data/text armips/asm src include   # armips/asm: arquivos novos dos patches (0750); src: .c dos patches (0779)
 cp "$ROM" rom.nds
 [ -d .venv ] || { python3 -m venv .venv; .venv/bin/pip install -q -r requirements.txt; }
 . .venv/bin/activate
@@ -76,6 +76,12 @@ for d in "${PATCH_DIRS[@]}"; do [ -e "$d/voo.json" ] && VOO+=("$d/voo.json"); do
 LAND=()      # blocos de mapa (objetos 3D e colisao, a/0/6/5): o hg-engine nao cobre mapas
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/land.json" ] && LAND+=("$d/land.json"); done
 [ ${#LAND[@]} -gt 0 ] && python3 "$HERE/land_data.py" test.nds "${LAND[@]}"
+# blocos trocados por flag (gancho HT_MapMatrix_Load, src/ht_matrix.c): comportas.json gera os blocos no primeiro indice
+# livre de a/0/6/5 (depois dos de land.json) e preenche a tabela do gancho na ROM; uma pasta so
+COMPORTAS=()
+for d in "${PATCH_DIRS[@]}"; do [ -e "$d/comportas.json" ] && COMPORTAS+=("$d/comportas.json"); done
+[ ${#COMPORTAS[@]} -gt 1 ] && { echo "comportas.json em mais de uma pasta"; exit 1; }
+[ ${#COMPORTAS[@]} -gt 0 ] && python3 "$HERE/comportas.py" test.nds "$ROM" "$HG" "${COMPORTAS[0]}"
 # trocas com NPC (NARC a/1/1/2): trades.json de cada pasta
 TRADES=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/trades.json" ] && TRADES+=("$d/trades.json"); done

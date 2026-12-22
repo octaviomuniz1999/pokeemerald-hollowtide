@@ -790,7 +790,7 @@
  Erika: I am often free in the morning\non Sunday.\rCall me around then.
 --- a/data/text/custom/492.txt
 +++ b/data/text/custom/492.txt
-@@ -1,7 +1,7 @@
+@@ -1,7 +1,14 @@
 -Erika: Hello...\nLovely weather, isn’t it?\rIt’s so pleasant...\nI’m afraid I might doze off...\rMy name is Erika.\nI am the Leader of Celadon Gym.\r...Oh? You are from Johto, you say?\fHow nice...\rOh. I’m sorry, I didn’t realize that\nyou wished to challenge me.\rI know.\rI have been training myself on\nnot only flower arrangement\fbut also Pokémon battle.\rI shall not lose.\r
 +Nevard: Welcome to Harvestvale!\rI look after the coffee, and the\nPokémon who live on this land.\rThanks for bringing the water\nback. Now let’s see if your\rteam can bloom in battle, too!
  Erika: Oh!\nI concede defeat...\rYou are remarkably strong...\nI shall give you the Rainbow Badge...\r
@@ -804,6 +804,14 @@
 +Nevard: That TM teaches Bullet\nSeed.\rIt fires a burst of seeds, two to\nfive times in a row!
 +Nevard: The fields change every\nseason, and so will you.\rKeep looking after your Pokémon.\nThey’ll look after you.
 +Harvestvale Pokémon Gym\nLeader: Nevard
++Floodgate 1\nWater reaches the seedlings.
++Floodgate 2\nWater reaches the grown trees.
++Floodgate 3\nThe bridge lowers. Nevard awaits!
++Water flows through this channel.
++No pressure in this channel yet.\nAsk the guide about the order.
++Beat the grower on the\ncenter path.
++Beat the grower on the\ncenter path.
+\ No newline at end of file
 --- a/data/text/custom/493.txt
 +++ b/data/text/custom/493.txt
 @@ -1,3 +1,3 @@

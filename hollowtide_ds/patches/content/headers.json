@@ -14,5 +14,7 @@
  {"header": 526, "mapsec": "MAPSEC_EMBEDDED_TOWER", "musica": "SEQ_HT_ABNORMAL_WEATHER",
   "_por_que": "18/12: musica do GBA (PalmMarineEpilogue: MUS_ABNORMAL_WEATHER), convertida do MIDI; a cena do epilogo (overlay 0135) toca a mesma. 17/12 (Cap. 12 etapa 1b): MAP_D52R0103 (a camara da Embedded Tower) = o epilogo do Kyogre (GBA PalmMarineEpilogue, MAPSEC_MARINE_CAVE). 17/12 (diretor): o nome e o do GBA, \"Marine Cave\": o header volta ao MAPSEC dele (Embedded Tower, sem outro uso em Lunia; os headers 524 e 525 da torre nao sao celula nem destino de warp), que vira \"Marine Cave\" (place_names.json)"},
  {"header": 90, "musica": "SEQ_HT_ROUTE120",
-  "_por_que": "18/12 (Cap. 12): MAP_T31 = Storm Ridge, Storm Summit e o alto da Storm Trail; no GBA as tres tocam MUS_ROUTE120 (PalmStormRidge, PalmStormSummit, PalmStormTrail), convertida do MIDI (sdat_musica.py; antes, a da Champion Road do HGSS)"}
+  "_por_que": "18/12 (Cap. 12): MAP_T31 = Storm Ridge, Storm Summit e o alto da Storm Trail; no GBA as tres tocam MUS_ROUTE120 (PalmStormRidge, PalmStormSummit, PalmStormTrail), convertida do MIDI (sdat_musica.py; antes, a da Champion Road do HGSS)"},
+ {"header": 395, "mapsec": "MAPSEC_CHERRYGROVE_CITY",
+  "_por_que": "21/12: MAP_T07GYM0101 (o ginasio da Erika) = o ginasio do Nevard (GBA RustboroCity_Gym, region_map_section MAPSEC_OLDALE_TOWN, Harvestvale): o mesmo mapsec do MAP_T21 (Harvestvale, MAPSEC_CHERRYGROVE_CITY); antes ficava o de Celadon, que no Hollowtide e Horizon City, e a tela de salvar dizia \"Horizon City\""}
 ]

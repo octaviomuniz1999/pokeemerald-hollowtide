@@ -1,0 +1,9 @@
+{
+ "_por_que": "Ginasio do Nevard: as 3 comportas do GBA (RustboroCity_Gym, Palm065_Gate1-3) trocam o bloco de mapa do ginasio por flag (gancho HT_MapMatrix_Load, 0779-nevard-comportas.patch). Com o Nevard vencido, tudo aberto (flag_ou). Celula 1 = bloco de baixo (374), celula 0 = bloco de cima (316); na celula 0 a comporta 3 tem prioridade sobre a 2 (ultima entrada vale). bloco = deslocamento a partir do primeiro bloco novo (calculado no build).",
+ "matriz": 258,
+ "entradas": [
+  {"celula": 1, "flag": "FLAG_HT_NEVARD_GATE_1", "flag_ou": "FLAG_HT_DEFEATED_NEVARD", "bloco": 0},
+  {"celula": 0, "flag": "FLAG_HT_NEVARD_GATE_2", "flag_ou": "FLAG_HT_DEFEATED_NEVARD", "bloco": 1},
+  {"celula": 0, "flag": "FLAG_HT_NEVARD_GATE_3", "flag_ou": "FLAG_HT_DEFEATED_NEVARD", "bloco": 2}
+ ]
+}

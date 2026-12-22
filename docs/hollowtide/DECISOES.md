@@ -1059,6 +1059,52 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   seção `[bordas]` do `lunia_cap1.txt` → `mapa_global.py`/`mapa_grade.py`. O desenho não muda; a colisão muda só
   nesses 47 tiles (`check_colisao.py --antes`).
 
+## 21/12/2026 — Ginásio do Nevard: as 3 comportas (etapa de eventos)
+- Regras do GBA (`RustboroCity_Gym`, `Palm065_Gate1-3`/`Palm066_*`): ordem 1→2→3 ("No pressure in this channel yet…"),
+  a 2ª pede o Josh (463) e a 3ª o Tommy (507) ("Beat the grower beside the field on the right/left."), já aberta =
+  "Water flows through this channel."; o Marc (471) segue opcional. Textos do GBA em `texts.json` (492: 7–13).
+- Cada comporta é um bg_event no canal, ao lado da passarela, na margem sul: 1 em (6,42), 2 em (2,29), 3 em (5,22)
+  (o jogador fica em (6,43), (2,30), (5,23)); na própria passarela o bg_event não responde com ela aberta (tile livre). Ligar grava a flag e recarrega o mapa no mesmo ponto (warp, ~1 s de tela
+  preta); o gancho `HT_MapMatrix_Load` (`src/ht_matrix.c`, `0779-nevard-comportas.patch`) troca o bloco pela flag ao
+  carregar a matriz 258. A vitória sobre o Nevard liga as 3 e o gancho também abre tudo com `FLAG_HT_DEFEATED_NEVARD`.
+  _por_que_: no DS cada canal bloqueia a passagem (arte de 21/12), então a ordem também é garantida pelo mapa: as
+  comportas 2 e 3 ficam atrás do canal anterior; o teste de ordem do script fica como no GBA.
+- O Tommy (507) sai de (7,17) para (1,24), olhando para leste, entre as comportas 2 e 3 (no GBA ele fica entre as duas,
+  à esquerda; em (7,17) ele ficava atrás da comporta 3, que o exige). O Josh (13,34) e o Marc (10,17) não mudam.
+- Blocos novos e tabela do gancho: `tools/hollowtide_ds/comportas.py` (o gerador da arte, `provas/nevard_arte`), chamado
+  pelo `build.sh` com `comportas.json`; os blocos entram no primeiro índice livre de a/0/6/5 na hora (hoje 820–822) e
+  as flags saem do `hollowtide_flags.inc`. O `build.sh` limpa os `.c` que os patches criam em `src/` do hg-engine.
+- Flags: quinta faixa do `flags.py` (FLAG_UNK_52D…543, entre a última bola de item do HGSS, 1310, e as de treinador,
+  1360): sem nenhum uso em script, zona, hg-engine ou como constante no binário do HeartGold; dentro de NUM_FLAGS
+  (vão no save), fora das que zeram (MAPTEMP, TEMP, diárias) e das de sistema. FLAG_HT_NEVARD_GATE_1/2/3 = 1325/1326/1327.
+
+## 21/12/2026 — Ginásio do Nevard: eventos na estufa nova
+- A estufa nova (matriz 258, `estufa_nevard.txt`, x 0–20, y 0–45) substitui o desenho de Celadon; os eventos da zona
+  352 (`0779-nevard-comportas.patch`) passam para ela e o que valia no mapa antigo (comportas no canal, Tommy em (1,24),
+  Josh em (13,34), Marc em (10,17), Nevard em (7,3), estátuas da entrada) deixa de valer.
+- Comportas = rodas na parede (bg_event no tile da roda, bloqueado): 1 em (1,36) e 3 em (1,12), faladas de (2,y)
+  olhando para oeste; 2 em (19,24), falada de (18,24) olhando para leste. O script recarrega o mapa no mesmo ponto e
+  na mesma direção. No campo `player_facing_dir` do HGSS, oeste = 2 e leste = 1 (o 3 não responde olhando para leste;
+  conferido no emulador).
+- Personagens: Nevard (10,2) no palco, olhando para o sul; Tommy (10,16) e Josh (10,26) no corredor do meio, olhando
+  para o sul (visão 3, como antes); Marc (17,8), olhando para leste com a visão de antes (opcional, como no GBA).
+- Saída: 3 warps no tapete (9..11,44), todos para a porta do ginásio em Harvestvale (MAP_T21, warp 3); o warp 0 é o do
+  meio, onde o jogador chega. Nenhum tile do tapete fica sem saída. As estátuas (bg_event do script 1) saíram: a estufa
+  não tem estátuas (a fala continua no arquivo de texto, sem uso). As bolas de item e a pedra que apareciam nas capturas
+  da arte vinham do teletransporte de teste (objetos de Harvestvale), não da zona: jogando, não aparecem.
+- Header 395: MAPSEC_CHERRYGROVE_CITY (Harvestvale), como o GBA (RustboroCity_Gym, MAPSEC_OLDALE_TOWN); antes ficava o
+  de Celadon e a tela de salvar dizia "Horizon City" (`headers.json`).
+- _por_que_: a planta aprovada pelo diretor em 21/12 põe as rodas nas paredes e os treinadores no corredor central; as
+  regras do GBA (ordem 1→2→3, Josh antes da 2, Tommy antes da 3, porta trancada até a irrigação) não mudam.
+- Dicas das rodas 2 e 3 (decisão do diretor, 22/12): "Beat the grower on the center path.", no lugar de "beside the
+  field on the right/left": na estufa os dois treinadores ficam no corredor do meio.
+- Lado de fora da estufa (decisão do diretor, 22/12): nada de jardim ou fundo verde em volta. "Isso não é de Pokémon. Tem
+  que ser como nos jogos oficiais": o entorno, as paredes e os cantos seguem os interiores do HGSS.
+- Peças do HGSS na estufa (22/12): fora das paredes é preto; canteiros verdes com a grama, os arbustos e as flores do
+  ginásio de Celadon; seco = terra clara com tufos oficiais; tapete vermelho com moldura, sobre os 3 tiles de saída.
+  _por_que_: a manivela de Cianwood é um objeto à parte, não uma peça do mapa, e não deu para copiar; a roda é nossa,
+  com o formato e as cores dela. Aberta ou fechada aparece pela posição e por uma luz pequena.
+
 ## 22/12/2026 — Quinas unidas e subidas em escada de pedra (pedidos do diretor)
 - **Quinas:** o diretor viu que as quinas dos penhascos estavam separadas em todos os mapas. As duas faces acabavam sem
   se tocar; agora uma peça de rocha une a borda de cima aos pés das duas (`mapa_grade.py`, vale para todos os mapas).

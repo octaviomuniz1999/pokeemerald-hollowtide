@@ -187,7 +187,7 @@ def harvestvale(d, rom, out, ok):
 
 
 GYM_MATRIX, GYM_CELLS = 258, [(0, 0), (0, 1)]           # interior do ginasio: matriz propria, 2 blocos
-GYM_NPCS = {(13, 34), (7, 17), (10, 17)}                  # Josh, Tommy, Marc
+GYM_NPCS = {(10, 26), (10, 16), (17, 8)}                  # Josh, Tommy, Marc (estufa nova de 21/12; ver qa_nevard_ginasio)
 ROUTE2 = 34                                               # MAP_R30 (Route 2 de Lunia, ainda sem conteudo), asm/include/maps.inc
 
 

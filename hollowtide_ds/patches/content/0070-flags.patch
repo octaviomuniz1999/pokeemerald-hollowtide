@@ -1,6 +1,6 @@
 --- /dev/null
 +++ b/data/scr_seq/include/hollowtide_flags.inc
-@@ -0,0 +1,66 @@
+@@ -0,0 +1,69 @@
 +// gerado por tools/hollowtide_ds/flags.py — flags de Lunia em flags de eventos de Kanto que saem do jogo
 +
 +.equ FLAG_HT_IRRIGATION_RESTORED, 233  // FLAG_GOT_TM37_FROM_ROUTE_27_WOMAN (scr_seq_0222_R27R0101.s)
@@ -67,3 +67,6 @@
 +.equ FLAG_HT_R12_ITEM_1, 1251  // FLAG_HIDE_ITEMBALL_D11R0102_ICE_HEAL (408_D11R0102.json)
 +.equ FLAG_HT_R12_ITEM_2, 1252  // FLAG_HIDE_ITEMBALL_D11R0103_WATER_STONE (409_D11R0103.json)
 +.equ FLAG_HT_R12_ITEM_3, 1254  // FLAG_HIDE_ITEMBALL_D11R0104_BIG_PEARL (410_D11R0104.json)
++.equ FLAG_HT_NEVARD_GATE_1, 1325  // FLAG_UNK_52D (sem uso no HGSS (quinta faixa))
++.equ FLAG_HT_NEVARD_GATE_2, 1326  // FLAG_UNK_52E (sem uso no HGSS (quinta faixa))
++.equ FLAG_HT_NEVARD_GATE_3, 1327  // FLAG_UNK_52F (sem uso no HGSS (quinta faixa))
