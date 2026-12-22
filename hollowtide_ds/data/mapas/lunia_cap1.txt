@@ -1,6 +1,6 @@
 ; desenho global de Dawnmere + Route 1 + Harvestvale, convertido do GBA por gba2grade.py (nao editar a mao)
 [doadores]
-2 0 5 4
+2 0 5 4 6
 [tamanho]
 288 512
 [tiles]

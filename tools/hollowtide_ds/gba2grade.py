@@ -1153,8 +1153,9 @@ if __name__ == "__main__":
     grid, alt, owner, report, objetos = build_global()
     for k, r in report.items():
         print(k, r["gba"], "origem", r["origem"], "tam", r["tam"], "metatiles sem tabela:", r["desconhecidos"])
+    # doadores da area 2 (New Bark/Route 29); o 6 (Route 30, mesma area) da o material slope das escadas (22/12)
     out = ["; desenho global de Dawnmere + Route 1 + Harvestvale, convertido do GBA por gba2grade.py (nao editar a mao)",
-           "[doadores]", "2 0 5 4", "[tamanho]", f"{len(grid[0])} {len(grid)}", "[tiles]"] + ["".join(r) for r in grid] + ["[alturas]"] + ["".join(r) for r in alt] + ["[objetos]"] + objetos
+           "[doadores]", "2 0 5 4 6", "[tamanho]", f"{len(grid[0])} {len(grid)}", "[tiles]"] + ["".join(r) for r in grid] + ["[alturas]"] + ["".join(r) for r in alt] + ["[objetos]"] + objetos
     out += ["[bordas]"] + [f"{report[k]['origem'][0] + x} {report[k]['origem'][1] + y} {d}"
                            for k, lst in BORDAS.items() for x, y, d in lst]
     open(sys.argv[1], "w").write("\n".join(out) + "\n")

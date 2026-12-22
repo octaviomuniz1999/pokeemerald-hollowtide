@@ -1058,3 +1058,15 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - Método: bloqueio só na direção do degrau (comportamento de tile do HGSS), pela tabela `BORDAS` do `gba2grade.py` →
   seção `[bordas]` do `lunia_cap1.txt` → `mapa_global.py`/`mapa_grade.py`. O desenho não muda; a colisão muda só
   nesses 47 tiles (`check_colisao.py --antes`).
+
+## 22/12/2026 — Quinas unidas e subidas em escada de pedra (pedidos do diretor)
+- **Quinas:** o diretor viu que as quinas dos penhascos estavam separadas em todos os mapas. As duas faces acabavam sem
+  se tocar; agora uma peça de rocha une a borda de cima aos pés das duas (`mapa_grade.py`, vale para todos os mapas).
+- **Subidas:** "pegasse exemplos oficiais e replicasse, para dar naturalidade à rampa". Onde um caminho sobe um nível
+  de penhasco (23 pontos), a areia inclinada virou a escada baixa de pedra do HGSS (Routes 30, 32 e 46), com a mureta
+  estreita de cada lado cobrindo a ponta da rocha. A areia fica plana em cima e embaixo.
+  _Por quê:_ é assim que o HGSS atravessa um degrau de terreno num caminho; no GBA esses pontos são escada ou rampa.
+  Continuam rampa a subida longa de Storm Ridge e as planas da Liga e da Route 7.
+- **Pedras soltas:** o topo usava a faixa de grama da textura do penhasco (parecia rasgado); agora são rocha maciça.
+- A colisão não mudou (`check_colisao.py`); só o desenho e a altura do chão nas escadas. A textura da escada vem do
+  bloco 6 (Route 30), acrescentado aos doadores da área de Dawnmere.

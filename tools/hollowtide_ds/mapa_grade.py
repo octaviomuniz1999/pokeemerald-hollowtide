@@ -41,7 +41,7 @@ MAXQ = 4
 FLOOR = {"R": "wall01_g", ".": "grass01", "=": "road01", "e": "grass01", "f": "grass01", "g": "grass01", "h": "grass01", "c": "grass01",
          "T": "grass01", "#": "grass01", "S": "grass01", "~": None, "B": "grass01", "D": "road01", "v": "grass01"}
 PERM = {">": 0x0062, "<": 0x0063, "^": 0x0064, "_": 0x0065, "R": 0x8000, "T": 0x8000, "#": 0x8000, "S": 0x8000, "c": 0x8000, "B": 0x8000, "D": 0x8069, "e": 0x0002, "~": 0x0015, "v": 0x803B}
-ORDER = ["grass01", "road01", "road01_r", "egrass", "wall01_g", "sea_un", "sea_on", "pond_line", "sea_line02", "flower01", "flower02", "flower03", "fence_b", "tree01_un", "tree01_re", "tree01"]
+ORDER = ["grass01", "road01", "road01_r", "egrass", "wall01_g", "slope", "sea_un", "sea_on", "pond_line", "sea_line02", "flower01", "flower02", "flower03", "fence_b", "tree01_un", "tree01_re", "tree01"]
 
 
 def ccw(q):
@@ -112,7 +112,48 @@ def heights(g):
                 ramps.append((x, z0, z, hn, hs))
             else:
                 z += 1
+    ramps, g["escadas"] = escadas(g, H, ramps)
     return H, ramps
+
+
+def escadas(g, H, ramps):
+    """(22/12, pedido do diretor: "subidas nao naturais, replicar exemplos oficiais") As subidas de um nivel pelo
+    penhasco viram ESCADA de pedra como as do HGSS (Route 46, bloco 114; Route 30, bloco 8; Route 32, bloco 28): a escada
+    ocupa so a fileira da face do penhasco (45 graus, 1 tile por nivel), com o patamar de cima plano ate a beira, e um
+    meio-fio de pedra (0,5 tile, textura slope) desce de cada lado cobrindo a ponta das faces vizinhas. Antes a rampa de
+    areia descia pelas 2 fileiras do corte e ficava abaixo do patamar ao lado, com lascas e vaos nos lados.
+    So mudam as alturas (desenho e BDHC); a colisao e a mesma. Rampas sem desnivel de 1 nivel (planas, ou a subida
+    longa do canion de Storm Ridge) ficam como estavam."""
+    tiles = g["tiles"]
+    grupos = []
+    for r in sorted(ramps, key=lambda r: (r[1], r[2], r[3], r[4], r[0])):
+        if grupos and grupos[-1][-1][1:] == r[1:] and grupos[-1][-1][0] + 1 == r[0]:
+            grupos[-1].append(r)
+        else:
+            grupos.append([r])
+    novas, esc = [], []
+    for gr in grupos:
+        x0, x1 = gr[0][0], gr[-1][0]
+        _, z0, z1, hn, hs = gr[0]
+        zc = None
+        if hn is not None and hs is not None and abs(hn - hs - 1) < 1e-6 and x0 > 0 and x1 < GW - 1 and z1 < GH - 1:
+            lado = lambda z: max(H[z][x0 - 1], H[z][x1 + 1])
+            zc = next((z for z in range(z0, z1 + 1) if lado(z) <= hs + 1e-6), None)
+            if zc is not None and (zc - z0 > 1 or lado(zc - 1) < hn - 1e-6 or
+                                   any(tiles[zc][x] == "~" or H[zc + 1][x] != hs for x in range(x0, x1 + 1))):
+                zc = None
+        if zc is None:
+            novas += gr
+            continue
+        for x in range(x0, x1 + 1):
+            for z in range(z0, zc):
+                H[z][x] = hn
+            for z in range(zc + 1, z1):
+                H[z][x] = hs
+            H[zc][x] = (hn + hs) / 2
+            novas.append((x, zc, zc + 1, hn, hs))
+        esc.append((x0, x1, zc, hn, hs))
+    return novas, esc
 
 
 def rects(cells, maxq=None):
@@ -226,6 +267,13 @@ def build_mesh(g):
             if mat:
                 groups.setdefault((mat, H[z][x]), set()).add((x, z))
     for (mat, h), cells in sorted(groups.items()):
+        if mat == "wall01_g":
+            # topo da pedra solta (R): so o miolo de rocha da textura (v 64-224), um quad por tile; com o u/v corrido
+            # do chao aparecia a faixa de grama da beira do penhasco no meio do topo, como rocha rasgada (23/12)
+            for x, z in sorted(cells):
+                u0 = 256 * (x - 16)
+                m.quad(mat, [(x, h, z + 1, u0, 224), (x + 1, h, z + 1, u0 + 256, 224), (x + 1, h, z, u0 + 256, 64), (x, h, z, u0, 64)])
+            continue
         for r in rects(cells):
             m.flat(mat, r, h + (0.01 if mat == "road01" else 0))
     # forro de grama 0,03 tile abaixo do chao, em retangulos grandes: onde dois quads do chao se encontram com
@@ -244,7 +292,56 @@ def build_mesh(g):
         for r in rects(cells):
             m.flat("sea_un", r, hz - 0.56); m.flat("sea_on", r, hz - 0.5)
     # rampas: superficie inclinada (terra), um quad por coluna
+    esc_cells = {(x, zc) for x0, x1, zc, _, _ in g["escadas"] for x in range(x0, x1 + 1)}
+
+    def face(mat, pts, uvs, out, n):
+        """Quad (ou triangulo, com o ultimo ponto repetido) virado para out."""
+        u = [pts[1][i] - pts[0][i] for i in range(3)]; w = [pts[-1][i] - pts[0][i] for i in range(3)]
+        if pts[-1] == pts[-2]:
+            w = [pts[2][i] - pts[0][i] for i in range(3)]
+        nn = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0])
+        if sum(a * b for a, b in zip(nn, out)) < 0:
+            pts, uvs = pts[::-1], uvs[::-1]
+        m.quad(mat, [(*p, *t) for p, t in zip(pts, uvs)], n)
+    # escada de pedra copiada da Route 46 (bloco 114, x 16,81-20,19): degraus entre as beiras (v 16 em cima -> 368
+    # embaixo = 3 degraus); em cada lado, de fora para dentro: o meio-fio, uma barra de 0,25 tile (de 0,19 fora a 0,06
+    # dentro da beira), 0,12 acima do patamar no topo e 0,36 acima do chao no pe, com o topo terracota (u 1-7, v 25-27
+    # da textura slope) e os lados vermelho-escuros (u 1-3 / 6-7, v 30-31); e a ponta dos degraus, faixa de 0,25 tile no
+    # nivel dos degraus (u 31 -> 9 ao longo da descida, v 24 -> 32 para dentro). A face de fora da barra desce abaixo do
+    # chao e esconde a ponta da face do penhasco vizinho. (23/12: antes a barra tinha 0,5 tile e os lados pegavam a
+    # regiao dos degraus da textura, com um retangulo cinza no meio)
+    MF_OUT, MF_MID, MF_IN, MF_TOP, MF_PE = 0.19, 0.06, 0.31, 0.12, 0.36
+    ESCURO_FORA, ESCURO_DENTRO = [(16, 480), (48, 480), (48, 496), (16, 496)], [(96, 480), (112, 480), (112, 496), (96, 496)]
+    for x0, x1, zc, hn, hs in g["escadas"]:
+        X0, X1, za, zb = x0, x1 + 1, zc, zc + 1
+        k = 1 / math.hypot(1, hn - hs)
+        a, b = X0 + MF_IN, X1 - MF_IN
+        face("slope", [(a, hn, za), (b, hn, za), (b, hs, zb), (a, hs, zb)],
+             [(0, 16), (int(134 * (b - a)), 16), (int(134 * (b - a)), 368), (0, 368)], (0, 1, 1), nrm(0, 0.72, 0.7))
+        fundo = hs - 0.07
+        for e, s_ in ((X0, -1), (X1, 1)):                # s_: lado de fora
+            xo, xm, xi = e + s_ * MF_OUT, e - s_ * MF_MID, e - s_ * MF_IN
+            # ponta dos degraus (no nivel dos degraus)
+            face("slope", [(xm, hn, za), (xi, hn, za), (xi, hs, zb), (xm, hs, zb)],
+                 [(496, 384), (496, 512), (144, 512), (144, 384)], (0, 1, 1), nrm(0, 0.72, 0.7))
+            yt = lambda z: hn + MF_TOP if z <= za + 0.25 else hn + MF_TOP + (hs + MF_PE - hn - MF_TOP) * (z - za - 0.25) / 0.75
+            T = [(za, yt(za)), (za + 0.25, yt(za + 0.25)), (zb, yt(zb))]
+            for n_, ((z_0, y_0), (z_1, y_1)) in enumerate(zip(T, T[1:])):
+                uvt = [(16, 400), (64, 400), (64, 432), (16, 432)] if n_ == 0 else [(80, 416), (112, 416), (112, 432), (80, 432)]
+                face("slope", [(xo, y_0, z_0), (xm, y_0, z_0), (xm, y_1, z_1), (xo, y_1, z_1)], uvt, (0, 1, 0.3),
+                     UP if n_ == 0 else nrm(0, 0.72, 0.7))
+                face("slope", [(xo, y_0, z_0), (xo, y_1, z_1), (xo, fundo, z_1), (xo, fundo, z_0)], ESCURO_FORA,
+                     (s_, 0, 0), nrm(s_, 0, 0))
+                d0, d1 = hn + (hs - hn) * (z_0 - za), hn + (hs - hn) * (z_1 - za)
+                face("slope", [(xm, y_0, z_0), (xm, y_1, z_1), (xm, d1, z_1), (xm, d0, z_0)], ESCURO_DENTRO,
+                     (-s_, 0, 0), nrm(-s_, 0, 0))
+            face("slope", [(xo, hs + MF_PE, zb), (xm, hs + MF_PE, zb), (xm, fundo, zb), (xo, fundo, zb)], ESCURO_FORA,
+                 (0, 0, 1), nrm(0, 0, 0.998))
+            face("slope", [(xo, hn + MF_TOP, za), (xm, hn + MF_TOP, za), (xm, hn - 0.07, za), (xo, hn - 0.07, za)],
+                 ESCURO_FORA, (0, 0, -1), nrm(0, 0, -1))
     for x, z0, z1, hn, hs in ramps:
+        if (x, z0) in esc_cells:
+            continue
         k = (hs - hn) / (z1 - z0)
         n = nrm(0, 1 / math.hypot(1, k), -k / math.hypot(1, k))
         m.quad("road01", [(x, hs + 0.01, z1, 256 * (x - 16), 256 * (z1 - 16)), (x + 1, hs + 0.01, z1, 256 * (x - 15), 256 * (z1 - 16)),
@@ -380,10 +477,60 @@ def build_mesh(g):
                     n = nrm(0.83 if a > b else -0.83, 0.55, 0)
                     if a < b:
                         pts = pts[::-1]
-                uvs = [(256 * (p[0] + p[2]), 248 if p[1] == lo else 8) for p in pts]
+                # face de pedra solta (R no lado alto): sem a faixa de grama do alto da textura (v 64), o topo e rocha
+                alto = tiles[z][x] if a > b else tiles[z2][x2]
+                vt = 64 if alto == "R" else 8
+                uvs = [(256 * (p[0] + p[2]), 248 if p[1] == lo else vt) for p in pts]
                 if dz and a < b:
                     pts, uvs = pts[::-1], uvs[::-1]
                 m.quad("wall01_g", [(p[0], p[1], p[2], u, v) for p, (u, v) in zip(pts, uvs)], n)
+    # (21/12, pedido do diretor: "corners separados") quina externa de patamar: a face leste/oeste avanca 0,5 tile e a
+    # norte/sul 0,67 para o lado baixo, e as duas terminavam na quina sem se tocar; no pe ficava um vao triangular com o
+    # chao de baixo aparecendo entre elas. A peca de quina liga a aresta de cima (a quina do patamar) aos dois pes, como
+    # um chanfro de rocha, com a mesma textura e o mesmo u das faces
+    rampa_de = {(x, zz): (z0, z1, hn, hs) for x, z0, z1, hn, hs in ramps for zz in range(z0, z1)}
+
+    def rampa_borda(x, z, zz):
+        """Altura da superficie da rampa do tile (x, z) na linha de tile zz (borda entre linhas)."""
+        z0, z1, hn, hs = rampa_de[(x, z)]
+        return hn + (hs - hn) * (min(max(zz, z0), z1) - z0) / (z1 - z0)
+
+    def wall_tri(P, Q, R, sx, sz, lo=None, vt=8):
+        u = [Q[i] - P[i] for i in range(3)]; w = [R[i] - P[i] for i in range(3)]
+        nn = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0])
+        if nn[0] * sx + nn[1] + nn[2] * sz < 0:
+            Q, R = R, Q
+        hi = P[1]
+        uv = lambda p, hi: (256 * (p[0] + p[2]), (vt if p[1] == hi else 248) if lo is None else (248 if p[1] <= lo + 1e-6 else vt))
+        # normal das quinas como as do HGSS (Route 46: +-0,46 0,76 +-0,46): com 0,6/0,55/0,6 a peca ficava mais
+        # escura que as duas faces que ela liga, uma mancha oliva na quina (23/12)
+        m.quad("wall01_g", [(*p, *uv(p, hi)) for p in (P, Q, R, R)], nrm(0.46 * sx, 0.76, 0.46 * sz))
+    for z in range(GH):
+        for x in range(GW):
+            if (x, z) in ramp_cells or tiles[z][x] == "~":
+                continue
+            hi = top(x, z)
+            for sx, sz in ((1, 1), (-1, 1), (1, -1), (-1, -1)):
+                xa, za, xd = x + sx, z + sz, None
+                if not (0 <= xa < GW and 0 <= za < GH):
+                    continue
+                viz = [(xa, z), (x, za), (xa, za)]
+                if any(tiles[c[1]][c[0]] == "~" for c in viz) or (x, za) in ramp_cells or (xa, za) in ramp_cells:
+                    continue
+                cx, cz = x + (1 if sx > 0 else 0), z + (1 if sz > 0 else 0)
+                # (22/12) o vizinho do lado pode ser rampa (patamar ao lado da escada): a altura dele e a da beira da
+                # rampa na quina, e a quina fecha o pe da face sul com o da face lateral da rampa
+                lox = rampa_borda(xa, z, cz) if (xa, z) in ramp_cells else top(xa, z)
+                loz, lod = top(x, za), top(xa, za)
+                if not (lox < hi and loz < hi and lod < hi):
+                    continue
+                T = (cx, hi, cz)
+                A = (cx + 0.5 * sx * min(1.0, hi - lox), lox, cz)   # pe da face leste/oeste (ou do lado da rampa)
+                B = (cx, loz, cz + 0.67 * sz)              # pe da face norte/sul
+                C = (cx + 0.5 * sx, min(lox, loz, lod), cz + 0.67 * sz)
+                vt = 64 if tiles[z][x] == "R" else 8
+                wall_tri(T, A, C, sx, sz, vt=vt)
+                wall_tri(T, C, B, sx, sz, vt=vt)
     emit_banks()
     # ressaltos (v: pulo so para o sul, comportamento 0x3B como nos de Johto): beirada baixa na borda sul do tile
     for z in range(GH):
@@ -393,17 +540,44 @@ def build_mesh(g):
                 pts = [(x, h, z + 1), (x + 1, h, z + 1), (x + 1, h + 0.3, z + 0.55), (x, h + 0.3, z + 0.55)]
                 uvs = [(256 * (p[0] + p[2]), 248 if p[1] == h else 168) for p in pts]
                 m.quad("wall01_g", [(p[0], p[1], p[2], u, v) for p, (u, v) in zip(pts, uvs)], nrm(0, 0.55, 0.83))
-    # lados das rampas (o desnivel entre a rampa e os vizinhos de fora)
+    # lados das rampas (o desnivel entre a rampa e os vizinhos de fora), linha a linha da rampa: antes so a 1a linha
+    # contava, e o vizinho mais baixo do meio ou do pe da rampa ficava com um vao preto vertical ao lado do caminho
+    # (21/12). O pe do lado avanca 0,5 tile para fora, como as faces leste/oeste dos penhascos (vertical, a camera o via
+    # de quina, como uma linha preta solta)
     for x, z0, z1, hn, hs in ramps:
+        if (x, z0) in esc_cells:                         # escada: os meio-fios fecham os lados
+            continue
+        borda = lambda zz: hn + (hs - hn) * (zz - z0) / (z1 - z0)
         for xs, nb in ((x, x - 1), (x + 1, x + 1)):
-            if 0 <= nb < GW and (nb, z0) not in ramp_cells:
-                base = H[z0][nb] if tiles[z0][nb] != "~" else H[z0][nb] - 0.5
-                lowest, highest = min(hn, hs), max(hn, hs)
-                if base < highest:
-                    zt = z0 if hn > hs else z1
-                    zb = z1 if hn > hs else z0
-                    tri = [(xs, base, zb, 256 * zb, 248), (xs, base, zt, 256 * zt, 248), (xs, highest, zt, 256 * zt, 8), (xs, highest, zt, 256 * zt, 8)]
-                    m.quad("wall01_g", tri if xs == x + 1 else tri[::-1], nrm(0, 0.55, 0.83))
+            if not 0 <= nb < GW:
+                continue
+            sx = -1 if xs == x else 1
+            for zz in range(z0, z1):
+                if (nb, zz) in ramp_cells:
+                    continue
+                agua = tiles[zz][nb] == "~"
+                base = H[zz][nb] - (0.5 if agua else 0)
+                b0, b1 = min(base, borda(zz)), min(base, borda(zz + 1))
+                # o pe de cada lado avanca na proporcao do desnivel naquele ponto (0,5 tile por tile de altura, como as
+                # faces leste/oeste dos penhascos): onde a rampa encosta na altura do vizinho a face some em ponta, sem
+                # deixar lasca deitada no chao (22/12)
+                if not agua and (b0 < base or b1 < base):
+                    # vizinho MAIS ALTO que a rampa (a beira ao lado da descida): a face desce da beira ate a rampa
+                    i0, i1 = -0.5 * sx * min(1.0, base - b0), -0.5 * sx * min(1.0, base - b1)
+                    lb = max(b for b in (b0, b1) if b < base)
+                    if b0 < base:
+                        wall_tri((xs, base, zz), (xs + i0, b0, zz), (xs + i1, b1, zz + 1), -sx, 0, lb)
+                    if b1 < base:
+                        wall_tri((xs, base, zz + 1), (xs, base, zz), (xs + i1, b1, zz + 1), -sx, 0, lb)
+                t0, t1 = max(base, borda(zz)), max(base, borda(zz + 1))
+                if t0 <= base and t1 <= base:
+                    continue
+                f = 0 if agua else 0.5 * sx
+                o0, o1 = f * min(1.0, t0 - base), f * min(1.0, t1 - base)
+                if t0 > base:
+                    wall_tri((xs, t0, zz), (xs + o0, base, zz), (xs + o1, base, zz + 1), sx, 0, base)
+                if t1 > base:
+                    wall_tri((xs, t1, zz + 1), (xs, t0, zz), (xs + o1, base, zz + 1), sx, 0, base)
     # bordas do caminho como no HGSS (road01_r): faixa de 1 tile no lado da grama, u 250 junto ao caminho -> 6 na grama,
     # v ao longo da borda; canto externo (caminho so na diagonal) com a outra metade da textura (u, v 259..505)
     road = {(x, z) for z in range(GH) for x in range(GW) if (tiles[z][x] == "=" or tiles[z][x] in "BSD#" and
