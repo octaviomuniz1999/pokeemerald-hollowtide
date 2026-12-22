@@ -1090,3 +1090,10 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - _Por quê:_ no GBA a ilha é chapada; os degraus do DS deixavam à vista pontas de rocha que o GBA não tem. A Liga
   não copia nenhum mapa oficial: segue o jeito do Indigo Plateau (paredões inteiros, escada larga e mata fechada).
 - O alcance do jogador é o mesmo (195 tiles e as 2 portas); mudam 29 tiles, todos no alto sem acesso.
+
+## 22/12/2026 — Liga: saída do túnel (acabamento da ilha)
+- O paredão a oeste do largo desce reto, da lateral do prédio do túnel até a mata; antes começava solto na grama.
+- Três tiles bloqueados que ficaram com cara de grama livre, (18,30), (18,31) e (19,31), viraram arbustos (regra `chao_falso`).
+  A colisão não mudou.
+- _Por quê:_ ficam como estão a linha marrom em Breezeport (97,178) e a copa sobre o telhado em Pillarton (114,416): as
+  correções tentadas saíram piores que o defeito.

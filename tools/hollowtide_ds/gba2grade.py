@@ -1011,8 +1011,14 @@ PATAMARES = {"Liga": {
               # a beira sul do campo de flores (a escadinha de pedra do GBA) sobe com a montanha: cada degrau era uma
               # lasca de penhasco solta; o campo acaba numa linha reta, coberta pela mata
               [((x, y), "5") for x, y in ((7, 21), (7, 22), (7, 23), (8, 23), (9, 23), (9, 22), (10, 22), (10, 21), (11, 21), (13, 21),
-                                          (12, 21))]),
+                                          (12, 21))] +
+              # (24/12) a parede oeste do largo do tunel desce reta na coluna 17, da lateral da kn_chika ate a mata:
+              # antes ela andava para a 18 (linha 31) e a 19 (linha 32 em diante) em degraus virados para o norte, que
+              # nao aparecem, e a parede de baixo comecava solta no gramado, sem topo
+              [((17, 31), "1"), ((17, 32), "1"), ((18, 32), "1")] + [((16, y), "5") for y in range(28, 33)]),
     "arbustos": [(15, 15), (21, 15), (24, 22), (24, 23), (28, 22), (28, 23)],
+    # (fica de fora o (21,26), ao lado da kn_chika: o arbusto ali cobria a cabeca do jogador em (21,27))
+    "chao_falso": (17, 28, 30, 31),
     "baixar": [((19, 21, 21, 25), 1)],
     "montanha": [(32, 7, 39, 32), (31, 12, 31, 32), (36, 0, 39, 6), (8, 21, 9, 22)],
     # (23/12, aprovado pelo diretor) floresta no alto da montanha (nivel 5, sem acesso), a oeste (x <= 16), a leste
@@ -1059,6 +1065,14 @@ def patamares(cfg, grid, alt, gx, gy, w, h):
         alt[gy + y][gx + x] = str(nv)
     for x, y in cfg.get("arbustos", ()):                 # pedra -> arbusto, no nivel da pedra (a colisao nao muda)
         assert T(x, y) == "#", ("arvore fora da pedra", x, y, T(x, y))
+        grid[gy + y][gx + x] = "T"
+    # (24/12) "chao_falso": pedra no retangulo dado (o largo do tunel) sem penhasco no proprio tile (nenhum vizinho mais
+    # alto ao norte, oeste ou leste) aparecia como grama aberta e o jogador batia numa parede invisivel: vira arbusto
+    # de 1 tile, no nivel da pedra (a colisao nao muda)
+    x0, y0, x1, y1 = cfg.get("chao_falso", (0, 0, -1, -1))
+    falso = [(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1) if T(x, y) == "#" and not any(
+        0 <= x + dx < w and 0 <= y + dy < h and nv_de(x + dx, y + dy) > nv_de(x, y) for dx, dy in ((0, -1), (-1, 0), (1, 0)))]
+    for x, y in falso:
         grid[gy + y][gx + x] = "T"
     for y in range(h):                                    # canteiros: param um passo antes da beira
         for x in range(w):
@@ -1305,7 +1319,10 @@ def build_global():
 #  - "degraus": o par de arvores que fica metade em cada nivel (x e x+1) vira pedra, cada tile no seu nivel: o degrau
 #    fica no lugar (alinhado com o paredao do mapa, sem quina solta), a mata de baixo fica com pares inteiros e a copa
 #    dela so encosta no pe da face; do lado alto fica a faixa de grama da beira, como no alto do paredao.
-MATA_FORA = {"Liga": {"faixa": (16, 33, 31, 34), "muro": (20, 32, 29, 32), "degraus": [(18, 33, 40), (30, 33, 40)]}}
+MATA_FORA = {"Liga": {"faixa": (16, 33, 31, 34), "muro": (18, 32, 29, 32), "degraus": [(30, 33, 40)],
+                      # degrau oeste na coluna 17, a mesma da parede do mapa (as tres colunas descem para o nivel de
+                      # baixo e o par 16-17, que ficaria metade em cada nivel, vira pedra; o par 18-19 fica inteiro embaixo)
+                      "descer": [(17, 18, 33, 40)], "pedra": [(16, 17, 35, 40)]}}
 
 
 def mata_fora(cfg, grid, alt, gx, gy):
@@ -1319,6 +1336,16 @@ def mata_fora(cfg, grid, alt, gx, gy):
         for x in range(x0, x1 + 1):
             assert grid[gy + y][gx + x] == "#", (x, y, grid[gy + y][gx + x])
             grid[gy + y][gx + x] = "T"
+    for xa, xb, ya, yb in cfg.get("descer", ()):
+        for y in range(ya, yb + 1):
+            baixo = min(int(alt[gy + y][gx + x]) for x in range(xa, xb + 2))
+            for x in range(xa, xb + 1):
+                alt[gy + y][gx + x] = str(baixo)
+    for xa, xb, ya, yb in cfg.get("pedra", ()):
+        for y in range(ya, yb + 1):
+            for x in range(xa, xb + 1):
+                assert grid[gy + y][gx + x] == "T", (x, y)
+                grid[gy + y][gx + x] = "#"
     for x, ya, yb in cfg["degraus"]:
         for y in range(ya, yb + 1):
             assert alt[gy + y][gx + x] != alt[gy + y][gx + x + 1], ("sem degrau", x, y)
