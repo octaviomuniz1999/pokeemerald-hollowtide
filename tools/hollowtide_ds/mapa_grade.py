@@ -754,9 +754,9 @@ def build_mesh(g):
                 blocks.append((x, z, w, h))
     rows = {}
 
-    def tree_quad(mat, xa, xb, ua, ub, z, h, x_alt, k=1.0):
+    def tree_quad(mat, xa, xb, ua, ub, z, h, x_alt, k=1.0, dz=0.0):
         hz = H[min(z + h - 1, GH - 1)][min(max(int(x_alt), 0), GW - 1)]
-        zb = z + h
+        zb = z + h + dz
         m.quad(mat, [(xa, hz, zb + 0.62 * k, ua, 1024), (xb, hz, zb + 0.62 * k, ub, 1024),
                      (xb, hz + 3.08 * k, zb - 1.92 * k, ub, 0), (xa, hz + 3.08 * k, zb - 1.92 * k, ua, 0)], 0x18b51800)
     for x, z, w, h in blocks:
@@ -769,27 +769,35 @@ def build_mesh(g):
             for i in range(w):
                 for j in range(h):
                     tree_quad("tree01", x + i - 0.5, x + i + 1.5, 0, 1024, z + j, 1, x + i, 0.5)
+    # (23/12, diretor: "rebarbas das arvores") fileira de arvores 2x2: as duas PONTAS sao a arvore inteira (tree01, o
+    # lado redondo da copa), um pouco a frente (dz) para cobrir o corte reto da faixa; o miolo e a faixa tree01_re (ate
+    # 4 arvores por quad, como na Route 29). Antes a fileira inteira era faixa e as duas pontas terminavam num corte
+    # vertical com uma fatia da arvore vizinha (a textura repete). A fileira se parte no degrau (cada arvore na altura
+    # do seu tile) e cada parte ganha as suas pontas
     for (z, h), items in rows.items():
         items.sort()
         i = 0
         while i < len(items):
             x0, w = items[i]
-            if w == 2:                                   # fileira de arvores 2x2 encostadas: uma faixa tree01_re
-                k = i
-                # (17/12) a faixa so junta arvores na mesma altura: o quad sai inteiro na altura da 1a arvore, e uma
-                # fileira que atravessava um degrau ficava com as copas flutuando ou enterradas (Liga, Route 8). No
-                # degrau a fileira se parte e cada arvore fica na altura do seu proprio tile
-                alt0 = H[min(z + h - 1, GH - 1)][x0]
-                while k + 1 < len(items) and items[k + 1] == (items[k][0] + 2, 2) and (k + 1 - i) < 4 and \
-                        H[min(z + h - 1, GH - 1)][items[k + 1][0]] == alt0:   # ate 4 arvores por quad, como na Route 29
+            alt0 = H[min(z + h - 1, GH - 1)][x0]
+            k = i
+            if w == 2:
+                while k + 1 < len(items) and items[k + 1] == (items[k][0] + 2, 2) and \
+                        H[min(z + h - 1, GH - 1)][items[k + 1][0]] == alt0:
                     k += 1
-                n = k - i + 1
-                if n >= 2:
-                    tree_quad("tree01_re", x0, x0 + 2 * n, 0, 512 * n, z, h, x0)
-                    i = k + 1
-                    continue
-            tree_quad("tree01", x0 - 1, x0 + 3, 0, 1024, z, h, x0)     # arvore 2x2 sozinha: a arvore inteira
-            i += 1
+            n = k - i + 1
+            if n == 1:
+                tree_quad("tree01", x0 - 1, x0 + 3, 0, 1024, z, h, x0)     # arvore 2x2 sozinha: a arvore inteira
+            else:
+                xl = x0 + 2 * (n - 1)
+                xs = x0 + 2
+                while xs < xl:                           # miolo: faixa em pedacos de ate 4 arvores
+                    c = min(4, (xl - xs) // 2)
+                    tree_quad("tree01_re", xs, xs + 2 * c, 0, 512 * c, z, h, xs)
+                    xs += 2 * c
+                tree_quad("tree01", x0 - 1, x0 + 3, 0, 1024, z, h, x0, dz=0.02)
+                tree_quad("tree01", xl - 1, xl + 3, 0, 1024, z, h, xl, dz=0.04)
+            i = k + 1
     return m, H, ramps
 
 

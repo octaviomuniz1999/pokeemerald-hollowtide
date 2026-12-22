@@ -1070,3 +1070,9 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - **Pedras soltas:** o topo usava a faixa de grama da textura do penhasco (parecia rasgado); agora são rocha maciça.
 - A colisão não mudou (`check_colisao.py`); só o desenho e a altura do chão nas escadas. A textura da escada vem do
   bloco 6 (Route 30), acrescentado aos doadores da área de Dawnmere.
+
+## 22/12/2026 — Pontas das fileiras de árvores (pedido do diretor)
+- O diretor viu as laterais das florestas cortadas em linha reta ("rebarbas das árvores"). A faixa que repete as árvores
+  (`tree01_re`) traz o lado da vizinha embutido, e a fileira acabava nesse corte. Agora as duas pontas de cada fileira
+  são a árvore inteira, com a copa redonda, como na Route 29 do HGSS; o miolo continua na faixa (`mapa_grade.py`).
+- Validação: contagem do testador no desenho inteiro, 2374 cortes retos antes e 0 depois. A colisão não mudou.
