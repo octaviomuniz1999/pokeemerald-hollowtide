@@ -392,7 +392,7 @@ CONSTRUCOES = {
         dict(rect=(13, 0, 23, 5), modelo=0x92, porta=(18, 5), warp=True, altura=3, nota="Liga Pokemon (pke_league)"),
         dict(rect=(17, 25, 20, 26), modelo=0x122, porta=(18, 27), warp=True, altura=1, nota="saida do tunel (kn_chika)"),
         dict(rect=(14, 11, 15, 14), modelo=0x93, pos=(18.0, 12.0), porta=None, warp=False, altura=2,
-             ajustes=[((x, y), "B", "3" if y < 13 else "2") for x in (14, 15, 21, 22) for y in range(11, 15)],
+             ajustes=[((x, y), "B", "3" if y < 14 else "2") for x in (14, 15, 21, 22) for y in range(11, 15)],
              nota="portal de cima (pke_gate; pilares no nivel do lado de cada linha)"),
         dict(rect=(22, 19, 23, 22), modelo=0x93, pos=(26.0, 20.0), porta=None, warp=False, altura=2,
              ajustes=[((x, y), "B", "2") for x in (29, 30) for y in range(19, 23)], nota="portal de baixo (pke_gate)"),
@@ -611,7 +611,9 @@ CORTE = {"EverGrandeCity": (40, 33)}
 # arco laranja de cima (x 15-21, y 11-13) e a escada entre o largo da Liga e o patamar do meio (o paredao da linha 14
 # so abre embaixo dele); o de baixo (x 24-28, y 19-21) fica no plano (as faixas das colunas 23 e 29 ligam os dois
 # lados sem degrau). A escada branca (0x0CF, ao lado da 0x0AF) desce para o largo do tunel
-RAMPAS = {"Liga": [(15, 11, 21, 13), (25, 26, 27, 26)]}
+# (23/12, terracos da Liga) a escada do arco de cima vai para a linha 14, a do paredao (como as escadas de pedra do HGSS:
+# o degrau fica na fileira do penhasco, entre as bases dos pilares); embaixo do arco (linhas 11-13) o caminho e plano
+RAMPAS = {"Liga": [(16, 14, 20, 14), (25, 26, 27, 26)]}
 # Deslocamento do desenho dentro da area de blocos. Cada celula de 32x32 tem UM header (zona de eventos, encontros,
 # musica): com (30, 21), quase toda celula fica com um mapa so: Dawnmere na coluna de blocos 1, a Route 1 nas colunas
 # 2-3 (linhas 1-2), Harvestvale na linha 3, a Route 2 nas linhas 4-5. Sobram as 5 primeiras linhas de Harvestvale
@@ -988,6 +990,162 @@ def rochas_soltas(tiles, hh, w, h):
                 tiles[k], hh[k] = "R", base + 1
 
 
+# (23/12, pedido do diretor) Liga: um penhasco continuo por patamar, os arcos encaixados na rocha, canteiros de flores
+# que param um passo antes da beira e arbustos aos pares longe da rocha. No GBA a ilha e plana e as muretas (1 tile)
+# separam os patamares; viradas em penhasco no nivel de cima, saiam pedacos curtos, laminas soltas e a face caia nos
+# tiles andaveis de baixo (andar "em cima" do penhasco ao lado da escada, 67-68,327). Regra (so alturas e o desenho; a
+# colisao e a mesma, salvo onde a lista diz):
+#  - pedra ('#') encostada (8 vizinhos) em chao, arvore, placa ou rampa fica no nivel MAIS BAIXO desse chao: a face do
+#    penhasco cai dentro do tile bloqueado, nunca no tile em que se anda; o resto da pedra e a montanha (nivel 5);
+#  - "fixos": pedras com nivel dado (o fundo do vale a oeste do corredor, as beiras do corredor), e arbustos no lugar de
+#    muretas que ficariam no mesmo nivel do chao andavel (parede invisivel): a colisao continua bloqueada;
+#  - "baixar"/"montanha": chao sem acesso a pe (o bolsao de flores vira o vale do nivel 1; o jardim do alto a leste, a
+#    faixa da coluna 31 e as sobras de chao dentro da montanha sobem para o topo dela: um paredao so, do canto do
+#    jardim (linha 6) ate a floresta, em vez de tres pedacos soltos);
+#  - flores com um vizinho em outro nivel viram grama (o canteiro para um passo antes da beira).
+# Construcoes ('B') nao contam como chao: a pedra ao lado do predio da Liga e dos pilares segue o patamar.
+PATAMARES = {"Liga": {
+    "fixos": ([((x, y), "1") for x in range(15, 22) for y in range(20, 25) if (x, y) not in ((21, 21), (21, 22), (21, 23), (21, 24), (19, 21), (20, 21))] +
+              [((22, y), "2") for y in range(23, 26)] + [((14, 19), "2")] +
+              [((31, y), "5") for y in range(6, 12)] +   # a coluna 31 sobe com a montanha: um paredao so a leste
+              # a beira sul do campo de flores (a escadinha de pedra do GBA) sobe com a montanha: cada degrau era uma
+              # lasca de penhasco solta; o campo acaba numa linha reta, coberta pela mata
+              [((x, y), "5") for x, y in ((7, 21), (7, 22), (7, 23), (8, 23), (9, 23), (9, 22), (10, 22), (10, 21), (11, 21), (13, 21),
+                                          (12, 21))]),
+    "arbustos": [(15, 15), (21, 15), (24, 22), (24, 23), (28, 22), (28, 23)],
+    "baixar": [((19, 21, 21, 25), 1)],
+    "montanha": [(32, 7, 39, 32), (31, 12, 31, 32), (36, 0, 39, 6), (8, 21, 9, 22)],
+    # (23/12, aprovado pelo diretor) floresta no alto da montanha (nivel 5, sem acesso), a oeste (x <= 16), a leste
+    # (x >= 31) e atras do predio (linhas 0-5): o gramado vazio some, a ilha fica cercada pela mata (ligada a floresta
+    # de fora do mapa) e as copas escondem as beiras que acabavam no gramado (penhasco virado para o norte nao aparece)
+    "floresta": {"regioes": [(0, 0, 16, 32), (31, 0, 39, 32), (0, 0, 39, 5)], "k": 0.33, "porta": (18, 6)},
+}}
+
+
+def patamares(cfg, grid, alt, gx, gy, w, h):
+    T = lambda x, y: grid[gy + y][gx + x]
+    nivel = {}
+    for (x0, y0, x1, y1), nv in cfg.get("baixar", ()):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if T(x, y) not in "#TBSDR":
+                    nivel[(x, y)] = nv
+    for x0, y0, x1, y1 in cfg.get("montanha", ()):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if T(x, y) not in "#BSDR":               # chao e arvores sobem para o topo da montanha
+                    nivel[(x, y)] = 5
+    for (x, y), nv in cfg.get("fixos", ()):
+        assert T(x, y) == "#", ("fixo fora da pedra", x, y, T(x, y))
+        nivel[(x, y)] = int(nv)
+    def nv_de(x, y):
+        if (x, y) in nivel:
+            return nivel[(x, y)]
+        a = alt[gy + y][gx + x]
+        if a == "r":                                     # rampa: o nivel de baixo dela
+            return min(int(alt[gy + y + d][gx + x]) for d in (-1, 1) if alt[gy + y + d][gx + x] != "r")
+        return int(a)
+    chao = lambda x, y: T(x, y) not in "#B" or (x, y) in nivel
+    novo = {}
+    for y in range(h):
+        for x in range(w):
+            if T(x, y) != "#" or (x, y) in nivel:
+                continue
+            viz = [nv_de(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1) if (dx or dy) and
+                   0 <= x + dx < w and 0 <= y + dy < h and chao(x + dx, y + dy)]
+            novo[(x, y)] = min(viz) if viz else 5
+    nivel.update(novo)
+    for (x, y), nv in nivel.items():
+        alt[gy + y][gx + x] = str(nv)
+    for x, y in cfg.get("arbustos", ()):                 # pedra -> arbusto, no nivel da pedra (a colisao nao muda)
+        assert T(x, y) == "#", ("arvore fora da pedra", x, y, T(x, y))
+        grid[gy + y][gx + x] = "T"
+    for y in range(h):                                    # canteiros: param um passo antes da beira
+        for x in range(w):
+            if T(x, y) != "f":
+                continue
+            me = nv_de(x, y)
+            if any(nv_de(x + dx, y + dy) != me for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                   if 0 <= x + dx < w and 0 <= y + dy < h and (dx or dy)):
+                grid[gy + y][gx + x] = "."
+    if cfg.get("floresta"):
+        floresta(cfg["floresta"], grid, alt, gx, gy, w, h)
+
+
+def floresta(cfg, grid, alt, gx, gy, w, h):
+    """Mata no alto da montanha. Regras (as copas tem ~3,5 tiles na tela e se inclinam para o norte):
+    - so tiles do nivel 5 (pedra, grama, flores e arvores do alto), dentro das regioes;
+    - margem de grama irregular na beira: nada a 1 tile de um tile mais baixo; a 2 tiles, um sim outro nao (a linha das
+      copas nao fica reta, e a copa nao pende sobre a face do penhasco nem encosta nos arcos);
+    - a copa nao cobre na tela nenhum tile protegido ao norte dela (chao andavel abaixo do alto, construcoes, arcos, placa,
+      porta, escadas, flores dos jardins): projecao da camera, 1 nivel = k tile para cima, jogador 1 tile de altura."""
+    T = lambda x, y: grid[gy + y][gx + x]
+    A = lambda x, y: alt[gy + y][gx + x]
+    nv = lambda x, y: 0 if A(x, y) == "r" else int(A(x, y))
+    k = cfg["k"]
+    import collections
+    andavel = lambda x, y: 0 <= x < w and 0 <= y < h and T(x, y) not in "#TBScR"
+    alc, fila = {cfg["porta"]}, collections.deque([cfg["porta"]])
+    while fila:                                           # chao alcancavel a pe a partir da frente da Liga
+        x, y = fila.popleft()
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if andavel(x + dx, y + dy) and (x + dx, y + dy) not in alc:
+                alc.add((x + dx, y + dy)); fila.append((x + dx, y + dy))
+    # protegidos: o chao alcancavel (e o jogador em cima), construcoes, arcos, placa, porta, escadas; as flores dos
+    # jardins (sem acesso) podem ficar sob a copa: viram grama (o canteiro para antes da mata)
+    prot = [(x, y, nv(x, y)) for y in range(h) for x in range(w)
+            if T(x, y) in "BDS" or A(x, y) == "r" or (x, y) in alc]
+    baixo = {(x, y) for y in range(h) for x in range(w) if nv(x, y) < 5}
+    ok = set()
+    for y in range(h):
+        for x in range(w):
+            if nv(x, y) != 5 or T(x, y) not in "#.fT" or not any(
+                    x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in cfg["regioes"]):
+                continue
+            d = min([max(abs(bx - x), abs(by - y)) for bx, by in baixo] or [99])
+            # a 2 tiles da beira: por quadrados de 2x2 do desenho global, um em tres fica de fora (linha irregular)
+            bx, by = (gx + x) // 2, (gy + y) // 2
+            if d < 2 or (d == 2 and (bx * 5 + by * 7 + bx * by) % 3 == 0):
+                continue
+            ok.add((x, y))
+    # so arvores inteiras, em quadrados 2x2 alinhados com as coordenadas pares do desenho global: o gerador cobre os
+    # tiles T com arvores de 2x2 a partir do canto de cada bloco de 32 (sempre par); quadrado fora do alinhamento
+    # deixava uma coluna de 1 tile, que vira uma fileira de arbustos em meia escala no meio da mata
+    # (24/12, testador) quadrado so dentro do mapa: um quadrado na ultima linha (33 linhas, impar) emendava com a mata de
+    # fora e trocava o pareamento 2x2 dela ate Pillarton e a Route 12 (a varredura segue a mata inteira)
+    arv = lambda x, y: 0 <= x < w and 0 <= y < h and ((x, y) in ok or T(x, y) == "T")
+    novo = set()
+    for y in range((gy % 2), h, 2):
+        for x in range((gx % 2), w, 2):
+            q = [(x + i, y + j) for i in (0, 1) for j in (0, 1)]
+            if not all(arv(*c) for c in q):
+                continue
+            # a copa (quad do tree01: base 0,62 a frente do quadrado, 3,08 de altura, recua 2,54) na tela: x de x-0,5 a
+            # x+2,5, y de y-2,59 a y+0,97 (no nivel 5); nao pode encostar em tile protegido ao norte da base
+            cb, ct = y + 2.62 - 5 * k, y + 2.62 - 2.54 - 8.08 * k
+            if any(px + 1 > x - 0.5 and px < x + 2.5 and py <= y + 1 and py - k * ph - 1.0 < cb and
+                   py + 1 - k * ph > ct for px, py, ph in prot):
+                continue
+            novo |= {c for c in q if 0 <= c[0] < w and 0 <= c[1] < h}
+    ok = novo
+    viraram = []
+    for x, y in sorted(ok, key=lambda c: (c[1], c[0])):
+        if T(x, y) != "T":
+            viraram.append((x, y, T(x, y)))
+            grid[gy + y][gx + x] = "T"
+    cobertas = []
+    for y in range(h):
+        for x in range(w):
+            if T(x, y) != "f":
+                continue
+            ph = nv(x, y)
+            for x0, y0 in {(c[0] - c[0] % 2 + gx % 2, c[1] - (c[1] - gy % 2) % 2) for c in ok}:
+                cb, ct = y0 + 2.62 - 5 * k, y0 + 2.62 - 2.54 - 8.08 * k
+                if x + 1 > x0 - 0.5 and x < x0 + 2.5 and y <= y0 + 1 and y - k * ph < cb and y + 1 - k * ph > ct:
+                    grid[gy + y][gx + x] = "."; cobertas.append((x, y)); break
+    cfg["_viraram"], cfg["_flores_cobertas"] = viraram, cobertas
+
+
 def build_global():
     W, H = 288, 512                                   # 9x16 celulas (Ferralia na coluna 0; Route 4 no fundo)
     grid = [["T"] * W for _ in range(H)]
@@ -1064,6 +1222,8 @@ def build_global():
             if 0 <= nx_ < w and 0 <= ny_ < h and grid[gy + ny_][gx + nx_] not in "T#BcR~":
                 grid[gy + ny_][gx + nx_] = "T"            # (fora do mapa: o enchimento ja e arvore)
         objs, rel = construcoes(key, gx, gy, grid, alt)
+        if key in PATAMARES:
+            patamares(PATAMARES[key], grid, alt, gx, gy, w, h)
         objetos += objs
         sec = load_map(name)[1]["secondary_tileset"]
         lamps = LAMPIOES.get(sec, ())
@@ -1129,7 +1289,41 @@ def build_global():
             nx, ny = x + dx, y + dy
             if 0 <= nx < W and 0 <= ny < H and (nx, ny) not in dist and owner[ny][nx] is None and grid[ny][nx] == "T":
                 dist[(nx, ny)] = dist[(x, y)] + 1; alt[ny][nx] = alt[y][x]; fila.append((nx, ny))
+    for key, cfg in MATA_FORA.items():
+        mata_fora(cfg, grid, alt, *report[key]["origem"])
     return grid, alt, owner, report, objetos
+
+
+# (24/12, testador) mata de fora ao sul do largo do tunel da Liga, em coordenadas da Liga (linha 33 em diante = fora do
+# mapa). As copas da mata (2 linhas logo abaixo do muro) escondiam o jogador em (19,30) e cobriam (18..21, 29..31); e
+# nos dois degraus da mata (o paredao leste e o oeste continuam mata abaixo, nivel 1 no meio, 5 dos lados) o par de
+# arvores ficava metade em cada nivel, e a arvore de baixo saia fatiada pela face do penhasco, com furos de grama.
+#  - "faixa": as 2 primeiras linhas da mata de fora viram pedra (bloqueada como a arvore; fica sob as copas da linha
+#    seguinte). Duas linhas: a varredura de pares 2x2 continua na mesma paridade e nada muda mais abaixo;
+#  - "muro": o muro do largo (linha 32, bloqueado, antes coberto pelas copas) ganha arbustos de 1 tile (menos junto
+#    aos dois degraus, onde a copa entraria na face);
+#  - "degraus": o par de arvores que fica metade em cada nivel (x e x+1) vira pedra, cada tile no seu nivel: o degrau
+#    fica no lugar (alinhado com o paredao do mapa, sem quina solta), a mata de baixo fica com pares inteiros e a copa
+#    dela so encosta no pe da face; do lado alto fica a faixa de grama da beira, como no alto do paredao.
+MATA_FORA = {"Liga": {"faixa": (16, 33, 31, 34), "muro": (20, 32, 29, 32), "degraus": [(18, 33, 40), (30, 33, 40)]}}
+
+
+def mata_fora(cfg, grid, alt, gx, gy):
+    x0, y0, x1, y1 = cfg["faixa"]
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            assert grid[gy + y][gx + x] == "T", (x, y, grid[gy + y][gx + x])
+            grid[gy + y][gx + x] = "#"
+    x0, y0, x1, y1 = cfg["muro"]
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            assert grid[gy + y][gx + x] == "#", (x, y, grid[gy + y][gx + x])
+            grid[gy + y][gx + x] = "T"
+    for x, ya, yb in cfg["degraus"]:
+        for y in range(ya, yb + 1):
+            assert alt[gy + y][gx + x] != alt[gy + y][gx + x + 1], ("sem degrau", x, y)
+            for d in (0, 1):
+                grid[gy + y][gx + x + d] = "#"
 
 
 def folha(name, out):

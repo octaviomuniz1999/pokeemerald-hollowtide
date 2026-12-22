@@ -1076,3 +1076,17 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   (`tree01_re`) traz o lado da vizinha embutido, e a fileira acabava nesse corte. Agora as duas pontas de cada fileira
   são a árvore inteira, com a copa redonda, como na Route 29 do HGSS; o miolo continua na faixa (`mapa_grade.py`).
 - Validação: contagem do testador no desenho inteiro, 2374 cortes retos antes e 0 depois. A colisão não mudou.
+
+## 22/12/2026 — Ilha da Liga redesenhada (diretor: "Autorizado"; floresta nos altos: "claro pode sim")
+- O diretor marcou barrancos soltos e pediu opinião. Agora cada andar tem um paredão contínuo, os dois arcos ficam
+  encostados na pedra, o de cima ganhou uma escada larga, os canteiros de flores acabam antes da beira e os arbustos
+  ficam em pares (regras `PATAMARES` e `floresta` do `gba2grade.py`, só para a Liga).
+- **Floresta:** cobre os altos sem acesso, a leste e a oeste, emendada com a mata de fora. Só usa quadrados 2x2 inteiros,
+  para não deslocar os pares de árvores de Pillarton e da Route 12.
+- **Saída do túnel:** as árvores ao sul do largo escondiam o jogador em (19,30); o muro virou uma fileira de arbustos e
+  as duas primeiras linhas da mata recuaram. Fora dos arcos, nenhum tile esconde o jogador.
+- **Peça de emenda** (`mapa_grade.py`, todos os mapas): fecha o vão onde um paredão lateral muda de altura entre duas
+  linhas.
+- _Por quê:_ no GBA a ilha é chapada; os degraus do DS deixavam à vista pontas de rocha que o GBA não tem. A Liga
+  não copia nenhum mapa oficial: segue o jeito do Indigo Plateau (paredões inteiros, escada larga e mata fechada).
+- O alcance do jogador é o mesmo (195 tiles e as 2 portas); mudam 29 tiles, todos no alto sem acesso.

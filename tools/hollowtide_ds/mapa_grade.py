@@ -531,6 +531,27 @@ def build_mesh(g):
                 vt = 64 if tiles[z][x] == "R" else 8
                 wall_tri(T, A, C, sx, sz, vt=vt)
                 wall_tri(T, C, B, sx, sz, vt=vt)
+    # (23/12, Liga: "emendas entre penhascos de alturas diferentes") face leste/oeste que muda de altura de uma linha para
+    # a outra (o pe desce um nivel, ou o alto sobe um nivel, do mesmo lado): cada linha tem a sua inclinacao (o pe sempre
+    # a 0,5 tile) e, na borda entre as duas, ficava um vao triangular por onde aparecia o chao de tras e o fundo preto (uma
+    # fenda escura na parede). A peca fecha o vao no plano da borda, virada para o sul (a camera so ve esse lado); quando
+    # a linha de baixo e que tem mais rocha, o vao fica virado para o norte e nao aparece
+    for z in range(GH - 1):
+        for x2 in range(1, GW):
+            x, zs = x2 - 1, z + 1
+            cel = ((x, z), (x2, z), (x, zs), (x2, zs))
+            if any(c in ramp_cells or tiles[c[1]][c[0]] == "~" for c in cel):
+                continue
+            aN, bN, aS, bS = (top(*c) for c in cel)
+            if aN == bN or aS == bS or (aN > bN) != (aS > bS):
+                continue
+            hiN, loN, hiS, loS = max(aN, bN), min(aN, bN), max(aS, bS), min(aS, bS)
+            out = 0.5 if aN > bN else -0.5
+            sx = 1 if out > 0 else -1
+            if hiN == hiS and loN > loS:
+                wall_tri((x2, hiN, zs), (x2 + out, loN, zs), (x2 + out, loS, zs), sx, 1, loN)
+            elif loN == loS and hiN > hiS:
+                wall_tri((x2, hiN, zs), (x2, hiS, zs), (x2 + out, loN, zs), sx, 1, loN)
     emit_banks()
     # ressaltos (v: pulo so para o sul, comportamento 0x3B como nos de Johto): beirada baixa na borda sul do tile
     for z in range(GH):
