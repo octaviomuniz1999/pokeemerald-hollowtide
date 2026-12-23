@@ -22,7 +22,11 @@ Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   do time todo (100% / 50%), ajustes do Kai (sem Sand Attack) e do Nevard (Shroomish Nv. 11).
 - Cenários refeitos: quinas dos morros, escadas de pedra, pontas das árvores e ilha da Liga.
 - Três partidas com time Nv. 100 (Snivy, Fennekin e Mudkip) do começo à insígnia do Nevard, sem travamento.
-- Entrega anterior: 18/12 (SHA-1 eca14d9d…). Última entrega: 23/12 (SHA-1 2096cb58…, regressão 75, 53/53).
+- Mato alto e pedras soltas com as peças oficiais, paisagem além da borda do mapa, água, areia e calçada sem listras nem
+  linhas, e selvagens iguais aos do GBA em todos os mapas (23/12).
+- Trovoada do epílogo para na fala "The storm was gone." (23/12). Falta rodar num DS de verdade.
+- Entrega anterior: 23/12 (SHA-1 2096cb58…). Última entrega: 23/12, cópia 23b (SHA-1 a68a3e56…, commit 3ba93705,
+  regressão 77, 55/55).
 
 ## Em andamento
 - Perguntas ao diretor (sem resposta = manter): mar de Tidemouth no alto da escada da Passway; frase final antes da
@@ -31,8 +35,9 @@ Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   Cynthia, trompa e cordas de Hoenn) ou trocar pelos do HeartGold; volume do encontro da Cynthia; músicas do Tavinho
   e da cabana mantidas; música da Route 12 (HeartGold ou Route 104 do original); rio da Route 12 continuando ao sul
   até perto da Route 4; placas antigas da Route 5 com caixa de fala comum.
-- Pedido do diretor (23/12): mato alto com a borda oficial e pedras soltas oficiais em todos os mapas (com o agente mapas).
-- Trovoada do epílogo corrigida e aprovada (23/12); entra na próxima cópia. Falta rodar num DS de verdade.
+- Faixas de grama de 1 tile entre dois caminhos saem como uma risca cinza (Tidemouth e outros 12 mapas): correção com o
+  agente mapas; a 1ª versão foi reprovada por quinas cortadas.
+- Continuar um save da cópia anterior na 23b: em teste com o testador.
 - Dificuldade: o diretor testa jogando e traz os ajustes.
 
 ## Falta (ordem da história)
