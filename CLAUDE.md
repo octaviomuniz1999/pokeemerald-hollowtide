@@ -25,6 +25,12 @@ Agentes em `.claude/agents/`: `programador` (eventos, diálogos, treinadores, ti
 ## Regras fixas do projeto
 - Projeto em produção: não recomeçar, não refazer o que está pronto, não mudar decisões já tomadas
   (`docs/hollowtide/DECISOES.md`).
-- O GBA está congelado na 23ap (fonte da história). Texto do jogo em inglês; relatórios em pt-BR.
+- O GBA (23ap) é só o esqueleto já aproveitado: história, personagens e ordem dos lugares. Desde 23/12 (diretor: "podemos
+  parar de olhar para gba ja que temos os esqueletos e olhar para a originalidade dos nossos agentes") ele não é mais
+  referência de desenho nem de texto. Os agentes propõem soluções próprias, com peças oficiais e no nível do HeartGold.
+  Original é o arranjo, nunca a peça: nenhum tile, modelo ou textura criado do zero. Peça que falta se monta
+  com pedaços oficiais, com a origem registrada; se não der, relatar.
+  O que está pronto e aprovado fica. Mudança de história, personagem ou desenho grande: proposta ao diretor antes.
+- Texto do jogo em inglês; relatórios em pt-BR.
 - Branch `claude/new-session-tnwrgl`; nunca force push; nunca commitar ROM nem save; sem PR sem pedido.
 - Commit só depois do testador aprovar; entregas vão em `.xdelta` com LEIA-ME, conferindo o SHA-1.

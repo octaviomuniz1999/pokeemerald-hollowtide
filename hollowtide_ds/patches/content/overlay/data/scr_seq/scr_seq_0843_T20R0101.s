@@ -80,6 +80,7 @@ scr_seq_T20R0101_012:
 	setvar VAR_SPECIAL_x8005, 2
 	callstd std_obtain_item_verbose
 	setvar VAR_SCENE_ELMS_LAB, 1
+	setflag FLAG_UNK_09A   // 23/12: a loja vende Poke Ball daqui em diante (GBA: FLAG_ADVENTURE_STARTED, no mesmo ponto)
 	setvar VAR_SCENE_NEW_BARK_TOWN_OW, 1
 _HT_AlexDone:
 	npc_msg 3

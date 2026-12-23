@@ -212,7 +212,28 @@ AJUSTES = {
 }
 
 
+# Vaga do DS que o GBA passou a dividir entre dois treinadores (23/12): o time e o nome do slot no GBA de hoje sao de
+# outro lugar; aqui volta o treinador que o DS usa. Por slot do GBA: campos e time no formato do lunia_inventory.json.
+IV12 = "IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe"
+REESCRITAS = {
+    "TRAINER_JARED": {
+        "_por_que": "Defeito do diretor (23/12, ginasio do Tchum: treinador Nv. 40+). O commit 2b727af6 do GBA criou a "
+                    "Route 14 opcional e reaproveitou a vaga TRAINER_JARED (460 no DS) para o Otto (Rockruff 42, "
+                    "Houndoom 44), e o montanhista do ginasio de Pillarton passou a usar o time dele. A vaga volta ao "
+                    "Jared de antes desse commit (Hiker, Geodude 26 e Diglett 26, IVs 12, Check Bad Move); as falas "
+                    "do ginasio ja eram as dele. A Route 14 nao esta no DS: o Otto precisa de uma vaga propria quando "
+                    "ela entrar.",
+        "fields": {"Name": "JARED", "Class": "Hiker", "Pic": "Hiker", "Gender": "Male", "Music": "Hiker",
+                   "Double Battle": "No", "AI": "Check Bad Move"},
+        "party": [{"species": "Geodude", "head": "Geodude", "lines": ["Level: 26", IV12]},
+                  {"species": "Diglett", "head": "Diglett", "lines": ["Level: 26", IV12]}],
+    },
+}
+
+
 def build_entry(C, idx, gba_slot, tr, texts):
+    if gba_slot in REESCRITAS:
+        tr = dict(tr, fields=REESCRITAS[gba_slot]["fields"], party=REESCRITAS[gba_slot]["party"])
     f = tr["fields"]
     mons = [mon_entry(C, m) for m in tr["party"]]
     for i, campos in AJUSTES.get(gba_slot, {}).items():

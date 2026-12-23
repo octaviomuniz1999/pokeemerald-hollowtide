@@ -1,0 +1,38 @@
+--- a/data/scr_seq/scr_seq_00003_commonscript.s
++++ b/data/scr_seq/scr_seq_00003_commonscript.s
+@@ -1544,6 +1544,11 @@
+     end
+ 
+ scr_seq_0003_048:
++    // Hollowtide (23/12): a Poke Ball so entra na lista da loja com a flag 154 (o InitMartUI pula o item 4 sem ela).
++    // No HGSS quem liga e o tutorial de captura da Lyra na Route 29, que saiu; no nosso jogo ela liga no laboratorio
++    // (entrega do inicial). Aqui ela liga para os saves de antes da correcao: quem ja tem a Pokedex.
++    goto_if_unset FLAG_GOT_POKEDEX, _145E
++    setflag FLAG_UNK_09A
+     goto _145E
+     .byte 0x02, 0x00
+ _145E:
+@@ -1583,6 +1588,9 @@
+     goto _145E
+     .byte 0x02, 0x00
+ scr_seq_0003_052:
++    // Hollowtide (23/12): a mesma flag 154 nas lojas especiais (mesma rotina do InitMartUI); ver scr_seq_0003_048
++    goto_if_unset FLAG_GOT_POKEDEX, _14FB
++    setflag FLAG_UNK_09A
+     goto _14FB
+     .byte 0x02, 0x00
+ _14FB:
+--- a/data/scr_seq/scr_seq_0851_T21FS0101.s
++++ b/data/scr_seq/scr_seq_0851_T21FS0101.s
+@@ -59,8 +59,9 @@
+ 	play_se SEQ_SE_DP_SELECT
+ 	lockall
+ 	faceplayer
+-	compare VAR_SCENE_ELMS_LAB, 4
+-	goto_if_lt _0068
++	// Hollowtide (23/12): como no GBA (FLAG_ADVENTURE_STARTED), a fala muda quando o Prof. Alex entrega o inicial e a
++	// Pokedex; o HGSS comparava VAR_SCENE_ELMS_LAB com 4, que no nosso jogo so chega a 1
++	goto_if_unset FLAG_GOT_POKEDEX, _0068
+ 	npc_msg 1
+ 	goto _006B
+ 

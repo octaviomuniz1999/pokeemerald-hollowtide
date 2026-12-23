@@ -1248,3 +1248,65 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - ROM de teste sai quando o teste termina; entrega antiga fica em `.xdelta` conferido.
 - Agente novo, `terreno`: compara relevo e chão com os jogos originais e responde pelas colisões ("muitos lugares do mapa
   é vazio, deveria dar para andar, mas tem uma parede invisível"). Ele aponta; o `mapas` corrige.
+
+## 23/12/2026 — Ferralia separada, com casa de portão na Route 3 (diretor: "casa de portao parece interessante")
+- Ferralia sai de junto de Harvestvale e da Route 2 no desenho do DS e fica isolada, como a Route 4 e a Liga. A entrada
+  pela Route 3 passa a ser uma casa de portão do HeartGold, como já é entre Ferralia e a Route 4.
+- _Por quê:_ (1) de Ferralia se via Harvestvale, que no GBA não é vizinha ("isso nao deveria ocorrer"); (2) entrando a
+  pé, as construções não carregavam: o HeartGold só troca a lista de modelos da área ao recarregar o mapa.
+- **Ginásio do Nevard (23/12):** 3 lutas obrigatórias antes do líder; o Marc deixa de ser opcional e libera a alavanca 1.
+  Substitui a regra do GBA de 21/12. Água e plantas com animação oficial.
+- **Saídas visíveis (23/12, diretor: "essa saida aqui é um erro crasso"):** toda casa de portão aparece também por fora.
+  A saída leste de Ferralia era só uma seta de warp encostada nas árvores; o mesmo na Route 4 oeste, na Passway leste e na
+  Route 9 oeste. As quatro recebem o prédio oficial do HeartGold com a estrada chegando à porta. _Regra:_ nenhuma saída
+  termina em árvore ou parede sem porta, casa, escada, caverna ou estrada continuando.
+
+## 23/12/2026 — O GBA deixa de ser referência; vale a originalidade dos agentes
+- Diretor: "podemos parar de olhar para gba ja que temos os esqueletos e olhar para a originalidade dos nossos agentes."
+- O GBA fica como esqueleto (história, personagens, ordem dos lugares). "É assim no GBA" não justifica mais um mapa
+  confuso nem um texto errado. A régua é a qualidade do jogo oficial, só com peças oficiais.
+- O que está aprovado não se refaz. História, personagem e desenho grande continuam indo ao diretor antes.
+- **Primeiros usos:** a placa leste de Ferralia, depois da insígnia, diz só "East Line - Route 4"; o Vessel, ao entregar
+  a insígnia, acrescenta "The east road to Route 4 is open now."
+- **Limite da originalidade (diretor, no mesmo dia):** "sempre respeitando os elementos do jogo original, sem criar nada do
+  zero"; "No caso de criar tiles que não existem, sempre utilizando elementos que existem dentro do jogo." O novo está no
+  arranjo (traçado, ruas, relevo, composição), nunca na peça. Do GBA já veio a estrutura e o formato dos mapas; daqui em
+  diante eles podem ser diferentes do GBA.
+
+## 23/12/2026 — Pontes de madeira e boca de caverna (diretor: "sim")
+- O aterro reto de areia sobre o rio vira a ponte de madeira oficial do HeartGold: Route 1, Route 4, Tradepost e
+  Pillarton. Passagem, altura e colisão não mudam. Substitui o tabuado como caminho só nesses lugares.
+- A caverna do cume (Storm Summit) troca a fachada de casa de portão pela boca de caverna oficial, com o mesmo warp.
+- _Por quê:_ varredura de terreno de 23/12; no HeartGold rio se cruza por ponte e gruta tem a boca aberta na pedra.
+
+## 23/12/2026 — Passway e Storm Trail ligadas por casa de portão (diretor: "pode")
+- A passagem entre a Passway e a trilha da Storm Mountain ganha a casa de portão oficial nas duas pontas. Substitui a
+  passagem direta com a tela escurecendo (17/12).
+- _Por quê:_ dos dois lados a estrada acabava de repente, no mar e nas árvores, sem espaço para continuar. A trava da
+  história para subir a trilha não muda.
+
+## 23/12/2026 — Poké Ball à venda nas lojas (defeito do diretor: "o mart nao tem pokeball pra vender!!!")
+- **Causa:** a loja por insígnias do HGSS só mostra a Poké Ball com a flag 154 (`FLAG_UNK_09A`), lida pelo `InitMartUI`.
+  No HGSS quem liga essa flag é o tutorial de captura da Lyra na Route 29, o único `setflag 154` do jogo. A Route 29
+  virou a nossa Route 1 sem as cenas de Johto, e a flag nunca mais ligou: nenhuma loja vendia Poké Ball.
+- **Correção:** a flag liga no laboratório, quando o Prof. Alex entrega o inicial e a Pokédex (no mesmo ponto em que o
+  GBA liga a `FLAG_ADVENTURE_STARTED`). Antes disso a loja não tem Poké Ball, como no HGSS antes do tutorial. Os saves
+  que já passaram do laboratório não precisam fazer nada: o script comum das lojas (`std_pokemart` e
+  `std_special_mart`) liga a flag para quem já tem a Pokédex, antes de abrir a lista (`0780-loja-pokeball.patch`).
+- **Cliente da loja de Harvestvale:** comparava `VAR_SCENE_ELMS_LAB` com 4, que no nosso jogo só chega a 1, e dizia
+  sempre que as Poké Balls tinham acabado. Agora a fala muda quando o jogador recebe a Pokédex ("I'm going to buy
+  Poké Balls"), como no GBA. As duas falas já existiam.
+- Teste: `qa_loja.py` (na regressão, ROM porygon), sem ligar flag por fora: compra de verdade antes e depois do
+  laboratório, captura com a Poké Ball comprada, as lojas de todas as cidades da história e um save antigo (depois do
+  Nevard, de uma ROM sem a correção) pelo CONTINUE.
+- _Por quê:_ defeito; a flag era um efeito colateral de uma cena do HGSS que saiu do jogo.
+
+## 23/12/2026 — Jared volta ao ginásio de Pillarton (defeito do diretor: treinador Nv. 40+ no ginásio do Tchum)
+- O GBA, ao criar a Route 14 opcional (commit 2b727af6), reaproveitou a vaga `TRAINER_JARED` (460 no DS) para o Otto
+  (Rockruff 42, Houndoom 44). O montanhista do ginásio de Pillarton usa essa vaga e passou a lutar com o time do Otto.
+- A vaga 460 volta ao Jared de antes desse commit: Hiker, Geodude 26 e Diglett 26, IVs 12, IA Check Bad Move, com o
+  nome Jared; as falas do ginásio já eram as dele (`REESCRITAS` no `convert_trainers.py`). O índice não muda, então quem
+  já lutou com ele continua com o treinador vencido.
+- A Route 14 ainda não está no DS: quando entrar, o Otto ganha uma vaga própria.
+- Teste: `qa_jared.py` (luta pela visão, time lido na memória da batalha, fala de desafio e de depois).
+- _Por quê:_ defeito (o mesmo treinador dividido entre dois lugares).

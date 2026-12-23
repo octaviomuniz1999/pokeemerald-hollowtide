@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regressao completa do Hollowtide DS (55 testes desde 23/12; 53 na regressao 75). Retomavel: cada teste aprovado deixa
+# Regressao completa do Hollowtide DS (57 testes desde 23/12; 53 na regressao 75). Retomavel: cada teste aprovado deixa
 # PASTA_SAIDA/NOME.ok e e pulado na proxima execucao; ROMs e estados ja montados na pasta sao reaproveitados.
 #
 # Uso: [PY=.../dsqa/bin/python] [SO="qa_x qa_y"] [TEMPO=5400] [FORCAR=1] \
@@ -29,6 +29,8 @@ mkdir -p "$OUT/logs" "$OUT/saves/.config"; OUT="$(realpath "$OUT")"
 "$PY" -c "import desmume, ndspy" 2>/dev/null || { echo "PY=$PY sem py-desmume/ndspy (defina PY)"; exit 1; }
 command -v faketime > /dev/null || { echo "falta o faketime"; exit 1; }
 export SDL_VIDEODRIVER=dummy HG ROM_BASE="$BASE"      # ROM_BASE: qa_creditos compara com a ROM original
+# LOJA_SAVE_ANTIGO (opcional): .dsv salvo depois do Nevard numa ROM de antes da correcao da Poke Ball (qa_loja: CONTINUE)
+[ -n "${LOJA_SAVE_ANTIGO:-}" ] && export LOJA_SAVE_ANTIGO="$(realpath "$LOJA_SAVE_ANTIGO")"
 # O DeSmuME guarda o save pelo NOME da ROM em ~/.config/desmume e o reaproveita: um forte.dsv velho fez o "jogo novo" abrir em
 # CONTINUE dentro do ginasio (23/12). Os testes rodam com uma pasta de saves propria desta regressao.
 SAVES=(env HOME="$OUT/saves" XDG_CONFIG_HOME="$OUT/saves/.config")
@@ -89,6 +91,8 @@ TESTES=(
   "qa_route12 porygon qa_route12.py @R @E @P"
   "qa_route12_eventos porygon qa_route12_eventos.py @R @E @P"
   "qa_encontros porygon qa_encontros.py @R @E @P"
+  "qa_loja porygon qa_loja.py @R @E @P"
+  "qa_jared porygon qa_jared.py @R @E @P"
   "qa_creditos porygon qa_creditos.py @R @E @P"
 )
 declare -A PASTAS=(

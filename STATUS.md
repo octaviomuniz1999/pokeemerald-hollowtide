@@ -25,8 +25,9 @@ Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
 - Mato alto e pedras soltas com as peças oficiais, paisagem além da borda do mapa, água, areia e calçada sem listras nem
   linhas, e selvagens iguais aos do GBA em todos os mapas (23/12).
 - Trovoada do epílogo para na fala "The storm was gone." (23/12). Falta rodar num DS de verdade.
-- Entrega anterior: 23/12 (SHA-1 2096cb58…). Última entrega: 23/12, cópia 23b (SHA-1 a68a3e56…, commit 3ba93705,
-  regressão 77, 55/55).
+- Última cópia com regressão completa: 23b, de 23/12 (SHA-1 a68a3e56…, commit 3ba93705, regressão 77, 55/55). Última
+  entrega: 23d PROVISÓRIA (SHA-1 00e67578…): 23c + Poké Ball nas lojas + Jared; sem regressão completa.
+- Poké Ball à venda (também em save antigo) e Jared de volta ao ginásio do Tchum (23/12), aprovados pelo testador.
 
 ## Em andamento
 - Perguntas ao diretor (sem resposta = manter): mar de Tidemouth no alto da escada da Passway; frase final antes da
@@ -35,12 +36,15 @@ Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   Cynthia, trompa e cordas de Hoenn) ou trocar pelos do HeartGold; volume do encontro da Cynthia; músicas do Tavinho
   e da cabana mantidas; música da Route 12 (HeartGold ou Route 104 do original); rio da Route 12 continuando ao sul
   até perto da Route 4; placas antigas da Route 5 com caixa de fala comum.
-- O diretor está jogando a cópia provisória 23c e mandando prints. Em correção: Poké Ball que não aparece nas lojas;
-  personagens que surgem do nada na troca de rota; paredes invisíveis (prédios menores que a planta do GBA, penhasco sem
-  pedra desenhada); morros sem a parte de trás e costas sem acabamento; caminho cortado entre Route 1 e Harvestvale.
-- Ferralia e Passway: 27 prédios que estavam afundados voltam ao nível da rua (já na 23c); falta impedir que o jogador
-  suma atrás deles. Nevard: 3ª luta obrigatória (Marc) e animação oficial na água.
-- Varredura do agente `terreno` em todos os mapas.
+- O diretor está jogando (23c, agora 23d; save com 8 insígnias, na ilha da Liga) e mandando prints.
+- `mapas`: casas de portão visíveis na Route 4, Route 9 e Passway (com o testador); pontes de tábuas (Route 1, Route 4,
+  Tradepost, Pillarton) e estrada da Route 1 até Harvestvale; proposta de Ferralia (lugar novo, traçado próprio, duas casas
+  de portão); montanha afastada, casa de portão Passway | Storm Trail e boca de caverna no cume; depois paredes
+  invisíveis (1.534 tiles), jogador que some atrás dos prédios, morros sem fundo, pedras e costa.
+- `programador`: placa leste de Ferralia e fala do Vessel; prédios que não carregam ao entrar a pé (listas de área
+  diferentes); NPCs que surgem do nada; 3 lutas obrigatórias no Nevard; vendedores especiais escondidos.
+- `arte`: água animada do Nevard (com o testador); flores animadas: o diretor escolhe.
+- Varredura do `terreno`: parte 1 pronta (mapas externos). Faltam a conferência na tela da Route 4 em diante e os interiores.
 - Save da 1ª cópia de 23/12 continua na 23b (testado por CONTINUE em 6 saves). Save de 18/12: não testado.
 - Defeito da 23b já corrigido (vale a partir da 23c): cercas longas bloqueavam sem aparecer.
 - Dificuldade: o diretor testa jogando e traz os ajustes.
