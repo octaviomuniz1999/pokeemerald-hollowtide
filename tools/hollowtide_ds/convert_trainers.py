@@ -193,9 +193,31 @@ def mon_entry(C, mon):
     return d
 
 
+# Ajustes de dificuldade sobre o time do GBA (aprovados pelo diretor, 22/12/2026; DECISOES.md "Dificuldade do primeiro
+# capitulo"). Por slot do GBA: indice do Pokemon no time -> campos trocados.
+AJUSTES = {
+    "TRAINER_PALM_KAI": {
+        "_por_que": "Ensaio das tres partidas (22/12): a Snivy Nv. 5 vencia o Kai em 6 de 10 (Fennekin e Mudkip, 10 de "
+                    "10); o Zigzagoon repetia Sand Attack. Ele perde o Sand Attack, sem golpe novo no lugar. Sem golpes "
+                    "no GBA, o DS usava os do nivel (lidos na batalha: Zigzagoon Growl/Tackle/Sand Attack; Bidoof "
+                    "Growl/Tackle/Defense Curl); com golpes fixos no time, o Bidoof leva os mesmos tres, na mesma ordem.",
+        0: {"moves": ["MOVE_GROWL", "MOVE_TACKLE"]},
+        1: {"moves": ["MOVE_GROWL", "MOVE_TACKLE", "MOVE_DEFENSE_CURL"]},
+    },
+    "TRAINER_ROXANNE_1": {
+        "_por_que": "Ensaio das tres partidas (22/12): o Mudkip perdeu 4 vezes para o Nevard antes de vencer no Nv. 15. "
+                    "O Shroomish baixa do Nv. 12 para o 11 (mesmos golpes, item e IVs); o Treecko fica no Nv. 14.",
+        0: {"level": 11},
+    },
+}
+
+
 def build_entry(C, idx, gba_slot, tr, texts):
     f = tr["fields"]
     mons = [mon_entry(C, m) for m in tr["party"]]
+    for i, campos in AJUSTES.get(gba_slot, {}).items():
+        if i != "_por_que":
+            mons[i].update(campos)
     flags = ["TRAINER_DATA_TYPE_MOVES"] if any(m["moves"] for m in mons) else []
     if any(m["item"] != "ITEM_NONE" for m in mons):
         flags.append("TRAINER_DATA_TYPE_ITEMS")
