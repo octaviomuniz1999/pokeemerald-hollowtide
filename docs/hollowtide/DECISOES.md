@@ -1160,3 +1160,16 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   história com Pokémon Nv. 100 que obedecem, só na ROM de teste, para achar travamentos e bloqueios.
 - **Alavanca no lugar das rodas (diretor, 22/12: "troca as rodas pela alavanca de Azalea"):** peça oficial do ginásio de
   Azalea, vermelha com a comporta fechada e azul com ela aberta. Nenhuma fala do ginásio cita a roda; textos iguais.
+
+## 23/12/2026 — A trovoada para depois de "The storm was gone." (epílogo)
+- Na volta do epílogo ao cume, a trovoada continua até a fala "Hours later, Doge came back to the summit. / The storm
+  was gone." e para na 2ª página dela, com a fala na tela. Depois disso a trilha (MAP_R28, 32) e a crista/cume
+  (MAP_T31, 90) ficam com tempo limpo: ao andar, entrar e sair, ao salvar e no CONTINUE. Os cabeçalhos continuam com a
+  trovoada (byte +20 = 4) para o resto do jogo até o epílogo; o Flash e o clima dos outros mapas não mudam.
+- Como: comando de script novo do hg-engine (`RunNewCommand 100`, `src/ht_clima.c`) que faz o mesmo que o
+  `flash_effect` faz com o 12 do Flash, mas com o clima 0; e um gancho em `MapHeader_GetWeatherType` (0x0203B3E4) que
+  devolve 0 nos mapas 32 e 90 com `VAR_HT_EPILOGUE` >= 3 (o script 013 do cume liga o 3 antes da fala).
+- _Por quê:_ o caminho do guia (escrever 0 no 0x0C do Flash em 0x020436D4 com `AdrsValueSet` e rodar o `flash_effect`)
+  muda uma instrução do ARM9 em execução sem limpar o cache de instruções (o comando 7 é um `strb` simples); o DeSmuME
+  aceita, o DS real pode executar a instrução velha e escurecer a tela como o Flash. Além disso, sozinho ele não segura a
+  volta da trovoada ao recarregar o mapa. O comando novo e o gancho não escrevem em código.

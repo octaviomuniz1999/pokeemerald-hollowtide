@@ -21,3 +21,5 @@ Nada daqui está aplicado: conferir no código antes de usar.
   do mapa (trava no DS real) e o endereço muda se o arm9 mudar de tamanho.
 - **Endereço conferido (23/12):** em `0x020436D4` está `0C 21` tanto na HeartGold EUA original quanto na nossa ROM, e o
   hg-engine tem os macros `AdrsValueSet` e `flash_effect` (`asm/include/scriptmacros.inc`). Falta testar no jogo.
+- **Usado (23/12):** outro caminho, sem escrever em código em execução: comando novo + gancho no leitor do clima (DECISOES,
+  23/12, "A trovoada para").

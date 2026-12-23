@@ -32,6 +32,9 @@
 // tema). A da luta vem da classe do slot 476 (PKMN_TRAINER_RED, 0100). A musica do mapa (montanha) e a do header.
 .equ HT_MUS_TAVINHO, SEQ_GS_VS_KODAI
 
+// (23/12) comando novo do hg-engine (RunNewCommand, scrcmd 208): 100 = clima na hora (src/ht_clima.c, script_new_cmds.c)
+.equ HT_NEW_CMD_SET_WEATHER, 100
+
 
 // Hollowtide (17/12, Cap. 12 etapa 1b): header MAP_T31 (Mt. Silver por fora) = Storm Ridge e Storm Summit (e as 18
 // linhas de cima da Storm Trail). Os scripts 000-002 do HGSS ficam como estao (o Cameron e a placa do Mt. Silver, na
@@ -456,6 +459,9 @@ scr_seq_T31_013:
 	setvar VAR_HT_EPILOGUE, 3
 	wait 30, VAR_SPECIAL_RESULT
 	npc_msg 19
+	// (23/12) "The storm was gone.": a trovoada para aqui, com a fala na tela (comando novo 100 do hg-engine,
+	// src/ht_clima.c: clima 0 na hora); com VAR_HT_EPILOGUE >= 3 o cabecalho da trilha e do cume tambem volta limpo
+	RunNewCommand HT_NEW_CMD_SET_WEATHER, 0
 	wait_button
 	npc_msg 20
 	wait_button

@@ -1,0 +1,79 @@
+--- a/hooks
++++ b/hooks
+@@ -673,3 +673,6 @@
+ 
+ # Hollowtide (ginasio do Nevard, comportas): troca de bloco de mapa por flag (src/ht_matrix.c)
+ arm9 HT_MapMatrix_Load 0203AFB4 3
++
++# Hollowtide (epilogo, trovoada): clima do cabecalho com a tempestade desligada depois do epilogo (src/ht_clima.c)
++arm9 HT_MapHeader_GetWeatherType 0203B3E4 2
+--- /dev/null
++++ b/src/ht_clima.c
+@@ -0,0 +1,44 @@
++#include "config.h"
++#include "types.h"
++#include "save.h"
++#include "script.h"
++
++// Hollowtide (23/12, epilogo da Storm Mountain): a trovoada da trilha (MAP_R28, 32) e da crista/cume (MAP_T31, 90) para
++// depois de "The storm was gone." e nao volta.
++//
++// 1) HT_MapHeader_GetWeatherType substitui MapHeader_GetWeatherType (0x0203B3E4, HeartGold EUA), que le o clima do
++//    cabecalho do mapa em toda carga (Fsys_GetWeather_HandleDiamondDust, 0x0203BBB4, chama ela), ao continuar o jogo e
++//    ao trocar de mapa. Faz o mesmo que a original (bits 1-7 do byte +0x14 da entrada de 24 bytes do cabecalho) e
++//    devolve 0 (tempo limpo) nos mapas 32 e 90 com VAR_HT_EPILOGUE >= 3 (o script 013 do cume liga o 3 logo no comeco,
++//    antes da fala). A base da tabela vem do literal da propria original (0x0203B3FC): o gancho so sobrescreve os 8
++//    primeiros bytes da funcao, e assim acompanha o map_headers.py se a tabela mudar de lugar.
++// 2) HT_SetWeatherNow troca o clima na hora, como o comando de script 181 (flash_effect, 0x020436C4) faz com o 12 do
++//    Flash: LocalFieldData_SetWeatherType (0x0203B98C) e WeatherManager_ChangeWeather (overlay 1, 0x021EB2B8), com o
++//    clima pedido. Sem escrever no codigo do jogo (o caminho do AdrsValueSet em 0x020436D4 muda uma instrucao em
++//    execucao e depende do cache de instrucoes do ARM9). Chamado pelo comando novo 100 (script_new_cmds.c).
++
++#define HT_VAR_EPILOGUE 16518      // VAR_HT_EPILOGUE (VAR_UNK_4086, hollowtide_flags.inc)
++#define HT_MAP_STORM_TRAIL 32      // MAP_R28
++#define HT_MAP_STORM_RIDGE 90      // MAP_T31
++
++typedef u32 (*HT_GetMapHeaderIdx)(u32 mapId);
++typedef void *(*HT_LocalFieldDataGet)(void *saveData);
++typedef void (*HT_LocalFieldDataSetWeather)(void *localFieldData, u32 weather);
++typedef void (*HT_WeatherManagerChange)(void *weatherManager, u32 weather);
++
++u32 LONG_CALL HT_MapHeader_GetWeatherType(u32 mapId)
++{
++    if ((mapId == HT_MAP_STORM_TRAIL || mapId == HT_MAP_STORM_RIDGE) && GetScriptVar(HT_VAR_EPILOGUE) >= 3)
++        return 0;
++    u32 idx = ((HT_GetMapHeaderIdx)0x0203B269)(mapId);
++    u8 *headers = *(u8 **)0x0203B3FC;
++    return (headers[idx * 24 + 0x14] >> 1) & 0x7F;
++}
++
++void LONG_CALL HT_SetWeatherNow(FieldSystem *fsys, u32 weather)
++{
++    void *local = ((HT_LocalFieldDataGet)0x0203B9C5)(fsys->savedata);
++    ((HT_LocalFieldDataSetWeather)0x0203B98D)(local, weather);
++    void *weatherManager = *(void **)(*(u8 **)((u8 *)fsys + 4) + 0xC);
++    ((HT_WeatherManagerChange)0x021EB2B9)(weatherManager, weather);
++}
+--- a/src/script_new_cmds.c
++++ b/src/script_new_cmds.c
+@@ -6,6 +6,9 @@
+ #include "../include/types.h"
+ 
+ #define SCRIPT_NEW_CMD_REPEL_USE 0
++#define SCRIPT_NEW_CMD_HT_SET_WEATHER 100   // Hollowtide: clima na hora (src/ht_clima.c); arg = clima ou variavel
++
++void LONG_CALL HT_SetWeatherNow(FieldSystem *fsys, u32 weather);
+ 
+ #define SCRIPT_NEW_CMD_MAX 256
+ 
+@@ -23,6 +26,10 @@
+ #endif
+         break;
+ 
++    case SCRIPT_NEW_CMD_HT_SET_WEATHER:
++        HT_SetWeatherNow(ctx->fsys, GetScriptVar(arg0));
++        break;
++
+     default:
+         break;
+     }
