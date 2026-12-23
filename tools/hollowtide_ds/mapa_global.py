@@ -47,7 +47,7 @@ def gerar_blocos(path, base_block, blocos, doadores_bloco=None, substituir=None,
     doadores_bloco: {(bx, by): [blocos doadores]} para blocos de outra area (os materiais ligam pelo nome as texturas
     da area do header da celula); substituir: {material: outro} para o que a area nao tem (None = nao desenha)."""
     g = mg.load(path)
-    mesh, H, ramps = mg.build_mesh(g)
+    mesh, H, ramps = mg.build_mesh_com_saia(g)   # 23/12: com a moldura da borda externa (mapa_grade)
     W, HH = g["tamanho"]
     nbx, nby = W // 32, HH // 32
     parts = {}

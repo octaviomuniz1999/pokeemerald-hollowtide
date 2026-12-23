@@ -246,6 +246,177 @@ def setas(g):
     return dict(g, tiles=[conv(r) for r in t])
 
 
+SAIA_P = 32                       # moldura virtual em volta do desenho (multiplo de 32: as divisas de bloco nao mudam)
+SAIA_X, SAIA_N, SAIA_S = 9, 10, 7    # quanto a camera do HGSS alcanca do tile do jogador (medido nas capturas da borda
+                                      # preta, 23/12): 8,9 tiles para os lados na linha de cima da tela (14,4 px por tile;
+                                      # 7 na de baixo), 6,6 para o sul; o norte (sem borda alcancavel hoje) com folga
+
+
+def alcancaveis(tiles, minimo=30):
+    """Tiles onde o jogador chega: os grupos andaveis grandes (4-vizinhos) e a agua ligada a eles (Surf)."""
+    GH_, GW_ = len(tiles), len(tiles[0])
+    bloq = set("#TBSc~R ")
+    def grupos(ok):
+        visto, out = set(), []
+        for z in range(GH_):
+            for x in range(GW_):
+                if (x, z) in visto or not ok(tiles[z][x]):
+                    continue
+                pilha, g_ = [(x, z)], []
+                visto.add((x, z))
+                while pilha:
+                    a, b = pilha.pop(); g_.append((a, b))
+                    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        q = (a + dx, b + dz)
+                        if 0 <= q[0] < GW_ and 0 <= q[1] < GH_ and q not in visto and ok(tiles[q[1]][q[0]]):
+                            visto.add(q); pilha.append(q)
+                out.append(g_)
+        return out
+    anda = set().union(*[set(g_) for g_ in grupos(lambda c: c not in bloq) if len(g_) >= minimo])
+    agua = set()
+    for g_ in grupos(lambda c: c == "~"):
+        if len(g_) >= 20 and any((a + dx, b + dz) in anda for a, b in g_ for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            agua |= set(g_)
+    return anda | agua
+
+
+MARGENS = {"pond_line", "sea_line02"}
+
+
+def juntar_pecas(quads, comp_max=16, celula=None):
+    """Junta pecas vizinhas do mesmo material que continuam uma a outra: B encosta numa aresta de A (mesmas posicoes e
+    mesmo u/v) e e A transladado, com o mesmo passo de u/v. O desenho e o mesmo, com menos poligonos (so na moldura)."""
+    ch = lambda v: tuple(round(a, 4) for a in v)
+    qs, ns = [list(vs) for vs, n in quads], [n for vs, n in quads]
+    vivo = [True] * len(qs)
+    mudou = True
+    while mudou:
+        mudou = False
+        idx = {}
+        for k, vs in enumerate(qs):
+            if vivo[k]:
+                for i in range(4):
+                    idx.setdefault((ns[k], frozenset((ch(vs[i]), ch(vs[(i + 1) % 4])))), []).append(k)
+        for k in range(len(qs)):
+            if not vivo[k]:
+                continue
+            vs = qs[k]
+            for i in range(4):
+                a0, a1, a2, a3 = vs[i], vs[(i + 1) % 4], vs[(i + 2) % 4], vs[(i + 3) % 4]
+                par = None
+                for k2 in idx.get((ns[k], frozenset((ch(a0), ch(a1)))), ()):
+                    if k2 == k or not vivo[k2]:
+                        continue
+                    b = qs[k2]
+                    lado = {}
+                    for jj in range(4):
+                        for d in (-1, 1):
+                            if ch(b[jj]) in (ch(a0), ch(a1)) and ch(b[(jj + d) % 4]) not in (ch(a0), ch(a1)):
+                                lado[ch(b[jj])] = b[(jj + d) % 4]
+                    if len(lado) != 2:
+                        continue
+                    f0, f1 = lado[ch(a0)], lado[ch(a1)]
+                    # B continua A na mesma direcao, com o mesmo passo de u/v por tile (r = comprimento de B / de A)
+                    la = math.hypot(a0[0] - a3[0], a0[2] - a3[2]) + abs(a0[1] - a3[1])
+                    lb = math.hypot(f0[0] - a0[0], f0[2] - a0[2]) + abs(f0[1] - a0[1])
+                    if la < 1e-6:
+                        continue
+                    r = lb / la
+                    if celula:                   # a peca junta nao passa de uma divisa de CELULA tiles (x e z): as
+                        xs_ = [a3[0], a2[0], f0[0], f1[0]]; zs_ = [a3[2], a2[2], f0[2], f1[2]]   # faixas paralelas
+                        if math.floor(min(xs_) / celula + 1e-6) != math.ceil(max(xs_) / celula - 1e-6) - 1 and \
+                                max(xs_) - min(xs_) > 1e-6 or \
+                                math.floor(min(zs_) / celula + 1e-6) != math.ceil(max(zs_) / celula - 1e-6) - 1 and \
+                                max(zs_) - min(zs_) > 1e-6:   # se partem nos mesmos pontos (sem junta em T entre elas)
+                            continue
+                    if all(abs((f[t] - a[t]) - r * (a[t] - ant[t])) < 1e-3 * max(1, r) for a, ant, f in
+                           ((a0, a3, f0), (a1, a2, f1)) for t in range(5)) and \
+                            max(abs(f0[0] - a3[0]), abs(f0[2] - a3[2])) <= comp_max:
+                        par = (k2, f0, f1)
+                        break
+                if par:
+                    k2, f0, f1 = par
+                    novo = list(vs)
+                    novo[i], novo[(i + 1) % 4] = f0, f1
+                    qs[k] = novo; vivo[k2] = False; mudou = True
+                    break
+    return [(tuple(q), n) for q, n, v in zip(qs, ns, vivo) if v]
+
+
+def build_mesh_com_saia(g):
+    """(23/12, testador: lasca preta no canto da tela em (279,142)) Borda externa do desenho: onde o jogador chega
+    (andando ou com Surf) e a camera alcanca fora do desenho, aparecia o vazio preto (oeste, sul e leste fora da matriz)
+    ou a fresta para o bloco original do HGSS em outra altura (leste, celulas da coluna 9). O desenho e gerado numa
+    moldura virtual de SAIA_P tiles que continua o tile da borda (arvore, agua ou chao, na altura da borda), com as
+    mesmas pecas oficiais e as mesmas regras (fileiras de arvores, margens, agua); da moldura ficam so as pecas que a
+    camera alcanca de algum tile onde o jogador chega. Colisao e alturas nao mudam: a moldura nao vira tile. O que esta
+    dentro do desenho sai igual (a moldura e multiplo de 32 e de 2: as divisas de bloco e o par das arvores nao mudam;
+    o u/v corre com o mundo e o deslocamento de 32 tiles e multiplo da repeticao das texturas)."""
+    tiles0 = setas(g)["tiles"]
+    W, Hh = len(tiles0[0]), len(tiles0)
+    P = SAIA_P
+    alc = alcancaveis(tiles0)
+    perto = [(x, z) for x, z in alc if x < SAIA_X or x >= W - SAIA_X or z < SAIA_N or z >= Hh - SAIA_S]
+    mascara = set()
+    for x, z in perto:
+        for zz in range(max(-P, z - SAIA_N), min(Hh + P, z + SAIA_S + 1)):
+            for xx in range(max(-P, x - SAIA_X), min(W + P, x + SAIA_X + 1)):
+                if not (0 <= xx < W and 0 <= zz < Hh):
+                    mascara.add((xx, zz))
+    if not mascara:
+        return build_mesh(g)
+    cl = lambda a, n: min(max(a, 0), n - 1)
+    def letra(c):
+        return c if c in "T~" else "."
+    tp, ap = [], []
+    for z in range(-P, Hh + P):
+        lt, la = [], []
+        for x in range(-P, W + P):
+            dentro = 0 <= x < W and 0 <= z < Hh
+            c = g["tiles"][cl(z, Hh)][cl(x, W)]
+            a = g["alturas"][cl(z, Hh)][cl(x, W)]
+            if not dentro:
+                c = letra(c)
+                assert a != "r", f"rampa na borda do desenho ({cl(x, W)}, {cl(z, Hh)})"
+            lt.append(c); la.append(a)
+        tp.append("".join(lt)); ap.append("".join(la))
+    gp = dict(g, tiles=tp, alturas=ap, tamanho=(W + 2 * P, Hh + 2 * P))
+    set_size(gp)
+    try:
+        mp, Hp, rp = build_mesh(gp)
+    finally:
+        set_size(g)
+    m = Mesh()
+    for mat, quads in mp.quads.items():
+        moldura, margem = {}, []
+        for verts, n in quads:
+            vs = [(x - P, y, z - P, u, v) for x, y, z, u, v in verts]
+            cx = sum(a[0] for a in vs) / len(vs); cz = sum(a[2] for a in vs) / len(vs)
+            if 0 <= cx < W and 0 <= cz < Hh:
+                if mat in MARGENS:
+                    margem.append((vs, n))
+                else:
+                    m.quad(mat, vs, n)
+                continue
+            x0, x1 = int(math.floor(min(a[0] for a in vs))), int(math.ceil(max(a[0] for a in vs)))
+            z0, z1 = int(math.floor(min(a[2] for a in vs))), int(math.ceil(max(a[2] for a in vs)))
+            if any((xx, zz) in mascara for xx in range(x0, max(x1, x0 + 1)) for zz in range(z0, max(z1, z0 + 1))):
+                # a moldura vai para o bloco da borda (o mais perto); as pecas de um bloco se juntam entre si
+                bl = (min(max(int(cx // 32), 0), (W - 1) // 32), min(max(int(cz // 32), 0), (Hh - 1) // 32))
+                moldura.setdefault(bl, []).append((vs, n))
+        for bl, qs in sorted(moldura.items()):
+            for vs, n in juntar_pecas(qs, celula=8):
+                m.quad(mat, list(vs), n)
+        # margens da agua (pond_line, sea_line02): o gerador faz um pedaco por tile; os pedacos que se continuam numa
+        # faixa reta viram um so, partidos nas divisas de 8 tiles (as faixas paralelas da margem se partem nos mesmos
+        # pontos). Mesmo desenho, menos poligonos (o rio da Route 12 tinha 1300 pedacos de margem em 4 blocos)
+        for vs, n in juntar_pecas(margem, celula=8):
+            m.quad(mat, list(vs), n)
+    H = [r[P:P + W] for r in Hp[P:P + Hh]]
+    ramps = [(x - P, z0 - P, z1 - P, hn, hs) for x, z0, z1, hn, hs in rp if 0 <= x - P < W]
+    return m, H, ramps
+
+
 def mato_alto(m, tiles, H, top, ramp_cells):
     """(23/12, diretor: "patches de grama antinaturais") Mato alto como no HGSS (bloco 35; regra conferida nos 103 blocos
     oficiais com mato, onde a borda aparece em 97% das arestas, encostando em grama, caminho, arvore, pedra, muro e agua):

@@ -1194,3 +1194,10 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - **Ferralia:** os dois canteiros ao sul são mato alto no GBA e aqui saíam como gramado baixo (escolha técnica de 25/11, no
   `land.json`). Agora usam a peça oficial de mato alto. `check_mato.py` confere marca x desenho nos mapas de Lunia.
 
+## 23/12/2026 — A paisagem continua para fora da borda do mapa
+- No sul (a pé) aparecia uma faixa preta de até um terço da tela, e no leste uma lasca. O gerador agora desenha uma moldura
+  além da borda, só onde a câmera alcança a partir de um tile em que o jogador chega. Ela repete o que está na borda (árvore,
+  água, chão) com as mesmas peças oficiais e não é andável: colisão, alturas e objetos não mudam.
+- As margens retas de água foram juntadas em faixas de até 8 tiles, com o mesmo desenho: o pior ponto caiu de 2810 para 2222
+  polígonos (2x2 blocos).
+- Fica de fora: o mar do oeste em z 136-167, cercado de árvores, onde o jogador não chega.
