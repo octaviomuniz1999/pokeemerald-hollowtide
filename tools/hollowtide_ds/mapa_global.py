@@ -29,7 +29,7 @@ from matrix import Matrix
 
 
 SEAM = 1 / 16
-SEAM_MATS = {"grass01", "road01", "egrass", "sea_un", "sea_on", "flower01", "flower02", "flower03"}
+SEAM_MATS = {"grass01", "road01", "egrass", "egrass_u", "egrass_v", "sea_un", "sea_on", "flower01", "flower02", "flower03"}
 
 
 def subgrid(g, bx, by):

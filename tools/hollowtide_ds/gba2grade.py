@@ -985,9 +985,11 @@ def rochas_soltas(tiles, hh, w, h):
         # pedras da Route 13, de Serenia e de Pillarton) era uma parede invisivel: vira rocha tambem
         if len(comp) <= 12 and viz and (all(tiles[j] in "~=" for j in viz) or
                                         (len(comp) == 1 and all(tiles[j] in ".=ef~" for j in viz))):
+            # (23/12, diretor: "morrinhos antinaturais") a pedra fica no nivel do chao em volta: o desenho e a pedra
+            # redonda do HGSS (mapa_grade.pedras), sem o bloco de rocha 1 tile acima do chao
             base = max(int(hh[j]) for j in viz if hh[j] != "r")
             for k in comp:
-                tiles[k], hh[k] = "R", base + 1
+                tiles[k], hh[k] = "R", base
 
 
 # (23/12, pedido do diretor) Liga: um penhasco continuo por patamar, os arcos encaixados na rocha, canteiros de flores
@@ -1160,6 +1162,41 @@ def floresta(cfg, grid, alt, gx, gy, w, h):
     cfg["_viraram"], cfg["_flores_cobertas"] = viraram, cobertas
 
 
+# (23/12, diretor: "patches de grama antinaturais"; regra do coordenador: so grama <-> mato alto) Tiles de mato que os
+# testes usam para achar selvagens (qa_storm2, qa_cp03d, qa_exp_share/qa_cap1): ficam como estao
+MATO_TESTES = {"StormTrail": [(14, 38), (15, 38)], "StormRidge": [(27, 9), (28, 9)],
+               "Brisa": [(x, y) for x in range(2, 12) for y in (12, 13)], "Route1": [(30, 9), (31, 9), (29, 9), (30, 8), (30, 10)]}
+MATO_MUDADO = {}
+
+
+def suavizar_mato(key, j, tiles, hh, w, h):
+    """Forma dos canteiros de mato alto como nos do HGSS, numa passada so (nao corroi o canteiro):
+    - ponta de 1 tile (mato com um vizinho de mato so, nos 4 lados, no mesmo nivel) vira grama: no GBA os canteiros
+      tem muitas pontas de 1 tile (62% dos canteiros, contra 36% nos 145 canteiros do HGSS) e, com a borda do HGSS,
+      cada ponta vira um dedo de mato espetado;
+    - grama com mato em 3 ou 4 lados (dente de 1 tile no canteiro) vira mato.
+    So troca '.' <-> 'e' (colisao: grama <-> mato alto); nao mexe nas beiras do mapa (o canteiro pode seguir no mapa
+    vizinho), em tile com evento do GBA (pessoa, item, placa, gatilho, warp) nem nos tiles de mato dos testes.
+    Devolve a lista de (x, y, antes, depois) locais."""
+    ev = {(e["x"], e["y"]) for k in ("object_events", "bg_events", "coord_events", "warp_events") for e in j.get(k, [])}
+    prot = set(MATO_TESTES.get(key, ())) | ev
+    mud = []
+    for y in range(1, h - 1):
+        for x in range(1, w - 1):
+            i = y * w + x
+            if tiles[i] not in ".e" or (x, y) in prot or hh[i] == "r":
+                continue
+            viz = [(y + dy) * w + x + dx for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+            n = sum(tiles[k] == "e" and hh[k] == hh[i] for k in viz)
+            if tiles[i] == "e" and n == 1:
+                mud.append((x, y, "e", "."))
+            elif tiles[i] == "." and n >= 3:
+                mud.append((x, y, ".", "e"))
+    for x, y, _, b in mud:
+        tiles[y * w + x] = b
+    return mud
+
+
 def build_global():
     W, H = 288, 512                                   # 9x16 celulas (Ferralia na coluna 0; Route 4 no fundo)
     grid = [["T"] * W for _ in range(H)]
@@ -1203,7 +1240,7 @@ def build_global():
                 nb_ = [int(hh[(y_ + dy) * w + x_ + dx]) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
                        if 0 <= x_ + dx < w and 0 <= y_ + dy < h and tiles[(y_ + dy) * w + x_ + dx] not in "#R"
                        and hh[(y_ + dy) * w + x_ + dx] != "r"]
-                tiles[i_], hh[i_] = "R", (max(nb_) if nb_ else int(hh[i_])) + 1
+                tiles[i_], hh[i_] = "R", (max(nb_) if nb_ else int(hh[i_]))
         if ROCHA_ALTA.get(key):
             nv_ = ROCHA_ALTA[key]
             for i_ in [i for i in range(w * h) if tiles[i] == "#" and hh[i] != "r"]:
@@ -1221,6 +1258,7 @@ def build_global():
                 n_, s_ = hh[i - w], hh[i + w]
                 if "r" not in (n_, s_) and n_ != s_:
                     hh[i] = "r"
+        MATO_MUDADO[key] = suavizar_mato(key, j, tiles, hh, w, h)
         gx, gy = ox + MARGIN[0], oy + MARGIN[1]
         for y in range(h):
             for x in range(w):
@@ -1381,3 +1419,7 @@ if __name__ == "__main__":
                            for k, lst in BORDAS.items() for x, y, d in lst]
     open(sys.argv[1], "w").write("\n".join(out) + "\n")
     json.dump(report, open(sys.argv[1] + ".json", "w"), indent=1)
+    for k, lst in MATO_MUDADO.items():                   # forma do mato (suavizar_mato): mapas e tiles trocados
+        if lst:
+            print(f"mato alto {k}: {sum(b == '.' for *_, b in lst)} tile(s) de mato -> grama, "
+                  f"{sum(b == 'e' for *_, b in lst)} de grama -> mato: {[(x, y, b) for x, y, _, b in lst]}")

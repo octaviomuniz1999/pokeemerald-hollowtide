@@ -41,7 +41,12 @@ MAXQ = 4
 FLOOR = {"R": "wall01_g", ".": "grass01", "=": "road01", "e": "grass01", "f": "grass01", "g": "grass01", "h": "grass01", "c": "grass01",
          "T": "grass01", "#": "grass01", "S": "grass01", "~": None, "B": "grass01", "D": "road01", "v": "grass01"}
 PERM = {">": 0x0062, "<": 0x0063, "^": 0x0064, "_": 0x0065, "R": 0x8000, "T": 0x8000, "#": 0x8000, "S": 0x8000, "c": 0x8000, "B": 0x8000, "D": 0x8069, "e": 0x0002, "~": 0x0015, "v": 0x803B}
-ORDER = ["grass01", "road01", "road01_r", "egrass", "wall01_g", "slope", "sea_un", "sea_on", "pond_line", "sea_line02", "flower01", "flower02", "flower03", "fence_b", "tree01_un", "tree01_re", "tree01"]
+ORDER = ["grass01", "road01", "road01_r", "egrass", "egrass_u", "egrass_v", "egrass_ro", "egrass_ri", "wall01_g", "slope", "sea_un",
+         "sea_on", "pond_line", "sea_line02", "flower01", "flower02", "flower03", "fence_b", "rock01", "sea_rock", "tree01_un",
+         "tree01_re", "tree01"]
+# mato alto do HGSS (medido no bloco 35 e conferido nos 103 blocos oficiais com mato, 23/12): o mato fica 0,1875 tile
+# acima do chao e 0,125 tile para o sul; a borda e de meio tile, FORA dos tiles de mato, com quatro pecas
+EGRASS_Y, EGRASS_Z = 0.1875, 0.125
 
 
 def ccw(q):
@@ -221,8 +226,118 @@ def setas(g):
     return dict(g, tiles=[conv(r) for r in t])
 
 
+def mato_alto(m, tiles, H, top, ramp_cells):
+    """(23/12, diretor: "patches de grama antinaturais") Mato alto como no HGSS (bloco 35; regra conferida nos 103 blocos
+    oficiais com mato, onde a borda aparece em 97% das arestas, encostando em grama, caminho, arvore, pedra, muro e agua):
+    - os tiles de mato: material egrass, 0,1875 tile acima do chao e deslocado 0,125 tile para o sul (a camera ve o mato
+      "de pe"; a borda de baixo cai na frente do tile);
+    - em volta, FORA do mato, uma borda de meio tile em pecas de um quarto de tile, escolhidas pelos vizinhos de cada
+      quarto (A = vizinho do lado, B = vizinho de cima/baixo, C = diagonal):
+        A e B mato -> egrass_ri (canto de dentro), quadrante da textura = o lado da quina;
+        so A       -> egrass_v (lado), u 128->256 com o mato a oeste, 0->128 com o mato a leste;
+        so B       -> egrass_u (cima/baixo), v 128->256 com o mato ao norte, 0->128 com o mato ao sul;
+        so C       -> egrass_ro (canto de fora), quadrante da textura = o lado oposto ao do mato;
+      u e v correm com o mundo (256 por tile), como no HGSS: uma faixa que atravessa a divisa de bloco nao tem emenda.
+    - a peca so vai num tile do mesmo nivel do mato (num penhasco, na agua ou na rampa o mato termina reto na beira).
+    Antes: so o egrass em retangulos, 0,12 acima, terminando num corte reto (a "escadinha" de quadrados)."""
+    E = {(x, z) for z in range(GH) for x in range(GW) if tiles[z][x] == "e"}
+    if not E:
+        return
+    Y, DZ = EGRASS_Y, EGRASS_Z
+    for hz in sorted({H[z][x] for x, z in E}):
+        for x0, z0, x1, z1 in rects({c for c in E if H[c[1]][c[0]] == hz}):
+            u0, v0 = 256 * (x0 % 16), 256 * (z0 % 16)
+            u1, v1 = u0 + 256 * (x1 - x0), v0 + 256 * (z1 - z0)
+            m.quad("egrass", [(x0, hz + Y, z1 + DZ, u0, v1), (x1, hz + Y, z1 + DZ, u1, v1), (x1, hz + Y, z0 + DZ, u1, v0),
+                              (x0, hz + Y, z0 + DZ, u0, v0)])
+    retas = {}                                   # (mat, fixo...) -> pedacos de meio tile ao longo da borda
+    for z in range(GH):
+        for x in range(GW):
+            if (x, z) in E or (x, z) in ramp_cells:
+                continue
+            for sx in (-1, 1):
+                for sz in (-1, 1):
+                    A, B, C = (x + sx, z) in E, (x, z + sz) in E, (x + sx, z + sz) in E
+                    if not (A or B or C):
+                        continue
+                    viz = (x + sx, z) if A else ((x, z + sz) if B else (x + sx, z + sz))
+                    hz = H[viz[1]][viz[0]]
+                    if A and B and H[z][x + sx] != H[z + sz][x]:
+                        continue
+                    if abs(top(x, z) - hz) > 1e-6:
+                        continue
+                    xa, xb = (x, x + 0.5) if sx < 0 else (x + 0.5, x + 1)
+                    za, zb = (z, z + 0.5) if sz < 0 else (z + 0.5, z + 1)
+                    if A and B or not (A or B):
+                        mat = "egrass_ri" if A else "egrass_ro"
+                        qx, qz = (sx, sz) if A else (-sx, -sz)
+                        ua, va = (0 if qx < 0 else 128), (0 if qz < 0 else 128)
+                        m.quad(mat, [(xa, hz + Y, zb + DZ, ua, va + 128), (xb, hz + Y, zb + DZ, ua + 128, va + 128),
+                                     (xb, hz + Y, za + DZ, ua + 128, va), (xa, hz + Y, za + DZ, ua, va)])
+                    elif A:
+                        ua, ub = (128, 256) if sx < 0 else (0, 128)
+                        retas.setdefault(("egrass_v", xa, xb, ua, ub, hz), []).append((za, zb))
+                    else:
+                        va, vb = (128, 256) if sz < 0 else (0, 128)
+                        retas.setdefault(("egrass_u", za, zb, va, vb, hz), []).append((xa, xb))
+    for (mat, f0, f1, t0, t1, hz), pecas in retas.items():
+        pecas.sort()
+        runs = []
+        for a, b in pecas:                       # pedacos seguidos viram uma faixa (ate 4 tiles, sem cruzar divisa)
+            if runs and abs(runs[-1][1] - a) < 1e-6 and b - runs[-1][0] <= 4 and int(a) % 32 + (a % 1) != 0:
+                runs[-1][1] = b
+            else:
+                runs.append([a, b])
+        for a, b in runs:
+            c0 = 256 * (a - math.floor(a))       # o v/u corre com o mundo: 256 por tile, fase do tile
+            c1 = c0 + 256 * (b - a)
+            if mat == "egrass_v":                # f = x do lado, t = u; corre em z
+                q = [(f0, hz + Y, b + DZ, t0, c1), (f1, hz + Y, b + DZ, t1, c1), (f1, hz + Y, a + DZ, t1, c0), (f0, hz + Y, a + DZ, t0, c0)]
+            else:                                # f = z do lado, t = v; corre em x
+                q = [(a, hz + Y, f1 + DZ, c0, t1), (b, hz + Y, f1 + DZ, c1, t1), (b, hz + Y, f0 + DZ, c1, t0), (a, hz + Y, f0 + DZ, c0, t0)]
+            m.quad(mat, q)
+
+
+def pedras(tiles):
+    """(23/12, diretor: "morrinhos antinaturais") Pedra solta 'R' com a pedra redonda do HGSS: grupos de R ligados;
+    o grupo cercado de agua e pedra do mar (sea_rock, o chao vira agua), o resto e pedra de terra (rock01, o chao e o
+    dos vizinhos). Devolve (desenho com R trocado por '~' ou '#', [(x, z, tamanho, material)]): pedra grande (2x2) em
+    toda janela 2x2 de R do grupo (podem se sobrepor, como as fileiras de pedras do mar do HGSS), pedra pequena (1 tile)
+    em cada R que nenhuma grande cobre. A colisao nao muda (sai do desenho original)."""
+    R = {(x, z) for z, r in enumerate(tiles) for x, c in enumerate(r) if c == "R"}
+    if not R:
+        return tiles, []
+    t2 = [list(r) for r in tiles]
+    lista, vistos = [], set()
+    for p in sorted(R, key=lambda t: (t[1], t[0])):
+        if p in vistos:
+            continue
+        grupo, pilha = {p}, [p]
+        while pilha:
+            x, z = pilha.pop()
+            for n in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):
+                if n in R and n not in grupo:
+                    grupo.add(n); pilha.append(n)
+        vistos |= grupo
+        viz = [tiles[z + dz][x + dx] for x, z in grupo for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))
+               if 0 <= z + dz < len(tiles) and 0 <= x + dx < len(tiles[0]) and (x + dx, z + dz) not in grupo]
+        mar = bool(viz) and all(c == "~" for c in viz)
+        mat = "sea_rock" if mar else "rock01"
+        cob = set()
+        for x, z in sorted(grupo, key=lambda t: (t[1], t[0])):
+            if all((x + i, z + j) in grupo for i in (0, 1) for j in (0, 1)):
+                lista.append((x, z, 2, mat)); cob |= {(x + i, z + j) for i in (0, 1) for j in (0, 1)}
+        for x, z in sorted(grupo - cob, key=lambda t: (t[1], t[0])):
+            lista.append((x, z, 1, mat))
+        for x, z in grupo:
+            t2[z][x] = "~" if mar else "#"
+    return ["".join(r) for r in t2], lista
+
+
 def build_mesh(g):
     g = setas(g)
+    rocha_tiles, rochas = pedras(g["tiles"])
+    g = dict(g, tiles=rocha_tiles)
     tiles = g["tiles"]
     H, ramps = heights(g)
     ramp_cells = {(x, z) for x, z0, z1, _, _ in ramps for z in range(z0, z1)}
@@ -749,7 +864,8 @@ def build_mesh(g):
                 m.quad("fence_b", ccw(q))
             else:
                 z += 1
-    for c, mat, dy, uv0 in (("e", "egrass", 0.12, (-22528, 2048)), ("f", "flower01", 0.06, (-23296, -768)),
+    mato_alto(m, tiles, H, top, ramp_cells)
+    for c, mat, dy, uv0 in (("f", "flower01", 0.06, (-23296, -768)),
                             ("g", "flower02", 0.06, (-23296, -768)), ("h", "flower03", 0.06, (-23296, -768))):
         cells = {(x, z) for z in range(GH) for x in range(GW) if tiles[z][x] == c}
         for hz in sorted({H[z][x] for x, z in cells}):
@@ -795,6 +911,15 @@ def build_mesh(g):
     # 4 arvores por quad, como na Route 29). Antes a fileira inteira era faixa e as duas pontas terminavam num corte
     # vertical com uma fatia da arvore vizinha (a textura repete). A fileira se parte no degrau (cada arvore na altura
     # do seu tile) e cada parte ganha as suas pontas
+    # pedras soltas (rock01 / sea_rock do HGSS, blocos 14, 87, 88, 94, 145 e 157): quad inclinado a 45 graus como os do
+    # HGSS, textura inteira (u, v 0-512). Grande: 2 tiles de largura, 1,414 de altura, pe em z + 1,707 e 0,043 acima do
+    # chao (ou da agua); pequena: a mesma em meia escala, 1 tile, pe em z + 0,854 e 0,021 acima do chao
+    for x, z, tam, mat in rochas:
+        s_ = 0.7071 * tam
+        y0 = top(x, z) + 0.0215 * tam
+        zb = z + 0.5 * tam + 0.5 * s_
+        m.quad(mat, [(x, y0, zb, 0, 512), (x + tam, y0, zb, 512, 512), (x + tam, y0 + s_, zb - s_, 512, 0),
+                     (x, y0 + s_, zb - s_, 0, 0)], 0x16a5a800)
     for (z, h), items in rows.items():
         items.sort()
         i = 0

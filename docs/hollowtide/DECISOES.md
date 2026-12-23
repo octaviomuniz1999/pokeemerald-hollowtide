@@ -1173,3 +1173,15 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   muda uma instrução do ARM9 em execução sem limpar o cache de instruções (o comando 7 é um `strb` simples); o DeSmuME
   aceita, o DS real pode executar a instrução velha e escurecer a tela como o Flash. Além disso, sozinho ele não segura a
   volta da trovoada ao recarregar o mapa. O comando novo e o gancho não escrevem em código.
+
+## 23/12/2026 — Mato alto e pedras soltas com as peças oficiais (pedido do diretor)
+- "Não gostei desses morrinhos. Estão muito antinaturais. Validar também se os patches de grama estão coesos com os jogos
+  originais [...]. Se for constatado que está com problemas, rever todos." Comparado com 12 rotas do HeartGold: o problema
+  estava em todos os mapas.
+- **Mato alto:** ganhou a borda do HGSS (`egrass_u`, `egrass_v`, `egrass_ro`, `egrass_ri`); antes terminava em corte reto.
+  As pontas de 1 tile foram suavizadas: 74 tiles em 14 mapas trocaram entre mato e grama. Nenhum bloqueio mudou.
+- **Pedras soltas:** o bloco com textura de paredão virou a pedra redonda do HGSS (`rock01` em terra, `sea_rock` no mar), no
+  nível do chão. São 109 tiles, todos ainda bloqueados.
+- **Falhas brancas:** margens de lagoa nas Routes 6, 7, 9 e 13, canto de Ferralia visto da Route 3 e mar de Horizon. Faltava
+  a textura na área vizinha.
+- _Por quê:_ a forma do mato vem do GBA, que tem degraus de 1 tile; no HGSS os canteiros têm degraus maiores e borda de folhas.
