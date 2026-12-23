@@ -10,7 +10,7 @@ não faça commit e não chame outros agentes. Pode gerar ROMs, estados e captur
 `$HG/test.nds`. Se achar um erro, descreva; quem corrige é outro agente.
 
 ## Caminhos
-`S=/tmp/claude-0/-home-user-pokeemerald-hollowtide/a4f0bc66-a035-529d-b981-8c9a533e302f/scratchpad`,
+`S=/tmp/claude-0/s/936708539690/scratchpad`,
 `HG=/home/user/blurosie/hg-engine`, Python `$S/dsqa/bin/python`, ROM base `$S/baserom/heartgold_us.nds`.
 
 ## Como testar

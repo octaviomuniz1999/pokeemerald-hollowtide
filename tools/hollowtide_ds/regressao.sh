@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regressao completa do Hollowtide DS (53 testes na regressao 74). Retomavel: cada teste aprovado deixa
+# Regressao completa do Hollowtide DS (54 testes desde 23/12; 53 na regressao 75). Retomavel: cada teste aprovado deixa
 # PASTA_SAIDA/NOME.ok e e pulado na proxima execucao; ROMs e estados ja montados na pasta sao reaproveitados.
 #
 # Uso: [PY=.../dsqa/bin/python] [SO="qa_x qa_y"] [TEMPO=5400] [FORCAR=1] \
@@ -24,11 +24,14 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
 BASE="$(realpath "$1")"; HG="$(realpath "$2")"; OUT="$3"
 PY="${PY:-python3}"; TEMPO="${TEMPO:-5400}"; SO="${SO:-}"
-mkdir -p "$OUT/logs"; OUT="$(realpath "$OUT")"
+mkdir -p "$OUT/logs" "$OUT/saves/.config"; OUT="$(realpath "$OUT")"
 [ -f "$BASE" ] || { echo "ROM base nao encontrada: $BASE"; exit 1; }
 "$PY" -c "import desmume, ndspy" 2>/dev/null || { echo "PY=$PY sem py-desmume/ndspy (defina PY)"; exit 1; }
 command -v faketime > /dev/null || { echo "falta o faketime"; exit 1; }
-export SDL_VIDEODRIVER=dummy HG
+export SDL_VIDEODRIVER=dummy HG ROM_BASE="$BASE"      # ROM_BASE: qa_creditos compara com a ROM original
+# O DeSmuME guarda o save pelo NOME da ROM em ~/.config/desmume e o reaproveita: um forte.dsv velho fez o "jogo novo" abrir em
+# CONTINUE dentro do ginasio (23/12). Os testes rodam com uma pasta de saves propria desta regressao.
+SAVES=(env HOME="$OUT/saves" XDG_CONFIG_HOME="$OUT/saves/.config")
 
 # Tabela: NOME ROM SCRIPT ARGUMENTOS (@R = ROM, @E = estado do quarto da ROM, @P = pasta do teste, @O = PASTA_SAIDA)
 TESTES=(
@@ -81,6 +84,7 @@ TESTES=(
   "qa_storm_mapas porygon qa_storm_mapas.py @R @E @P"
   "qa_storm2 porygon qa_storm2.py @R @E @P"
   "qa_storm3 porygon qa_storm3.py @R @E @P"
+  "qa_trovoada porygon qa_trovoada.py @R @E @P"
   "qa_musica porygon qa_musica.py @R @E @P"
   "qa_route12 porygon qa_route12.py @R @E @P"
   "qa_route12_eventos porygon qa_route12_eventos.py @R @E @P"
@@ -130,8 +134,8 @@ for rom in "${ORDEM_ROMS[@]}"; do
   [ "$rom" = conteudo ] && (cd "$OUT" && sha1sum conteudo.nds > conteudo.sha1) && echo "SHA-1 $(cat "$OUT/conteudo.sha1")"
   if [ -n "${PRECISA_ESTADO[$rom]:-}" ] && [ ! -f "$OUT/quarto_$rom.dst" ]; then
     echo "== estado do quarto: $rom"
-    rm -f "$OUT/quarto_$rom.tmp.dst" "$OUT/quarto_$rom.tmp.dst.ptr"
-    if ! faketime -f '@2026-11-25 13:00:00' "$PY" "$HERE/ds_intro.py" "$OUT/$rom.nds" "$OUT/quarto_$rom.tmp.dst" \
+    rm -f "$OUT/quarto_$rom.tmp.dst" "$OUT/quarto_$rom.tmp.dst.ptr" "$OUT/saves/.config/desmume/$rom.dsv"   # jogo novo de verdade
+    if ! "${SAVES[@]}" faketime -f '@2026-11-25 13:00:00' "$PY" "$HERE/ds_intro.py" "$OUT/$rom.nds" "$OUT/quarto_$rom.tmp.dst" \
          > "$OUT/logs/intro_$rom.log" 2>&1 || [ ! -f "$OUT/quarto_$rom.tmp.dst" ]; then
       tail -20 "$OUT/logs/intro_$rom.log"; echo "ds_intro $rom FALHOU"; exit 1
     fi
@@ -153,7 +157,7 @@ for t in "${SEL[@]}"; do
   echo "[$n/${#SEL[@]}] $nome ($rom) $(date +%H:%M:%S)"
   rm -rf "$OUT/$nome"
   # shellcheck disable=SC2086
-  timeout "$TEMPO" "$PY" "$HERE/$script" $args > "$OUT/logs/$nome.log" 2>&1
+  "${SAVES[@]}" timeout "$TEMPO" "$PY" "$HERE/$script" $args > "$OUT/logs/$nome.log" 2>&1
   cod=$?
   if grep -qE '^RESULTADO.*: ok$' "$OUT/logs/$nome.log" && ! grep -qE 'FALHOU|FALT' "$OUT/logs/$nome.log"; then
     date '+%F %T' > "$OUT/$nome.ok"; ok=$((ok + 1)); echo "    ok"

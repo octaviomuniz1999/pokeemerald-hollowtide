@@ -19,7 +19,7 @@ mude decisões já tomadas. Faça só a tarefa recebida. Você não pode chamar 
 - Não baixe nem instale nada sem o coordenador pedir.
 
 ## Onde as coisas estão
-- `S=/tmp/claude-0/-home-user-pokeemerald-hollowtide/a4f0bc66-a035-529d-b981-8c9a533e302f/scratchpad`,
+- `S=/tmp/claude-0/s/936708539690/scratchpad`,
   `HG=/home/user/blurosie/hg-engine` (sprites de Pokémon, treinadores e mapa do hg-engine).
 - Lacunas de sprites de Pokémon: `docs/hollowtide/ds/SPRITES.md` (em 23/11, nenhuma lacuna nas 248 espécies e formas
   de Lunia). Refazer: `tools/hollowtide_ds/lunia_inventory.py` e `tools/hollowtide_ds/sprite_gaps.py`. No hg-engine,

@@ -13,7 +13,7 @@ Os mapas de Lunia são os ORIGINAIS do GBA 23ap convertidos tile a tile, com a m
 conversor e no gerador, **nunca à mão num mapa**: assim o erro some do mapa inteiro.
 
 ## Caminhos e ferramentas
-- `S=/tmp/claude-0/-home-user-pokeemerald-hollowtide/a4f0bc66-a035-529d-b981-8c9a533e302f/scratchpad`,
+- `S=/tmp/claude-0/s/936708539690/scratchpad`,
   `HG=/home/user/blurosie/hg-engine`, Python `$S/dsqa/bin/python`, ROM base `$S/baserom/heartgold_us.nds`.
 - `tools/hollowtide_ds/gba2grade.py`: tabelas `MAPS` (mapa → mapa GBA, deslocamento no desenho), `GENERAL` (tile →
   letra), `CORTE`, `RAMPAS`, `ESCADAS`, `TERRACOS`, `NIVEL_FIXO`, `ROCHA_ALTA`, `MODELOS`, `CONSTRUCOES`,

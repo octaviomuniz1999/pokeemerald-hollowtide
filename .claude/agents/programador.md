@@ -12,7 +12,7 @@ não mude decisões já tomadas. Faça só a tarefa recebida. Você não pode ch
 - Jogo = HeartGold EUA + hg-engine (commit em `hollowtide_ds/hg-engine.commit`). O GBA está congelado na 23ap: é a
   fonte da história, nunca se edita. Cânone: Snivy/Fennekin/Mudkip, Prof. Alex, sem rival. Texto do jogo em inglês;
   relatórios e documentos em pt-BR.
-- Caminhos: `S=/tmp/claude-0/-home-user-pokeemerald-hollowtide/a4f0bc66-a035-529d-b981-8c9a533e302f/scratchpad`,
+- Caminhos: `S=/tmp/claude-0/s/936708539690/scratchpad`,
   `HG=/home/user/blurosie/hg-engine`, Python do QA `$S/dsqa/bin/python`, ROM base `$S/baserom/heartgold_us.nds`
   (SHA-1 4fcded0e2713dc03929845de631d0932ea2b5a37). Sem a ROM base, pare e avise; não baixe nada.
 - Conteúdo: `hollowtide_ds/patches/content/` (patches aplicados em ordem alfabética sobre o despejo do hg-engine),

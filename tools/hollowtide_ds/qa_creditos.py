@@ -17,8 +17,7 @@ Casos:
   lida e a 255; uma captura de cada pagina (pagina_NN.png);
 - os creditos terminam e o jogo volta ao quarto pelo CONTINUE (mesmo console, como no qa_liga3).
 O save do teste (Hall da Fama) sai no fim; o que havia antes volta.
-Uso: qa_creditos.py ROM ESTADO_DO_QUARTO PASTA   (HG_ENGINE: variavel HG; ROM base: variavel ROM_BASE, padrao a do
-scratchpad)
+Uso: qa_creditos.py ROM ESTADO_DO_QUARTO PASTA   (HG_ENGINE: variavel HG; ROM original: variavel ROM_BASE, obrigatoria)
 """
 import array, json, os, struct, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
@@ -30,8 +29,7 @@ import creditos
 QUARTO = 64
 OV = creditos.RAM
 HOF_CREDITS = 163
-ROM_BASE = os.environ.get("ROM_BASE", "/tmp/claude-0/-home-user-pokeemerald-hollowtide/"
-                          "a4f0bc66-a035-529d-b981-8c9a533e302f/scratchpad/baserom/heartgold_us.nds")
+ROM_BASE = os.environ.get("ROM_BASE") or sys.exit("defina ROM_BASE com o caminho da ROM original (o regressao.sh ja define)")
 TEXTOS = {0: "{COLOR 1}{ALN_CENTER} POKéMON HOLLOWTIDE\\n{COLOR 0}\\n{ALN_CENTER} Created by respectlol1\\n\\n",
           253: "{COLOR 2}Built on{COLOR 0}", 254: "BluRosie / hg-engine", 255: "{COLOR 2}A fan project{COLOR 0}",
           256: "POKéMON belongs to\\nNintendo, Creatures\\nand GAME FREAK"}

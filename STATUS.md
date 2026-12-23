@@ -1,6 +1,6 @@
 # STATUS — Pokémon Hollowtide DS
 
-Atualizado em 18/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
+Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
 
 ## Pronto (no DS, testado e entregue)
 - Base: HeartGold + hg-engine, terreno 3D próprio, textos em inglês, SAVE/CONTINUE validado.
@@ -18,7 +18,11 @@ Atualizado em 18/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   hóspede da pousada no pós-jogo. Músicas da montanha, caverna e epílogo convertidas do GBA.
 - Route 12 River Bend (rota opcional a oeste da Route 5): mapa do GBA, Artur, Bia, Nico, itens, placa e selvagens em
   terra, surf e pesca (regressão 73, 52/52).
-- Última entrega: Route 12 (18/12, regressão 73, 52/52; SHA-1 ad7e216b…). Anterior: pós-créditos + Cap. 12 (18/12).
+- Ginásio do Nevard novo (estufa com 3 comportas e alavancas de Azalea, só com peças dos jogos oficiais), Exp. Share
+  do time todo (100% / 50%), ajustes do Kai (sem Sand Attack) e do Nevard (Shroomish Nv. 11).
+- Cenários refeitos: quinas dos morros, escadas de pedra, pontas das árvores e ilha da Liga.
+- Três partidas com time Nv. 100 (Snivy, Fennekin e Mudkip) do começo à insígnia do Nevard, sem travamento.
+- Entrega anterior: 18/12 (SHA-1 eca14d9d…). Última entrega: 23/12 (SHA-1 2096cb58…, regressão 75, 53/53).
 
 ## Em andamento
 - Perguntas ao diretor (sem resposta = manter): mar de Tidemouth no alto da escada da Passway; frase final antes da
@@ -27,16 +31,17 @@ Atualizado em 18/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   Cynthia, trompa e cordas de Hoenn) ou trocar pelos do HeartGold; volume do encontro da Cynthia; músicas do Tavinho
   e da cabana mantidas; música da Route 12 (HeartGold ou Route 104 do original); rio da Route 12 continuando ao sul
   até perto da Route 4; placas antigas da Route 5 com caixa de fala comum.
-- Pedido ao diretor: licença para apagar ROMs de teste antigas (disco quase cheio).
+- Pedido do diretor (23/12): mato alto com a borda oficial e pedras soltas oficiais em todos os mapas (com o agente mapas).
+- Trovoada do epílogo corrigida e aprovada (23/12); entra na próxima cópia. Falta rodar num DS de verdade.
+- Dificuldade: o diretor testa jogando e traz os ajustes.
 
 ## Falta (ordem da história)
-1. Ferrovia, estalagem e página do Hollowtide nos créditos.
+1. Ginásio do Jay (Teatro dos Ecos) e da Vessel (Auditório de Aço), depois ferrovia e estalagem.
 2. Laboratório do Prof. Alex (deixado de lado por ordem do diretor).
 
 ## Problemas conhecidos
 - Decisão do diretor: Pillarton e Passway não têm destino de Voar (o jogo original não tem um para elas); o mapa do
   Voar ainda é o desenho de Johto.
-- Sol depois do epílogo: a trovoada continua depois de "The storm was gone." (precisa de ajuste no motor do jogo).
 - A ROM do Platinum do diretor precisa estar no scratchpad para o build ter os temas oficiais da Cynthia; sem ela
   entram os provisórios.
 - Laboratório: falta saber qual "equipamento" o diretor marcou como quebrado.

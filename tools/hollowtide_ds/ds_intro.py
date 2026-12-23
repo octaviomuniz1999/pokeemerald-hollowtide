@@ -59,6 +59,9 @@ def main(rom, out):
     if not w:
         d.shot(out + ".falhou.png")
         raise SystemExit("nao chegou ao campo (tela em %s.falhou.png)" % out)
+    if w[0] != 64:                             # 64 = quarto do jogador; outro mapa = CONTINUE de um .dsv velho com o mesmo nome
+        d.shot(out + ".falhou.png")
+        raise SystemExit("nao e jogo novo: abriu em %s (save antigo em ~/.config/desmume?)" % (w,))
     d.save(out)
     print("estado base salvo:", out, "mapa/x/y =", w)
 
