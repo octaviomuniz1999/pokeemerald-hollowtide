@@ -382,10 +382,13 @@ def build_mesh_com_saia(g):
         tp.append("".join(lt)); ap.append("".join(la))
     gp = dict(g, tiles=tp, alturas=ap, tamanho=(W + 2 * P, Hh + 2 * P))
     set_size(gp)
+    global _DESLOC
+    _DESLOC = P
     try:
         mp, Hp, rp = build_mesh(gp)
     finally:
         set_size(g)
+        _DESLOC = 0
     m = Mesh()
     for mat, quads in mp.quads.items():
         moldura, margem = {}, []
@@ -525,6 +528,83 @@ def pedras(tiles):
     return ["".join(r) for r in t2], lista
 
 
+# (23/12, testador: "risca cinza solta na areia" em Tidemouth (269-277,173)) O HGSS so desenha grama com 2 tiles ou
+# mais de largura entre dois caminhos; a borda road01_r (1 tile, no lado da grama) de uma grama de 1 tile cobria-a
+# inteira dos dois lados e sobrava so a linha escura do meio. Nenhuma grama de 1 tile chega ao desenho (so o desenho
+# muda; colisao, marcas e alturas saem do mapa original, e grama e caminho sao iguais ao andar):
+# - topo de lampiao: o '=' em cima de um 'S' sem caminho dos lados e o metatile de cima do lampiao do GBA (0x362, em
+#   cima da grama); quando ele cria grama de 1 tile ao lado, vira grama no desenho;
+# - ALARGAR: faixas longas que organizam o lugar ficam com 2 tiles (a fileira de caminho ao lado vira grama no
+#   desenho; o caminho que sobra continua com 2 tiles ou mais);
+# - o resto vira caminho no desenho: grama vira '=' e tile bloqueado (lampiao, casa, cerca, arvore, mureta) fica com
+#   chao de caminho, como as cercas ko_fence_a da HeartGold em cima da calcada de Goldenrod.
+GRAMA_ESTREITA = []              # o que grama_estreita mudou no ultimo desenho (lista para conferencia)
+_DESLOC = 0                      # build_mesh_com_saia desenha numa moldura: as coordenadas da grade andam SAIA_P
+ALARGAR = [
+    (269, 174, 277, 174),        # Tidemouth: a faixa (269-277,173) desce para 173-174; o caminho de baixo fica com 3
+]
+
+
+def grama_estreita(tiles, alt, piso_bloq):
+    """Devolve (desenho, chao de caminho forcado, lista do que mudou) sem grama de 1 tile entre dois caminhos."""
+    W_, H_ = len(tiles[0]), len(tiles)
+    t2 = [list(r) for r in tiles]
+    forca = set()
+    mudou = []
+    mole = set(".fghecTv#SB")
+
+    def cam(x, z, x0, z0):
+        if not (0 <= x < W_ and 0 <= z < H_) or alt[z][x] == "r" or alt[z][x] != alt[z0][x0]:
+            return False
+        c = t2[z][x]
+        return c == "=" or (x, z) in forca or c in "BSD#" and piso_bloq.get((x, z)) == "road01"
+
+    def estreitas():
+        out = []
+        for z in range(H_):
+            for x in range(W_):
+                c = t2[z][x]
+                if c not in mole or alt[z][x] == "r" or cam(x, z, x, z):
+                    continue
+                if cam(x, z - 1, x, z) and cam(x, z + 1, x, z) or cam(x - 1, z, x, z) and cam(x + 1, z, x, z):
+                    out.append((x, z))
+        return out
+    ini = estreitas()
+    perto = set(ini)
+    for x, z in ini:
+        perto |= {(x + dx, z + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
+    # topo de lampiao
+    for z in range(H_ - 1):
+        for x in range(1, W_ - 1):
+            if t2[z][x] == "=" and t2[z + 1][x] == "S" and not cam(x - 1, z, x, z) and not cam(x + 1, z, x, z) and \
+                    not (cam(x, z - 1, x, z) and cam(x, z + 1, x, z)) and ((x, z) in perto or (x, z + 1) in perto):
+                t2[z][x] = "."
+                mudou.append((x, z, "=", "grama", "topo do lampiao (S em baixo)"))
+    D = _DESLOC
+    for x0, z0, x1, z1 in ALARGAR:
+        for z in range(z0 + D, z1 + D + 1):
+            for x in range(x0 + D, x1 + D + 1):
+                assert t2[z][x] == "=", f"ALARGAR: ({x - D},{z - D}) nao e caminho"
+                t2[z][x] = "."
+                mudou.append((x, z, "=", "grama", "faixa alargada para 2 tiles"))
+    for _ in range(8):
+        est = estreitas()
+        if not est:
+            break
+        for x, z in est:
+            c = t2[z][x]
+            if c in "BSD#cT":
+                forca.add((x, z))
+                mudou.append((x, z, c, "chao de caminho", "tile com modelo entre dois caminhos"))
+            elif c in ".v":
+                t2[z][x] = "="
+                mudou.append((x, z, c, "caminho", "grama de 1 tile entre dois caminhos"))
+            else:
+                raise AssertionError(f"grama de 1 tile com '{c}' em ({x},{z}): decidir em ALARGAR")
+    assert not estreitas(), "sobrou grama de 1 tile"
+    return ["".join(r) for r in t2], forca, [(x - D, z - D, *r) for x, z, *r in mudou]
+
+
 def build_mesh(g):
     g = setas(g)
     rocha_tiles, rochas = pedras(g["tiles"])
@@ -561,6 +641,11 @@ def build_mesh(g):
             mat = "road01" if viz and sum(v == "=" for v in viz) * 2 > len(viz) else None
             for k in comp:
                 piso_bloq[k] = mat
+
+    global GRAMA_ESTREITA
+    tiles, piso_cam, GRAMA_ESTREITA = grama_estreita(tiles, g["alturas"], piso_bloq)
+    for k in piso_cam:
+        piso_bloq[k] = "road01"
 
     def piso(x, z):
         return piso_bloq.get((x, z)) or FLOOR[tiles[z][x]]
@@ -910,7 +995,7 @@ def build_mesh(g):
     # bordas do caminho como no HGSS (road01_r): faixa de 1 tile no lado da grama, u 250 junto ao caminho -> 6 na grama,
     # v ao longo da borda; canto externo (caminho so na diagonal) com a outra metade da textura (u, v 259..505)
     road = {(x, z) for z in range(GH) for x in range(GW) if (tiles[z][x] == "=" or tiles[z][x] in "BSD#" and
-            piso(x, z) == "road01") and (x, z) not in ramp_cells}
+            piso(x, z) == "road01" or (x, z) in piso_cam) and (x, z) not in ramp_cells}
     road_strips = []
     # tiles de grama que recebem a borda: grama, flores, mato alto, arvore, cerca, ressalto, bloqueado (a borda fica
     # por baixo das flores, do mato e das arvores; sem ela o caminho terminava num corte reto junto a esses tiles)
@@ -1040,8 +1125,15 @@ def build_mesh(g):
                     x += 1
                 if x - x0 >= 2 or not any((x0, z + d) in fence for d in (-1, 1)):
                     h = H[z][x0]
-                    m.quad("fence_b", [(x0, h + 0.02, z + 0.73, 128, 256), (x, h + 0.02, z + 0.73, 128 + 256 * (x - x0), 256),
-                                       (x, h + 0.73, z + 0.02, 128 + 256 * (x - x0), 0), (x0, h + 0.73, z + 0.02, 128, 0)])
+                    # (23/12) partida nas divisas de bloco: a fileira de 66 tiles de Voltara (188-253, linhas 40 e 42)
+                    # era um quad so, guardado no bloco do meio, e sumia quando esse bloco nao estava carregado
+                    xa = x0
+                    while xa < x:
+                        xb = min(x, (xa // 32 + 1) * 32)
+                        ua, ub = 128 + 256 * (xa - x0), 128 + 256 * (xb - x0)
+                        m.quad("fence_b", [(xa, h + 0.02, z + 0.73, ua, 256), (xb, h + 0.02, z + 0.73, ub, 256),
+                                           (xb, h + 0.73, z + 0.02, ub, 0), (xa, h + 0.73, z + 0.02, ua, 0)])
+                        xa = xb
             else:
                 x += 1
     for x in range(GW):

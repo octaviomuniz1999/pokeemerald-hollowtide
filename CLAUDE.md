@@ -9,10 +9,15 @@
 - Exceção (diretor, 23/12): o coordenador cuida dos diretórios de teste e apaga sem perguntar as ROMs de teste antigas.
   Ficam sempre: as ROMs originais, a última versão aprovada e a última entregue, os saves, os prints e o que estiver em
   uso. A lista do que saiu fica guardada. Os outros agentes continuam sem apagar nada que não seja deles.
+- Exceção (diretor, 23/12): o coordenador envia ao GitHub, sem perguntar a cada vez, toda correção aprovada pelo testador,
+  só no branch `claude/new-session-tnwrgl`. Nunca ROM nem save. Qualquer outro envio continua dependendo de autorização.
+- Armazenamento (diretor, 23/12: "vai fazendo management do armazenamento"): ROM de teste sai assim que o teste dela termina;
+  versões entregues antigas ficam só em `.xdelta`, reaplicado e conferido antes de apagar o `.nds`.
 - Decisões criativas são minhas. Fale comigo de forma curta e sem termos técnicos.
 
 Agentes em `.claude/agents/`: `programador` (eventos, diálogos, treinadores, times, encontros, ROM), `mapas`
 (mapas, colisão, entradas, saídas, conexões), `arte` (sprites, cores, acabamento), `testador` (só confere),
+`terreno` (só confere: relevo e chão contra os jogos originais, e colisão/parede invisível; quem corrige é o `mapas`),
 `pesquisador` (tira dúvidas dos outros no GitHub e em fóruns de ROM hacking; não edita nem baixa nada).
 - Agente que travar numa dúvida técnica não adivinha: termina o relatório com `DÚVIDA PARA O PESQUISADOR:` e a pergunta.
   O coordenador leva ao `pesquisador` e devolve a resposta.

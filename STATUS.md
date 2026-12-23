@@ -35,9 +35,14 @@ Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   Cynthia, trompa e cordas de Hoenn) ou trocar pelos do HeartGold; volume do encontro da Cynthia; músicas do Tavinho
   e da cabana mantidas; música da Route 12 (HeartGold ou Route 104 do original); rio da Route 12 continuando ao sul
   até perto da Route 4; placas antigas da Route 5 com caixa de fala comum.
-- Faixas de grama de 1 tile entre dois caminhos saem como uma risca cinza (Tidemouth e outros 12 mapas): correção com o
-  agente mapas; a 1ª versão foi reprovada por quinas cortadas.
-- Continuar um save da cópia anterior na 23b: em teste com o testador.
+- O diretor está jogando a cópia provisória 23c e mandando prints. Em correção: Poké Ball que não aparece nas lojas;
+  personagens que surgem do nada na troca de rota; paredes invisíveis (prédios menores que a planta do GBA, penhasco sem
+  pedra desenhada); morros sem a parte de trás e costas sem acabamento; caminho cortado entre Route 1 e Harvestvale.
+- Ferralia e Passway: 27 prédios que estavam afundados voltam ao nível da rua (já na 23c); falta impedir que o jogador
+  suma atrás deles. Nevard: 3ª luta obrigatória (Marc) e animação oficial na água.
+- Varredura do agente `terreno` em todos os mapas.
+- Save da 1ª cópia de 23/12 continua na 23b (testado por CONTINUE em 6 saves). Save de 18/12: não testado.
+- Defeito da 23b já corrigido (vale a partir da 23c): cercas longas bloqueavam sem aparecer.
 - Dificuldade: o diretor testa jogando e traz os ajustes.
 
 ## Falta (ordem da história)

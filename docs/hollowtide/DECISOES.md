@@ -1234,3 +1234,17 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   de Pillarton e leste da Route 12 com a da Route 5, coluna Route 7/13).
 - **Diferença que fica:** na pesca com a Good Rod e a Super Rod as espécies e os níveis são os do GBA, mas as chances são as
   do DS (vagas fixas de 60/30/5/4/1; no GBA, 60/20/20 e 40/40/15/4/1).
+
+## 23/12/2026 — Riscas no chão e cercas que bloqueavam sem aparecer
+- **Riscas:** uma faixa de grama de 1 tile entre dois caminhos virava uma linha cinza (as duas beiradas se cobriam). Agora
+  o gerador resolve no desenho (`mapa_grade.py`): a faixa vira caminho; a de Tidemouth fica com 2 tiles de grama.
+- **Cercas longas:** em Voltara, na Route 4 (com a ponta leste em Tradepost) e em Ferralia, a cerca bloqueava sem ser
+  desenhada. Ela agora é partida por bloco e aparece inteira; cerca sobre calçada fica direto no piso, como em Goldenrod.
+- Só o desenho muda: colisão, alturas, objetos e marcas de mato iguais. `check_bordas.py` procura faixas soltas.
+  _Limite:_ parte do critério dele também acusa margens de água do HeartGold original; vale como busca, não como régua.
+
+## 23/12/2026 — GitHub, armazenamento e fiscal de terreno (pedidos do diretor)
+- Correção aprovada pelo testador vai para o GitHub sem nova pergunta, só no branch do projeto, sem ROM nem save.
+- ROM de teste sai quando o teste termina; entrega antiga fica em `.xdelta` conferido.
+- Agente novo, `terreno`: compara relevo e chão com os jogos originais e responde pelas colisões ("muitos lugares do mapa
+  é vazio, deveria dar para andar, mas tem uma parede invisível"). Ele aponta; o `mapas` corrige.
