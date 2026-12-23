@@ -270,12 +270,24 @@ def alavancas(rom):
     return len(a7.files[50])
 
 
+def area_animada(rom, anim=0):
+    """Agua em movimento na estufa (23/12): o 3o campo da area 52 (a/0/4/2, 8 bytes: lista de construcoes, conjunto de texturas,
+    animacao de textura, flags; 0xFFFF = nenhuma) passa a escolher a animacao 0 de a/1/4/0 (area00_ani, a das rotas), que
+    desliza o material de nome 'pond_on' (o da agua em interior_grade.py). So o header 395 usa a area 52."""
+    i = rom.filenames.idOf("a/0/4/2"); a = ndspy.narc.NARC(rom.files[i])
+    bm, ts, _, fl = struct.unpack("<4H", a.files[52])
+    assert (bm, ts) == (50, 52), (bm, ts)
+    a.files[52] = struct.pack("<4H", bm, ts, anim, fl); rom.files[i] = a.save()
+    return anim
+
+
 def main(alvo, orig, hg, cfg):
     c = json.load(open(cfg))
     fl = flags_inc(hg)
     rom = ndspy.rom.NintendoDSRom.fromFile(alvo)
     primeiro, nt = gerar_blocos(rom, orig)
     print("alavancas: conjunto de texturas da lista 50 com %d bytes" % alavancas(rom))
+    print("agua animada: area 52 com a animacao de textura %d" % area_animada(rom))
     ent = [(c["matriz"], e["celula"], fl[e["flag"]], fl[e["flag_ou"]] if e.get("flag_ou") else 0, primeiro + e["bloco"])
            for e in c["entradas"]]
     onde = tabela(rom, ent)

@@ -381,6 +381,24 @@ def desenhar(c, b):
         b.wx("pedra", zs, zs + 1, xj, G, F + 0.2, 1 if xj == 9 else -1, LESTE)
 
 
+# AGUA ANIMADA (23/12): o HGSS anima o material pela POSICAO na lista de materiais do modelo, nao pelo nome: com a area com
+# animacao (3o campo de a/0/4/2, ver comportas.area_animada) o material 0 leva o deslizamento da 'pond_on' (a/1/4/0 arquivo 0,
+# area00_ani: 8 materiais, posicoes 0 a 7; o codigo do campo liga mapData[i] = i para i < 8, ov 0x22046e8). Por isso a agua toma o
+# lugar do material 0 do bloco (a 'hana' original, sem uso na estufa) e nenhum material desenhado fica nas posicoes 1 a 7
+# (verificado por assert em bloco()). O material e o pond_on oficial (bloco 0 do HGSS): repeticao + texgen com matriz de textura
+# (texImageParam 0x40030000) e flag 0x1fcf (usa a matriz). O tamanho original (32x32, o do yuka1) TEM de ficar: com 0, como no
+# pond_on oficial de rota, a matriz de textura nao desliza nada (translacao x largura 0). Luz apagada e alfa cheio, como os demais.
+AGUA_POS = 0
+ANIM_POS = 8      # posicoes 0..7 do area00_ani
+
+
+def material_agua(yuka1):
+    base = bytearray(yuka1)
+    base[20:24] = bytes.fromhex("00000340")      # texImageParam do pond_on oficial
+    base[30:32] = bytes.fromhex("cf1f")          # flag 0x1fcf: usa matriz de textura (largura/altura 32 ficam, ver acima)
+    return ("pond_on", bytes(base))
+
+
 def bloco(original, z0, abertas, rows=None):
     """Bloco (celula com z0 = 0 ou 32) no estado dado; original = bytes do bloco do HGSS (de onde vem o cabecalho
     e os materiais do conjunto de texturas)."""
@@ -398,7 +416,12 @@ def bloco(original, z0, abertas, rows=None):
     idx = {}
     for nome, (tex, pal) in MATS.items():
         if nome not in b.q: continue
-        mats.append(("ht_" + nome, dict(mats)["yuka1"])); k = len(mats) - 1
+        if nome == "agua":                                      # no lugar do material AGUA_POS (anima; ver acima)
+            mats[AGUA_POS] = material_agua(dict(mats)["yuka1"]); k = AGUA_POS
+            for lst in (texb, palb):
+                for e in lst: e[1] = [i for i in e[1] if i != AGUA_POS]
+        else:
+            mats.append(("ht_" + nome, dict(mats)["yuka1"])); k = len(mats) - 1
         idx[nome] = k
         for lst, n in ((texb, tex), (palb, pal)):
             e = next((e for e in lst if e[0] == n), None)
@@ -408,6 +431,8 @@ def bloco(original, z0, abertas, rows=None):
     for nome in ("piso", "tabua", "leito", "agua", "pedra", "vidro", "planta", "lirio", "preto", "tapete", "terra"):
         if nome not in b.q: continue
         shapes.append((f"polygon{len(shapes)}", 6, b.dl(nome))); draws.append((idx[nome], len(shapes) - 1))
+    assert all(k >= ANIM_POS or (nome == "agua" and k == AGUA_POS) for nome, k in idx.items()), \
+        "material desenhado nas posicoes 0-7 deslizaria com a animacao da area: " + str(idx)
     p["materials"] = (mats, [tuple(t) for t in texb], [tuple(t) for t in palb])
     p["mat_orders"] = (None, None, None)
     p["shapes"] = shapes; p["shape_order"] = None

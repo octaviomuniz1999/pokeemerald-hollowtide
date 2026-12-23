@@ -37,13 +37,16 @@ Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   e da cabana mantidas; música da Route 12 (HeartGold ou Route 104 do original); rio da Route 12 continuando ao sul
   até perto da Route 4; placas antigas da Route 5 com caixa de fala comum.
 - O diretor está jogando (23c, agora 23d; save com 8 insígnias, na ilha da Liga) e mandando prints.
-- `mapas`: casas de portão visíveis na Route 4, Route 9 e Passway (com o testador); pontes de tábuas (Route 1, Route 4,
-  Tradepost, Pillarton) e estrada da Route 1 até Harvestvale; proposta de Ferralia (lugar novo, traçado próprio, duas casas
-  de portão); montanha afastada, casa de portão Passway | Storm Trail e boca de caverna no cume; depois paredes
-  invisíveis (1.534 tiles), jogador que some atrás dos prédios, morros sem fundo, pedras e costa.
-- `programador`: placa leste de Ferralia e fala do Vessel; prédios que não carregam ao entrar a pé (listas de área
-  diferentes); NPCs que surgem do nada; 3 lutas obrigatórias no Nevard; vendedores especiais escondidos.
-- `arte`: água animada do Nevard (com o testador); flores animadas: o diretor escolhe.
+- Com o testador: casas de portão visíveis (Route 4, Route 9, Passway), estrada da Route 1 até Harvestvale e as 10 pontes de
+  tábuas (Route 1, 4, 5, 12, Tradepost, Pillarton); depois placa leste de Ferralia e fala do Vessel.
+- `mapas` (1): nova Ferralia aprovada pelo diretor, em construção (etapa A mapa; etapa B pessoas, cena, trens e saves).
+- `mapas` (2): paredes invisíveis (prédios, depois beiras de morro) e jogador que some atrás dos prédios.
+- `mapas`, depois: montanha afastada, casa de portão Passway | Storm Trail, boca de caverna no cume, morros sem fundo, pedras
+  e costa.
+- `programador`: prédios que não carregam ao entrar a pé; depois frases dos líderes, placas e cinco vendedores (aprovados),
+  NPCs que surgem do nada e 3 lutas obrigatórias no Nevard.
+- Água animada da estufa do Nevard: aprovada pelo testador (23/12), entra na próxima cópia. Flores animadas: prontas e
+  corretas, o diretor escolhe.
 - Varredura do `terreno`: parte 1 pronta (mapas externos). Faltam a conferência na tela da Route 4 em diante e os interiores.
 - Save da 1ª cópia de 23/12 continua na 23b (testado por CONTINUE em 6 saves). Save de 18/12: não testado.
 - Defeito da 23b já corrigido (vale a partir da 23c): cercas longas bloqueavam sem aparecer.

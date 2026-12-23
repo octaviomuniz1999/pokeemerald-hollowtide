@@ -1310,3 +1310,28 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - A Route 14 ainda não está no DS: quando entrar, o Otto ganha uma vaga própria.
 - Teste: `qa_jared.py` (luta pela visão, time lido na memória da batalha, fala de desafio e de depois).
 - _Por quê:_ defeito (o mesmo treinador dividido entre dois lugares).
+
+## 23/12/2026 — Frases que orientam o jogador, vendedores especiais e pontes da Route 5 e 12 (diretor: "pode")
+- **Líderes que dizem para onde ir, ao dar a insígnia:** Nevard (Route 2 ao sul), Tchum (Route 6 a leste), Jade (Route 7
+  até Horizon) e Chelsia (Route 8 ao norte). O Vessel já ganhou a dele; Jay, Hoc e Nami já orientavam.
+- **Falas que acompanham a história:** 2ª placa da Route 2 em Harvestvale, passageiro de Ferralia, guarda do ginásio de
+  Serenia, placa da trilha e alpinista em Passway, recepcionista do hotel de Tidemouth.
+- **Vendedores especiais de volta:** Harvestvale, Pillarton, Serenia, Passway e Tidemouth, com as listas do HeartGold.
+- **Ponte de tábuas** também na Route 5 (4 pontos) e na Route 12 (1), como nas outras.
+- _Por quê:_ o jogador ficava sem rumo depois de algumas insígnias; as lojas perdiam as bolas especiais; pontes iguais no
+  jogo todo.
+
+## 23/12/2026 — Nova Ferralia aprovada (diretor: "pode", sobre a planta e as amostras)
+- A cidade muda para as células 5-7 × 14-15 do desenho, isolada na mata, com casa de portão nas duas entradas (Route 3 e
+  Route 4). Avenida reta da entrada ao ginásio do Vessel; Center e loja na primeira esquina; estação e sede no cruzamento; a
+  rua leste acompanha o trilho elevado até a Route 4. Rua de pedra escura com meio-fio, separada da calçada.
+- Pátio de cargas com trem parado (o de passageiros, porque o HeartGold não tem vagão de carga) e caixas.
+- Sede da Ferralia Rail & Steel no prédio escuro da Torre de Rádio, trancada e com guarda.
+- Quem salvou nas ruas da Ferralia antiga volta na frente do Pokémon Center novo.
+- Só peças do HeartGold; interiores, pessoas, itens e cenas continuam os mesmos, em lugar novo.
+- _Por quê:_ de Ferralia se via Harvestvale, os prédios não carregavam ao chegar a pé e a saída leste acabava nas árvores.
+
+## 23/12/2026 — Água animada na estufa do Nevard (diretor: "animação na agua e nas plantas")
+- A água dos canais corre com a animação oficial das rotas do HeartGold (área 52, animação 0); o canal seco fica parado.
+  Só o ginásio do Nevard usa essa área. Conferência: `check_agua.py`.
+- _Por quê:_ pedido do diretor ao aprovar o ginásio.
