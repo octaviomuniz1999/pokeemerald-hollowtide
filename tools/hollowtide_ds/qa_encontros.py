@@ -1,0 +1,399 @@
+#!/usr/bin/env python3
+"""Encontros selvagens nos mapas de Lunia (23/12), na ROM de conteudo + provas/visual + provas/porygon (warp pelo PC
+do quarto, como no qa_storm2). Em cada caso o jogador vai a um tile de mato alto (coordenada de mundo; o header sai
+da matriz) e anda de um lado para o outro ate comecar uma luta; a especie e o nivel do adversario (memoria da
+batalha) tem de estar na tabela de grama do GBA daquele mapa.
+Casos: Ferralia (os dois canteiros, header de Goldenrod com a tabela 45 nova), a faixa da Route 10 nas celulas de
+Voltara (header de Saffron com a tabela da Route 19), e a Route 1 (R29, sem mudanca) como controle.
+Pillarton (header da Route 11, tabela 121 = a do GBA): surf na represa; o Tyranitar da prova recebe Surf por comando
+de script antes do warp (o jogo nao entrega o Surf; aqui e so para chegar na agua); a especie e o nivel tem de estar
+nos water_mons do GBA. O mato da Route 6 nas celulas de Pillarton e de Serenia da os Pokemon da Route 6 do GBA.
+Pesca de verdade com a Super Rod pelo Y (pesca()): Pillarton da Pokemon da pesca do GBA; Dawnmere (taxa 0) so da
+"Not even a nibble" e o jogo segue. confere_headers(): todo header alcancavel em Lunia com selvagens usa uma tabela de
+map_bindings.json (nenhuma tabela do HGSS vazando). Antes dos casos, o narc a/0/3/7 da ROM e conferido contra o
+GBA em todas as tabelas de map_bindings.json (taxas, niveis, especies de manha/dia/noite, surf e as tres varas).
+Uso: qa_encontros.py ROM ESTADO_DO_QUARTO PASTA   (HG_ENGINE: variavel HG)
+"""
+import json, os, re, struct, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from qa_visual import Visita
+from qa_storm2 import Teste, tabela_gba
+from qa_liga2 import REPO, HG
+from qa_cap1 import walk, advance
+
+# (nome, (x, z) de mundo, ida, volta, mapa do GBA)
+CASOS = [("ferralia_oeste", (52, 144), "RIGHT", "LEFT", "MAP_PALM_FERRALIA"),
+         ("ferralia_leste", (76, 144), "RIGHT", "LEFT", "MAP_PALM_FERRALIA"),
+         ("route10_faixa_voltara", (265, 84), "RIGHT", "LEFT", "MAP_PALM_ROUTE10"),
+         ("route6_celula_pillarton", (125, 407), "RIGHT", "LEFT", "MAP_PALM_ROUTE06"),
+         ("route6_celula_serenia", (168, 408), "RIGHT", "LEFT", "MAP_PALM_ROUTE06"),
+         ("controle_route1", (102, 69), "RIGHT", "LEFT", "MAP_ROUTE101")]
+
+
+def caso(s, nome, xz, ida, volta, gba):
+    especies, lmin, lmax = tabela_gba(gba)
+    wx, wz = xz
+    h = s.v.hdr(wx, wz)
+    s.ir(h, wx, wz)
+    d = s.d
+    chegou = d.where()
+    d.wait(30)
+    s.foto(f"campo_{nome}")
+
+    def alvo(r):
+        for sp in especies:
+            i = r.find(struct.pack("<H", sp))
+            while i >= 0:
+                if i + 0x70 < len(r) and lmin <= r[i + 0x34] <= lmax:
+                    hp, mx = struct.unpack_from("<iI", r, i + 0x4C)
+                    mv = struct.unpack_from("<4H", r, i + 0x0C)
+                    if 0 < mx < 1000 and 0 <= hp <= mx and all(m < 1000 for m in mv) and mv[0]:
+                        yield i, (sp, r[i + 0x34])
+                i = r.find(struct.pack("<H", sp), i + 1)
+    houve, passos = False, 0
+    for k in range(200):
+        walk(d, [ida if k % 2 == 0 else volta]); d.wait(6)
+        passos += 1
+        if not d.top_is_field():
+            houve = True
+            break
+    d.wait(420)                                     # a transicao escurece a tela; a foto sai com o adversario na tela
+    s.foto(f"selvagem_{nome}")
+    achado = set()
+    if houve:
+        _, achado = s.luta(alvo)
+        advance(d, 6); d.wait(60)
+    s.confere(f"selvagem_{nome}", houve and len(achado) >= 1,
+              f"header {h}, chegada {chegou}, {passos} passos, {sorted(achado)} (tabela {gba}: Nv {lmin}-{lmax})")
+
+
+def agua_gba(mapa):
+    sp = {k: int(v) for k, v in re.findall(r"#define\s+(SPECIES_\w+)\s+(\d+)", open(os.path.join(HG, "include/constants/species.h")).read())}
+    j = json.load(open(os.path.join(REPO, "src/data/wild_encounters.json")))
+    for g in j["wild_encounter_groups"]:
+        for e in g["encounters"]:
+            if e.get("map") == mapa:
+                ms = e["water_mons"]["mons"]
+                return {sp[m["species"]] for m in ms}, min(m["min_level"] for m in ms), max(m["max_level"] for m in ms)
+
+
+def alvo_de(especies, lmin, lmax):
+    def alvo(r):
+        for sp in especies:
+            i = r.find(struct.pack("<H", sp))
+            while i >= 0:
+                if i + 0x70 < len(r) and lmin <= r[i + 0x34] <= lmax:
+                    hp, mx = struct.unpack_from("<iI", r, i + 0x4C)
+                    mv = struct.unpack_from("<4H", r, i + 0x0C)
+                    if 0 < mx < 1000 and 0 <= hp <= mx and all(m < 1000 for m in mv) and mv[0]:
+                        yield i, (sp, r[i + 0x34])
+                i = r.find(struct.pack("<H", sp), i + 1)
+    return alvo
+
+
+# Surf no Tyranitar da prova (ultimo do time): get_party_count 8004; subvar 8004, 1; set_mon_move 8004, 1, MOVE_SURF
+SURF = struct.pack("<2H", 332, 0x8004) + struct.pack("<3H", 40, 0x8004, 1) + struct.pack("<4H", 139, 0x8004, 1, 57)
+
+
+def surf_pillarton(s, nome="surf_pillarton", xz=(71, 388)):
+    especies, lmin, lmax = agua_gba("MAP_PALM_PILLARTON")
+    d = s.d
+    wx, wz = xz
+    h = s.v.hdr(wx, wz)
+    s.ir(h, wx, wz, cod=SURF, lado=3)               # de frente para a agua (leste)
+    chegou = d.where()
+    d.press("A", 4, 60)
+    for _ in range(12):                              # "The water is dyed a deep blue..." / "Want to use Surf?"
+        d.wait(40)
+        if d.box_visible():
+            s.foto(f"{nome}_pergunta")
+            d.press("A", 4, 40)
+    d.wait(240)
+    na_agua = d.where()
+    s.foto(f"{nome}_na_agua")
+    houve, passos = False, 0
+    for k in range(200):
+        walk(d, ["RIGHT" if k % 2 == 0 else "LEFT"]); d.wait(6)
+        passos += 1
+        if not d.top_is_field():
+            houve = True
+            break
+    d.wait(420)
+    s.foto(f"selvagem_{nome}")
+    achado = set()
+    if houve:
+        _, achado = s.luta(alvo_de(especies, lmin, lmax))
+        advance(d, 6); d.wait(60)
+    s.confere(f"selvagem_{nome}", houve and len(achado) >= 1 and na_agua and na_agua[1] > wx,
+              f"header {h}, chegada {chegou}, na agua {na_agua}, {passos} passos, {sorted(achado)} "
+              f"(water_mons do GBA: Nv {lmin}-{lmax})")
+
+
+OLD_MAP, GOOD_MAP, SUPER_MAP = [0, 1, 0, 0, 0], [2, 3, 4, 2, 2], [5, 6, 7, 8, 9]   # vagas de pesca do GBA
+
+
+def especies():
+    """SPECIES_* -> numero, com as formas (SPECIES_X_HISUIAN = (SPECIES_HISUIAN_REGIONAL_START + 9)) resolvidas, e os
+    nomes do GBA (_HISUI, _ALOLA...) pela regra do convert_encounters.species_c."""
+    from convert_encounters import species_c
+    defs = dict(re.findall(r"#define\s+(\w+)\s+([^\n]*?)\s*(?://[^\n]*)?$", open(os.path.join(HG, "include/constants/species.h")).read(), re.M))
+    val = {}
+    def v(n, prof=0):
+        if n not in val:
+            ex = re.sub(r"[A-Za-z_]\w*", lambda m: str(v(m.group(0), prof + 1)), defs[n])
+            val[n] = int(eval(ex))
+        return val[n]
+    nomes = {k for k in defs if k.startswith("SPECIES_")}
+    class Sp(dict):
+        def __missing__(self, k):
+            return v(species_c(nomes, k))
+    return Sp()
+
+
+def confere_narc(rom):
+    """Cada tabela de map_bindings.json no narc da ROM = a conversao do GBA (include/encounter.h)."""
+    import ndspy.rom, ndspy.narc
+    files = ndspy.narc.NARC(ndspy.rom.NintendoDSRom.fromFile(rom).getFileByName("a/0/3/7")).files
+    sp = especies()
+    ids = {k: int(v) for k, v in re.findall(r"(ENCDATA_\w+)\s*=\s*(\d+)", open(os.path.join(HG, "include/constants/encounter_tables.h")).read())}
+    j = json.load(open(os.path.join(REPO, "src/data/wild_encounters.json")))
+    gba = {e["map"]: e for g in j["wild_encounter_groups"] if g.get("label") == "gWildMonHeaders" for e in g["encounters"]}
+    bind = json.load(open(os.path.join(REPO, "hollowtide_ds/data/map_bindings.json")))
+    ok = True
+    for mapa in gba:                                 # toda tabela do GBA de Lunia esta no DS, ou tem um porque
+        if (mapa.startswith("MAP_PALM_") or mapa in ("MAP_ROUTE101", "MAP_EVER_GRANDE_CITY")) and mapa not in bind:
+            just = GBA_FORA.get(mapa)
+            ok &= bool(just)
+            print(f"{'gba_fora_' + mapa:40} {'justificado: ' + just if just else 'FALHOU: tabela do GBA fora do DS'}")
+    for mapa, bnd in bind.items():
+        if not isinstance(bnd, dict) or "encdata" not in bnd:
+            continue
+        encs = bnd["encdata"] if isinstance(bnd["encdata"], list) else [bnd["encdata"]]
+        e = dict(gba.get(mapa, {}))                  # sem tabela no GBA: tudo zerado
+        if bnd.get("grama_de"):
+            e["land_mons"] = gba[bnd["grama_de"]]["land_mons"]
+        for enc in encs:
+            ok &= confere_uma(files[ids[enc]], e, sp, mapa, enc)
+    return ok
+
+
+def headers_de_lunia(rom):
+    """Headers alcancaveis andando em Lunia: os das celulas do desenho e, pelos warps, os interiores. Nas celulas, um
+    warp so conta se estiver dentro do desenho e num tile que nao seja so bloqueio (0x8000: telhado, onde o
+    eventos_gba.py poe os warps de HGSS sem par); porta (0x8069), seta e escada contam. Devolve {header: origem}."""
+    import ndspy.rom, ndspy.narc
+    from matrix import Matrix
+    from land_data import Land
+    from hgss_catalog import HDR
+    import lunia_mundo as L
+    r = ndspy.rom.NintendoDSRom.fromFile(rom)
+    a9 = r.loadArm9()
+    sec = next(x for x in a9.sections if x.ramAddress <= HDR < x.ramAddress + len(x.data))
+    b = HDR - sec.ramAddress
+    evs = ndspy.narc.NARC(r.getFileByName("a/0/3/2")).files
+    m = Matrix(ndspy.narc.NARC(r.getFileByName("a/0/4/1")).files[0])
+    lands = ndspy.narc.NARC(r.getFileByName("a/0/6/5")).files
+    cells = set(L.CELLS)
+    cache = {}
+
+    def perm(x, z):
+        c = (x // 32, z // 32)
+        if c not in cache:
+            cache[c] = Land(lands[m.land[c[1] * m.w + c[0]]]).perms
+        return cache[c][(z % 32) * 32 + x % 32]
+
+    def warps(h):
+        ev = struct.unpack_from("<H", sec.data, b + 24 * h + 16)[0]
+        if ev >= len(evs):
+            return []
+        e, p = evs[ev], 0
+        for size in (0x14, 0x20):
+            p += 4 + struct.unpack_from("<I", e, p)[0] * size
+        return [struct.unpack_from("<4H", e, p + 4 + 12 * i)[:3] for i in range(struct.unpack_from("<I", e, p)[0])]
+    fora = {m.headers[cz * m.w + cx] for cx, cz in cells}
+    vistos = {h: "celula" for h in fora}
+    fila = list(fora)
+    while fila:
+        h = fila.pop()
+        externo = struct.unpack_from("<H", sec.data, b + 24 * h + 4)[0] == 0      # matriz 0 = o mundo
+        for x, z, dest in warps(h):
+            if externo and ((x // 32, z // 32) not in cells or perm(x, z) == 0x8000):
+                continue
+            if dest < N_HEADERS and dest not in vistos:            # 0xFFF/0xFFFF: "voltar ao mapa anterior"
+                vistos[dest] = f"{h} ({x},{z})"
+                fila.append(dest)
+    return vistos, (lambda h: sec.data[b + 24 * h])
+
+
+N_HEADERS = 540                                              # MAP_* do HeartGold (asm/include/maps.inc)
+# headers de Lunia com tabela que nao vem do GBA, mas sem efeito no jogo (com o porque); hoje nenhum
+JUSTIFICADOS = {}
+# tabelas do GBA que nao estao no DS, com o porque (DECISOES)
+GBA_FORA = {"MAP_EVER_GRANDE_CITY": "a agua de Ever Grande fica na parte baixa, fora do jogo; a ilha da Liga nao tem agua (09/12)",
+            "MAP_PALM_ROUTE14": "a Route 14 ainda nao esta no desenho do DS",
+            "MAP_PALM_ROUTE15": "a Route 15 ainda nao esta no desenho do DS"}
+
+
+def confere_headers(rom):
+    """Todo header alcancavel em Lunia com alguma taxa > 0 tem de usar uma tabela de map_bindings.json (as do GBA, ou
+    zeradas / com grama emprestada); senao e Pokemon do HGSS vazando."""
+    import ndspy.rom, ndspy.narc
+    files = ndspy.narc.NARC(ndspy.rom.NintendoDSRom.fromFile(rom).getFileByName("a/0/3/7")).files
+    ids = {k: int(v) for k, v in re.findall(r"(ENCDATA_\w+)\s*=\s*(\d+)", open(os.path.join(HG, "include/constants/encounter_tables.h")).read())}
+    nomes = {int(v): k for k, v in re.findall(r"\.equ\s+(MAP_\w+)\s*,\s*(\d+)", open(os.path.join(HG, "asm/include/maps.inc")).read())}
+    bind = json.load(open(os.path.join(REPO, "hollowtide_ds/data/map_bindings.json")))
+    do_gba = set()
+    for v in bind.values():
+        if isinstance(v, dict) and v.get("encdata"):
+            do_gba |= {ids[x] for x in (v["encdata"] if isinstance(v["encdata"], list) else [v["encdata"]])}
+    vistos, tabela = headers_de_lunia(rom)
+    ok, n = True, 0
+    for h in sorted(vistos):
+        t = tabela(h)
+        if t == 255 or t >= len(files):
+            continue
+        taxas = tuple(files[t][:6])
+        if not any(taxas):
+            continue
+        n += 1
+        if t in do_gba:
+            continue
+        just = JUSTIFICADOS.get(h)
+        ok &= bool(just)
+        print(f"{'header_' + str(h):40} {nomes.get(h, h)} tabela {t} taxas {taxas} (de {vistos[h]}) "
+              f"{'justificado: ' + just if just else 'FALHOU: tabela do HGSS'}")
+    print(f"{'headers_de_lunia':40} {len(vistos)} alcancaveis, {n} com selvagens {'ok' if ok else 'FALHOU'}")
+    return ok
+
+
+def confere_uma(b, e, sp, mapa, enc):
+    if True:
+        rate = lambda k: e.get(k, {}).get("encounter_rate", 0)
+        land = e.get("land_mons", {}).get("mons", []); water = e.get("water_mons", {}).get("mons", [])
+        fish = e.get("fishing_mons", {}).get("mons", [])
+        slot = lambda k: struct.unpack_from("<BBH", b, 100 + 4 * k)
+        falhas = []
+        if tuple(b[:6]) != (rate("land_mons"), rate("water_mons"), 0, rate("fishing_mons"), rate("fishing_mons"), rate("fishing_mons")):
+            falhas.append(f"taxas {tuple(b[:6])}")
+        if land:
+            esp = [sp[m["species"]] for m in land]
+            if list(b[8:20]) != [(m["min_level"] + m["max_level"] + 1) // 2 for m in land]:
+                falhas.append(f"niveis {list(b[8:20])}")
+            if not (list(struct.unpack_from("<12H", b, 20)) == list(struct.unpack_from("<12H", b, 44))
+                    == list(struct.unpack_from("<12H", b, 68)) == esp):
+                falhas.append("especies de terra")
+        if water and [slot(k) for k in range(5)] != [(m["min_level"], m["max_level"], sp[m["species"]]) for m in water]:
+            falhas.append("surf")
+        for nome, base, idx in (("velha", 7, OLD_MAP), ("boa", 12, GOOD_MAP), ("super", 17, SUPER_MAP)):
+            if fish and [slot(base + k) for k in range(5)] != [(fish[i]["min_level"], fish[i]["max_level"], sp[fish[i]["species"]]) for i in idx]:
+                falhas.append(f"vara {nome}")
+        print(f"{'narc_' + mapa:40} {enc} {tuple(b[:6])} {falhas or ''} {'ok' if not falhas else 'FALHOU'}")
+        return not falhas
+
+
+def pesca_gba(mapa):
+    sp = especies()
+    j = json.load(open(os.path.join(REPO, "src/data/wild_encounters.json")))
+    for g in j["wild_encounter_groups"]:
+        for e in g["encounters"]:
+            if e.get("map") == mapa:
+                ms = [e["fishing_mons"]["mons"][i] for i in SUPER_MAP]          # a Super Rod usa as vagas 5-9
+                return {sp[m["species"]] for m in ms}, min(m["min_level"] for m in ms), max(m["max_level"] for m in ms)
+
+
+SUPER_ROD, FLAG_GOT_BAG, GET_REG1 = 447, 283, 0x020781C4    # GET_REG1: Bag_GetRegisteredItemSlot1 (gancho do hg-engine)
+OFS_REG = 0x988                                             # BAG_DATA.registeredItems (bag.o do hg-engine montado)
+# giveitem ITEM_SUPER_ROD, 1, VAR_SPECIAL_RESULT; setflag FLAG_GOT_BAG (o Y so funciona com a bolsa)
+VARA = struct.pack("<4H", 125, SUPER_ROD, 1, 0x800C) + struct.pack("<2H", 30, FLAG_GOT_BAG)
+
+
+def pesca(s, nome, xz, lado, mapa_gba, lances=15):
+    """Pesca de verdade: a prova da a Super Rod e a bolsa (comandos de script antes do warp); a vara vai para o Y como
+    pelo REGISTER da bolsa (registeredItems[0] do BAG_DATA, cujo endereco sai do gancho em
+    Bag_GetRegisteredItemSlot1 ao apertar o Y uma vez sem nada registrado). Cada lance: Y, espera o "!" sobre o
+    jogador (mudanca na regiao da cabeca depois da animacao de lancar) e aperta A. mapa_gba None = taxa 0: todos os
+    lances tem de acabar em "Not even a nibble" (caixa de texto, sem "!", sem luta) e o jogo segue (anda depois)."""
+    d, mem = s.d, s.d.emu.memory
+    wx, wz = xz
+    h = s.v.hdr(wx, wz)
+    s.ir(h, wx, wz, cod=VARA, lado=lado)
+    chegou = d.where()
+    bags = []
+    mem.register_exec(GET_REG1, lambda a, n: bags.append(mem.register_arm9.r0))
+    d.press("Y", 10, 60)                                     # "A Key Item in the Bag can be assigned..."
+    for _ in range(6):
+        if d.box_visible():
+            d.press("A", 4, 30)
+        d.wait(20)
+    mem.register_exec(GET_REG1, None)
+    if not bags:
+        s.confere(f"{nome}", False, "o Y nao leu a bolsa"); return
+    mem.write_short(bags[-1] + OFS_REG, SUPER_ROD)
+    d.wait(30)
+    mordidas = luta = 0
+    caixas, achado = 0, set()
+    alvo = alvo_de(*pesca_gba(mapa_gba)) if mapa_gba else None
+    for lance in range(lances):
+        d.press("Y", 10, 2)
+        ant, mordeu = None, False
+        for k in range(150):
+            d.wait(3)
+            im = d.emu.screenshot()
+            if not d.top_is_field():
+                luta = 1; break
+            if d.box_visible(im):
+                caixas += 1
+                if lance == 0:
+                    d.wait(60)                               # a frase inteira na foto
+                    s.foto(f"{nome}_nada")
+                break
+            cab = im.crop((112, 56, 144, 84)).tobytes()
+            if ant is not None and k > 12 and not mordeu and sum(a != b for a, b in zip(cab, ant)) > 150:
+                mordeu = True; mordidas += 1
+                s.foto(f"{nome}_mordida")
+                d.press("A", 4, 2)
+            ant = cab
+        if luta:
+            d.wait(420)
+            s.foto(f"selvagem_{nome}")
+            if alvo:
+                _, achado = s.luta(alvo)
+            advance(d, 6); d.wait(60)
+            break
+        for _ in range(4):                                   # fecha a caixa
+            if d.box_visible():
+                d.press("A", 4, 30)
+            d.wait(15)
+    anda = False                                             # o jogo segue: o jogador anda depois de pescar
+    for lado_livre in ("LEFT", "DOWN", "UP"):
+        antes = d.where()
+        walk(d, [lado_livre]); d.wait(20)
+        depois = d.where()
+        if depois and antes and depois[1:] != antes[1:]:
+            anda = True; break
+    if mapa_gba:
+        ok = luta and len(achado) >= 1 and anda
+        extra = f"luta no lance {lance + 1}, {sorted(achado)} (Super Rod do GBA, vagas 5-9)"
+    else:
+        ok = not luta and mordidas == 0 and caixas == lances and anda
+        extra = f"{lances} lances, {caixas} \"Not even a nibble\", {mordidas} mordidas, luta={bool(luta)}"
+    s.confere(nome, ok, f"header {h}, chegada {chegou}, {extra}, anda depois: {anda}")
+
+
+def main(rom, estado, pasta):
+    os.makedirs(pasta, exist_ok=True)
+    v = Visita(rom, estado, pasta)
+    s = Teste(v, pasta, rom)
+    s.ok &= confere_narc(rom)
+    s.ok &= confere_headers(rom)
+    for c in CASOS:
+        caso(s, *c)
+    surf_pillarton(s)
+    pesca(s, "pesca_pillarton", (71, 388), 3, "MAP_PALM_PILLARTON")
+    pesca(s, "pesca_dawnmere", (84, 26), 3, None)
+    print(f"RESULTADO qa_encontros: {'ok' if s.ok else 'FALHOU'}")
+    return s.ok
+
+
+if __name__ == "__main__":
+    sys.exit(0 if main(*sys.argv[1:4]) else 1)

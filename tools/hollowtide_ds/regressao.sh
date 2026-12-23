@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regressao completa do Hollowtide DS (54 testes desde 23/12; 53 na regressao 75). Retomavel: cada teste aprovado deixa
+# Regressao completa do Hollowtide DS (55 testes desde 23/12; 53 na regressao 75). Retomavel: cada teste aprovado deixa
 # PASTA_SAIDA/NOME.ok e e pulado na proxima execucao; ROMs e estados ja montados na pasta sao reaproveitados.
 #
 # Uso: [PY=.../dsqa/bin/python] [SO="qa_x qa_y"] [TEMPO=5400] [FORCAR=1] \
@@ -88,6 +88,7 @@ TESTES=(
   "qa_musica porygon qa_musica.py @R @E @P"
   "qa_route12 porygon qa_route12.py @R @E @P"
   "qa_route12_eventos porygon qa_route12_eventos.py @R @E @P"
+  "qa_encontros porygon qa_encontros.py @R @E @P"
   "qa_creditos porygon qa_creditos.py @R @E @P"
 )
 declare -A PASTAS=(

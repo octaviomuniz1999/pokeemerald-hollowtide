@@ -1,7 +1,97 @@
 --- a/data/Encounters.c
 +++ b/data/Encounters.c
-@@ -106,8 +106,8 @@
-         .fishSwarm = SPECIES_MAGIKARP,
+@@ -6,13 +6,13 @@
+ 
+ const EncounterData __data[] =
+ {
+-    [ENCDATA_T20_NEW_BARK_TOWN] = {
++    [ENCDATA_T20_NEW_BARK_TOWN] = {  // Hollowtide: MAP_LITTLEROOT_TOWN (sem selvagens no GBA)
+         .rateWalk = 0,
+-        .rateSurf = 15,
++        .rateSurf = 0,
+         .rateRockSmash = 0,
+-        .rateOldRod = 25,
+-        .rateGoodRod = 50,
+-        .rateSuperRod = 75,
++        .rateOldRod = 0,
++        .rateGoodRod = 0,
++        .rateSuperRod = 0,
+         .landSlots = {
+             .levels = {
+                 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+@@ -60,54 +60,48 @@
+                 SPECIES_NONE,
+             },
+         },
+-        .hoennSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
+-        .sinnohSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
++        .hoennSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
++        .sinnohSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
+         .surfSlots = {
+-            { 15, 25, SPECIES_TENTACOOL },
+-            { 10, 20, SPECIES_TENTACOOL },
+-            { 15, 25, SPECIES_TENTACRUEL },
+-            { 15, 25, SPECIES_TENTACRUEL },
+-            { 15, 25, SPECIES_TENTACRUEL },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .rockSmashSlots = {
+             { 0, 0, SPECIES_NONE },
+             { 0, 0, SPECIES_NONE },
+         },
+         .oldRodSlots = {
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_TENTACOOL },
+-            { 10, 10, SPECIES_TENTACOOL },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .goodRodSlots = {
+-            { 20, 20, SPECIES_MAGIKARP },
+-            { 20, 20, SPECIES_TENTACOOL },
+-            { 20, 20, SPECIES_CHINCHOU },
+-            { 20, 20, SPECIES_SHELLDER },
+-            { 20, 20, SPECIES_CHINCHOU },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .superRodSlots = {
+-            { 40, 40, SPECIES_CHINCHOU },
+-            { 40, 40, SPECIES_SHELLDER },
+-            { 40, 40, SPECIES_TENTACRUEL },
+-            { 40, 40, SPECIES_LANTURN },
+-            { 40, 40, SPECIES_TENTACRUEL },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .landSwarm = SPECIES_NONE,
+-        .surfSwarm = SPECIES_TENTACOOL,
+-        .nightFish = SPECIES_SHELLDER,
+-        .fishSwarm = SPECIES_MAGIKARP,
++        .surfSwarm = SPECIES_NONE,
++        .nightFish = SPECIES_NONE,
++        .fishSwarm = SPECIES_NONE,
      },
  
 -    [ENCDATA_R29_ROUTE_29] = {
@@ -11,7 +101,7 @@
          .rateSurf = 0,
          .rateRockSmash = 0,
          .rateOldRod = 0,
-@@ -115,59 +115,53 @@
+@@ -115,59 +109,53 @@
          .rateSuperRod = 0,
          .landSlots = {
              .levels = {
@@ -114,7 +204,7 @@
          .surfSlots = {
              { 0, 0, SPECIES_NONE },
              { 0, 0, SPECIES_NONE },
-@@ -200,7 +194,7 @@
+@@ -200,19 +188,19 @@
              { 0, 0, SPECIES_NONE },
              { 0, 0, SPECIES_NONE },
          },
@@ -123,8 +213,96 @@
          .surfSwarm = SPECIES_NONE,
          .nightFish = SPECIES_NONE,
          .fishSwarm = SPECIES_NONE,
-@@ -306,204 +300,192 @@
-         .fishSwarm = SPECIES_MAGIKARP,
+     },
+ 
+-    [ENCDATA_T21_CHERRYGROVE_CITY] = {
++    [ENCDATA_T21_CHERRYGROVE_CITY] = {  // Hollowtide: MAP_OLDALE_TOWN (sem selvagens no GBA)
+         .rateWalk = 0,
+-        .rateSurf = 15,
++        .rateSurf = 0,
+         .rateRockSmash = 0,
+-        .rateOldRod = 25,
+-        .rateGoodRod = 50,
+-        .rateSuperRod = 75,
++        .rateOldRod = 0,
++        .rateGoodRod = 0,
++        .rateSuperRod = 0,
+         .landSlots = {
+             .levels = {
+                 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+@@ -260,250 +248,232 @@
+                 SPECIES_NONE,
+             },
+         },
+-        .hoennSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
+-        .sinnohSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
++        .hoennSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
++        .sinnohSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
+         .surfSlots = {
+-            { 15, 25, SPECIES_TENTACOOL },
+-            { 10, 20, SPECIES_TENTACOOL },
+-            { 15, 25, SPECIES_TENTACRUEL },
+-            { 15, 25, SPECIES_TENTACRUEL },
+-            { 15, 25, SPECIES_TENTACRUEL },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .rockSmashSlots = {
+             { 0, 0, SPECIES_NONE },
+             { 0, 0, SPECIES_NONE },
+         },
+         .oldRodSlots = {
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_KRABBY },
+-            { 10, 10, SPECIES_KRABBY },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .goodRodSlots = {
+-            { 20, 20, SPECIES_MAGIKARP },
+-            { 20, 20, SPECIES_KRABBY },
+-            { 20, 20, SPECIES_KRABBY },
+-            { 20, 20, SPECIES_CORSOLA },
+-            { 20, 20, SPECIES_KRABBY },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .superRodSlots = {
+-            { 40, 40, SPECIES_KRABBY },
+-            { 40, 40, SPECIES_CORSOLA },
+-            { 40, 40, SPECIES_KRABBY },
+-            { 40, 40, SPECIES_KINGLER },
+-            { 40, 40, SPECIES_KRABBY },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .landSwarm = SPECIES_NONE,
+-        .surfSwarm = SPECIES_TENTACOOL,
+-        .nightFish = SPECIES_STARYU,
+-        .fishSwarm = SPECIES_MAGIKARP,
++        .surfSwarm = SPECIES_NONE,
++        .nightFish = SPECIES_NONE,
++        .fishSwarm = SPECIES_NONE,
      },
  
 -    [ENCDATA_R30_ROUTE_30] = {
@@ -466,7 +644,7 @@
      },
  
      [ENCDATA_T22_VIOLET_CITY] = {
-@@ -2106,104 +2088,98 @@
+@@ -2106,104 +2076,98 @@
          .fishSwarm = SPECIES_MAGIKARP,
      },
  
@@ -640,7 +818,7 @@
      },
  
      [ENCDATA_R35_ROUTE_35] = {
-@@ -3906,8 +3882,8 @@
+@@ -3906,8 +3870,8 @@
          .fishSwarm = SPECIES_NONE,
      },
  
@@ -651,7 +829,7 @@
          .rateSurf = 0,
          .rateRockSmash = 0,
          .rateOldRod = 0,
-@@ -3915,59 +3891,53 @@
+@@ -3915,59 +3879,53 @@
          .rateSuperRod = 0,
          .landSlots = {
              .levels = {
@@ -750,7 +928,7 @@
          .surfSlots = {
              { 0, 0, SPECIES_NONE },
              { 0, 0, SPECIES_NONE },
-@@ -4000,110 +3970,104 @@
+@@ -4000,110 +3958,104 @@
              { 0, 0, SPECIES_NONE },
              { 0, 0, SPECIES_NONE },
          },
@@ -929,7 +1107,117 @@
      },
  
      [ENCDATA_W40_ROUTE_40] = {
-@@ -7906,104 +7870,98 @@
+@@ -4506,8 +4458,8 @@
+         .fishSwarm = SPECIES_NONE,
+     },
+ 
+-    [ENCDATA_UNUSED_045_UNKNOWN_045] = {
+-        .rateWalk = 0,
++    [ENCDATA_UNUSED_045_UNKNOWN_045] = {  // Hollowtide: MAP_PALM_FERRALIA
++        .rateWalk = 15,
+         .rateSurf = 0,
+         .rateRockSmash = 0,
+         .rateOldRod = 0,
+@@ -4515,59 +4467,53 @@
+         .rateSuperRod = 0,
+         .landSlots = {
+             .levels = {
+-                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
++                21, 21, 21, 22, 21, 21, 22, 22, 22, 22, 23, 23
+             },
+             .speciesMorning = {
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
++                SPECIES_PIDOVE,
++                SPECIES_TRUBBISH,
++                SPECIES_PIDOVE,
++                SPECIES_TRUBBISH,
++                SPECIES_RATTATA,
++                SPECIES_LILLIPUP,
++                SPECIES_PIDOVE,
++                SPECIES_TRUBBISH,
++                SPECIES_GRIMER,
++                SPECIES_MAGNEMITE,
++                SPECIES_KLINK,
++                SPECIES_ARON,
+             },
+             .speciesDay = {
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
++                SPECIES_PIDOVE,
++                SPECIES_TRUBBISH,
++                SPECIES_PIDOVE,
++                SPECIES_TRUBBISH,
++                SPECIES_RATTATA,
++                SPECIES_LILLIPUP,
++                SPECIES_PIDOVE,
++                SPECIES_TRUBBISH,
++                SPECIES_GRIMER,
++                SPECIES_MAGNEMITE,
++                SPECIES_KLINK,
++                SPECIES_ARON,
+             },
+             .speciesNight = {
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
++                SPECIES_PIDOVE,
++                SPECIES_TRUBBISH,
++                SPECIES_PIDOVE,
++                SPECIES_TRUBBISH,
++                SPECIES_RATTATA,
++                SPECIES_LILLIPUP,
++                SPECIES_PIDOVE,
++                SPECIES_TRUBBISH,
++                SPECIES_GRIMER,
++                SPECIES_MAGNEMITE,
++                SPECIES_KLINK,
++                SPECIES_ARON,
+             },
+         },
+-        .hoennSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
+-        .sinnohSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
++        .hoennSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
++        .sinnohSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
+         .surfSlots = {
+             { 0, 0, SPECIES_NONE },
+             { 0, 0, SPECIES_NONE },
+@@ -7906,104 +7852,98 @@
          .fishSwarm = SPECIES_MAGIKARP,
      },
  
@@ -1107,7 +1395,7 @@
      },
  
      [ENCDATA_D41R0106_MT_SILVER_3F] = {
-@@ -8506,104 +8464,98 @@
+@@ -8506,104 +8446,98 @@
          .fishSwarm = SPECIES_NONE,
      },
  
@@ -1285,7 +1573,7 @@
      },
  
      [ENCDATA_D41R0101_MT_SILVER_1F] = {
-@@ -9206,204 +9158,192 @@
+@@ -9206,204 +9140,192 @@
          .fishSwarm = SPECIES_GOLDEEN,
      },
  
@@ -1629,7 +1917,317 @@
      },
  
      [ENCDATA_W20_ROUTE_20] = {
-@@ -10106,13 +10046,13 @@
+@@ -9706,113 +9628,107 @@
+         .fishSwarm = SPECIES_MAGIKARP,
+     },
+ 
+-    [ENCDATA_T04_CERULEAN_CITY] = {
+-        .rateWalk = 0,
+-        .rateSurf = 10,
++    [ENCDATA_T04_CERULEAN_CITY] = {  // Hollowtide: MAP_PALM_SERENIA (grama: MAP_PALM_ROUTE06)
++        .rateWalk = 20,
++        .rateSurf = 0,
+         .rateRockSmash = 0,
+-        .rateOldRod = 25,
+-        .rateGoodRod = 50,
+-        .rateSuperRod = 75,
++        .rateOldRod = 0,
++        .rateGoodRod = 0,
++        .rateSuperRod = 0,
+         .landSlots = {
+             .levels = {
+-                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
++                31, 31, 31, 31, 31, 31, 32, 32, 32, 32, 33, 33
+             },
+             .speciesMorning = {
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
++                SPECIES_RALTS,
++                SPECIES_CHINGLING,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_SNUBBULL,
++                SPECIES_PETILIL,
++                SPECIES_COTTONEE,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_COTTONEE,
++                SPECIES_CHIMECHO,
++                SPECIES_RALTS,
+             },
+             .speciesDay = {
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
++                SPECIES_RALTS,
++                SPECIES_CHINGLING,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_SNUBBULL,
++                SPECIES_PETILIL,
++                SPECIES_COTTONEE,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_COTTONEE,
++                SPECIES_CHIMECHO,
++                SPECIES_RALTS,
+             },
+             .speciesNight = {
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
+-                SPECIES_NONE,
++                SPECIES_RALTS,
++                SPECIES_CHINGLING,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_SNUBBULL,
++                SPECIES_PETILIL,
++                SPECIES_COTTONEE,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_COTTONEE,
++                SPECIES_CHIMECHO,
++                SPECIES_RALTS,
+             },
+         },
+-        .hoennSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
+-        .sinnohSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
++        .hoennSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
++        .sinnohSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
+         .surfSlots = {
+-            { 10, 10, SPECIES_GOLDEEN },
+-            { 5, 5, SPECIES_GOLDEEN },
+-            { 10, 10, SPECIES_SEAKING },
+-            { 10, 10, SPECIES_SEAKING },
+-            { 10, 10, SPECIES_SEAKING },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .rockSmashSlots = {
+             { 0, 0, SPECIES_NONE },
+             { 0, 0, SPECIES_NONE },
+         },
+         .oldRodSlots = {
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_GOLDEEN },
+-            { 10, 10, SPECIES_GOLDEEN },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .goodRodSlots = {
+-            { 20, 20, SPECIES_MAGIKARP },
+-            { 20, 20, SPECIES_GOLDEEN },
+-            { 20, 20, SPECIES_GOLDEEN },
+-            { 20, 20, SPECIES_GOLDEEN },
+-            { 20, 20, SPECIES_GOLDEEN },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .superRodSlots = {
+-            { 40, 40, SPECIES_GOLDEEN },
+-            { 40, 40, SPECIES_GOLDEEN },
+-            { 40, 40, SPECIES_MAGIKARP },
+-            { 40, 40, SPECIES_SEAKING },
+-            { 40, 40, SPECIES_MAGIKARP },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .landSwarm = SPECIES_NONE,
+-        .surfSwarm = SPECIES_GOLDEEN,
+-        .nightFish = SPECIES_GOLDEEN,
+-        .fishSwarm = SPECIES_MAGIKARP,
++        .surfSwarm = SPECIES_NONE,
++        .nightFish = SPECIES_NONE,
++        .fishSwarm = SPECIES_NONE,
+     },
+ 
+-    [ENCDATA_T06_VERMILION_CITY] = {
++    [ENCDATA_T06_VERMILION_CITY] = {  // Hollowtide: MAP_PALM_TRADEPOST (sem selvagens no GBA)
+         .rateWalk = 0,
+-        .rateSurf = 15,
+-        .rateRockSmash = 40,
+-        .rateOldRod = 25,
+-        .rateGoodRod = 50,
+-        .rateSuperRod = 75,
++        .rateSurf = 0,
++        .rateRockSmash = 0,
++        .rateOldRod = 0,
++        .rateGoodRod = 0,
++        .rateSuperRod = 0,
+         .landSlots = {
+             .levels = {
+                 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+@@ -9860,55 +9776,49 @@
+                 SPECIES_NONE,
+             },
+         },
+-        .hoennSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
+-        .sinnohSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
++        .hoennSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
++        .sinnohSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
+         .surfSlots = {
+-            { 35, 35, SPECIES_TENTACOOL },
+-            { 30, 30, SPECIES_TENTACOOL },
+-            { 35, 35, SPECIES_TENTACRUEL },
+-            { 35, 35, SPECIES_TENTACRUEL },
+-            { 35, 35, SPECIES_TENTACRUEL },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .rockSmashSlots = {
+-            { 24, 37, SPECIES_DIGLETT },
+-            { 32, 35, SPECIES_SHUCKLE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .oldRodSlots = {
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_MAGIKARP },
+-            { 10, 10, SPECIES_TENTACOOL },
+-            { 10, 10, SPECIES_TENTACOOL },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .goodRodSlots = {
+-            { 20, 20, SPECIES_MAGIKARP },
+-            { 20, 20, SPECIES_TENTACOOL },
+-            { 20, 20, SPECIES_CHINCHOU },
+-            { 20, 20, SPECIES_SHELLDER },
+-            { 20, 20, SPECIES_CHINCHOU },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .superRodSlots = {
+-            { 40, 40, SPECIES_CHINCHOU },
+-            { 40, 40, SPECIES_SHELLDER },
+-            { 40, 40, SPECIES_TENTACRUEL },
+-            { 40, 40, SPECIES_LANTURN },
+-            { 40, 40, SPECIES_TENTACRUEL },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .landSwarm = SPECIES_NONE,
+-        .surfSwarm = SPECIES_WINGULL,
+-        .nightFish = SPECIES_SHELLDER,
+-        .fishSwarm = SPECIES_MAGIKARP,
++        .surfSwarm = SPECIES_NONE,
++        .nightFish = SPECIES_NONE,
++        .fishSwarm = SPECIES_NONE,
+     },
+ 
+-    [ENCDATA_T07_CELADON_CITY] = {
++    [ENCDATA_T07_CELADON_CITY] = {  // Hollowtide: MAP_PALM_HORIZON (sem selvagens no GBA)
+         .rateWalk = 0,
+-        .rateSurf = 15,
++        .rateSurf = 0,
+         .rateRockSmash = 0,
+         .rateOldRod = 0,
+         .rateGoodRod = 0,
+@@ -9960,20 +9870,14 @@
+                 SPECIES_NONE,
+             },
+         },
+-        .hoennSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
+-        .sinnohSoundSpecies = {
+-            SPECIES_NONE,
+-            SPECIES_NONE,
+-        },
++        .hoennSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
++        .sinnohSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
+         .surfSlots = {
+-            { 20, 20, SPECIES_GRIMER },
+-            { 15, 15, SPECIES_GRIMER },
+-            { 15, 15, SPECIES_MUK },
+-            { 15, 15, SPECIES_MUK },
+-            { 15, 15, SPECIES_MUK },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
++            { 0, 0, SPECIES_NONE },
+         },
+         .rockSmashSlots = {
+             { 0, 0, SPECIES_NONE },
+@@ -10001,7 +9905,7 @@
+             { 0, 0, SPECIES_NONE },
+         },
+         .landSwarm = SPECIES_NONE,
+-        .surfSwarm = SPECIES_GRIMER,
++        .surfSwarm = SPECIES_NONE,
+         .nightFish = SPECIES_NONE,
+         .fishSwarm = SPECIES_NONE,
+     },
+@@ -10106,13 +10010,13 @@
          .fishSwarm = SPECIES_MAGIKARP,
      },
  
@@ -1648,7 +2246,7 @@
          .landSlots = {
              .levels = {
                  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-@@ -10160,50 +10100,44 @@
+@@ -10160,50 +10064,44 @@
                  SPECIES_NONE,
              },
          },
@@ -1724,7 +2322,7 @@
      },
  
      [ENCDATA_R48_ROUTE_48] = {
-@@ -10506,104 +10440,98 @@
+@@ -10506,104 +10404,98 @@
          .fishSwarm = SPECIES_MAGIKARP,
      },
  
@@ -1902,7 +2500,7 @@
      },
  
      [ENCDATA_D02R0101_MT_MOON_1F] = {
-@@ -11606,107 +11534,101 @@
+@@ -11606,107 +11498,101 @@
          .fishSwarm = SPECIES_NONE,
      },
  
@@ -2079,7 +2677,7 @@
          .rateWalk = 20,
          .rateSurf = 0,
          .rateRockSmash = 0,
-@@ -11715,59 +11637,53 @@
+@@ -11715,59 +11601,53 @@
          .rateSuperRod = 0,
          .landSlots = {
              .levels = {
@@ -2178,7 +2776,7 @@
          .surfSlots = {
              { 0, 0, SPECIES_NONE },
              { 0, 0, SPECIES_NONE },
-@@ -11800,7 +11716,7 @@
+@@ -11800,7 +11680,7 @@
              { 0, 0, SPECIES_NONE },
              { 0, 0, SPECIES_NONE },
          },
@@ -2187,7 +2785,7 @@
          .surfSwarm = SPECIES_NONE,
          .nightFish = SPECIES_NONE,
          .fishSwarm = SPECIES_NONE,
-@@ -11906,204 +11822,192 @@
+@@ -11906,301 +11786,283 @@
          .fishSwarm = SPECIES_NONE,
      },
  
@@ -2389,34 +2987,6 @@
 -                SPECIES_ELECTABUZZ,
 -                SPECIES_RATICATE,
 -                SPECIES_ELECTABUZZ,
--            },
--            .speciesDay = {
--                SPECIES_SPEAROW,
--                SPECIES_VOLTORB,
--                SPECIES_SPEAROW,
--                SPECIES_VOLTORB,
--                SPECIES_RATICATE,
--                SPECIES_RATICATE,
--                SPECIES_FEAROW,
--                SPECIES_FEAROW,
--                SPECIES_ELECTABUZZ,
--                SPECIES_ELECTABUZZ,
--                SPECIES_ELECTABUZZ,
--                SPECIES_ELECTABUZZ,
--            },
--            .speciesNight = {
--                SPECIES_QUAGSIRE,
--                SPECIES_VOLTORB,
--                SPECIES_QUAGSIRE,
--                SPECIES_VOLTORB,
--                SPECIES_RATICATE,
--                SPECIES_RATICATE,
--                SPECIES_QUAGSIRE,
--                SPECIES_QUAGSIRE,
--                SPECIES_RATICATE,
--                SPECIES_ELECTABUZZ,
--                SPECIES_RATICATE,
--                SPECIES_ELECTABUZZ,
 +                SPECIES_ELECTRIKE,
 +                SPECIES_BLITZLE,
 +                SPECIES_SHINX,
@@ -2458,7 +3028,35 @@
 +                SPECIES_LUXIO,
 +                SPECIES_ELEKID,
              },
-         },
+-            .speciesDay = {
+-                SPECIES_SPEAROW,
+-                SPECIES_VOLTORB,
+-                SPECIES_SPEAROW,
+-                SPECIES_VOLTORB,
+-                SPECIES_RATICATE,
+-                SPECIES_RATICATE,
+-                SPECIES_FEAROW,
+-                SPECIES_FEAROW,
+-                SPECIES_ELECTABUZZ,
+-                SPECIES_ELECTABUZZ,
+-                SPECIES_ELECTABUZZ,
+-                SPECIES_ELECTABUZZ,
+-            },
+-            .speciesNight = {
+-                SPECIES_QUAGSIRE,
+-                SPECIES_VOLTORB,
+-                SPECIES_QUAGSIRE,
+-                SPECIES_VOLTORB,
+-                SPECIES_RATICATE,
+-                SPECIES_RATICATE,
+-                SPECIES_QUAGSIRE,
+-                SPECIES_QUAGSIRE,
+-                SPECIES_RATICATE,
+-                SPECIES_ELECTABUZZ,
+-                SPECIES_RATICATE,
+-                SPECIES_ELECTABUZZ,
+-            },
+-        },
 -        .hoennSoundSpecies = {
 -            SPECIES_WHISMUR,
 -            SPECIES_LINOONE,
@@ -2466,7 +3064,7 @@
 -        .sinnohSoundSpecies = {
 -            SPECIES_BUIZEL,
 -            SPECIES_BIDOOF,
--        },
+         },
 +        .hoennSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
 +        .sinnohSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
          .surfSlots = {
@@ -2531,8 +3129,289 @@
 +        .fishSwarm = SPECIES_NONE,
      },
  
-     [ENCDATA_R11_ROUTE_11] = {
-@@ -12806,104 +12710,98 @@
+-    [ENCDATA_R11_ROUTE_11] = {
++    [ENCDATA_R11_ROUTE_11] = {  // Hollowtide: MAP_PALM_PILLARTON (grama: MAP_PALM_ROUTE06)
+         .rateWalk = 20,
+-        .rateSurf = 0,
++        .rateSurf = 4,
+         .rateRockSmash = 0,
+-        .rateOldRod = 0,
+-        .rateGoodRod = 0,
+-        .rateSuperRod = 0,
++        .rateOldRod = 30,
++        .rateGoodRod = 30,
++        .rateSuperRod = 30,
+         .landSlots = {
+             .levels = {
+-                14, 15, 14, 15, 15, 15, 16, 16, 16, 16, 16, 16
++                31, 31, 31, 31, 31, 31, 32, 32, 32, 32, 33, 33
+             },
+             .speciesMorning = {
+-                SPECIES_DROWZEE,
+-                SPECIES_RATTATA,
+-                SPECIES_DROWZEE,
+-                SPECIES_RATTATA,
+-                SPECIES_MAGNEMITE,
+-                SPECIES_MAGNEMITE,
+-                SPECIES_DROWZEE,
+-                SPECIES_DROWZEE,
+-                SPECIES_HYPNO,
+-                SPECIES_HYPNO,
+-                SPECIES_HYPNO,
+-                SPECIES_HYPNO,
++                SPECIES_RALTS,
++                SPECIES_CHINGLING,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_SNUBBULL,
++                SPECIES_PETILIL,
++                SPECIES_COTTONEE,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_COTTONEE,
++                SPECIES_CHIMECHO,
++                SPECIES_RALTS,
+             },
+             .speciesDay = {
+-                SPECIES_DROWZEE,
+-                SPECIES_RATTATA,
+-                SPECIES_DROWZEE,
+-                SPECIES_RATTATA,
+-                SPECIES_MAGNEMITE,
+-                SPECIES_MAGNEMITE,
+-                SPECIES_DROWZEE,
+-                SPECIES_DROWZEE,
+-                SPECIES_HYPNO,
+-                SPECIES_HYPNO,
+-                SPECIES_HYPNO,
+-                SPECIES_HYPNO,
++                SPECIES_RALTS,
++                SPECIES_CHINGLING,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_SNUBBULL,
++                SPECIES_PETILIL,
++                SPECIES_COTTONEE,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_COTTONEE,
++                SPECIES_CHIMECHO,
++                SPECIES_RALTS,
+             },
+             .speciesNight = {
+-                SPECIES_DROWZEE,
+-                SPECIES_RATTATA,
+-                SPECIES_DROWZEE,
+-                SPECIES_RATTATA,
+-                SPECIES_MAGNEMITE,
+-                SPECIES_MAGNEMITE,
+-                SPECIES_DROWZEE,
+-                SPECIES_DROWZEE,
+-                SPECIES_HYPNO,
+-                SPECIES_HYPNO,
+-                SPECIES_HYPNO,
+-                SPECIES_HYPNO,
++                SPECIES_RALTS,
++                SPECIES_CHINGLING,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_SNUBBULL,
++                SPECIES_PETILIL,
++                SPECIES_COTTONEE,
++                SPECIES_NATU,
++                SPECIES_ESPURR,
++                SPECIES_COTTONEE,
++                SPECIES_CHIMECHO,
++                SPECIES_RALTS,
+             },
+         },
+-        .hoennSoundSpecies = {
+-            SPECIES_PLUSLE,
+-            SPECIES_MINUN,
+-        },
+-        .sinnohSoundSpecies = {
+-            SPECIES_SHINX,
+-            SPECIES_SHINX,
+-        },
++        .hoennSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
++        .sinnohSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
+         .surfSlots = {
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
++            { 27, 31, SPECIES_CHINCHOU },
++            { 27, 31, SPECIES_MARILL },
++            { 27, 31, SPECIES_WOOPER },
++            { 29, 32, SPECIES_CHINCHOU },
++            { 30, 33, SPECIES_LANTURN },
+         },
+         .rockSmashSlots = {
+             { 0, 0, SPECIES_NONE },
+             { 0, 0, SPECIES_NONE },
+         },
+         .oldRodSlots = {
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
++            { 5, 10, SPECIES_MAGIKARP },
++            { 5, 10, SPECIES_CHINCHOU },
++            { 5, 10, SPECIES_MAGIKARP },
++            { 5, 10, SPECIES_MAGIKARP },
++            { 5, 10, SPECIES_MAGIKARP },
+         },
+         .goodRodSlots = {
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
++            { 15, 20, SPECIES_CHINCHOU },
++            { 15, 20, SPECIES_MAGIKARP },
++            { 15, 20, SPECIES_BARBOACH },
++            { 15, 20, SPECIES_CHINCHOU },
++            { 15, 20, SPECIES_CHINCHOU },
+         },
+         .superRodSlots = {
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
+-            { 0, 0, SPECIES_NONE },
++            { 27, 31, SPECIES_CHINCHOU },
++            { 29, 33, SPECIES_LANTURN },
++            { 28, 31, SPECIES_CHINCHOU },
++            { 27, 30, SPECIES_BARBOACH },
++            { 31, 33, SPECIES_LANTURN },
+         },
+-        .landSwarm = SPECIES_DROWZEE,
++        .landSwarm = SPECIES_NONE,
+         .surfSwarm = SPECIES_NONE,
+         .nightFish = SPECIES_NONE,
+         .fishSwarm = SPECIES_NONE,
+@@ -12506,8 +12368,8 @@
+         .fishSwarm = SPECIES_NONE,
+     },
+ 
+-    [ENCDATA_R16R0301_ROUTE_16] = {
+-        .rateWalk = 20,
++    [ENCDATA_R16R0301_ROUTE_16] = {  // Hollowtide: MAP_PALM_PASSWAY (sem selvagens no GBA)
++        .rateWalk = 0,
+         .rateSurf = 0,
+         .rateRockSmash = 0,
+         .rateOldRod = 0,
+@@ -12515,59 +12377,53 @@
+         .rateSuperRod = 0,
+         .landSlots = {
+             .levels = {
+-                26, 27, 26, 27, 28, 28, 29, 29, 27, 30, 27, 30
++                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+             },
+             .speciesMorning = {
+-                SPECIES_GRIMER,
+-                SPECIES_FEAROW,
+-                SPECIES_GRIMER,
+-                SPECIES_FEAROW,
+-                SPECIES_GRIMER,
+-                SPECIES_GRIMER,
+-                SPECIES_FEAROW,
+-                SPECIES_FEAROW,
+-                SPECIES_SLUGMA,
+-                SPECIES_MUK,
+-                SPECIES_SLUGMA,
+-                SPECIES_MUK,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
+             },
+             .speciesDay = {
+-                SPECIES_GRIMER,
+-                SPECIES_FEAROW,
+-                SPECIES_GRIMER,
+-                SPECIES_FEAROW,
+-                SPECIES_GRIMER,
+-                SPECIES_GRIMER,
+-                SPECIES_FEAROW,
+-                SPECIES_FEAROW,
+-                SPECIES_SLUGMA,
+-                SPECIES_MUK,
+-                SPECIES_SLUGMA,
+-                SPECIES_MUK,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
+             },
+             .speciesNight = {
+-                SPECIES_GRIMER,
+-                SPECIES_GRIMER,
+-                SPECIES_GRIMER,
+-                SPECIES_GRIMER,
+-                SPECIES_GRIMER,
+-                SPECIES_GRIMER,
+-                SPECIES_MURKROW,
+-                SPECIES_MURKROW,
+-                SPECIES_SLUGMA,
+-                SPECIES_MUK,
+-                SPECIES_SLUGMA,
+-                SPECIES_MUK,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
++                SPECIES_NONE,
+             },
+         },
+-        .hoennSoundSpecies = {
+-            SPECIES_PLUSLE,
+-            SPECIES_MINUN,
+-        },
+-        .sinnohSoundSpecies = {
+-            SPECIES_SHINX,
+-            SPECIES_SHINX,
+-        },
++        .hoennSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
++        .sinnohSoundSpecies = { SPECIES_NONE, SPECIES_NONE },
+         .surfSlots = {
+             { 0, 0, SPECIES_NONE },
+             { 0, 0, SPECIES_NONE },
+@@ -12600,7 +12456,7 @@
+             { 0, 0, SPECIES_NONE },
+             { 0, 0, SPECIES_NONE },
+         },
+-        .landSwarm = SPECIES_GRIMER,
++        .landSwarm = SPECIES_NONE,
+         .surfSwarm = SPECIES_NONE,
+         .nightFish = SPECIES_NONE,
+         .fishSwarm = SPECIES_NONE,
+@@ -12806,104 +12662,98 @@
          .fishSwarm = SPECIES_NONE,
      },
  
@@ -2705,7 +3584,7 @@
      },
  
      [ENCDATA_R22_ROUTE_22] = {
-@@ -13006,204 +12904,192 @@
+@@ -13006,204 +12856,192 @@
          .fishSwarm = SPECIES_MAGIKARP,
      },
  

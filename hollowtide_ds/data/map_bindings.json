@@ -25,6 +25,12 @@
   "encdata": "ENCDATA_R39_ROUTE_39",
   "lunia": "Route 3"
  },
+ "MAP_PALM_FERRALIA": {
+  "hgss_map": "MAP_T25",
+  "encdata": "ENCDATA_UNUSED_045_UNKNOWN_045",
+  "lunia": "Ferralia City",
+  "_por_que": "23/12: Ferralia usa o header de Goldenrod (DECISOES 25/11), que nao tem tabela de selvagens; a do GBA (grama, taxa 15) vai para a tabela 45 do HGSS, vazia e sem header, e o header 76 aponta para ela (headers.json)"
+ },
  "MAP_PALM_ROUTE04": {
   "hgss_map": "MAP_R34",
   "encdata": "ENCDATA_R34_ROUTE_34",
@@ -34,6 +40,13 @@
   "hgss_map": "MAP_R06",
   "encdata": "ENCDATA_R06_ROUTE_6",
   "lunia": "Route 5"
+ },
+ "MAP_PALM_PILLARTON": {
+  "hgss_map": "MAP_R11",
+  "encdata": "ENCDATA_R11_ROUTE_11",
+  "grama_de": "MAP_PALM_ROUTE06",
+  "lunia": "Pillarton City",
+  "_por_que": "23/12: Pillarton usa o header da Route 11 de Kanto (DECISOES 01/12), que ficou com a tabela de Kanto: a agua da cidade nao tinha surf nem pesca, e o mato da Route 6 que cai nessas celulas (12 tiles, todos da Route 6; Pillarton nao tem mato) dava Drowzee e Rattata. A tabela 121 passa a ter o surf e a pesca de Pillarton do GBA e a grama da Route 6 do GBA, como no GBA, onde esse mato e da Route 6"
  },
  "MAP_PALM_ROUTE06": {
   "hgss_map": "MAP_R25",
@@ -98,5 +111,42 @@
   "encdata": "ENCDATA_R12_ROUTE_12",
   "lunia": "Route 12",
   "_por_que": "18/12, Route 12 etapa 2: a River Bend usa o header MAP_R12 (a Route 12 de Kanto, etapa 1); a tabela 92 dele passa a ter terra, surf e pesca do GBA (Lv 26-29 em terra), no lugar dos de Kanto"
+ },
+ "MAP_PALM_SERENIA": {
+  "hgss_map": "MAP_T04",
+  "encdata": "ENCDATA_T04_CERULEAN_CITY",
+  "grama_de": "MAP_PALM_ROUTE06",
+  "lunia": "Serenia City",
+  "_por_que": "23/12: Serenia usa o header de Cerulean (DECISOES 01/12), que tinha o surf e a pesca de Cerulean (Serenia nao tem selvagens no GBA), e o mato da Route 6 nas celulas de Serenia (29 tiles, todos da Route 6) ficava sem encontros. A tabela 97 passa a ter so a grama da Route 6 do GBA; surf e pesca zerados"
+ },
+ "MAP_LITTLEROOT_TOWN": {
+  "hgss_map": "MAP_T20",
+  "encdata": "ENCDATA_T20_NEW_BARK_TOWN",
+  "lunia": "Dawnmere Town",
+  "_por_que": "23/12: Dawnmere (Littleroot no GBA) nao tem selvagens no GBA; o header de New Bark trazia o surf e a pesca de New Bark (Magikarp, Tentacool...). Tabela 0 zerada"
+ },
+ "MAP_OLDALE_TOWN": {
+  "hgss_map": "MAP_T21",
+  "encdata": "ENCDATA_T21_CHERRYGROVE_CITY",
+  "lunia": "Harvestvale Town",
+  "_por_que": "23/12: Harvestvale (Oldale no GBA) nao tem selvagens no GBA; o header de Cherrygrove trazia o surf e a pesca de Cherrygrove. Tabela 2 zerada"
+ },
+ "MAP_PALM_TRADEPOST": {
+  "hgss_map": "MAP_T06",
+  "encdata": "ENCDATA_T06_VERMILION_CITY",
+  "lunia": "Tradepost",
+  "_por_que": "23/12: Tradepost nao tem selvagens no GBA; o header de Vermilion trazia o surf, a pesca e o Rock Smash de Vermilion. Tabela 98 zerada"
+ },
+ "MAP_PALM_HORIZON": {
+  "hgss_map": "MAP_T07",
+  "encdata": "ENCDATA_T07_CELADON_CITY",
+  "lunia": "Horizon City",
+  "_por_que": "23/12: Horizon nao tem selvagens no GBA; o header de Celadon trazia o surf de Celadon. Tabela 99 zerada"
+ },
+ "MAP_PALM_PASSWAY": {
+  "hgss_map": "MAP_R16R0301",
+  "encdata": "ENCDATA_R16R0301_ROUTE_16",
+  "lunia": "Passway",
+  "_por_que": "23/12: a Passway nao tem selvagens no GBA; o header R16R0301 trazia a grama da Route 16 de Kanto (sem mato no desenho hoje, mas sem garantia para depois). Tabela 125 zerada"
  }
 }

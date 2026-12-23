@@ -38,7 +38,7 @@ def entry(valid, enc, encdata):
     water = enc.get("water_mons", {}).get("mons", [])
     fish = enc.get("fishing_mons", {}).get("mons", [])
     rate = lambda k: enc.get(k, {}).get("encounter_rate", 0)
-    o = [f"    [{encdata}] = {{  // Hollowtide: {enc['map']}",
+    o = [f"    [{encdata}] = {{  // Hollowtide: {enc['map']}{enc.get('_nota', '')}",
          f"        .rateWalk = {rate('land_mons') if land else 0},",
          f"        .rateSurf = {rate('water_mons') if water else 0},",
          "        .rateRockSmash = 0,"]
@@ -71,12 +71,25 @@ def entry(valid, enc, encdata):
 
 
 def main(hg, bind_path=BIND, patch_path=PATCH):
+    """map_bindings.json: mapa do GBA -> encdata do HGSS. Campos opcionais: "grama_de" (a grama vem da tabela de outro
+    mapa do GBA, quando o mato dele cai nas celulas deste header e este nao tem grama); mapa sem tabela no GBA ->
+    a tabela do header fica zerada (so com a grama de "grama_de", se houver)."""
     valid = set(re.findall(r"#define\s+(SPECIES_[A-Z0-9_]+)\b", open(os.path.join(hg, "include/constants/species.h")).read()))
     inv = json.load(open(os.path.join(REPO, "docs/hollowtide/ds/lunia_inventory.json")))
     bind = json.load(open(bind_path)) if os.path.exists(bind_path) else {}
     orig = subprocess.run(["git", "-C", hg, "cat-file", "--filters", "HEAD:data/Encounters.c"], capture_output=True, text=True, check=True).stdout
     new, done, unbound = orig, [], []
-    for enc in inv["encounters"]:
+    gba = {e["map"]: e for e in inv["encounters"]}
+    # mapas de Lunia sem tabela no GBA, mas com header de HGSS que tem tabela: a tabela fica zerada (ou so com a grama
+    # de "grama_de"), para nao vazar Pokemon do HGSS
+    extra = [{"map": k} for k, v in bind.items() if k not in gba and isinstance(v, dict) and v.get("encdata")]
+    for enc in inv["encounters"] + extra:
+        g = bind.get(enc["map"], {}).get("grama_de")
+        if g:                                             # grama de outro mapa do GBA (mato dele nas celulas deste header)
+            assert not enc.get("land_mons"), f"{enc['map']} ja tem grama no GBA"
+            enc = dict(enc, land_mons=gba[g]["land_mons"], _nota=f" (grama: {g})")
+        elif enc["map"] not in gba:
+            enc = dict(enc, _nota=" (sem selvagens no GBA)")
         text = entry(valid, enc, "X")                      # valida mesmo sem ligacao
         b = bind.get(enc["map"], {}).get("encdata")
         if not b:
@@ -96,7 +109,8 @@ def main(hg, bind_path=BIND, patch_path=PATCH):
         open(patch_path, "w").write(p)
     elif os.path.exists(patch_path):
         os.remove(patch_path)
-    print(f"tabelas validadas: {len(inv['encounters'])}; no patch: {len(done)}; sem mapa de HGSS ainda: {len(unbound)}")
+    print(f"tabelas validadas: {len(inv['encounters'])}; no patch: {len(done)} (zeradas ou so com grama emprestada: "
+          f"{len(extra)}); sem mapa de HGSS ainda: {len(unbound)}")
 
 
 if __name__ == "__main__":

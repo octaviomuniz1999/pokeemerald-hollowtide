@@ -904,7 +904,8 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 ## 01/12/2026 — Serenia
 - Header de Cerulean (área 13, a mesma da Route 6). A célula dividida meio a meio entre a Route 6 e Serenia fica com
   Serenia, onde estão o Centro, o Mart e as casas. Três eventos da Route 6 passam para a zona de Serenia, e um pedaço
-  de mato da Route 6 fica sem encontros.
+  de mato da Route 6 fica sem encontros. (Substituído em 23/12: esse mato dá os Pokémon da Route 6; ver "Selvagens
+  iguais ao GBA".)
 - A LAU (ESPEON da Jade) fica de fora: o HGSS não tem sprite parado de ESPEON.
 - A água do tanque e da lagoa vem do bloco 149 da Route 25 (ver Route 7).
 - **Ginásio da Jade (etapa 2)** no interior do ginásio de Cerulean, com o conteúdo do GBA: a Jade, os três treinadores
@@ -1201,3 +1202,35 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - As margens retas de água foram juntadas em faixas de até 8 tiles, com o mesmo desenho: o pior ponto caiu de 2810 para 2222
   polígonos (2x2 blocos).
 - Fica de fora: o mar do oeste em z 136-167, cercado de árvores, onde o jogador não chega.
+
+## 23/12/2026 — Selvagens iguais ao GBA em todos os headers de Lunia
+- Comparação de todas as tabelas do GBA (`src/data/wild_encounters.json`) com as do DS, mapa a mapa, pelo caminho do
+  jogo (célula da matriz → header → byte de tabela em +0 → `data/Encounters.c`). O GBA (23ap) é a fonte.
+- **Ferralia:** o header de Goldenrod (`MAP_T25`, 76) não tinha tabela (byte 255), e o mato da cidade não dava
+  encontro. A tabela do GBA (grama, taxa 15, Nv. 20-23) vai para a tabela 45 do HGSS (`ENCDATA_UNUSED_045_UNKNOWN_045`),
+  vazia e sem header, e o header 76 passa a apontar para ela.
+- **Route 10 (faixa nas células de Voltara):** o header de Saffron (`MAP_T11`, 59) não tinha tabela, e o mato e o mar das
+  20 linhas de cima da Route 10 não davam encontro. O header 59 passa a usar a tabela da Route 10 (a da Route 19). Voltara
+  não tem mato nem água no desenho.
+- **Mato da Route 6 nas células das cidades:** 12 tiles caem nas células de Pillarton (header da Route 11) e 29 nas de
+  Serenia (header de Cerulean); todos são da Route 6 e as duas cidades não têm mato. Eles passam a dar os Pokémon da
+  Route 6, como no GBA: a grama dessas duas tabelas é a da Route 6 (taxa 20, os 12 espaços; campo `grama_de` do
+  `map_bindings.json`). Pillarton = grama da Route 6 + surf e pesca de Pillarton do GBA (antes: a tabela de Kanto, com
+  Drowzee e Rattata no mato e sem surf nem pesca na água). Serenia = grama da Route 6, surf e pesca zerados.
+  - **Substitui** a nota de 01/12 (Serenia) "um pedaço de mato da Route 6 fica sem encontros". _Por quê:_ era uma
+    limitação técnica (cada célula tem um header só, e a tabela do header era a da cidade), não uma escolha do diretor;
+    a tabela do header pode ter a grama da Route 6 sem conflito, porque a cidade não tem mato.
+- **Tabelas do HGSS que vazavam, zeradas** (o GBA não tem selvagens nesses lugares): pesca e surf de New Bark em
+  Dawnmere, de Cherrygrove em Harvestvale, de Vermilion em Tradepost (com o Rock Smash) e de Cerulean em Serenia; surf de
+  Celadon em Horizon; grama da Route 16 na Passway (header R16R0301). Cada tabela só é usada por esse header. Pescar
+  nesses lugares dá "Not even a nibble...".
+- Como: `map_bindings.json` (Ferralia, Pillarton e as entradas de mapas sem tabela no GBA, que o `convert_encounters.py`
+  agora zera) e o campo novo `encontros` do `headers.json` (`map_headers.py` grava o byte +0 do header).
+  `qa_encontros.py` (na regressão, ROM porygon) confere o narc de todas as tabelas, e falha se algum header alcançável
+  em Lunia tiver selvagens fora do `map_bindings.json`.
+- _Por quê:_ o GBA tem essas tabelas (ou não tem selvagens nesses lugares) e nada no projeto decidiu outra coisa. Ficam
+  como estão, por decisão já tomada: a Liga (a água de Ever Grande fica na parte baixa, fora do jogo, 09/12); as Routes
+  14 e 15 (ainda não estão no desenho do DS); as bordas de célula que usam a tabela do mapa vizinho de Lunia (faixa sul
+  de Pillarton e leste da Route 12 com a da Route 5, coluna Route 7/13).
+- **Diferença que fica:** na pesca com a Good Rod e a Super Rod as espécies e os níveis são os do GBA, mas as chances são as
+  do DS (vagas fixas de 60/30/5/4/1; no GBA, 60/20/20 e 40/40/15/4/1).
