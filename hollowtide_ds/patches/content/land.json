@@ -219,7 +219,8 @@
     39,
     43,
     40,
-    41
+    41,
+    35
    ],
    "38": [
     35,
@@ -401,12 +402,7 @@
    "76": {
     "road01": "ko_land_a",
     "road01_r": "ko_land_r1",
-    "egrass": "grass01_a",
-    "fence_b": "ko_fence_a",
-    "egrass_u": null,
-    "egrass_v": null,
-    "egrass_ro": null,
-    "egrass_ri": null
+    "fence_b": "ko_fence_a"
    },
    "38": {
     "fence_b": "fence_a"
@@ -582,7 +578,8 @@
   "_stormtrail_por_que": "17/12 (Cap. 12 etapa 1, CP-DS-12_PLANO.md): a Storm Trail original (PalmStormTrail, 40x50) no bloco livre das celulas (3-4, 8-11) (acima da Passway nao ha lugar: Tidemouth ocupa as linhas de cima): colunas 104-143, linhas 334-383. Header MAP_R28 (32, a Route 28, area 10, lista de construcoes 9, a mesma da Liga) nas celulas (3,11) e (4,11); as celulas (3,10) e (4,10), com as 18 linhas de cima da trilha, ficam com MAP_T31 (90, o Mt. Silver por fora, mesma area), que sera o header da crista (a cabana e a Protein caem nessa linha): o Max Revive (14,3) da trilha fica na zona do T31. Nenhum dos dois headers e usado em Lunia; as celulas originais (25-27,8) ficam sem acesso, como o Plateau. Mapsec dos dois: MAPSEC_MT_SILVER, que vira \"Storm Mountain\" (headers.json, place_names.json). Doadores: Route 28 (123-124), Mt. Silver (125) e os blocos de Kanto da area 10 (115-122: grama, mato, arvores, paredao). Mapa de montanha que o GBA desenha plano (TERRACOS): 3 paredoes com escada sobem da encosta de baixo (nivel 1) ao alto (nivel 4). A saida sul (a ligacao com a Passway) e PROVISORIA ate a decisao do diretor: setas para o sul (19-20, 49) levam a porta do Centro da Passway",
   "_stormcrista_por_que": "17/12 (Cap. 12 etapa 1b, CP-DS-12_PLANO.md secoes 1, 2 e 5.1): a Storm Ridge original (PalmStormRidge, 36x46) acima da trilha (ligacao \"up\", deslocamento 0): colunas 104-139, linhas 288-333; o Storm Summit (PalmStormSummit, 24x22) acima da crista (ligacao \"up\", deslocamento 6): colunas 110-133, linhas 266-287. Header MAP_T31 (90, Mt. Silver por fora, area 10, lista 9) nos dois: as celulas (3-4, 8) e (3-4, 9) passam a ele; (3-4, 10) ja estavam (headers_celula). Doadores: os mesmos da trilha (115-125). Mapas de montanha que o GBA desenha planos (TERRACOS): a crista sobe tres paredoes com escada (niveis 4 a 7, ALTURA_BASE 3, o alto da trilha), o pe do cume continua o alto da crista (7) e o topo cercado de pedra fica em 8. O mar de Breezeport (que descia ate a linha 267) nao entra nas celulas do cume (SEM_MAR): com Surf o jogador sairia do cume",
   "_route12_por_que": "18/12 (rota opcional, etapa 1): Route 12 River Bend original (PalmRoute12, 40x30) a oeste da Route 5 (ligacao \"left\" da Route 5, deslocamento 15; divisa continua, sem portao): colunas 30-69, linhas 443-472. As celulas (0,13), (1,13), (0,14) e (1,14), so enchimento ate aqui, ficam com ela; as 6 colunas do leste (64-69, com a placa leste) caem nas celulas (2,13)-(2,14) da Route 5 (a maior parte delas e da Route 5) e ficam com o header dela, como a faixa sul de Pillarton. Header MAP_R12 (20, a Route 12 de Kanto, area 14: lista de construcoes 13, texturas de chao 14), sem uso em Lunia: a area 11 da Route 5 nao tem header livre (Vermilion, Route 6 e Route 11 ja usados), e o MAPSEC dele ja e MAPSEC_ROUTE_12, \"Route 12\" (o nome do lugar sai sem mexer em place_names). A Route 12 de Kanto tambem e a rota do rio e da pesca. As texturas que o gerador usa (grass01gs, road01, road01_r, egrass, sea_un, sea_on, sea_line02, pond_line, flower01, tree01gs, tree01_re, tree01_un, wall01_g) estao nos conjuntos 11 e 14: a divisa com a Route 5 troca o conjunto de area sem tile branco. Doadores: os blocos da Route 12 de Kanto (158-160: rio, margem, caminho, arvores), da Route 13 (161, 163: mato alto e flores), da Route 15 (165: mato alto) e da Route 14 (168). A celula antiga da Route 12 de Kanto (44, 8-10) fica sem acesso; os eventos e os encontros do header sao os de Kanto ate a etapa 2 (o mato alto da Route 12 usa a tabela 92, da Route 12 de Kanto)",
-  "_mato_pedras_por_que": "23/12 (diretor: mato e pedras como no HGSS): o mato alto ganha a borda oficial (egrass_u, egrass_v, egrass_ro, egrass_ri) e a pedra solta vira a rock01/sea_rock. Doadores acrescentados so pelos materiais que faltavam: 139 (Route 9 de Kanto, egrass_ri) nos headers 29 e 52, 169 (Route 7 de Kanto, egrass_ri) no 55, 157 (area 14, rock01) no 20, 145 (area 13, rock01) no 15 e no 422. Ferralia (76) fica com o mato de Goldenrod (grass01_a) sem borda, como decidido em 25/11 23/12 (margens brancas da lagoa, Route 13 perto de (242,357)): a faixa sea_line02 saia sem textura (nenhum doador dos headers 15, 17, 18, 28, 29 e 52 a desenhava) e a area 13 nao tem a textura; entra o doador 174 (bloco oficial da area 15 que desenha sea_un, sea_on, pond_line e sea_line02) e a textura oficial vem do conjunto 7, para a margem seguir igual de um bloco para o outro."
+  "_mato_pedras_por_que": "23/12 (diretor: mato e pedras como no HGSS): o mato alto ganha a borda oficial (egrass_u, egrass_v, egrass_ro, egrass_ri) e a pedra solta vira a rock01/sea_rock. Doadores acrescentados so pelos materiais que faltavam: 139 (Route 9 de Kanto, egrass_ri) nos headers 29 e 52, 169 (Route 7 de Kanto, egrass_ri) no 55, 157 (area 14, rock01) no 20, 145 (area 13, rock01) no 15 e no 422. Ferralia (76) fica com o mato de Goldenrod (grass01_a) sem borda, como decidido em 25/11 (revisto no mesmo dia: o mato de Ferralia passou a ser desenhado, ver _ferralia_mato_por_que). 23/12 (margens brancas da lagoa, Route 13 perto de (242,357)): a faixa sea_line02 saia sem textura (nenhum doador dos headers 15, 17, 18, 28, 29 e 52 a desenhava) e a area 13 nao tem a textura; entra o doador 174 (bloco oficial da area 15 que desenha sea_un, sea_on, pond_line e sea_line02) e a textura oficial vem do conjunto 7, para a margem seguir igual de um bloco para o outro.",
+  "_ferralia_mato_por_que": "23/12 (testador: 34 tiles de mato alto sem desenho em Ferralia, (50..55,143..145) e (74..79,143..145)): no GBA os dois canteiros da PalmFerralia (linhas 51-53) sao o metatile 0x00D do General, o mato alto, e o mapa tem tabela de selvagens de grama; no DS o mato virava grass01_a (o gramado de Goldenrod) e ficava so a marca. Agora e o mato oficial com a borda (egrass, egrass_u/v/ro/ri) do bloco 35 (Route 34, a mesma area 5 de Goldenrod), acrescentado no fim dos doadores do header 76 so por esses materiais"
  },
  {
   "land": 313,

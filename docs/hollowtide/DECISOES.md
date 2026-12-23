@@ -1185,3 +1185,12 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - **Falhas brancas:** margens de lagoa nas Routes 6, 7, 9 e 13, canto de Ferralia visto da Route 3 e mar de Horizon. Faltava
   a textura na área vizinha.
 - _Por quê:_ a forma do mato vem do GBA, que tem degraus de 1 tile; no HGSS os canteiros têm degraus maiores e borda de folhas.
+
+## 23/12/2026 — Água listrada, linha na areia, fresta no caminho e mato de Ferralia
+- **Causa das listras e linhas:** em 636 peças do chão (água, areia, calçada, flores, grama) a coordenada da textura passava
+  do limite do DS e dava a volta. O gerador agora recua cada peça por um múltiplo da repetição da textura. `check_uv.py`
+  confere: 0 peças assim, como no HeartGold original.
+- **Fresta verde nos caminhos:** a camada de baixo do caminho passa a ser de caminho, não de grama.
+- **Ferralia:** os dois canteiros ao sul são mato alto no GBA e aqui saíam como gramado baixo (escolha técnica de 25/11, no
+  `land.json`). Agora usam a peça oficial de mato alto. `check_mato.py` confere marca x desenho nos mapas de Lunia.
+

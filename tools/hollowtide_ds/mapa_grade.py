@@ -182,6 +182,25 @@ def rects(cells, maxq=None):
     return out
 
 
+UV_VOLTA = 32768
+
+
+def recuo_uv(cs):
+    """Recuo da coordenada de textura de uma peca (23/12, a volta dos 16 bits): o TEXCOORD do DS e de 16 bits com
+    sinal (1/16 de texel), e uma peca que passava de 32767 dava a volta num vertice (u 32000 -> -32512): a textura
+    inteira saia espremida de tras para a frente (linha rosada na areia, listras na agua). A peca inteira e recuada por
+    um multiplo de 32768 = 2048 texels, que e multiplo da repeticao de qualquer textura do DS (ate 1024 texels, 2048
+    com espelho; os materiais dos mapas nao tem escala de textura): o desenho fica igual e emenda com a vizinha.
+    Uma peca com mais de meia volta de largura nao cabe: quem a gera tem de dividi-la (erro aqui)."""
+    a, b = min(cs), max(cs)
+    if b - a >= UV_VOLTA:
+        raise ValueError(f"peca larga demais para a coordenada de textura de 16 bits: {a}..{b}")
+    if a >= -UV_VOLTA and b < UV_VOLTA:
+        return 0
+    k = int(((a + b) / 2) // UV_VOLTA)
+    return k * UV_VOLTA if a - k * UV_VOLTA >= -UV_VOLTA and b - k * UV_VOLTA < UV_VOLTA else (k + 1) * UV_VOLTA
+
+
 class Mesh:
     def __init__(self):
         self.quads = {}
@@ -197,8 +216,9 @@ class Mesh:
     def dl(self, mat):
         cmds, last, prev = [(0x40, [1])], None, None
         for verts, n in self.quads[mat]:
+            du, dv = recuo_uv([int(round(a[3])) for a in verts]), recuo_uv([int(round(a[4])) for a in verts])
             for x, y, z, u, v in verts:
-                u, v = int(round(u)), int(round(v))
+                u, v = int(round(u)) - du, int(round(v)) - dv
                 cmds.append((0x22, [(u & 0xFFFF) | ((v & 0xFFFF) << 16)]))
                 if n != last:
                     cmds.append((0x21, [n])); last = n
@@ -394,12 +414,14 @@ def build_mesh(g):
     # forro de grama 0,03 tile abaixo do chao, em retangulos grandes: onde dois quads do chao se encontram com
     # vertices em posicoes diferentes (junta em T), o DS deixa escapar pixels do fundo preto; com o forro, o que
     # aparece na fresta e grama (os "pontinhos/linhas pretas" entre tiles da auditoria de 25/11)
+    # 23/12: embaixo do caminho o forro e de caminho (road01, com o mesmo u/v corrido): com forro de grama a fresta de
+    # uma junta em T no meio do caminho aparecia como um risquinho verde na areia (Route 3, abaixo de (76,161))
     under = {}
     for (mat, h), cells in groups.items():
-        under.setdefault(h, set()).update(cells)
-    for h, cells in sorted(under.items()):
+        under.setdefault(("road01" if mat == "road01" else "grass01", h), set()).update(cells)
+    for (mat, h), cells in sorted(under.items()):
         for r in rects(cells, 8):
-            m.flat("grass01", r, h - 0.03)
+            m.flat(mat, r, h - 0.03)
     # agua: duas camadas meio tile abaixo do chao, como no HGSS
     water = {(x, z) for z in range(GH) for x in range(GW) if tiles[z][x] == "~"}
     for hz in sorted({H[z][x] for x, z in water}):
