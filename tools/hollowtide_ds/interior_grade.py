@@ -4,10 +4,10 @@
 Entrada: grade 21x46 (hollowtide_ds/patches/content/estufa_nevard.txt), uma letra por tile:
   #  parede (alta, base de pedra, vidro azul-claro, vigas)      .  piso (a nave central de 3 tiles e de tabuas)
   B  canteiro 6x6 (verde ou seco, conforme a comporta)           C  canal (vala seca ou agua)
-  D  passarela (recolhida = tabuas em pe na borda; aberta = deck)  W  comporta (roda; 1, 2, 3 de sul para norte)
+  D  passarela (recolhida = tabuas em pe na borda; aberta = deck)  W  comporta (alavanca; 1, 2, 3 de sul para norte)
   P  palco     J T M N  treinadores e Nevard (so piso)          E  tapete de saida (3 tiles)
 Cada canal (faixa de linhas C) e uma comporta: da faixa mais ao sul para a mais ao norte, 1, 2, 3. Os canteiros
-pertencem a faixa de canal imediatamente ao norte deles (os do palco, a ultima); as rodas, na ordem de sul para norte.
+pertencem a faixa de canal imediatamente ao norte deles (os do palco, a ultima); as alavancas, na ordem de sul para norte.
 Do desenho saem, por celula (bloco) e por conjunto de comportas abertas: o modelo 3D (so quads, material derivado do
 yuka1, textura do conjunto 52 do ginasio de Celadon), as alturas (uma placa plana) e a colisao (andavel = 0x0600, como o
 interior original; bloqueado = 0x8000; tapete = 0x0065, o da saida sul).
@@ -35,10 +35,10 @@ LIVRE, BLOQ, SAIDA = 0x0600, 0x8000, 0x0065
 GRADE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../hollowtide_ds/patches/content/estufa_nevard.txt")
 
 # materiais: nome -> (textura, paleta); todos partem do yuka1 (sem luz, so cor de vertice), como em comportas.py
-MATS = {"piso": ("t_j_yuka1", "t_j_yuka1_pl"), "tabua": ("t_j_kadan1", "ht_madeira"), "pedra": ("t_j_slope", "ht_tijolo"),
+MATS = {"piso": ("t_j_kabe1", "ht_piso"), "tabua": ("t_j_hana2", "ht_madeira"), "pedra": ("t_j_slope", "ht_tijolo"),
         "vidro": ("t_j_karten", "ht_vidro"), "relva": ("t_j_oku1", "t_j_oku1_pl"), "planta": ("t_j_ueki", "t_j_ueki_pl"),
-        "seco": ("t_j_ueki", "ht_ueki_seco"), "flor": ("t_j_hana2", "t_j_hana2_pl"), "tapete": ("t_j_yuka1", "ht_tapete"), "moldura": ("t_j_yuka1", "ht_moldura"), "terra": ("t_j_yuka1", "ht_terra"), "lirio": ("t_j_hana3", "t_j_hana3_pl"),
-        "agua": ("pond_on", "pond_on"), "leito": ("pond_on", "ht_canal_seco"), "ouro": ("t_j_mark", "t_j_mark_pl"),
+        "tapete": ("t_j_fuch", "ht_tapete"), "terra": ("t_j_kabe2", "ht_terra"), "lirio": ("t_j_hana3", "t_j_hana3_pl"),
+        "agua": ("pond_on", "pond_on"), "leito": ("t_j_kabe2", "ht_terra"),
         "preto": ("h_kage", "h_kage_pl")}
 
 
@@ -71,7 +71,7 @@ class Cena:
         self.rows, self.abertas = rows, set(abertas)
         self.W, self.H = len(rows[0]), len(rows)
         self.canais = faixas(rows, "C")                      # (r0, r1) de sul para norte
-        self.rodas = sorted([(x, z) for z, r in enumerate(rows) for x, c in enumerate(r) if c == "W"], key=lambda p: -p[1])
+        self.alavancas = sorted([(x, z) for z, r in enumerate(rows) for x, c in enumerate(r) if c == "W"], key=lambda p: -p[1])
         self.gate_canal = {g + 1: c for g, c in enumerate(self.canais)}
 
     def gate_da_linha_canteiro(self, z):
@@ -98,6 +98,7 @@ class Bloco:
     aceita z > 64."""
 
     def __init__(self, zlo):
+        self.alav = []                       # (modelo bm_room, x, z): alavancas oficiais do Azalea (objetos de construcao)
         self.zlo, self.zhi = zlo, zlo + 32
         self.zl = -14 if zlo == 0 else zlo
         self.zh = 80 if zlo + 32 >= 64 else zlo + 32
@@ -150,18 +151,40 @@ class Bloco:
                 self.add(mat, [(x, ya, za), (x, ya, zb), (x, yb, zb), (x, yb, za)],
                          self.uv(mat, [(za, ya), (zb, ya), (zb, yb), (za, yb)], uvk, -1), (face, 0, 0), col)
 
+    def lisa(self, mat, pts, want, col):
+        """Face de cor chapada (todos os vertices no mesmo ponto do atlas): bordas retas, sem serrilhado de textura."""
+        self.add(mat, pts, [(0.3, 0.3)] * 4, want, col)
+
+    def hz(self, mat, x0, z0, x1, z1, y, col=TOPO):                           # horizontal com a textura girada: as tabuas correm ao longo de z
+        z0, z1 = max(z0, self.zl), min(z1, self.zh)
+        if x0 >= x1 or z0 >= z1: return
+        for xa, xb in self.partes(x0, x1):
+            for za, zb in self.partes(z0, z1):
+                self.add(mat, [(xa, y, za), (xb, y, za), (xb, y, zb), (xa, y, zb)],
+                         [(za, xa), (za, xb), (zb, xb), (zb, xa)], (0, 1, 0), col)
+
+    def wzl(self, mat, x0, x1, z, y0, y1, col):                                # face lisa voltada para o sul
+        if not (self.zl <= z < self.zh): return
+        self.lisa(mat, [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], (0, 0, 1), col)
+
+    def wxl(self, mat, z0, z1, x, y0, y1, face, col):                          # face lisa de x fixo (face +1 = leste)
+        z0, z1 = max(z0, self.zl), min(z1, self.zh)
+        if z0 >= z1: return
+        for za, zb in self.partes(z0, z1):
+            self.lisa(mat, [(x, y0, za), (x, y0, zb), (x, y1, zb), (x, y1, za)], (face, 0, 0), col)
+
     def caixa(self, mat, x0, z0, x1, z1, y0, y1, topo=None, uvk=1.0, col=None):
         self.h(topo or mat, x0, z0, x1, z1, y1, col if col is not None else TOPO, uvk)
         self.wz(mat, x0, x1, z1, y0, y1, 1, col if col is not None else SUL, uvk)
         self.wx(mat, z0, z1, x1, y0, y1, 1, col if col is not None else LESTE, uvk)
         self.wx(mat, z0, z1, x0, y0, y1, -1, col if col is not None else LESTE, uvk)
 
-    def chao_obj(self, mat, cx, cz, tam, y, col=TOPO, rect=None):
+    def chao_obj(self, mat, cx, cz, tam, y, col=TOPO, rect=None, d=None):
         """Quad plano de uma parte (rect em pixels do atlas, 16 px = 1 unidade de textura) centrado em (cx, cz); entra na celula do
         centro. tam = largura em tiles; a altura segue a proporcao do recorte."""
         if not (self.zl <= cz < self.zh): return
         x0, y0, x1, y1 = rect or (0, 0, 32, 32)
-        w = tam; d = tam * (y1 - y0) / (x1 - x0)
+        w = tam; d = d if d is not None else tam * (y1 - y0) / (x1 - x0)
         u0, u1, v0, v1 = (x0 + 0.4) / 16, (x1 - 0.4) / 16, (y0 + 0.4) / 16, (y1 - 0.4) / 16
         self.add(mat, [(cx - w / 2, y, cz - d / 2), (cx + w / 2, y, cz - d / 2), (cx + w / 2, y, cz + d / 2), (cx - w / 2, y, cz + d / 2)],
                  [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], (0, 1, 0), col)
@@ -178,52 +201,6 @@ class Bloco:
         if not (self.zl <= z < self.zh): return
         self.add(mat, [(cx - w / 2, y, z), (cx + w / 2, y, z), (cx + w / 2, y + h, z), (cx - w / 2, y + h, z)],
                  [(0, 2), (2, 2), (2, 0), (0, 0)], (0, 0, 1), col)
-
-    def roda(self, wx_, wz_, aberta):
-        """Roda de comporta, de madeira, com aro fino de 16 lados (luz e sombra por angulo), 4 raios e cubo de metal, inclinada
-        35 graus para a camera. Aberta ou fechada: raios em x ou em +, e uma luzinha no cubo e no pedestal (verde / vermelha);
-        a roda em si nao muda de cor."""
-        import math
-        lado = 0.25 if wx_ < 10 else -0.25
-        cx, cy, R, r = wx_ + 0.5 + lado, F + 2.75, 0.65, 0.46
-        zp = wz_ + 0.2
-        if not (self.zl <= zp < self.zh): return
-        sn, cs = math.sin(math.radians(35)), math.cos(math.radians(35))
-        def P(u, v, d=0.0):
-            return (cx + u, cy + v * cs + sn * d, zp - v * sn + cs * d)
-        self.caixa("pedra", wx_ + 0.1, wz_ + 0.1, wx_ + 0.9, wz_ + 0.9, F, F + 0.85)
-        self.caixa("pedra", wx_ + 0.4, wz_ + 0.02, wx_ + 0.6, wz_ + 0.2, F + 0.85, cy + 0.1)      # coluna e braco do eixo
-        x0, x1 = sorted((wx_ + 0.5, cx + 0.1))
-        self.caixa("pedra", x0, wz_ + 0.02, x1, wz_ + 0.2, cy - 0.1, cy + 0.1)
-        tinta = (14 | (31 << 5) | (14 << 10)) if aberta else (31 | (12 << 5) | (12 << 10))
-        N, dep = 16, 0.12
-        ang = [k * 2 * math.pi / N for k in range(N)]
-        luz = lambda a: 0.5 + 0.5 * math.cos(a - math.radians(125))                # claro em cima e a esquerda
-        def c(a, base):                                                              # madeira e metal laranja-marrom: claro em cima, escuro embaixo
-            k = base / 31 * (0.5 + 0.5 * luz(a))
-            return min(31, int(31 * k)) | (min(31, int(23 * k)) << 5) | (min(31, int(12 * k)) << 10)
-        for k in range(N):
-            a0, a1, am = ang[k], ang[(k + 1) % N], (ang[k] + ang[(k + 1) % N]) / 2 if k < N - 1 else ang[k] + math.pi / N
-            at = lambda ra, a, d=0.0: P(ra * math.cos(a), ra * math.sin(a), d)
-            self.add("tabua", [at(R, a0), at(R, a1), at(r, a1), at(r, a0)], [(0.3, 0.3)] * 4, (0, sn, cs), c(am, 31))      # face do aro
-            self.add("tabua", [at(R, a0, -dep), at(R, a1, -dep), at(R, a1), at(R, a0)], [(0.3, 0.3)] * 4,
-                     (math.cos(am), math.sin(am) * cs, -math.sin(am) * sn), c(am, 31))                                   # borda de fora
-            self.add("tabua", [at(r, a0), at(r, a1), at(r, a1, -dep), at(r, a0, -dep)], [(0.3, 0.3)] * 4,
-                     (-math.cos(am), -math.sin(am) * cs, math.sin(am) * sn), c(am + math.pi, 16))                         # borda de dentro
-        giro = math.pi / 4 if aberta else 0.0
-        for k in range(2):                                    # duas barras = quatro raios
-            t = giro + k * math.pi / 2
-            dx, dy, w = math.cos(t) * (r + 0.02), math.sin(t) * (r + 0.02), 0.06
-            nx, ny = -math.sin(t) * w, math.cos(t) * w
-            self.add("tabua", [P(-dx - nx, -dy - ny, 0.02), P(dx - nx, dy - ny, 0.02), P(dx + nx, dy + ny, 0.02), P(-dx + nx, -dy + ny, 0.02)],
-                     [(0.3, 0.3)] * 4, (0, sn, cs), 31 | (26 << 5) | (16 << 10))
-        for hub, col in ((0.2, 31 | (26 << 5) | (14 << 10)), (0.13, tinta)):                              # cubo de metal e luz
-            pts = [P(hub * math.cos(a), hub * math.sin(a), 0.04 + (0.02 if col == tinta else 0)) for a in ang]
-            for tri in ((0, 1, 2, 3), (0, 3, 4, 5), (0, 5, 6, 7), (0, 7, 8, 9), (0, 9, 10, 11), (0, 11, 12, 13), (0, 13, 14, 15)):
-                q = [pts[i] for i in tri]
-                if len(set(tri)) == 4: self.add("ouro", q, [(0.5, 0.5)] * 4, (0, sn, cs), col)
-        # luz no pedestal: vermelha fechada, verde aberta
-        self.caixa("pedra", wx_ + 0.2, wz_ + 0.5, wx_ + 0.8, wz_ + 0.9, F + 0.85, F + 1.05, None, 1.0, tinta)
 
     def dl(self, mat):
         p16 = lambda a, b: (a & 0xFFFF) | ((b & 0xFFFF) << 16)
@@ -248,28 +225,29 @@ def desenhar(c, b):
     # --- piso e nave central (tapete vermelho na saida)
     def mat_piso(x, z):
         ch = c.tile(x, z)
-        if ch == "P": return ("tabua", CLARO)
+        if ch in "PN": return ("tabua", CLARO)
         if 9 <= x <= 11 and 4 <= z <= H - 3: return ("tabua", CLARO)
         return ("piso", TOPO)
     for z in range(H):
         x = xi0
         while x < xi1:
-            if c.tile(x, z) not in ".JTMNEP": x += 1; continue
+            if c.tile(x, z) not in ".JTMNEPWB": x += 1; continue
             m = mat_piso(x, z); x2 = x + 1
-            while x2 < xi1 and c.tile(x2, z) in ".JTMNEP" and x2 - x < 8 and mat_piso(x2, z) == m: x2 += 1
+            while x2 < xi1 and c.tile(x2, z) in ".JTMNEPWB" and x2 - x < 8 and mat_piso(x2, z) == m: x2 += 1
             b.h(m[0], x, z, x2, z + 1, F, m[1])
             x = x2
     # --- canais
     for g, (r0, r1) in c.gate_canal.items():
         z0, z1 = r0, r1 + 1
         aberta = c.aberta(g)
+        xa0, xa1 = xi0, xi1
         if aberta:
-            b.h("agua", xi0, z0, xi1, z1, WATER, TOPO, 0.5)
+            b.h("agua", xa0, z0, xa1, z1, WATER, TOPO, 0.5)
         else:
-            b.h("leito", xi0, z0, xi1, z1, F - DEPTH, 17 | (13 << 5) | (9 << 10), 0.5)
-        b.wz("pedra", xi0, xi1, z0, F - DEPTH, F, 1, SUL)                     # barranco norte (o que a camera ve)
-        b.h("pedra", xi0, z0 - 0.3, xi1, z0, F + 0.02, TOPO)                  # bordas de pedra no piso, de parede a parede
-        b.h("pedra", xi0, z1, xi1, z1 + 0.3, F + 0.02, TOPO)
+            b.h("leito", xa0, z0, xa1, z1, F - DEPTH, 17 | (13 << 5) | (9 << 10), 0.5)
+        b.wz("pedra", xa0, xa1, z0, F - DEPTH, F, 1, SUL)                     # barranco norte (o que a camera ve)
+        b.h("pedra", xa0, z0 - 0.3, xa1, z0, F + 0.02, TOPO)                  # bordas de pedra no piso, de parede a parede
+        b.h("pedra", xa0, z1, xa1, z1 + 0.3, F + 0.02, TOPO)
         bx0, bx1 = 9, 12
         if aberta:
             b.h("tabua", bx0, z0 - 0.3, bx1, z1 + 0.3, F + 0.03, ESCURO, 1.0)
@@ -297,32 +275,33 @@ def desenhar(c, b):
             X0, X1, Z0, Z1 = x, x1 + 1, z, z1 + 1
             r, ytop = 0.3, F + BED
             ys = ytop - 0.1
-            b.wz("tabua", X0, X1, Z1, F, ytop, 1, SUL, 1.0)
-            b.wx("tabua", Z0, Z1, X1, F, ytop, 1, LESTE, 1.0)
-            b.wx("tabua", Z0, Z1, X0, F, ytop, -1, LESTE, 1.0)
+            MAD = cor(22)                                                          # madeira da moldura (laterais lisas)
+            b.wz("tabua", X0, X1, Z1, F, ytop, 1, cor(27), 1.0)                  # frente: tabuas horizontais da madeira do canteiro
+            b.wxl("tabua", Z0, Z1, X1, F, ytop, 1, cor(18))
+            b.wxl("tabua", Z0, Z1, X0, F, ytop, -1, cor(18))
             b.h("tabua", X0, Z0, X1, Z0 + r, ytop, CLARO, 1.0)                      # aro de madeira, em 4 pecas sem fresta
             b.h("tabua", X0, Z1 - r, X1, Z1, ytop, CLARO, 1.0)
-            b.h("tabua", X0, Z0 + r, X0 + r, Z1 - r, ytop, CLARO, 1.0)
-            b.h("tabua", X1 - r, Z0 + r, X1, Z1 - r, ytop, CLARO, 1.0)
-            b.wz("tabua", X0 + r, X1 - r, Z0 + r, ys, ytop, 1, SUL, 1.0)
-            b.wx("tabua", Z0 + r, Z1 - r, X0 + r, ys, ytop, 1, LESTE, 1.0)
-            b.wx("tabua", Z0 + r, Z1 - r, X1 - r, ys, ytop, -1, LESTE, 1.0)
-            if verde:                                                              # grama de Celadon (oku1) sob arbustos e flores oficiais
-                b.hc("relva", X0 + r, Z0 + r, X1 - r, Z1 - r, ys, cor(21), (0.3, 0.5))
-            else:                                                                  # terra nua (piso do ginasio, escurecido)
+            b.hc("tabua", X0, Z0 + r, X0 + r, Z1 - r, ytop, CLARO, (0.3, 0.3))
+            b.hc("tabua", X1 - r, Z0 + r, X1, Z1 - r, ytop, CLARO, (0.3, 0.3))
+            b.wzl("tabua", X0 + r, X1 - r, Z0 + r, ys, ytop, CLARO)
+            b.wxl("tabua", Z0 + r, Z1 - r, X0 + r, ys, ytop, 1, CLARO)
+            b.wxl("tabua", Z0 + r, Z1 - r, X1 - r, ys, ytop, -1, CLARO)
+            if verde:                                                              # sombra verde-escura entre as plantas (grama oku1 do HGSS)
+                b.hc("relva", X0 + r, Z0 + r, X1 - r, Z1 - r, ys - 0.04, cor(19), (0.3, 0.5))
+            else:                                                                  # terra oficial das rotas (fieldkk01), sem planta
                 b.h("terra", X0 + r, Z0 + r, X1 - r, Z1 - r, ys, TOPO, 1.0)
-            nx, nz = round((X1 - X0 - 2 * r) / 1.35), round((Z1 - Z0 - 2 * r) / 1.35)
-            px, pz = (X1 - X0 - 2 * r) / nx, (Z1 - Z0 - 2 * r) / nz
-            for i in range(nx):
-                for j in range(nz):
-                    cx, cz = X0 + r + px * (i + 0.5), Z0 + r + pz * (j + 0.5)
-                    h = hash2(int(cx * 7), int(cz * 7), 3)
-                    if verde:
-                        b.chao_obj("planta", cx, cz + 0.08, 1.2, ys + 0.1, cor(30), (0, 7, 18, 21))                   # arbusto
-                        if (i + j) % 2 == 0:
-                            b.chao_obj("planta", cx + 0.32, cz - 0.12, 0.6, ys + 0.2, TOPO, (21, 1, 31, 11) if h % 2 else (21, 12, 31, 22))
-                    elif (i + j) % 2 == 1:                                                 # um ou outro tufo seco
-                        b.chao_obj("seco", cx + (h % 5 - 2) * 0.06, cz + (h // 5 % 5 - 2) * 0.06, 0.55, ys + 0.1, TOPO, (17, 23, 25, 32))
+            nx, nz = 4, 4                                                          # 4 x 4 plantas no regado; o seco e so a terra oficial (sem planta seca oficial)
+            iw, id_ = X1 - X0 - 2 * r, Z1 - Z0 - 2 * r
+            ov = 0.14                                                              # as moitas passam 0,14 por baixo do aro: o fundo some nos 4 lados e nos cantos
+            sw, sd = (iw + 2 * ov) / nx * 1.4, (id_ + 2 * ov) / nz * 1.7             # maiores que o passo: se sobrepoem
+            stw, std = (iw + 2 * ov - sw) / (nx - 1), (id_ + 2 * ov - sd) / (nz - 1)
+            for j in range(nz if verde else 0):
+                for i in range(nx):
+                    cx, cz = X0 + r - ov + sw / 2 + stw * i, Z0 + r - ov + sd / 2 + std * j
+                    yb = ys + 0.01 + 0.02 * j + 0.004 * i                                # sempre abaixo do aro (ytop); a fileira da frente cobre o pe da de tras
+                    b.chao_obj("planta", cx, cz, sw, yb, cor(30), (0, 7, 18, 21), d=sd)
+                    if (i + j) % 2 == 0: b.chao_obj("planta", cx + sw * 0.17, cz - sd * 0.1, sw * 0.34, yb + 0.008, TOPO,
+                                                     (21, 1, 31, 11) if (i // 2 + j // 2) % 2 else (21, 12, 31, 22), d=sd * 0.3)
     # --- palco: bordas
     ps = [(x, z) for z, row in enumerate(c.rows) for x, ch in enumerate(row) if ch == "P"]
     if ps:
@@ -331,9 +310,9 @@ def desenhar(c, b):
         b.h("pedra", px0, pz1 - 0.25, px1, pz1, F + 0.02, TOPO)
         b.h("pedra", px0, pz0, px0 + 0.25, pz1 - 0.25, F + 0.02, TOPO)
         b.h("pedra", px1 - 0.25, pz0, px1, pz1 - 0.25, F + 0.02, TOPO)
-    # --- rodas (de sul para norte: comportas 1, 2, 3)
-    for i, (wx_, wz_) in enumerate(c.rodas):
-        b.roda(wx_, wz_, c.aberta(i + 1))
+    # --- alavancas das comportas (de sul para norte: 1, 2, 3): modelos oficiais gym02switch (117) e gym02switch_r (122) do Azalea
+    for i, (wx_, wz_) in enumerate(c.alavancas):
+        b.alav.append((117 if c.aberta(i + 1) else 122, wx_, wz_))     # azul = aberta, vermelha = fechada
     # --- paredes laterais: base de tijolo (desce ate o leito nos canais) com faixa de vidro no topo
     def base_z(z):
         return F - DEPTH if any(r0 <= z <= r1 for r0, r1 in c.canais) else F
@@ -345,11 +324,14 @@ def desenhar(c, b):
         while z < Hs:
             y0 = base_z(z); z2 = z
             while z2 + 1 < Hs and base_z(z2 + 1) == y0: z2 += 1
-            b.wx("pedra", z, z2 + 1, x_in, y0, BASE, -sx, LESTE)
+            if y0 < F:                                                                  # trecho do canal: corte em F - 0,15 (vertices iguais aos vizinhos)
+                b.wx("pedra", z, z2 + 1, x_in, y0 - 0.15, F - 0.15, -sx, LESTE)
+            b.wx("pedra", z, z2 + 1, x_in, F - 0.15, BASE + 0.05, -sx, LESTE)       # ate a faixa de vidro e 0,15 abaixo do piso: sem fresta que mostre o fundo preto
             z = z2 + 1
         # topo da parede lateral: faixa de vidro clara entre montantes de tijolo (a camera quase de cima ve o vidro de cima, igual
         # nos dois lados e em todo o comprimento)
         xlo, xhi = min(x_in, x_in + sx * 0.5), max(x_in, x_in + sx * 0.5)
+        xlo_g, xhi_g = xlo - (0.03 if sx > 0 else 0), xhi + (0.03 if sx < 0 else 0)        # o vidro entra 0,03 no lado do salao, sob a borda da parede
         ys_ = BASE + 0.03
         bordas = [1.0] + [v for p in pil for v in (p - 0.15, p + 0.15)] + [float(Hs)]
         for k in range(0, len(bordas), 2):
@@ -357,7 +339,8 @@ def desenhar(c, b):
             for ca, cb in zip([a] + ([32.0] if a < 32 < bb else []), ([32.0] if a < 32 < bb else []) + [bb]):
                 if not b.dentro(ca, cb): continue
                 u0 = (ca - a) / (bb - a) * 2; u1 = (cb - a) / (bb - a) * 2
-                b.add("vidro", [(xlo, ys_, ca), (xhi, ys_, ca), (xhi, ys_, cb), (xlo, ys_, cb)],
+                ea, eb = (ca - 0.03 if ca > 1.0 else ca), (cb + 0.03 if cb < Hs else cb)           # entra 0,03 sob o montante/a outra celula: sem fresta
+                b.add("vidro", [(xlo_g, ys_, ea), (xhi_g, ys_, ea), (xhi_g, ys_, eb), (xlo_g, ys_, eb)],
                       [(0, u0), (1, u0), (1, u1), (0, u1)], (0, 1, 0), TOPO)
         for p in pil:                                                                   # montantes de tijolo
             b.caixa("pedra", xlo, p - 0.15, xhi, p + 0.15, BASE, BASE + 0.08)
@@ -389,8 +372,7 @@ def desenhar(c, b):
     for xa, xb in ((0.5, 9), (12, W - 0.5)):
         b.h("pedra", xa, zs, xb, zs + 1, F + 0.2, TOPO)                           # beira baixa e fina, como nos ginasios oficiais
         b.wz("pedra", xa, xb, zs + 1, G, F + 0.2, 1, SUL)
-    b.h("moldura", 9.04, zs - 0.96, 11.96, zs - 0.1, F + 0.01, TOPO)                        # moldura continua em volta dos 3 tiles de saida
-    b.h("tapete", 9.2, zs - 0.8, 11.8, zs - 0.26, F + 0.08, TOPO)                           # tapete vermelho vivo
+    b.h("tapete", 9, zs - 1, 12, zs, F + 0.01, TOPO)                                         # 3 tapetes de saida oficiais (d_mat01), um por tile
     for xj in (9, 12):
         b.wx("pedra", zs, zs + 1, xj, G, F + 0.2, 1 if xj == 9 else -1, LESTE)
 
@@ -419,7 +401,7 @@ def bloco(original, z0, abertas, rows=None):
             if e: e[1].append(k)
             else: lst.append([n, [k], 0])
     # ordem de desenho: chao e agua antes, depois o resto (os quads de cima ficam na frente por profundidade)
-    for nome in ("piso", "tabua", "relva", "leito", "agua", "pedra", "vidro", "seco", "planta", "lirio", "ouro", "preto", "tapete", "moldura", "terra"):
+    for nome in ("piso", "tabua", "relva", "leito", "agua", "pedra", "vidro", "planta", "lirio", "preto", "tapete", "terra"):
         if nome not in b.q: continue
         shapes.append((f"polygon{len(shapes)}", 6, b.dl(nome))); draws.append((idx[nome], len(shapes) - 1))
     p["materials"] = (mats, [tuple(t) for t in texb], [tuple(t) for t in palb])
@@ -434,7 +416,7 @@ def bloco(original, z0, abertas, rows=None):
     nmd = nsbmd.build_model(p, comportas.contagens(shapes))
     heights = bdhc.build([(0, 0, 32, 32, 1.0, 1.0, None)]).pack()
     ld.perms = [c.perm(x, z0 + z) if 0 <= x < 32 else BLOQ for z in range(32) for x in range(32)]
-    ld.objs = []
+    ld.objs = [Land.obj(m, x + (0.3 if x < 10 else -0.3), z - z0, F) for m, x, z in b.alav if 0 <= z - z0 < 32]
     ld.sizes[2], ld.sizes[3] = len(nmd), len(heights)
     ld.rest = nmd + heights
     return ld.pack()

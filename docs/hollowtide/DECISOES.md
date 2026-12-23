@@ -1143,3 +1143,20 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   A colisão não mudou.
 - _Por quê:_ ficam como estão a linha marrom em Breezeport (97,178) e a copa sobre o telhado em Pillarton (114,416): as
   correções tentadas saíram piores que o defeito.
+
+## 22/12/2026 — Qualidade do jogo oficial em tudo (regra do diretor)
+- "Sempre almejando a qualidade do jogo oficial. Para qualquer coisa." Vale para mapas, interiores, bonecos, eventos e
+  telas: comparar com a peça equivalente do HGSS antes de entregar e, na dúvida, copiar o jogo oficial.
+- **Estufa do Nevard:** piso C (pedra cinza) no lugar do piso marrom com verde, e canteiros coesos.
+- **Só recursos dos jogos (regra do diretor, 22/12):** "Evite fazer e utilizar tiles inventadas. Use apenas recursos dos
+  jogos." Tiles e texturas saem do HGSS ou do Platinum, com os pixels originais. Sem peça oficial, relatar ao diretor.
+
+## 22/12/2026 — Dificuldade do primeiro capítulo (aprovado pelo diretor: "pode sim")
+- O Zigzagoon do Kai perde o Sand Attack; o resto do time fica igual. O Shroomish do Nevard baixa do Nv. 12 para o 11; o
+  Treecko continua no Nv. 14. A fala da mãe depois da derrota não muda.
+- _Por quê:_ no ensaio das três partidas, a Snivy vencia o Kai em 6 de 10 tentativas (Fennekin e Mudkip, 10 de 10), e o
+  Mudkip perdeu 4 vezes para o Nevard antes de vencer no Nv. 15.
+- **Quem mede a dificuldade é o diretor (22/12):** ele joga e traz os ajustes. As partidas de validação passam pela
+  história com Pokémon Nv. 100 que obedecem, só na ROM de teste, para achar travamentos e bloqueios.
+- **Alavanca no lugar das rodas (diretor, 22/12: "troca as rodas pela alavanca de Azalea"):** peça oficial do ginásio de
+  Azalea, vermelha com a comporta fechada e azul com ela aberta. Nenhuma fala do ginásio cita a roda; textos iguais.

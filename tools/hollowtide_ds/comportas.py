@@ -33,31 +33,6 @@ def rgb(c): return ((c & 31) * 255 // 31, (c >> 5 & 31) * 255 // 31, (c >> 10 & 
 def pack(r, g, b): return (min(31, int(r) * 31 // 255)) | (min(31, int(g) * 31 // 255) << 5) | (min(31, int(b) * 31 // 255) << 10)
 
 
-def recolor(pal, fn):
-    cs = struct.unpack("<%dH" % (len(pal) // 2), pal)
-    return struct.pack("<%dH" % len(cs), *[pack(*fn(*rgb(c))) for c in cs])
-
-
-def seco_canal(r, g, b):                      # agua -> leito de terra seca, um pouco mais escuro que o piso
-    v = (0.30 * r + 0.59 * g + 0.11 * b) / 255
-    return 120 + 120 * v, 105 + 110 * v, 80 + 90 * v
-
-
-def terra(r, g, b):                           # piso -> terra seca clara e pouco avermelhada (canteiro seco)
-    v = (0.30 * r + 0.59 * g + 0.11 * b) / 255
-    return 150 + 62 * v, 124 + 56 * v, 86 + 42 * v
-
-
-def madeira(r, g, b):                         # piso -> tabuas claras
-    v = (0.30 * r + 0.59 * g + 0.11 * b) / 255
-    return 150 + 110 * v, 100 + 80 * v, 45 + 40 * v
-
-
-def seco_planta(r, g, b):                     # verde -> marrom murcho; o resto (flores, branco) fica
-    v = (0.30 * r + 0.59 * g + 0.11 * b) / 255
-    return 60 + 95 * v, 40 + 62 * v, 20 + 30 * v
-
-
 def tex_size_ok(params, n): return nsbtx.tex_size(params) == n
 
 
@@ -75,24 +50,33 @@ def tileset(rom_alvo):
         assert tex_size_ok(area.tex[i][1][0], len(data))
         texraw[off:off + len(data)] = data
         area.tex[i] = ("pond_on", ((params & ~0xFFFF) | (off >> 3), extra))
-    import estufa_texturas as et                 # texturas da estufa, no lugar de texturas sem uso no interior novo
-    for nome in et.TEXTURAS:
-        i = [n for n, _ in area.tex].index(nome)
-        params, extra = area.tex[i][1]
-        off = (params & 0xFFFF) << 3
-        dados = et.pixels(nome)
-        assert len(dados) == nsbtx.tex_size(params), nome
-        texraw[off:off + len(dados)] = dados
-        area.tex[i] = (nome, ((params | (1 << 29)) if nome in et.TRANSPARENTE else (params & ~(1 << 29)), extra))   # cor 0 transparente so no arbusto
+    # Texturas da estufa: todas oficiais (pixels e cores originais, copiados de outros conjuntos do HGSS), gravadas no lugar de
+    # texturas sem uso na estufa, com o mesmo tamanho e formato. Origem de cada peca: tabela abaixo.
+    #   (textura do conjunto 52, conjunto de origem, textura de origem, paleta de origem, nome da paleta nova)
+    DOADORAS = (("t_j_kabe1", 2, "roadkk_01", "roadkk_01_pl", "ht_piso"),         # piso: calcamento das rotas
+                ("t_j_kabe2", 2, "fieldkk01", "fieldkk01_pl", "ht_terra"),        # terra seca: canal vazio e canteiro seco
+                ("t_j_slope", 28, "ki_gym_g1", "ki_gym_g1", "ht_tijolo"),         # muretas e paredes baixas
+                ("t_j_karten", 44, "win03", "win03_pl", "ht_vidro"),              # vidro
+                ("t_j_hana2", 25, "10yuka_01", "10yuka_01_pl", "ht_madeira"),     # madeira: nave, passarela, palco, moldura
+                ("t_j_fuch", 25, "d_mat01", "d_mat01", "ht_tapete"))              # tapete de saida
+    nomes_tex = [n for n, _ in area.tex]
+    pal_doadas = []; flag_pal = {}
+    for slot, cj, nome, pnome, novo_pal in DOADORAS:
+        _, dd = nsbtx.parse_file(bytes(A.files[cj]))
+        data = dd.tex_bytes(nome)[2]
+        i = nomes_tex.index(slot)
+        off = (area.tex[i][1][0] & 0xFFFF) << 3
+        assert len(data) == nsbtx.tex_size(area.tex[i][1][0]), (slot, nome)
+        assert (dd.tex_bytes(nome)[0] >> 20) & 0x3F == (area.tex[i][1][0] >> 20) & 0x3F and (dd.tex_bytes(nome)[0] >> 26) & 7 == (area.tex[i][1][0] >> 26) & 7, (slot, nome)
+        texraw[off:off + len(data)] = data
+        area.tex[i] = (slot, (area.tex[i][1][0] & ~(1 << 29), area.tex[i][1][1]))
+        pal_doadas.append((novo_pal, dd.pal_bytes(pnome), dict(dd.pal)[pnome][1]))
+        flag_pal[novo_pal] = dict(dd.pal)[pnome][1]
     pond_pal = don.pal_bytes("pond_on")
-    ueki_pal = area.pal_bytes("t_j_ueki_pl")
-    for name, data in (("pond_on", pond_pal), ("ht_canal_seco", recolor(pond_pal, seco_canal)),
-                       ("ht_ueki_seco", recolor(ueki_pal, seco_planta)),
-                       ("ht_terra", recolor(area.pal_bytes("t_j_yuka1_pl"), terra)),
-                       ) + tuple((et.TEXTURAS[n][3], et.paleta(n)) for n in et.TEXTURAS) + tuple((n, et.paleta(n)) for n in et.EXTRA_PAL):
+    for name, data in (("pond_on", pond_pal),) + tuple((n, d) for n, d, _ in pal_doadas):
         if name not in pal:
             while len(palraw) % 8: palraw.append(0)
-            area.pal.append((name, (len(palraw) >> 3, 0))); palraw += data
+            area.pal.append((name, (len(palraw) >> 3, flag_pal.get(name, 0)))); palraw += data
         else:                                    # ja existe (ROM de prova refeita): regrava no lugar, mesmo tamanho
             o = dict(area.pal)[name][0] << 3
             if len(area.pal_bytes(name)) == len(data): palraw[o:o + len(data)] = data
@@ -273,11 +257,25 @@ def flags_inc(hg):
     return {k: int(v) for k, v in re.findall(r"\.equ\s+(FLAG_HT_\w+)\s*,\s*(\d+)", t)}
 
 
+def alavancas(rom):
+    """Alavancas oficiais do ginasio de Azalea (bm_room 117 gym02switch = azul, aberta; 122 gym02switch_r = vermelha, fechada)
+    no lugar das rodas: a lista de construcoes da area da estufa (a/0/4/3[50]) passa a ter so esses dois modelos, e o conjunto
+    de texturas dela (a/0/7/0[50]) as texturas deles (pixels e cores originais; as texturas de Celadon sem uso saem)."""
+    base = [bytes(f) for f in ndspy.narc.NARC(rom.getFileByName("a/1/4/8")).files]
+    i3 = rom.filenames.idOf("a/0/4/3"); a3 = ndspy.narc.NARC(rom.files[i3])
+    a3.files[50] = struct.pack("<3H", 2, 117, 122); rom.files[i3] = a3.save()
+    i7 = rom.filenames.idOf("a/0/7/0"); a7 = ndspy.narc.NARC(rom.files[i7])
+    a7.files[50], novos = nsbtx.merge(bytes(a7.files[50]), [base[117], base[122]], [base[117], base[122]])
+    rom.files[i7] = a7.save()
+    return len(a7.files[50])
+
+
 def main(alvo, orig, hg, cfg):
     c = json.load(open(cfg))
     fl = flags_inc(hg)
     rom = ndspy.rom.NintendoDSRom.fromFile(alvo)
     primeiro, nt = gerar_blocos(rom, orig)
+    print("alavancas: conjunto de texturas da lista 50 com %d bytes" % alavancas(rom))
     ent = [(c["matriz"], e["celula"], fl[e["flag"]], fl[e["flag_ou"]] if e.get("flag_ou") else 0, primeiro + e["bloco"])
            for e in c["entradas"]]
     onde = tabela(rom, ent)
