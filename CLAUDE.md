@@ -6,10 +6,16 @@
 - Se a mesma correção falhar duas vezes, pare e me avise.
 - Leia o STATUS.md no começo e atualize no fim.
 - Pergunte antes de apagar, instalar ou baixar qualquer coisa.
+- Exceção (diretor, 23/12): o coordenador cuida dos diretórios de teste e apaga sem perguntar as ROMs de teste antigas.
+  Ficam sempre: as ROMs originais, a última versão aprovada e a última entregue, os saves, os prints e o que estiver em
+  uso. A lista do que saiu fica guardada. Os outros agentes continuam sem apagar nada que não seja deles.
 - Decisões criativas são minhas. Fale comigo de forma curta e sem termos técnicos.
 
 Agentes em `.claude/agents/`: `programador` (eventos, diálogos, treinadores, times, encontros, ROM), `mapas`
-(mapas, colisão, entradas, saídas, conexões), `arte` (sprites, cores, acabamento), `testador` (só confere).
+(mapas, colisão, entradas, saídas, conexões), `arte` (sprites, cores, acabamento), `testador` (só confere),
+`pesquisador` (tira dúvidas dos outros no GitHub e em fóruns de ROM hacking; não edita nem baixa nada).
+- Agente que travar numa dúvida técnica não adivinha: termina o relatório com `DÚVIDA PARA O PESQUISADOR:` e a pergunta.
+  O coordenador leva ao `pesquisador` e devolve a resposta.
 
 ## Regras fixas do projeto
 - Projeto em produção: não recomeçar, não refazer o que está pronto, não mudar decisões já tomadas

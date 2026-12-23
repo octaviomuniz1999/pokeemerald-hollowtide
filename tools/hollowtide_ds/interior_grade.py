@@ -34,9 +34,13 @@ BED = 0.55
 LIVRE, BLOQ, SAIDA = 0x0600, 0x8000, 0x0065
 GRADE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../hollowtide_ds/patches/content/estufa_nevard.txt")
 
+# SOMBRA DOS PERSONAGENS (23/12): nao depende dos materiais, da ordem de desenho nem do alfa deste gerador. O HGSS so desenha a sombra
+# de dia; sem relogio fixado em 13h (faketime) TODA captura sai sem sombra, em qualquer ROM (a ROM de antes dos canteiros tambem).
+# Os blocos secos (316, 374) saem byte a byte iguais antes/depois da troca da relva. Capture sempre com faketime (qa_visual.py faz
+# isso) e rode check_sombra.py ROM ESTADO PASTA depois de mexer aqui.
 # materiais: nome -> (textura, paleta); todos partem do yuka1 (sem luz, so cor de vertice), como em comportas.py
 MATS = {"piso": ("t_j_kabe1", "ht_piso"), "tabua": ("t_j_hana2", "ht_madeira"), "pedra": ("t_j_slope", "ht_tijolo"),
-        "vidro": ("t_j_karten", "ht_vidro"), "relva": ("t_j_oku1", "t_j_oku1_pl"), "planta": ("t_j_ueki", "t_j_ueki_pl"),
+        "vidro": ("t_j_karten", "ht_vidro"), "planta": ("t_j_ueki", "t_j_ueki_pl"),
         "tapete": ("t_j_fuch", "ht_tapete"), "terra": ("t_j_kabe2", "ht_terra"), "lirio": ("t_j_hana3", "t_j_hana3_pl"),
         "agua": ("pond_on", "pond_on"), "leito": ("t_j_kabe2", "ht_terra"),
         "preto": ("h_kage", "h_kage_pl")}
@@ -287,12 +291,12 @@ def desenhar(c, b):
             b.wxl("tabua", Z0 + r, Z1 - r, X0 + r, ys, ytop, 1, CLARO)
             b.wxl("tabua", Z0 + r, Z1 - r, X1 - r, ys, ytop, -1, CLARO)
             if verde:                                                              # sombra verde-escura entre as plantas (grama oku1 do HGSS)
-                b.hc("relva", X0 + r, Z0 + r, X1 - r, Z1 - r, ys - 0.04, cor(19), (0.3, 0.5))
+                b.chao_obj("planta", (X0 + X1) / 2, (Z0 + Z1) / 2, X1 - X0 - 2 * r + 0.52, ys - 0.04, cor(22), (3, 9, 15, 19), d=Z1 - Z0 - 2 * r + 0.52)   # fundo: folhagem oficial (miolo da moita), sob o aro tambem
             else:                                                                  # terra oficial das rotas (fieldkk01), sem planta
                 b.h("terra", X0 + r, Z0 + r, X1 - r, Z1 - r, ys, TOPO, 1.0)
             nx, nz = 4, 4                                                          # 4 x 4 plantas no regado; o seco e so a terra oficial (sem planta seca oficial)
             iw, id_ = X1 - X0 - 2 * r, Z1 - Z0 - 2 * r
-            ov = 0.14                                                              # as moitas passam 0,14 por baixo do aro: o fundo some nos 4 lados e nos cantos
+            ov = 0.26                                                              # as moitas passam 0,26 por baixo do aro (aro = 0,30): o fundo some nos 4 lados e nos cantos
             sw, sd = (iw + 2 * ov) / nx * 1.4, (id_ + 2 * ov) / nz * 1.7             # maiores que o passo: se sobrepoem
             stw, std = (iw + 2 * ov - sw) / (nx - 1), (id_ + 2 * ov - sd) / (nz - 1)
             for j in range(nz if verde else 0):
@@ -401,7 +405,7 @@ def bloco(original, z0, abertas, rows=None):
             if e: e[1].append(k)
             else: lst.append([n, [k], 0])
     # ordem de desenho: chao e agua antes, depois o resto (os quads de cima ficam na frente por profundidade)
-    for nome in ("piso", "tabua", "relva", "leito", "agua", "pedra", "vidro", "planta", "lirio", "preto", "tapete", "terra"):
+    for nome in ("piso", "tabua", "leito", "agua", "pedra", "vidro", "planta", "lirio", "preto", "tapete", "terra"):
         if nome not in b.q: continue
         shapes.append((f"polygon{len(shapes)}", 6, b.dl(nome))); draws.append((idx[nome], len(shapes) - 1))
     p["materials"] = (mats, [tuple(t) for t in texb], [tuple(t) for t in palb])
