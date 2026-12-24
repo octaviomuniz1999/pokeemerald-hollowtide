@@ -40,7 +40,7 @@ Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
 - Aprovado pelo testador em 24/12, entra na próxima cópia: casas de portão visíveis (Route 4 e Route 9 a oeste, Passway a
   leste), estrada da Route 1 até Harvestvale, 10 pontes de tábuas e fundos dos morros e prédios no nível da rua. Fica
   para a nova Ferralia a casa do lado leste da cidade, e para a montanha as saídas norte da Passway e sul da Storm Trail.
-- Com o testador: placa leste de Ferralia e fala do Vessel.
+- Aprovado em 24/12: placa leste de Ferralia, fala do Vessel e verificador de treinadores repetidos ou fortes demais.
 - `mapas` (1): nova Ferralia aprovada pelo diretor, em construção (etapa A mapa; etapa B pessoas, cena, trens e saves).
 - `mapas` (2): paredes invisíveis (prédios, depois beiras de morro) e jogador que some atrás dos prédios.
 - `mapas`, depois: montanha afastada, casa de portão Passway | Storm Trail, boca de caverna no cume, morros sem fundo, pedras

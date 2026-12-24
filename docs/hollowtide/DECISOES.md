@@ -1335,3 +1335,16 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - A água dos canais corre com a animação oficial das rotas do HeartGold (área 52, animação 0); o canal seco fica parado.
   Só o ginásio do Nevard usa essa área. Conferência: `check_agua.py`.
 - _Por quê:_ pedido do diretor ao aprovar o ginásio.
+
+## 23/12/2026 — Saída leste de Ferralia (o diretor ficou 5 minutos procurando a saída depois do Vessel)
+- Placa leste (a da `Palm101_Route4Sign`): com a insígnia do Vessel (`BADGE_PLAIN`) mostra só "East Line - Route 4";
+  sem ela continua a fala de estrada fechada. Texto novo no fim do banco 581 (mensagem 48).
+- Vessel, ao entregar a insígnia: a explicação termina com "The east road to Route 4 is open now." (nova página
+  depois de "keep your ears open on the road ahead.").
+- Textos próprios, sem base no GBA (diretor, 23/12: o GBA agora é só esqueleto). Teste: `qa_ferralia_saida.py` (ROM
+  visual): placa sem a insígnia, luta com o Vessel e as páginas da entrega, placa com a insígnia; os três textos são
+  conferidos também na ROM.
+- Junto: `check_treinadores.py` (na regressão, ROM de conteúdo) lê a ROM final e acusa a mesma vaga de treinador em
+  dois lugares de Lunia e o treinador comum acima do líder do mapa ou mais de 6 níveis acima dos outros. Na ROM de
+  antes do Jared acusa o ginásio de Pillarton (vaga 460, Nv. 44); na corrigida passa.
+- _Por quê:_ pedido do diretor (jogador perdido depois de uma insígnia).

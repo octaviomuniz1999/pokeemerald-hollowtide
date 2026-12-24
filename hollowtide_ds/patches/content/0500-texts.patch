@@ -1418,6 +1418,13 @@
  Hey, brat! You don’t belong here!\fGet lost!
  Hey, hey!\nI’ve got this covered!\rWhy don’t you go to the Radio Tower?
  Friendship with Pokémon?\rThat makes me laugh!
+@@ -45,3 +45,5 @@
+ Be Careful!\nGet Off Your Bike in the Tunnel
+ The Global Terminal\rAn Amazing and Completely\nGlobal Terminal!\n
+ Goldenrod Flower Shop\rA Small Shop Providing\nLots of Beauty
++
++East Line - Route 4
+\ No newline at end of file
 --- a/data/text/custom/582.txt
 +++ b/data/text/custom/582.txt
 @@ -1,12 +1,12 @@
@@ -1431,7 +1438,7 @@
 -Whitney: It’s Attract!\nIt makes full use of a Pokémon’s charm.\rIsn’t it just perfect for a cutie\nlike me?\fThat’s right!\rI heard that this thing called the\nPokéathlon Dome is now open right next\fto the National Park.\rYou should go try it, since you’re\nso good at battling with your Pokémon!
 -Whitney: Ah, that was a good cry!\rCome for a visit again! Bye-bye!
 +So you found the cargo they stole\nfrom my yard. I owe you one.\rBut a debt doesn’t buy a Badge.\nSteel is honest: it bends only\runder real pressure.\nI’m Vessel, Leader of Ferralia Gym.\rLet’s hear how your team rings!
-+{STRVAR_1 3, 0, 0} received the Resonance\nBadge from Vessel.\rThe Resonance Badge proves you\ncan hear what steel is saying.\rWear it with pride, and keep your\nears open on the road ahead.
++{STRVAR_1 3, 0, 0} received the Resonance\nBadge from Vessel.\rThe Resonance Badge proves you\ncan hear what steel is saying.\rWear it with pride, and keep your\nears open on the road ahead.\rThe east road to Route 4 is open now.
 +That TM is Flash Cannon, a beam\nof pure steel light.\rIt may lower the target’s Sp. Def.\nMake it sing!
 +The rails carry more than cargo.\nThey carry the city’s heartbeat.\rTeam Palm wants to bend them to\nits will. Don’t let them.
 +Hey, how’s it going, future\nChampion {STRVAR_1 3, 0, 0}?\rVessel, the Leader of Ferralia\nGym, uses Steel-type Pokémon.\rSteel shrugs off a lot of\nattacks, but Fire and Fighting\rmoves melt right through it!\rGo for it!

@@ -648,7 +648,9 @@
   "19": {
    "gba": "Palm101_GymFan_Text",
    "_por_que": "Ferralia (25/11): patio de cargas e ginasio do GBA: a porta do ginasio, fechada ate o patio (no GBA era um metatile de porta fechada, sem fala; aqui a fala do fa explica)"
-  }
+  },
+  "48": "East Line - Route 4",
+  "_48_por_que": "23/12 (diretor: 5 minutos procurando a saida de Ferralia depois do Vessel): a placa leste, com a insignia do Vessel, diz so o destino; sem ela continua a 12 (estrada fechada). Texto proprio (o GBA agora e so esqueleto). Mensagem nova no fim do banco (a 20 e de um recruta de Goldenrod, ainda usada pelo script)."
  },
  "582": {
   "_": "ginasio de Ferralia (interior do ginasio de Goldenrod, scripts 886)",
@@ -661,7 +663,13 @@
     "MauvilleCity_Gym_Text_ReceivedDynamoBadge",
     "MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis"
    ],
-   "_por_que": "Ferralia (25/11): patio de cargas e ginasio do GBA"
+   "_por_que": "Ferralia (25/11): patio de cargas e ginasio do GBA. 23/12: o diretor ficou 5 minutos procurando a saida depois do Vessel; a explicacao da insignia termina dizendo que a estrada leste abriu (texto proprio)",
+   "replace": [
+    [
+     "ears open on the road ahead.",
+     "ears open on the road ahead.\\rThe east road to Route 4 is open now."
+    ]
+   ]
   },
   "3": {
    "gba": "MauvilleCity_Gym_Text_ExplainShockWave",

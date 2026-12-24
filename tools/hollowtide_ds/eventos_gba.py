@@ -1930,7 +1930,7 @@ def main(hg, out):
               ("003", npc, 3, "Palm101_FountainKid"), ("004", npc, 4, "Palm101_Commuter"), ("005", npc, 5, "Palm101_Resident"),
               ("006", npc, 6, "Palm101_HQGuard"), ("007", npc, 7, "Palm101_ParkLady"),
               ("019", placa, 8, "Palm101_CitySign"), ("020", placa, 9, "Palm101_GymSign"), ("021", placa, 10, "Palm101_HQSign"),
-              ("022", placa, 11, "Palm101_YardSign"), ("023", placa, 12, "Palm101_Route4Sign"),
+              ("022", placa, 11, "Palm101_YardSign"),
               ("024", placa, 13, "porta trancada (Palm280_DoorLocked)"), ("025", placa, 15, "placa do plato da Route 3")]
     for n, f, k, nota in trocas:
         a = new.index(f"scr_seq_T25_{n}:\n")
@@ -1947,6 +1947,12 @@ def main(hg, out):
                 "\treleaseall\n\tend\n_HT_VesselThanks:\n\tnpc_msg 17\n\twait_button\n\tclosemsg\n"
                 "\tsetflag FLAG_HT_FERRALIA_CARGO_DONE\n\thide_person obj_T25_rocketm_6\n\thide_person obj_T25_rocketm_11\n"
                 "\thide_person obj_T25_rocketm_8\n\treleaseall\n\tend\n"),
+        # placa leste (Palm101_Route4Sign), 23/12 (diretor ficou 5 min procurando a saida): com a insignia do Vessel
+        # (BADGE_PLAIN) diz so "East Line - Route 4" (msg 48); sem ela, a fala do GBA (estrada fechada)
+        "023": ("scr_seq_T25_023:   // Ferralia: placa leste (Palm101_Route4Sign)\n\tplay_se SEQ_SE_DP_SELECT\n\tlockall\n"
+                "\tcheck_badge BADGE_PLAIN, VAR_SPECIAL_RESULT\n\tcompare VAR_SPECIAL_RESULT, 1\n"
+                "\tgoto_if_eq _HT_Route4SignOpen\n\tnpc_msg 12\n\tgoto _HT_Route4SignEnd\n_HT_Route4SignOpen:\n"
+                "\tnpc_msg 48\n_HT_Route4SignEnd:\n\twait_button\n\tclosemsg\n\treleaseall\n\tend\n"),
         # fa do ginasio (Palm101_GymFan): a fala muda depois do patio
         "002": ("scr_seq_T25_002:   // Ferralia: fa do ginasio (Palm101_GymFan)\n\tplay_se SEQ_SE_DP_SELECT\n\tlockall\n"
                 "\tfaceplayer\n\tgoto_if_set FLAG_HT_FERRALIA_CARGO_DONE, _HT_GymFanOpen\n\tnpc_msg 2\n\twait_button\n"

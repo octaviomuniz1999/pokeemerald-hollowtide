@@ -223,7 +223,7 @@
  
  _04B9:
  	compare VAR_TEMP_x4000, 355
-@@ -716,68 +683,79 @@
+@@ -716,68 +683,86 @@
  	step 14, 4
  	step 32, 1
  	step_end
@@ -325,10 +325,17 @@
 +	releaseall
 +	end
 +
-+scr_seq_T25_023:   // Ferralia: Palm101_Route4Sign
++scr_seq_T25_023:   // Ferralia: placa leste (Palm101_Route4Sign)
 +	play_se SEQ_SE_DP_SELECT
 +	lockall
++	check_badge BADGE_PLAIN, VAR_SPECIAL_RESULT
++	compare VAR_SPECIAL_RESULT, 1
++	goto_if_eq _HT_Route4SignOpen
 +	npc_msg 12
++	goto _HT_Route4SignEnd
++_HT_Route4SignOpen:
++	npc_msg 48
++_HT_Route4SignEnd:
 +	wait_button
 +	closemsg
 +	releaseall
@@ -365,7 +372,7 @@
  	end
  
  scr_seq_T25_027:
-@@ -804,3 +782,11 @@
+@@ -804,3 +789,11 @@
  	callstd std_signpost
  	end
  	.balign 4
