@@ -72,6 +72,24 @@ def tileset(rom_alvo):
         area.tex[i] = (slot, (area.tex[i][1][0] & ~(1 << 29), area.tex[i][1][1]))
         pal_doadas.append((novo_pal, dd.pal_bytes(pnome), dict(dd.pal)[pnome][1]))
         flag_pal[novo_pal] = dict(dd.pal)[pnome][1]
+    # Flores animadas oficiais (23/12): flower01 e flower02 do HGSS (conjunto 2), no lugar de t_j_mark e t_j_kadan1 (128 B, mesmo
+    # formato, sem uso na estufa); o nome muda para o da flor, e o HGSS (a/1/3/9) troca os 3 quadros dela sozinho.
+    #   (textura do conjunto 52, textura oficial, paleta oficial, paleta do conjunto 52)
+    FLORES = (("t_j_mark", "flower01", "flower01", "t_j_mark_pl"), ("t_j_kadan1", "flower02", "flower02", "t_j_kadan1_pl"))
+    _, d2 = nsbtx.parse_file(bytes(A.files[2]))
+    for slot, nome, pnome, pslot in FLORES:
+        nomes = [n for n, _ in area.tex]
+        i = nomes.index(slot) if slot in nomes else nomes.index(nome)
+        params, extra, data = d2.tex_bytes(nome)
+        off = (area.tex[i][1][0] & 0xFFFF) << 3
+        assert len(data) == nsbtx.tex_size(area.tex[i][1][0]) == 128
+        texraw[off:off + len(data)] = data
+        area.tex[i] = (nome, ((area.tex[i][1][0] & 0xFFFF) | (params & ~0xFFFF), extra))
+        pn = [n for n, _ in area.pal]; j = pn.index(pslot) if pslot in pn else pn.index(pnome)
+        po = area.pal[j][1][0] << 3; pdata = d2.pal_bytes(pnome)
+        assert len(pdata) == len(area.pal_bytes(pn[j])) == 16
+        palraw[po:po + 16] = pdata
+        area.pal[j] = (pnome, (area.pal[j][1][0], 0))
     pond_pal = don.pal_bytes("pond_on")
     for name, data in (("pond_on", pond_pal),) + tuple((n, d) for n, d, _ in pal_doadas):
         if name not in pal:

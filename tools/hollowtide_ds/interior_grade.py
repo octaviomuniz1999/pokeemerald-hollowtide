@@ -42,7 +42,7 @@ GRADE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../hollowti
 MATS = {"piso": ("t_j_kabe1", "ht_piso"), "tabua": ("t_j_hana2", "ht_madeira"), "pedra": ("t_j_slope", "ht_tijolo"),
         "vidro": ("t_j_karten", "ht_vidro"), "planta": ("t_j_ueki", "t_j_ueki_pl"),
         "tapete": ("t_j_fuch", "ht_tapete"), "terra": ("t_j_kabe2", "ht_terra"), "lirio": ("t_j_hana3", "t_j_hana3_pl"),
-        "agua": ("pond_on", "pond_on"), "leito": ("t_j_kabe2", "ht_terra"),
+        "agua": ("pond_on", "pond_on"), "flor1": ("flower01", "flower01"), "flor2": ("flower02", "flower02"), "leito": ("t_j_kabe2", "ht_terra"),
         "preto": ("h_kage", "h_kage_pl")}
 
 
@@ -304,8 +304,8 @@ def desenhar(c, b):
                     cx, cz = X0 + r - ov + sw / 2 + stw * i, Z0 + r - ov + sd / 2 + std * j
                     yb = ys + 0.01 + 0.02 * j + 0.004 * i                                # sempre abaixo do aro (ytop); a fileira da frente cobre o pe da de tras
                     b.chao_obj("planta", cx, cz, sw, yb, cor(30), (0, 7, 18, 21), d=sd)
-                    if (i + j) % 2 == 0: b.chao_obj("planta", cx + sw * 0.17, cz - sd * 0.1, sw * 0.34, yb + 0.008, TOPO,
-                                                     (21, 1, 31, 11) if (i // 2 + j // 2) % 2 else (21, 12, 31, 22), d=sd * 0.3)
+                    if (i + j) % 2 == 0: b.chao_obj("flor1" if (i // 2 + j // 2) % 2 else "flor2", cx + sw * 0.17, cz - sd * 0.1, sw * 0.5,
+                                                     yb + 0.008, TOPO, (0, 0, 16, 16), d=sw * 0.5)       # flores oficiais animadas (flower01 / flower02)
     # --- palco: bordas
     ps = [(x, z) for z, row in enumerate(c.rows) for x, ch in enumerate(row) if ch == "P"]
     if ps:
@@ -414,6 +414,10 @@ def bloco(original, z0, abertas, rows=None):
     mats = list(mats); texb = [list(t) for t in texb]; palb = [list(t) for t in palb]
     shapes, draws = [], []
     idx = {}
+    for lst, velho, novo in ((texb, "t_j_mark", "flower01"), (palb, "t_j_mark_pl", "flower01"),       # texturas trocadas em comportas.tileset
+                             (texb, "t_j_kadan1", "flower02"), (palb, "t_j_kadan1_pl", "flower02")):
+        for e in lst:
+            if e[0] == velho: e[0] = novo
     for nome, (tex, pal) in MATS.items():
         if nome not in b.q: continue
         if nome == "agua":                                      # no lugar do material AGUA_POS (anima; ver acima)
@@ -428,7 +432,7 @@ def bloco(original, z0, abertas, rows=None):
             if e: e[1].append(k)
             else: lst.append([n, [k], 0])
     # ordem de desenho: chao e agua antes, depois o resto (os quads de cima ficam na frente por profundidade)
-    for nome in ("piso", "tabua", "leito", "agua", "pedra", "vidro", "planta", "lirio", "preto", "tapete", "terra"):
+    for nome in ("piso", "tabua", "leito", "agua", "pedra", "vidro", "planta", "flor1", "flor2", "lirio", "preto", "tapete", "terra"):
         if nome not in b.q: continue
         shapes.append((f"polygon{len(shapes)}", 6, b.dl(nome))); draws.append((idx[nome], len(shapes) - 1))
     assert all(k >= ANIM_POS or (nome == "agua" and k == AGUA_POS) for nome, k in idx.items()), \

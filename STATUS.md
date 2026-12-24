@@ -47,8 +47,8 @@ Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   e costa.
 - `programador`: prédios que não carregam ao entrar a pé; depois frases dos líderes, placas e cinco vendedores (aprovados),
   NPCs que surgem do nada e 3 lutas obrigatórias no Nevard.
-- Água animada da estufa do Nevard: aprovada pelo testador (23/12), entra na próxima cópia. Flores animadas: prontas e
-  corretas, o diretor escolhe.
+- Água e flores animadas da estufa do Nevard: aprovadas pelo testador, entram na próxima cópia (flores: escolha do
+  diretor, 24/12).
 - Varredura do `terreno`: parte 1 pronta (mapas externos). Faltam a conferência na tela da Route 4 em diante e os interiores.
 - Save da 1ª cópia de 23/12 continua na 23b (testado por CONTINUE em 6 saves). Save de 18/12: não testado.
 - Defeito da 23b já corrigido (vale a partir da 23c): cercas longas bloqueavam sem aparecer.

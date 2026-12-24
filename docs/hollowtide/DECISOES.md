@@ -1348,3 +1348,10 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   dois lugares de Lunia e o treinador comum acima do líder do mapa ou mais de 6 níveis acima dos outros. Na ROM de
   antes do Jared acusa o ginásio de Pillarton (vaga 460, Nv. 44); na corrigida passa.
 - _Por quê:_ pedido do diretor (jogador perdido depois de uma insígnia).
+
+## 24/12/2026 — Flores animadas no Nevard e mar aberto com escurecimento (diretor: "pode sim, animadas")
+- **Estufa do Nevard:** os canteiros usam as flores das rotas do HeartGold (`flower01`, `flower02`), com a animação oficial, no
+  lugar das flores paradas. Só o conjunto de texturas 52, usado só pelo ginásio.
+- **Mar com Surf (depois da Nami):** Breezeport, Passway e Tidemouth continuam ligadas pela água, com um escurecimento curto
+  da tela no meio do mar, para o jogo carregar os prédios da região de destino.
+- _Por quê:_ movimento nas plantas, pedido ao aprovar o ginásio; as três regiões não cabem juntas na memória do jogo.
