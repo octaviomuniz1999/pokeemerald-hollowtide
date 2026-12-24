@@ -41,12 +41,15 @@ Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   leste), estrada da Route 1 até Harvestvale, 10 pontes de tábuas e fundos dos morros e prédios no nível da rua. Fica
   para a nova Ferralia a casa do lado leste da cidade, e para a montanha as saídas norte da Passway e sul da Storm Trail.
 - Aprovado em 24/12: placa leste de Ferralia, fala do Vessel e verificador de treinadores repetidos ou fortes demais.
-- `mapas` (1): nova Ferralia aprovada pelo diretor, em construção (etapa A mapa; etapa B pessoas, cena, trens e saves).
-- `mapas` (2): paredes invisíveis (prédios, depois beiras de morro) e jogador que some atrás dos prédios.
-- `mapas`, depois: montanha afastada, casa de portão Passway | Storm Trail, boca de caverna no cume, morros sem fundo, pedras
-  e costa.
-- `programador`: prédios que não carregam ao entrar a pé; depois frases dos líderes, placas e cinco vendedores (aprovados),
-  NPCs que surgem do nada e 3 lutas obrigatórias no Nevard.
+- Cópia 24 PROVISÓRIA (24/12, SHA-1 cd7981b4…) aprovada pelo testador: água e flores do Nevard, portões, pontes, placa de
+  Ferralia e prédios que aparecem ao entrar a pé. Regressão completa ainda por fazer.
+- Na fila do testador: paredes invisíveis em volta dos prédios (519 -> 54) e a nova Ferralia.
+- Nova Ferralia: mapa pronto (etapa A). `programador` na etapa B: falas, cena do pátio, trens e saves antigos.
+- `programador` (2): frases dos líderes, placas, cinco vendedores e 3 lutas obrigatórias no Nevard; depois escurecimento no
+  mar com Surf (aprovado) e NPCs que surgem do nada.
+- `mapas`, na fila: placas no lugar das caixas de correio (aprovado), beiras de morro com parede invisível (853), canto
+  nordeste de Breezeport e mar vazio com marcação errada, montanha afastada, casa de portão Passway | Storm Trail, boca de
+  caverna no cume, morros sem fundo, pedras e costa.
 - Água e flores animadas da estufa do Nevard: aprovadas pelo testador, entram na próxima cópia (flores: escolha do
   diretor, 24/12).
 - Varredura do `terreno`: parte 1 pronta (mapas externos). Faltam a conferência na tela da Route 4 em diante e os interiores.

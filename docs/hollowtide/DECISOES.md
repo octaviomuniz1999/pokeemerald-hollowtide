@@ -1349,9 +1349,36 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   antes do Jared acusa o ginásio de Pillarton (vaga 460, Nv. 44); na corrigida passa.
 - _Por quê:_ pedido do diretor (jogador perdido depois de uma insígnia).
 
+## 23/12/2026 — Construções nas divisas a pé (defeito do diretor: "todas as construçoes estao invisiveis")
+- **Causa:** o HeartGold só lê a lista de construções da área (e as texturas de chão dela) quando o campo é montado: warp,
+  CONTINUE, volta de luta ou da mochila. Cruzando a divisa andando, a lista antiga continua, e o prédio que não está nela
+  vira pedaços laranja.
+- **Correção, sem tela preta:** as listas de uma região ligada a pé agora são iguais e têm só o que se vê dela.
+  Região 1: Dawnmere a Breezeport e Route 3. Região 2: Route 4 a Passway. Região 3: Route 9 a Route 11. Saem os modelos
+  do HGSS sem uso em Lunia (nenhum interior usa essas listas). `land.json`: `modelos_area` com `listas` e `modelos`.
+  - A Route 4 e a Route 9 dividiam a lista com cidades de outra região. Ganham uma área própria (3 e 4, sem uso em Lunia),
+    com o mesmo chão de antes (`areas` no `land.json`, `area` no `headers.json`).
+  - As texturas de chão que faltavam para quem vem de longe entram em `texturas_area` (lagoa, rio, onda, calçada).
+- **Junção com as pontes (24/12):** as tábuas (`bridge_b`, `bridge_c`) entram também no chão das áreas 7, 10, 13 e 15, que
+  as veem de longe; da lista de Ferralia saem quatro modelos sem uso (32 a 35), para caber no teto de texturas.
+- **Limite achado (o travamento de Voltara de 03/12):** o HGSS aceita no máximo 3 modelos com luz de dia e noite por
+  lista. Com 4, a animação da porta fica sem vaga, e o jogador sai da casa sem poder andar. Por isso os 6 postes de
+  Tidemouth passam a ser o mesmo modelo dos de Voltara (`ko_light`, igual na tela; `trocar_modelos` no `land.json`).
+- **Pendente, com o diretor:** o canto nordeste de Breezeport (header da Route 11), onde somar as duas regiões estoura a
+  memória do campo (medido: 5 KB livres e o jogo quebra), e o mar com Surf, que liga as três regiões.
+- **Testes:** `check_construcoes.py` refeito (regiões, chão, memória e luzes), `listas_construcoes.py` (tabela por região) e
+  `qa_divisas.py` (cruza cada divisa andando, nos dois sentidos, e compara com o warp; `--vida`: porta, mochila, luta,
+  SAVE e CONTINUE depois do cruzamento).
+- _Por quê:_ defeito; os testes antigos chegavam às cidades por warp e não viam o problema.
+
 ## 24/12/2026 — Flores animadas no Nevard e mar aberto com escurecimento (diretor: "pode sim, animadas")
 - **Estufa do Nevard:** os canteiros usam as flores das rotas do HeartGold (`flower01`, `flower02`), com a animação oficial, no
   lugar das flores paradas. Só o conjunto de texturas 52, usado só pelo ginásio.
 - **Mar com Surf (depois da Nami):** Breezeport, Passway e Tidemouth continuam ligadas pela água, com um escurecimento curto
   da tela no meio do mar, para o jogo carregar os prédios da região de destino.
 - _Por quê:_ movimento nas plantas, pedido ao aprovar o ginásio; as três regiões não cabem juntas na memória do jogo.
+
+## 24/12/2026 — Placas no lugar das caixas de correio (diretor: "pode")
+- Dawnmere, Harvestvale, Breezeport, Route 1 e Route 2 usavam a caixa de correio vermelha como placa. Passam a usar as
+  placas oficiais do HeartGold (madeira ou metal), como na nova Ferralia. Textos e posições não mudam.
+- _Por quê:_ caixa de correio não se lê como placa.

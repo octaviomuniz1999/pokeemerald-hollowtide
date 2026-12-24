@@ -40,42 +40,117 @@
   "padrao": 60,
   "modelos_area": [
    {
-    "lista": 0,
-    "acrescentar": [
-     314,
+    "listas": [
+     0,
+     6
+    ],
+    "modelos": [
+     15,
+     16,
+     20,
+     22,
+     24,
+     25,
+     30,
+     37,
+     38,
+     39,
+     40,
+     41,
      45,
-     113,
-     115,
-     248,
+     50,
      79,
-     87
+     87,
+     102,
+     103,
+     105,
+     109,
+     110,
+     111,
+     113,
+     114,
+     115,
+     116,
+     118,
+     120,
+     248,
+     314
     ],
-    "remover": [
-     21,
-     23,
-     26,
-     27,
-     28,
-     29,
-     33,
-     34,
-     35,
-     36,
-     51,
-     52,
-     53,
-     150
-    ],
-    "_por_que": "lista 0 (area 2): saem os modelos que so os mapas antigos do prototipo usavam (New Bark, Cherrygrove, Routes 29-31, hoje inalcancaveis); ficam os de Lunia e os das Routes 26/27. As texturas sao do conjunto a/0/7/0 da lista, que tem teto de memoria: o espaco liberado recebe as texturas dos modelos de fora (nsbtx.py). O poste de Olivine (as_light, 0xF8) tambem: o lampiao da Route 2 fica numa celula de Breezeport mas e visto das celulas da Route 2 (check_construcoes.py). Ferralia (25/11): o cassino (ko_game) e a casa do avaliador (ko_seimei) da borda leste de Ferralia aparecem das celulas da Route 1, de Harvestvale e da Route 2 (check_construcoes.py)"
+    "_por_que": "23/12 (defeito do diretor: \"todas as construcoes estao invisiveis\"): o HGSS so le a lista de construcoes quando o campo e montado (warp, CONTINUE, volta de luta ou da mochila); quem cruza a divisa andando segue com a lista de antes. Por isso todas as listas de uma regiao ligada a pe tem os mesmos modelos: os que se veem dela (listas_construcoes.py). Regiao 1: Dawnmere, Route 1, Harvestvale, Route 2, Breezeport e Route 3 (areas 2 e 7). Saem os modelos de Johto sem uso em Lunia (nenhum interior usa estas listas). 0x4F e 0x57 (ko_game, ko_seimei) sao predios da borda leste de Ferralia vistos dali; podem sair quando Ferralia ficar isolada"
    },
    {
-    "lista": 6,
-    "acrescentar": [
-     37,
-     50,
-     248
+    "listas": [
+     10,
+     12,
+     13,
+     14,
+     2
     ],
-    "_por_que": "auditoria de acabamento 25/11: a casa de porta trancada da Route 2 (0x25) e a porta dela (0x32) ficam num bloco com o header de Breezeport (lista 6, area de Olivine); sem os modelos na lista 6 a casa sumia quando o jogador chegava perto (check_construcoes.py); o poste de Olivine (as_light, 0xF8) entra nos lampioes de Breezeport, que eram tiles bloqueados sem modelo"
+    "modelos": [
+     15,
+     16,
+     24,
+     30,
+     31,
+     36,
+     39,
+     40,
+     41,
+     76,
+     95,
+     165,
+     215,
+     218,
+     219,
+     221,
+     242,
+     244,
+     245,
+     247,
+     248,
+     256,
+     258,
+     259,
+     260,
+     276,
+     284,
+     286
+    ],
+    "_por_que": "23/12 (defeito do diretor: \"todas as construcoes estao invisiveis\"): o HGSS so le a lista de construcoes quando o campo e montado (warp, CONTINUE, volta de luta ou da mochila); quem cruza a divisa andando segue com a lista de antes. Por isso todas as listas de uma regiao ligada a pe tem os mesmos modelos: os que se veem dela (listas_construcoes.py). Regiao 2: Route 4, Tradepost, Routes 5, 12 e 6, Pillarton, Serenia, Routes 7, 13 e 8, Horizon e Passway (areas 11, 13, 14, 15 e a area 3, da Route 4). gate_b (0x24) e kn_gate_b (0xF7) sao das casas de portao da Route 4 oeste e da Passway leste (frente dos mapas)"
+   },
+   {
+    "listas": [
+     11,
+     17,
+     3
+    ],
+    "modelos": [
+     15,
+     16,
+     29,
+     31,
+     33,
+     39,
+     40,
+     95,
+     215,
+     218,
+     219,
+     221,
+     242,
+     247,
+     250,
+     251,
+     254,
+     256,
+     257,
+     258,
+     259,
+     260,
+     261,
+     290
+    ],
+    "_por_que": "23/12 (defeito do diretor: \"todas as construcoes estao invisiveis\"): o HGSS so le a lista de construcoes quando o campo e montado (warp, CONTINUE, volta de luta ou da mochila); quem cruza a divisa andando segue com a lista de antes. Por isso todas as listas de uma regiao ligada a pe tem os mesmos modelos: os que se veem dela (listas_construcoes.py). Regiao 3: Route 9, Voltara, Route 10, Tidemouth e Route 11 (areas 12, 18 e a area 4, da Route 9). kn_gate_b (0xF7) e da casa de portao da Route 9 oeste. A lista 17 tambem e carregada no canto nordeste de Breezeport (celula 5,5, header da Route 11): somar ali os modelos da regiao 1 (50 modelos, 312 692 bytes) estourou a memoria do campo (5 KB livres, instrucao invalida), entao esse canto fica pendente (check_construcoes.py)"
    },
    {
     "lista": 4,
@@ -83,79 +158,13 @@
      45,
      115
     ],
-    "_por_que": "Ferralia (25/11): o ginasio (hw_gym) e a barraca (as_bench) da borda oeste de Harvestvale ficam a uns 7 tiles da borda leste de Ferralia e aparecem na tela de quem esta la (lista 4 = Goldenrod); check_construcoes.py"
-   },
-   {
-    "lista": 10,
-    "acrescentar": [
-     256,
-     260,
-     258,
-     259,
-     95,
-     76
-    ],
     "remover": [
-     217,
-     119,
-     222,
-     223,
-     225,
-     290
+     32,
+     33,
+     34,
+     35
     ],
-    "_por_que": "30/11: Tradepost (header de Vermilion, area 11, lista 10): entram a estacao e a casa grande de Saffron (ybc_lnr, ybc_mmc e as portas) e o poste de Goldenrod (ko_light, os lampioes do tileset de Rustboro); saem os modelos de Vermilion que Lunia nao usa (fa-clube, terminal do porto, ginasio, iate, portas e placa deles, escada do metro) para caber no conjunto de texturas; 01/12: Pillarton traz de volta o ginasio e o terminal de Vermilion (ginasio do Tchum e usina da represa) e acrescenta o predio alto de Goldenrod (ko_depart, o predio de apartamentos)"
-   },
-   {
-    "lista": 14,
-    "acrescentar": [
-     248
-    ],
-    "_por_que": "01/12: Horizon (header de Celadon, area 15, lista 14): entra o poste de Olivine (as_light, 0xF8) para os lampioes do tileset de Lilycove, como em Breezeport"
-   },
-   {
-    "lista": 12,
-    "acrescentar": [
-     41,
-     24,
-     245,
-     248,
-     95,
-     254,
-     258,
-     259
-    ],
-    "_por_que": "01/12: a faixa de baixo de Horizon cai nas celulas da Route 7 (header 17, area 13, lista 12): as casas de Kanto (kn_h01, 0x29) e a porta delas (wk_door1, 0x18), o ginasio de Celadon (ta_gym, 0xF5) e o poste de Olivine (as_light, 0xF8) sao vistos de la (check_construcoes.py). Voltara (03/12): a borda oeste de Voltara (celulas 7,1-7,2, header de Saffron) e vista das celulas da Route 9 (header 18, lista 12): o poste de Goldenrod (ko_light, 0x5F), o predio alto e a casa grande de Saffron (ybc_h04 0xFE, ybc_mmc 0x102) e a porta dela (ybc_dor1, 0x103)"
-   },
-   {
-    "lista": 11,
-    "acrescentar": [
-     95
-    ],
-    "remover": [
-     246,
-     247,
-     252,
-     253,
-     255,
-     330
-    ],
-    "_por_que": "Voltara (03/12): o poste de Goldenrod (ko_light), que Ferralia ja usa para as bases de lampiao do tileset Rustboro, tambem nas ruas de Voltara (header de Saffron, lista 11). Etapa 3 (03/12): com o poste a mais, a lista 11 travava o jogo na saida de toda porta de Voltara (o jogador saia e nada mais andava; o letreiro do nome ficava na tela). Saem os modelos de Saffron que os blocos de Voltara nao usam (os portoes de Kanto kn_gate_a/b, as casas ybc_h02/h03, o dojo ybc_fgm e o ymbk_sl), como na Tradepost; o poste fica. Conferido no DeSmuME: sem o poste, ou sem os seis, a saida anda. O limite exato da lista nao foi achado (a lista 4 de Ferralia e maior e nao trava)"
-   },
-   {
-    "lista": 17,
-    "acrescentar": [
-     258,
-     259,
-     242,
-     219,
-     16,
-     215,
-     221,
-     218,
-     248,
-     290
-    ],
-    "_por_que": "03/12 (Tidemouth, header de Cinnabar, area 18): a lista 17 (Pallet, Cinnabar, Route 19) so tem o Centro e o Mart dos predios de Tidemouth. Entram a casa grande de Saffron e a porta dela (motel), a loja de departamentos de Celadon (Grand Hotel), o ginasio de Vermilion e a porta de ginasio, a casa de Vermilion e a porta dela, o terminal do porto de Vermilion e o poste de Olivine (lampioes do GBA). (09/12, Route 11, header da Route 21 de Kanto, a mesma area 18) entra a entrada do Underground de Kanto (kn_chika), a boca do tunel da Liga"
+    "_por_que": "23/12: saem 32 a 35 (sem uso em Lunia) para as tabuas das pontes caberem no teto de texturas. Ferralia (25/11): o ginasio (hw_gym) e a barraca (as_bench) da borda oeste de Harvestvale ficam a uns 7 tiles da borda leste de Ferralia e aparecem na tela de quem esta la (lista 4 = Goldenrod); check_construcoes.py"
    },
    {
     "lista": 9,
@@ -166,6 +175,34 @@
      24
     ],
     "_por_que": "09/12 (Liga, header do Indigo Plateau, area 10): a lista 9 ja tem o predio da Liga (pke_league), a porta dele (pke_door1), o portal do caminho (pke_gate) e a placa board_c. Entra a entrada do Underground de Kanto (kn_chika), a saida do tunel da Route 11 na ilha. (17/12, Storm Trail, headers MAP_R28 e MAP_T31 da mesma area) entra o terminal do porto de Vermilion (kbc_port, 0xDA), a usina de Pillarton: ela e vista do pe da trilha (celula 3,11), logo acima de Pillarton (check_construcoes); texturas do conjunto 9: 28,8 -> 30,4 KB, longe do conjunto 6 (52 KB, sem falhas). (17/12, Cap. 12 etapa 1b, crista e cume, header MAP_T31) entram a casa de Kanto (kn_h01, 0x29) e a porta dela (0x18), a cabana da Joy na crista (GBA: casa de telhado vermelho do tileset General, porta 13,37); a boca da caverna do cume usa o kn_chika, que ja esta na lista"
+   }
+  ],
+  "trocar_modelos": [
+   {
+    "de": 248,
+    "por": 95,
+    "headers": [
+     18,
+     59,
+     91,
+     57,
+     93
+    ],
+    "_por_que": "23/12: os lampioes as_light (Olivine) de Tidemouth viram ko_light (Goldenrod), o mesmo poste, que Voltara ja usa. O HGSS so tem vaga para 3 modelos com animacao de dia e noite por lista; a regiao 3 teria 4 (ko_light, as_light, ybc_lnr, ybc_slf) e a animacao da porta ficava sem vaga: o jogador saia da casa e nada mais andava (o travamento de Voltara de 03/12)"
+   }
+  ],
+  "areas": [
+   {
+    "area": 3,
+    "lista": 2,
+    "chao": 5,
+    "_por_que": "23/12: area da Route 4 (header 38), com o chao de Goldenrod (5) e a lista da regiao 2. Antes ela dividia a area 5 com Ferralia, que nao se liga a ela a pe; juntar as duas listas daria 98 KB de texturas, mais do que qualquer area do HGSS. A area 3 (Cherrygrove, Routes 30 e 31) nao existe em Lunia"
+   },
+   {
+    "area": 4,
+    "lista": 3,
+    "chao": 13,
+    "_por_que": "23/12: area da Route 9 (header 18), com o chao da area 13 e a lista da regiao 3. Antes ela dividia a area 13 com Serenia, Route 6 e Route 7, que sao da regiao 2. A area 4 (Violet, Route 32) nao existe em Lunia"
    }
   ],
   "nota": "CP-DS-03B: Dawnmere, Route 1, Harvestvale e Route 2 convertidos dos mapas do GBA (gba2grade.py), a partir da celula (0,0) da matriz 0 (canto superior esquerdo, vazio no HGSS). O desenho fica deslocado (30,21) para que cada celula tenha um mapa so (um header por celula). A Route 2 usa o header R30; o fim dela (linhas 32-47 do GBA) divide a linha de blocos 5 com Breezeport e fica com o header de Breezeport (T26, area 7: doadores de material de Olivine e da Route 39). A borda externa do desenho tem colisao. Os mapas do caminho A ficam nas celulas antigas, sem eventos.",
@@ -590,6 +627,253 @@
      "bridge_c_pl"
     ],
     "_por_que": "23/12 (pontes de madeira): as tabuas da ponte (bridge_b, bridge_c, material do bloco 14) de Tradepost e de Pillarton (area 11), que este conjunto nao tem; vem do conjunto 2 (textura e paleta)"
+   },
+   {
+    "conjunto": 7,
+    "de": 2,
+    "nomes": [
+     "bridge_b",
+     "bridge_b_pl",
+     "bridge_c",
+     "bridge_c_pl"
+    ],
+    "_por_que": "23/12: as tabuas das pontes (bridge_b, bridge_c) vistas por quem chega andando com o chao desta area; vem do conjunto 2 (check_construcoes.py)"
+   },
+   {
+    "conjunto": 10,
+    "de": 2,
+    "nomes": [
+     "bridge_b",
+     "bridge_b_pl",
+     "bridge_c",
+     "bridge_c_pl"
+    ],
+    "_por_que": "23/12: as tabuas das pontes (bridge_b, bridge_c) vistas por quem chega andando com o chao desta area; vem do conjunto 2 (check_construcoes.py)"
+   },
+   {
+    "conjunto": 13,
+    "de": 2,
+    "nomes": [
+     "bridge_b",
+     "bridge_b_pl",
+     "bridge_c",
+     "bridge_c_pl"
+    ],
+    "_por_que": "23/12: as tabuas das pontes (bridge_b, bridge_c) vistas por quem chega andando com o chao desta area; vem do conjunto 2 (check_construcoes.py)"
+   },
+   {
+    "conjunto": 15,
+    "de": 2,
+    "nomes": [
+     "bridge_b",
+     "bridge_b_pl",
+     "bridge_c",
+     "bridge_c_pl"
+    ],
+    "_por_que": "23/12: as tabuas das pontes (bridge_b, bridge_c) vistas por quem chega andando com o chao desta area; vem do conjunto 2 (check_construcoes.py)"
+   },
+   {
+    "conjunto": 5,
+    "de": 11,
+    "nomes": [
+     "swave_p",
+     "swave_p_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 5,
+    "de": 13,
+    "nomes": [
+     "pond_edge",
+     "pond_on",
+     "river",
+     "river_pl",
+     "river_r",
+     "river_r_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 5,
+    "de": 15,
+    "nomes": [
+     "tama_fuch",
+     "tama_fuch_pl",
+     "tama_yuka2",
+     "tama_yuka2_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 7,
+    "de": 2,
+    "nomes": [
+     "pond_edge",
+     "pond_on"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 10,
+    "de": 11,
+    "nomes": [
+     "swave_p",
+     "swave_p_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 10,
+    "de": 13,
+    "nomes": [
+     "river",
+     "river_pl",
+     "river_r",
+     "river_r_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 11,
+    "de": 13,
+    "nomes": [
+     "river",
+     "river_pl",
+     "river_r",
+     "river_r_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 11,
+    "de": 15,
+    "nomes": [
+     "tama_fuch",
+     "tama_fuch_pl",
+     "tama_yuka2",
+     "tama_yuka2_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 12,
+    "de": 13,
+    "nomes": [
+     "pond_edge",
+     "pond_on",
+     "river",
+     "river_pl",
+     "river_r",
+     "river_r_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 12,
+    "de": 18,
+    "nomes": [
+     "slope",
+     "slope_pl",
+     "swave_p",
+     "swave_p_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 13,
+    "de": 11,
+    "nomes": [
+     "swave_p",
+     "swave_p_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 14,
+    "de": 11,
+    "nomes": [
+     "swave_p",
+     "swave_p_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 14,
+    "de": 13,
+    "nomes": [
+     "pond_edge",
+     "pond_on"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 14,
+    "de": 15,
+    "nomes": [
+     "tama_fuch",
+     "tama_fuch_pl",
+     "tama_yuka2",
+     "tama_yuka2_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 15,
+    "de": 11,
+    "nomes": [
+     "fence_a",
+     "fence_a_pl",
+     "swave_p",
+     "swave_p_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 15,
+    "de": 13,
+    "nomes": [
+     "river",
+     "river_pl",
+     "river_r",
+     "river_r_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 18,
+    "de": 13,
+    "nomes": [
+     "pond_edge",
+     "pond_on",
+     "river",
+     "river_pl",
+     "river_r",
+     "river_r_pl"
+    ],
+    "_por_que": "23/12: o conjunto de chao, como a lista de construcoes, so e lido quando o campo e montado; andando desde a area deste conjunto sem trocar de mapa, estas pecas do resto da regiao (listas_construcoes.py) ficavam brancas"
+   },
+   {
+    "conjunto": 2,
+    "de": 13,
+    "nomes": [
+     "river",
+     "river_pl",
+     "river_r",
+     "river_r_pl"
+    ],
+    "_por_que": "23/12: o mesmo (mar de Breezeport: o rio do bloco (6,6) visto da agua)"
+   },
+   {
+    "conjunto": 7,
+    "de": 13,
+    "nomes": [
+     "river",
+     "river_pl",
+     "river_r",
+     "river_r_pl"
+    ],
+    "_por_que": "23/12: o mesmo (mar de Breezeport: o rio do bloco (6,6) visto da agua)"
    }
   ],
   "_route13_por_que": "02/12: Route 13 original (PalmRoute13) a direita da Route 7 (ligacao \"right\", deslocamento 8), header da Route 24 (R24, area 13, a mesma da Route 7), doadores dos blocos da Route 9 e da Route 25 como a Route 7 (137-139, 148 e o 149, que desenha o mar das lagoas). A Route 13 comeca na coluna 230 do desenho: 26 das 40 colunas caem na coluna de celulas 7, que tambem tem as 6 ultimas colunas da Route 7. A celula (7,10) fica com o header da Route 7 (o Colin, treinador da Route 7, esta nela) e os eventos da Route 13 nessa faixa (a placa e a Spell Tag) vao para a zona da Route 7; a celula (7,11) fica com o header da Route 13 e a bola da Pixie Plate da Route 7 (que cai nela) vai para a zona da Route 24",

@@ -20,5 +20,9 @@
  {"header": 76, "encontros": "ENCDATA_UNUSED_045_UNKNOWN_045",
   "_por_que": "23/12: Ferralia (header de Goldenrod, MAP_T25) nao tinha tabela de selvagens (byte +0 = 255) e o mato da cidade nao dava encontro. O GBA tem (gPalmFerralia: grama, taxa 15, Nv. 20-23). A tabela 45 do HGSS (ENCDATA_UNUSED_045_UNKNOWN_045) esta vazia e nenhum header a usa; ela recebe a de Ferralia (map_bindings.json) e o header 76 passa a apontar para ela"},
  {"header": 59, "encontros": "ENCDATA_W19_ROUTE_19",
-  "_por_que": "23/12: as 20 linhas de cima da Route 10 caem nas celulas de Voltara (header de Saffron, MAP_T11, sem tabela: byte +0 = 255; DECISOES 03/12, Route 10), e o mato e o mar delas nao davam encontro. O header 59 passa a usar a tabela da Route 10 (a da Route 19 de Kanto, que ja tem a do GBA). Voltara nao tem mato nem agua no desenho, entao a cidade nao muda"}
+  "_por_que": "23/12: as 20 linhas de cima da Route 10 caem nas celulas de Voltara (header de Saffron, MAP_T11, sem tabela: byte +0 = 255; DECISOES 03/12, Route 10), e o mato e o mar delas nao davam encontro. O header 59 passa a usar a tabela da Route 10 (a da Route 19 de Kanto, que ja tem a do GBA). Voltara nao tem mato nem agua no desenho, entao a cidade nao muda"},
+ {"header": 38, "area": 3,
+  "_por_que": "23/12: Route 4 (MAP_R34) sai da area 5 (a de Ferralia) para a area 3, que land.json (areas) refaz com o mesmo chao e a lista de construcoes da regiao de Tradepost: cruzando a divisa a pe, os predios de Tradepost nao carregavam"},
+ {"header": 18, "area": 4,
+  "_por_que": "23/12: Route 9 (header 18) sai da area 13 (a de Serenia) para a area 4, que land.json (areas) refaz com o mesmo chao e a lista de construcoes da regiao de Voltara"}
 ]

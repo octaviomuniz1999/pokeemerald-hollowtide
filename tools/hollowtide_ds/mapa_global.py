@@ -13,7 +13,11 @@ Entrada no land.json: {"global": "lunia_cap1.txt", "matriz": 0, "celula": [21, 1
                        "modelos_area": {"lista": 0, "acrescentar": [314, 311], "remover": [21]}}
   (modelos_area: construcoes de outras areas acrescentadas a lista a/0/4/3 que a area dos headers usa; formato da lista:
    u16 quantidade + u16 modelos. Pode ser uma lista de entradas, uma por lista de construcoes: um modelo tem de estar
-   na lista de toda celula de onde e visto, senao some da tela; check_construcoes.py confere)
+   na lista de toda celula de onde e visto, senao some da tela; check_construcoes.py confere. Outra forma, para as
+   listas de uma regiao ligada a pe, que tem de ser iguais: {"listas": [0, 6], "modelos": [...]}, o conteudo inteiro)
+  "areas": [{"area": 3, "lista": 2, "chao": 5}]: area (a/0/4/2) sem uso em Lunia refeita com outra lista de construcoes e
+  outro conjunto de chao; o header que passa a usa-la vai no headers.json ("area").
+  "trocar_modelos": [{"de": 248, "por": 95, "headers": [57]}]: objetos das celulas desses headers com outro modelo.
   "doadores_por_header": {"77": [58, 59, ...]}: celulas cujo header e de outra area (Breezeport = Olivine, area 7) usam
   doadores dessa area; "substituir": {"flower02": "flower01", "fence_b": null} para materiais que ela nao tem;
   "substituir_por_header": {"76": {...}} quando cada area precisa da sua troca (Ferralia = Goldenrod).
@@ -152,6 +156,15 @@ def apply_global(rom, narc, entry, base_dir):
     subs = {c: sub_h.get(h, entry.get("substituir") or {}) for c, h in hdr.items() if h in por_header}
     blocks, (nbx, nby) = gerar_blocos(path, entry.get("base", 0), [bytes(f) for f in narc.files], doadores_bloco,
                                       subs, entry.get("barreira", False))
+    for item in entry.get("trocar_modelos", []):          # objeto do desenho com outro modelo oficial, por header da celula
+        n = 0
+        for c, b in blocks.items():
+            if hdr[c] in item["headers"]:
+                ld = Land(b)
+                n += sum(struct.unpack_from("<I", o)[0] == item["de"] for o in ld.objs)
+                ld.objs = [struct.pack("<I", item["por"]) + o[4:] if struct.unpack_from("<I", o)[0] == item["de"] else o for o in ld.objs]
+                blocks[c] = ld.pack()
+        print(f"modelo {item['de']} -> {item['por']}: {n} objeto(s) nos headers {item['headers']}")
     import ndspy.narc
     mid = rom.filenames.idOf("a/0/4/1")
     mnarc = ndspy.narc.NARC(rom.files[mid])
@@ -168,14 +181,21 @@ def apply_global(rom, narc, entry, base_dir):
     mnarc.files[entry["matriz"]] = mt.pack()
     if "modelos_area" in entry:                          # modelos de construcao de outras areas: entram na lista da area
         ma = entry["modelos_area"]
-        for item in (ma if isinstance(ma, list) else [ma]):   # uma entrada por lista de construcoes
-            lst, novos = item["lista"], item["acrescentar"]
-            fora = set(item.get("remover", []))
+        itens = []                                       # uma entrada por lista de construcoes
+        for item in (ma if isinstance(ma, list) else [ma]):
+            itens += [{**item, "lista": k} for k in item["listas"]] if "listas" in item else [item]
+        for item in itens:
+            lst = item["lista"]
             aid = rom.filenames.idOf("a/0/4/3")
             anarc = ndspy.narc.NARC(rom.files[aid])
             f = anarc.files[lst]
             cur = list(struct.unpack_from("<%dH" % (len(f) // 2), f))
-            ids_m = [m for m in cur[1:1 + cur[0]] if m not in fora] + [m for m in novos if m not in cur[1:1 + cur[0]]]
+            tem = cur[1:1 + cur[0]]
+            if "modelos" in item:
+                novos, fora = [m for m in item["modelos"] if m not in tem], set(tem) - set(item["modelos"])
+            else:
+                novos, fora = item["acrescentar"], set(item.get("remover", []))
+            ids_m = [m for m in tem if m not in fora] + [m for m in novos if m not in tem]
             anarc.files[lst] = struct.pack("<%dH" % (len(ids_m) + 1), len(ids_m), *ids_m)
             rom.files[aid] = anarc.save()
             print(f"lista de construcoes {lst}: {cur[0]} -> {len(ids_m)} modelos")
@@ -190,6 +210,14 @@ def apply_global(rom, narc, entry, base_dir):
                                                [bytes(bm.files[m]) for m in ids_m])
             rom.files[tid] = tnarc.save()
             print(f"conjunto de texturas {lst}: +{len(tn)} texturas/paletas dos modelos de fora")
+    if "areas" in entry:                                 # area refeita: lista e chao trocados, o resto (luz) como estava
+        arid = rom.filenames.idOf("a/0/4/2")
+        arnarc = ndspy.narc.NARC(rom.files[arid])
+        for item in entry["areas"]:
+            resto = bytes(arnarc.files[item["area"]])[4:]
+            arnarc.files[item["area"]] = struct.pack("<2H", item["lista"], item["chao"]) + resto
+            print(f"area {item['area']}: lista de construcoes {item['lista']}, chao {item['chao']}")
+        rom.files[arid] = arnarc.save()
     if "texturas_area" in entry:                         # texturas de chao de outra area (conjunto a/0/4/4 da area)
         # o HGSS carrega so o conjunto de texturas de chao da area do header em que o jogador esta: um bloco vizinho
         # de outra area que usa uma textura que esse conjunto nao tem fica branco (Horizon visto da Route 7)
