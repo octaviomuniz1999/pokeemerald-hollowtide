@@ -146,6 +146,18 @@ MODELOS = {
     0xFE: dict(nome="ybc_h04 (predio alto de Saffron, sem entrada)", x0=-2.4, x1=2.4, z0=-2.0, porta=None, dtile=(0, 0)),
     0x101: dict(nome="ybc_slf (Silph Co. de Saffron)", x0=-4.2, x1=4.6, z0=-3.16, porta=(0x105, 0.0, 3.187, 0.0),
                 dtile=(-0.5, 3.125)),
+    # (23/12) casas de portao por fora (diretor: a saida de Ferralia para a Route 4 era uma seta encostada nas arvores,
+    # "erro crasso"). Caixas do cabecalho do nsbmd; posicao medida nos blocos do HGSS: gate_b na Route 31 (bloco 9,
+    # objeto (3, 14): paredes nas colunas x-3..x+2, linhas z-3..z+2; portas 0x6C/0x6D andaveis nas colunas x-4 e x+3,
+    # linhas z-1 e z), kn_gate_b igual na Route 7 (bloco 169); gate_a na saida norte de Goldenrod (bloco 39, objeto
+    # (7, 2,5): paredes nas colunas x-3..x+2, porta sul 0x6E nas colunas x-1 e x, linha z+2,5). As tres ja estao nas
+    # listas de construcoes que usamos (gate_a/gate_b na 4 e na 6, kn_gate_b na 12 e na 14; texturas ja no conjunto)
+    0x23: dict(nome="gate_a (casa de portao norte-sul, saida de Goldenrod para a Route 35)", x0=-3.0, x1=3.25, z0=-4.26,
+               porta=None, dtile=(0, 3.0)),
+    0x24: dict(nome="gate_b (casa de portao leste-oeste, Route 31 / Violet)", x0=-3.75, x1=3.75, z0=-2.75, porta=None,
+               dtile=(0, 3.25)),
+    0xF7: dict(nome="kn_gate_b (casa de portao leste-oeste de Kanto, Route 7 / Saffron)", x0=-3.75, x1=3.75, z0=-2.75,
+               porta=None, dtile=(0, 3.25)),
 }
 # Por mapa: retangulo da construcao no GBA (x0, y0, x1, y1, inclusivo, coordenadas do mapa do GBA), modelo, tile da porta
 # no DS (= warp do GBA, salvo quando o modelo nao deixa) e se a porta e de verdade (warp) ou decorativa; "ajustes" sao
@@ -203,33 +215,40 @@ CONSTRUCOES = {
     # Ferralia (PalmFerralia), header de Goldenrod (T25, area 5): os modelos nativos da area; o warp do GBA vai para o
     # interior de Goldenrod que faz o mesmo papel (eventos_gba.py)
     "Ferralia": [
-        dict(rect=(24, 4, 33, 12), modelo=0x58, porta=(28, 12), warp=True, altura=1, nota="estacao (PALM_STATION_FERRALIA)",
-             ajustes=[((29, 12), "D", "1")]),
-        dict(rect=(60, 4, 68, 8), modelo=0x4F, porta=(64, 8), warp=False, altura=1, nota="predio de porta trancada"),
-        dict(rect=(3, 5, 9, 12), modelo=0x4C, porta=(5, 12), warp=True, altura=1, nota="predio alto (RUSTBORO_CITY_FLAT2_1F)"),
-        dict(rect=(10, 8, 14, 11), modelo=0x51, porta=(12, 11), warp=True, altura=1, nota="casa (RUSTBORO_CITY_HOUSE1)"),
-        dict(rect=(53, 5, 56, 11), modelo=0x65, pos=(55.0, 8.5), porta=None, warp=False, altura=1, nota="predio alto sem porta"),
-        dict(rect=(18, 7, 22, 10), modelo=0x4D, porta=(20, 10), warp=False, altura=1, nota="casa de porta trancada"),
-        dict(rect=(35, 8, 39, 11), modelo=0x51, porta=(37, 11), warp=True, altura=1, nota="casa (RUSTBORO_CITY_HOUSE2)"),
-        dict(rect=(46, 8, 51, 12), modelo=0x50, porta=(49, 12), warp=True, altura=1,
+        # (23/12, fiscal de terreno S7) os trilhos do GBA (70-71, 26 e 32) eram dois buracos andaveis no muro de arvores
+        # da borda leste: o jogador entrava na mata e aparecia o nome de Harvestvale. Viram arvore, como o resto do muro
+        dict(rect=(70, 26, 71, 32), modelo=None, porta=None, warp=False, altura=4, nota="buracos no muro de arvores -> arvore",
+             ajustes=[((x, y), "T", "4") for x in (70, 71) for y in (26, 32)]),
+        # (23/12) altura das plantas = a do chao da vila (1 + ALTURA_BASE 3 = 4; a altura aqui e absoluta, como na Passway
+        # e no Storm). Com altura=1 cada construcao ficava num buraco 3 niveis abaixo da calcada, cercado de paredao
+        # ("barranco" atras e dos lados dos predios); no GBA as plantas ficam no chao da vila
+        dict(rect=(24, 4, 33, 12), modelo=0x58, porta=(28, 12), warp=True, altura=4, nota="estacao (PALM_STATION_FERRALIA)",
+             ajustes=[((29, 12), "D", "4")]),
+        dict(rect=(60, 4, 68, 8), modelo=0x4F, porta=(64, 8), warp=False, altura=4, nota="predio de porta trancada"),
+        dict(rect=(3, 5, 9, 12), modelo=0x4C, porta=(5, 12), warp=True, altura=4, nota="predio alto (RUSTBORO_CITY_FLAT2_1F)"),
+        dict(rect=(10, 8, 14, 11), modelo=0x51, porta=(12, 11), warp=True, altura=4, nota="casa (RUSTBORO_CITY_HOUSE1)"),
+        dict(rect=(53, 5, 56, 11), modelo=0x65, pos=(55.0, 8.5), porta=None, warp=False, altura=4, nota="predio alto sem porta"),
+        dict(rect=(18, 7, 22, 10), modelo=0x4D, porta=(20, 10), warp=False, altura=4, nota="casa de porta trancada"),
+        dict(rect=(35, 8, 39, 11), modelo=0x51, porta=(37, 11), warp=True, altura=4, nota="casa (RUSTBORO_CITY_HOUSE2)"),
+        dict(rect=(46, 8, 51, 12), modelo=0x50, porta=(49, 12), warp=True, altura=4,
              nota="ginasio (MAUVILLE_CITY_GYM); fechado por gatilho ate o patio de cargas"),
-        dict(rect=(43, 21, 49, 25), modelo=0x57, porta=(46, 25), warp=False, altura=1, nota="predio de porta trancada"),
-        dict(rect=(19, 22, 22, 24), modelo=0x28, porta=(20, 24), warp=True, altura=1, nota="Centro Pokemon"),
-        dict(rect=(35, 22, 38, 24), modelo=0x27, porta=(36, 24), warp=True, altura=1, nota="Poke Mart"),
-        dict(rect=(51, 22, 56, 25), modelo=0x4B, porta=(53, 25), warp=False, altura=1, nota="predio de porta trancada"),
-        dict(rect=(4, 23, 12, 27), modelo=0x4F, porta=(8, 27), warp=True, altura=1, nota="predio (RUSTBORO_CITY_FLAT1_1F)"),
-        dict(rect=(27, 28, 29, 30), modelo=0x4E, pos=(28.5, 29.5), porta=None, warp=False, altura=1, nota="fonte da praca"),
-        dict(rect=(43, 31, 46, 37), modelo=0x65, pos=(45.0, 34.5), porta=None, warp=False, altura=1, nota="predio alto sem porta"),
-        dict(rect=(48, 31, 51, 37), modelo=0x65, pos=(50.0, 34.5), porta=None, warp=False, altura=1, nota="predio alto sem porta"),
-        dict(rect=(53, 31, 56, 37), modelo=0x65, pos=(55.0, 34.5), porta=None, warp=False, altura=1, nota="predio alto sem porta"),
-        dict(rect=(4, 33, 8, 36), modelo=0x51, porta=(6, 36), warp=False, altura=1, nota="casa de porta trancada"),
-        dict(rect=(10, 33, 14, 36), modelo=0x51, porta=(12, 36), warp=False, altura=1, nota="casa de porta trancada"),
-        dict(rect=(19, 43, 25, 47), modelo=0x4B, porta=(22, 47), warp=False, altura=1, nota="predio de porta trancada"),
-        dict(rect=(4, 44, 9, 47), modelo=0x4D, porta=(6, 47), warp=False, altura=1, nota="casa de porta trancada"),
-        dict(rect=(30, 44, 34, 47), modelo=0x51, porta=(32, 47), warp=False, altura=1, nota="casa de porta trancada"),
-        dict(rect=(46, 44, 50, 47), modelo=0x51, porta=(48, 47), warp=True, altura=1, nota="casa (RUSTBORO_CITY_HOUSE3)"),
-        dict(rect=(52, 44, 56, 47), modelo=0x4D, porta=(54, 47), warp=False, altura=1, nota="casa de porta trancada"),
-        dict(rect=(61, 44, 66, 47), modelo=0x57, porta=(63, 47), warp=False, altura=1, nota="predio de porta trancada"),
+        dict(rect=(43, 21, 49, 25), modelo=0x57, porta=(46, 25), warp=False, altura=4, nota="predio de porta trancada"),
+        dict(rect=(19, 22, 22, 24), modelo=0x28, porta=(20, 24), warp=True, altura=4, nota="Centro Pokemon"),
+        dict(rect=(35, 22, 38, 24), modelo=0x27, porta=(36, 24), warp=True, altura=4, nota="Poke Mart"),
+        dict(rect=(51, 22, 56, 25), modelo=0x4B, porta=(53, 25), warp=False, altura=4, nota="predio de porta trancada"),
+        dict(rect=(4, 23, 12, 27), modelo=0x4F, porta=(8, 27), warp=True, altura=4, nota="predio (RUSTBORO_CITY_FLAT1_1F)"),
+        dict(rect=(27, 28, 29, 30), modelo=0x4E, pos=(28.5, 29.5), porta=None, warp=False, altura=4, nota="fonte da praca"),
+        dict(rect=(43, 31, 46, 37), modelo=0x65, pos=(45.0, 34.5), porta=None, warp=False, altura=4, nota="predio alto sem porta"),
+        dict(rect=(48, 31, 51, 37), modelo=0x65, pos=(50.0, 34.5), porta=None, warp=False, altura=4, nota="predio alto sem porta"),
+        dict(rect=(53, 31, 56, 37), modelo=0x65, pos=(55.0, 34.5), porta=None, warp=False, altura=4, nota="predio alto sem porta"),
+        dict(rect=(4, 33, 8, 36), modelo=0x51, porta=(6, 36), warp=False, altura=4, nota="casa de porta trancada"),
+        dict(rect=(10, 33, 14, 36), modelo=0x51, porta=(12, 36), warp=False, altura=4, nota="casa de porta trancada"),
+        dict(rect=(19, 43, 25, 47), modelo=0x4B, porta=(22, 47), warp=False, altura=4, nota="predio de porta trancada"),
+        dict(rect=(4, 44, 9, 47), modelo=0x4D, porta=(6, 47), warp=False, altura=4, nota="casa de porta trancada"),
+        dict(rect=(30, 44, 34, 47), modelo=0x51, porta=(32, 47), warp=False, altura=4, nota="casa de porta trancada"),
+        dict(rect=(46, 44, 50, 47), modelo=0x51, porta=(48, 47), warp=True, altura=4, nota="casa (RUSTBORO_CITY_HOUSE3)"),
+        dict(rect=(52, 44, 56, 47), modelo=0x4D, porta=(54, 47), warp=False, altura=4, nota="casa de porta trancada"),
+        dict(rect=(61, 44, 66, 47), modelo=0x57, porta=(63, 47), warp=False, altura=4, nota="predio de porta trancada"),
     ],
     "Route3": [
         dict(rect=(18, 58, 21, 61), modelo=0x6D, porta=(19, 61), warp=False, altura=1,
@@ -302,12 +321,19 @@ CONSTRUCOES = {
         dict(rect=(42, 4, 51, 9), modelo=0xF4, porta=(47, 9), warp=True, altura=1, nota="Star Pavilion"),
     ],
     "Passway": [
+        # (23/12) plantas na altura do chao da vila (4), como em Ferralia: com altura=1 ficavam em buracos com paredao
         # (02/12) os modelos da lista 14 (Celadon, area 15), como em Horizon: Centro, Mart e a casa de Kanto
-        dict(rect=(4, 13, 7, 16), modelo=0x28, porta=(5, 16), warp=True, altura=1, nota="Centro Pokemon"),
-        dict(rect=(10, 13, 13, 16), modelo=0x27, porta=(11, 16), warp=True, altura=1, nota="Poke Mart"),
-        dict(rect=(22, 12, 25, 15), modelo=0x29, porta=(23, 15), warp=True, altura=1, nota="casa (PACIFIDLOG_TOWN_HOUSE1)"),
-        dict(rect=(22, 21, 25, 24), modelo=0x29, porta=(23, 24), warp=True, altura=1, nota="casa (SOOTOPOLIS_CITY_HOUSE7)"),
-        dict(rect=(4, 20, 7, 23), modelo=0x29, porta=(5, 23), warp=True, altura=1, nota="casa (PACIFIDLOG_TOWN_HOUSE4)"),
+        dict(rect=(4, 13, 7, 16), modelo=0x28, porta=(5, 16), warp=True, altura=4, nota="Centro Pokemon"),
+        dict(rect=(10, 13, 13, 16), modelo=0x27, porta=(11, 16), warp=True, altura=4, nota="Poke Mart"),
+        dict(rect=(22, 12, 25, 15), modelo=0x29, porta=(23, 15), warp=True, altura=4, nota="casa (PACIFIDLOG_TOWN_HOUSE1)"),
+        dict(rect=(22, 21, 25, 24), modelo=0x29, porta=(23, 24), warp=True, altura=4, nota="casa (SOOTOPOLIS_CITY_HOUSE7)"),
+        dict(rect=(4, 20, 7, 23), modelo=0x29, porta=(5, 23), warp=True, altura=4, nota="casa (PACIFIDLOG_TOWN_HOUSE4)"),
+        # (23/12) a casa de portao R07R0101 por fora (kn_gate_b), a leste, porta oeste no fim da estrada (setas '>' de
+        # (35,18) e (35,19)); colunas 258-263 do desenho, linhas 220-225, na altura da vila
+        # as arvores das 2 colunas junto da porta (acima e abaixo da estrada) tapavam a porta: viram grama
+        dict(rect=(36, 16, 41, 21), modelo=0xF7, pos=(39, 19), porta=None, warp=False, altura=4,
+             nota="casa de portao (kn_gate_b, R07R0101) para a Route 9",
+             ajustes=[((x, y), ".", "4") for x in (34, 35) for y in (16, 17, 20, 21)]),
         # a fonte termal (tanque de pedra do tileset de Lavaridge): o HGSS nao tem modelo de fonte; vira agua, como o
         # tanque de Serenia. As placas da fonte (27,8; 28,8) ficam na borda de baixo. Os ajustes sao alturas absolutas:
         # 4, a do chao da vila (ALTURA_BASE)
@@ -315,6 +341,12 @@ CONSTRUCOES = {
              ajustes=[((x, y), "~", "4") for x in range(25, 31) for y in range(4, 9)]),
     ],
     "Route9": [
+        # (23/12) a casa de portao R07R0101 por fora (kn_gate_b, o modelo da Route 7 de Kanto), a oeste, porta leste no
+        # fim da estrada (setas '<' de (0,18) e (0,19)); colunas 170-175 do desenho, linhas 48-53
+        # as arvores das 2 colunas junto da porta (acima e abaixo da estrada) tapavam a porta: viram grama, como na Route 4
+        dict(rect=(-6, 16, -1, 21), modelo=0xF7, pos=(-3, 19), porta=None, warp=False, altura=1,
+             nota="casa de portao (kn_gate_b, R07R0101) para a Passway",
+             ajustes=[((x, y), ".", "1") for x in (0, 1) for y in (16, 17, 20, 21)]),
         # (02/12) a subestacao (Palm190_SubstationDoor: porta trancada, so a placa da porta). A planta do GBA tem 5x5 e
         # o HGSS nao tem subestacao: entra a entrada do Underground de Kanto (kn_chika, lista 12 da area 13), 4,25x2,9,
         # encostada na linha de baixo da planta; as duas linhas de cima (as maquinas do telhado no GBA) viram grama
@@ -413,6 +445,10 @@ CONSTRUCOES = {
              ajustes=[((x, 11), "B", "8") for x in range(6, 10)]),
     ],
     "Route4": [
+        # (23/12) a casa de portao R31R0101 por fora, a oeste, com a porta leste no fim da estrada (as setas '<' de
+        # (0,16) e (0,17) ficam na porta; o portao fica no enchimento, colunas 6-11 do desenho, linhas 494-499)
+        dict(rect=(-6, 14, -1, 19), modelo=0x24, pos=(-3, 17), porta=None, warp=False, altura=1,
+             nota="casa de portao (gate_b, R31R0101) para Ferralia"),
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
              nota="galpao de porta trancada (Palm280_DoorLocked)"),
@@ -434,8 +470,21 @@ MODELOS_NOVOS_NA_AREA = [0x13A, 0x2D, 0x71, 0x73]
 REDESENHO = {
     # 25/11: "Remocao desse lago no final da rota 1... substituir por outro layout, com flores, matinhos": a lagoa do
     # sudoeste e os canais da saida sul viram campo; a agua que encosta em terra vira flor, o miolo vira mato alto
-    "Route1": [((0, 38, 23, 52), "lago_para_campo")],
+    # 23/12 (pontes de madeira e estrada continua ate Harvestvale): ver PONTES e ESTRADAS
+    "Route1": [((0, 38, 23, 52), "lago_para_campo"), ((19, 33, 23, 36), "ponte")],
+    "Route4": [((29, 16, 34, 17), "ponte")],
+    "Tradepost": [((28, 20, 31, 21), "ponte")],
+    "Pillarton": [((26, 21, 29, 22), "ponte"), ((26, 33, 29, 34), "ponte")],
+    # 23/12, segunda leva (diretor: "pode"): as quatro travessias da Route 5 e a do rio da Route 12
+    "Route5": [((16, 10, 17, 13), "ponte"), ((22, 26, 25, 27), "ponte"), ((8, 29, 11, 30), "ponte"),
+               ((18, 35, 19, 38), "ponte")],
+    "Route12": [((15, 14, 18, 15), "ponte")],
 }
+# Estrada redesenhada (linha: primeira e ultima coluna), so sobre grama e flor: a colisao e o mato alto nao mudam.
+# Route 1: ao sul da ponte a estrada do GBA sumia no campo e so voltava em (8-10,48), na porta de Harvestvale; agora
+# contorna o canteiro grande de mato pelo lado de cima, em 3 tiles de largura (2 na faixa de cima), e emenda la.
+ESTRADAS = {"Route1": {38: (19, 23), 39: (12, 22), 40: (11, 19), 41: (11, 13), 42: (8, 13), 43: (8, 12),
+                       **{y: (8, 10) for y in range(44, 48)}}}
 
 
 def redesenhar(key, tiles, w, h):
@@ -446,7 +495,23 @@ def redesenhar(key, tiles, w, h):
                 borda = any((x + dx, y + dy) not in agua for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
                             if 0 <= x + dx < w and 0 <= y + dy < h)
                 tiles[y * w + x] = "f" if borda else "e"
+        elif regra == "ponte":
+            # tabuado do GBA sobre o rio -> ponte de tabuas do HGSS (mapa_grade.pontes): '=' vira 'p'; os cantos
+            # bloqueados ('#', o guarda-corpo do GBA) viram 'P' e a cerca da margem entra 1 tile na ponte ('c')
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    c = tiles[y * w + x]
+                    assert c in "=#", (key, x, y, c)
+                    tiles[y * w + x] = "p" if c == "=" else "P"
+            for y in (y0 - 1, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    if tiles[y * w + x] == "#":
+                        tiles[y * w + x] = "c"
 MODELOS_FORA_DA_AREA = [0x15]
+
+
+PORTOES = {0x23, 0x24, 0xF7}      # casas de portao (podem ficar no enchimento, fora do retangulo do mapa)
+PORTAO_FORA = set()
 
 
 def construcoes(key, gx, gy, grid, alt):
@@ -475,6 +540,8 @@ def construcoes(key, gx, gy, grid, alt):
         h = str(c["altura"])
         for x, y in cells:
             grid[gy + y][gx + x] = "B"; alt[gy + y][gx + x] = h
+            if c["modelo"] in PORTOES:
+                PORTAO_FORA.add((gx + x, gy + y))
         if pz is not None:
             grid[gy + pz][gx + px] = "D" if c["warp"] else "B"
         if c.get("limpar"):                              # planta do GBA maior que o modelo: o resto vira chao
@@ -1259,6 +1326,10 @@ def build_global():
                 if "r" not in (n_, s_) and n_ != s_:
                     hh[i] = "r"
         MATO_MUDADO[key] = suavizar_mato(key, j, tiles, hh, w, h)
+        for y, (xa, xb) in ESTRADAS.get(key, {}).items():      # depois do mato: a forma dos canteiros nao muda
+            for x in range(xa, xb + 1):
+                assert tiles[y * w + x] in ".f=" and hh[y * w + x] == hh[y * w + xa], (key, x, y, tiles[y * w + x])
+                tiles[y * w + x] = "="
         gx, gy = ox + MARGIN[0], oy + MARGIN[1]
         for y in range(h):
             for x in range(w):
@@ -1333,14 +1404,20 @@ def build_global():
         for x in range(W):
             if owner[y][x] is not None and alt[y][x] != "r":
                 dist[(x, y)] = 0; fila.append((x, y))
+    # (23/12) as casas de portao ficam no enchimento, fora dos mapas, e cortavam a altura que vinha do mapa: as arvores
+    # atras do portao leste da Passway caiam do patamar (4) para o nivel 1. A altura passa por elas como por arvore
+    # (a do portao fica a da construcao)
     while fila:
         x, y = fila.popleft()
         if dist[(x, y)] >= 8:
             continue
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             nx, ny = x + dx, y + dy
-            if 0 <= nx < W and 0 <= ny < H and (nx, ny) not in dist and owner[ny][nx] is None and grid[ny][nx] == "T":
-                dist[(nx, ny)] = dist[(x, y)] + 1; alt[ny][nx] = alt[y][x]; fila.append((nx, ny))
+            if 0 <= nx < W and 0 <= ny < H and (nx, ny) not in dist and owner[ny][nx] is None and \
+                    (grid[ny][nx] == "T" or (nx, ny) in PORTAO_FORA):
+                dist[(nx, ny)] = dist[(x, y)] + 1; fila.append((nx, ny))
+                if (nx, ny) not in PORTAO_FORA:
+                    alt[ny][nx] = alt[y][x]
     for key, cfg in MATA_FORA.items():
         mata_fora(cfg, grid, alt, *report[key]["origem"])
     return grid, alt, owner, report, objetos
@@ -1412,9 +1489,10 @@ if __name__ == "__main__":
     grid, alt, owner, report, objetos = build_global()
     for k, r in report.items():
         print(k, r["gba"], "origem", r["origem"], "tam", r["tam"], "metatiles sem tabela:", r["desconhecidos"])
-    # doadores da area 2 (New Bark/Route 29); o 6 (Route 30, mesma area) da o material slope das escadas (22/12)
+    # doadores da area 2 (New Bark/Route 29); o 6 (Route 30, mesma area) da o material slope das escadas (22/12) e o
+    # 14 (o pier da celula (25,12)) as tabuas da ponte, bridge_b e bridge_c (23/12)
     out = ["; desenho global de Dawnmere + Route 1 + Harvestvale, convertido do GBA por gba2grade.py (nao editar a mao)",
-           "[doadores]", "2 0 5 4 6", "[tamanho]", f"{len(grid[0])} {len(grid)}", "[tiles]"] + ["".join(r) for r in grid] + ["[alturas]"] + ["".join(r) for r in alt] + ["[objetos]"] + objetos
+           "[doadores]", "2 0 5 4 6 14", "[tamanho]", f"{len(grid[0])} {len(grid)}", "[tiles]"] + ["".join(r) for r in grid] + ["[alturas]"] + ["".join(r) for r in alt] + ["[objetos]"] + objetos
     out += ["[bordas]"] + [f"{report[k]['origem'][0] + x} {report[k]['origem'][1] + y} {d}"
                            for k, lst in BORDAS.items() for x, y, d in lst]
     open(sys.argv[1], "w").write("\n".join(out) + "\n")

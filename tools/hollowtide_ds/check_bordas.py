@@ -2,7 +2,7 @@
 """Conferencia das pecas de borda (23/12): a linha da borda tem de separar os dois materiais certos.
 
 Le os modelos dos blocos do desenho de Lunia (matriz 0, 9x16 celulas a partir de (0,0)) e monta, tile a tile, o chao
-que aparece por cima (caminho = road01/ko_land_a; agua = sea_on; o resto, grama). Depois, para cada peca de borda:
+que aparece por cima (caminho = road01/ko_land_a; agua = sea_on; ponte = bridge_c/bridge_b; o resto, grama). Depois, para cada peca de borda:
 - borda do caminho (road01_r, ko_land_r1; as faixas retas, u 6 na grama -> 250 no caminho): alem da ponta u 250 da
   peca tem de haver caminho (ou a peca esta num tile de caminho: a faixa espelhada) e alem da ponta u 6, nao. A
   "risca" de Tidemouth (duas meias faixas, u 250 -> 128, numa grama de 1 tile entre dois caminhos) tem caminho alem
@@ -64,6 +64,7 @@ def main(rom, lista=False, detalhe=False):
     F = ndspy.narc.NARC(r.getFileByName("a/0/6/5")).files
     m = Matrix(ndspy.narc.NARC(r.getFileByName("a/0/4/1")).files[0])
     chao = {}                                    # (x, z) global -> (altura, classe) do chao de cima
+    ponte = []                                   # retangulos das tabuas (x0, z0, x1, z1)
     bordas = []                                  # (material, [(x, y, z, u, v)]) em tiles globais
     for by in range(16):
         for bx in range(9):
@@ -81,6 +82,8 @@ def main(rom, lista=False, detalhe=False):
                         if mat in BORDA_CAMINHO or mat in MARGEM:
                             bordas.append((mat, vs))
                         ys = {round(a[1], 3) for a in vs}
+                        if mat in ("bridge_b", "bridge_c") and len(ys) == 1:    # ponte: a viga acaba no meio do tile
+                            ponte.append((min(a[0] for a in vs), min(a[2] for a in vs), max(a[0] for a in vs), max(a[2] for a in vs)))
                         if len(ys) != 1 or mat not in CAMINHO | {"sea_on", "grass01", "grass01_a", "grass01gs"}:
                             continue
                         y = vs[0][1]
@@ -93,6 +96,7 @@ def main(rom, lista=False, detalhe=False):
                                     yy = y + 0.5 if cls == "agua" else y
                                     if (x, z) not in chao or yy > chao[(x, z)][0] + 1e-3:
                                         chao[(x, z)] = (yy, cls)
+    na_ponte = lambda x, z: any(a <= x <= c and b <= z <= d for a, b, c, d in ponte)
     classe = lambda x, z: chao.get((int(math.floor(x)), int(math.floor(z))), (0, "fora"))[1]
     altura = lambda x, z: chao.get((int(math.floor(x)), int(math.floor(z))), (None, ""))[0]
     erros = collections.defaultdict(list)
@@ -223,6 +227,8 @@ def main(rom, lista=False, detalhe=False):
         cx = sum(a[0] for a in vs) / len(vs); cz = sum(a[2] for a in vs) / len(vs)
         s1, s2 = classe(cx + nx * MARGEM_D, cz + nz * MARGEM_D), classe(cx - nx * MARGEM_D, cz - nz * MARGEM_D)
         ok = (s1 == "agua") != (s2 == "agua") or "fora" in (s1, s2)
+        if not ok and s1 == s2 == "agua":                          # espuma no pe da ponte: agua de um lado, tabua do outro
+            ok = na_ponte(cx + nx * MARGEM_D, cz + nz * MARGEM_D) != na_ponte(cx - nx * MARGEM_D, cz - nz * MARGEM_D)
         if not ok:
             erros[mat].append((round(cx, 2), round(cz, 2), s1, s2, 0, 0))
     for mat, v in sorted(soltas.items()):

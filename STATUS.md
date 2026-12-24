@@ -37,8 +37,10 @@ Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   e da cabana mantidas; música da Route 12 (HeartGold ou Route 104 do original); rio da Route 12 continuando ao sul
   até perto da Route 4; placas antigas da Route 5 com caixa de fala comum.
 - O diretor está jogando (23c, agora 23d; save com 8 insígnias, na ilha da Liga) e mandando prints.
-- Com o testador: casas de portão visíveis (Route 4, Route 9, Passway), estrada da Route 1 até Harvestvale e as 10 pontes de
-  tábuas (Route 1, 4, 5, 12, Tradepost, Pillarton); depois placa leste de Ferralia e fala do Vessel.
+- Aprovado pelo testador em 24/12, entra na próxima cópia: casas de portão visíveis (Route 4 e Route 9 a oeste, Passway a
+  leste), estrada da Route 1 até Harvestvale, 10 pontes de tábuas e fundos dos morros e prédios no nível da rua. Fica
+  para a nova Ferralia a casa do lado leste da cidade, e para a montanha as saídas norte da Passway e sul da Storm Trail.
+- Com o testador: placa leste de Ferralia e fala do Vessel.
 - `mapas` (1): nova Ferralia aprovada pelo diretor, em construção (etapa A mapa; etapa B pessoas, cena, trens e saves).
 - `mapas` (2): paredes invisíveis (prédios, depois beiras de morro) e jogador que some atrás dos prédios.
 - `mapas`, depois: montanha afastada, casa de portão Passway | Storm Trail, boca de caverna no cume, morros sem fundo, pedras

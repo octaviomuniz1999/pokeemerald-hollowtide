@@ -493,6 +493,12 @@
   ],
   "construcoes": [
    {
+    "modelo": null,
+    "porta_ds": null,
+    "warp": false,
+    "nota": "buracos no muro de arvores -> arvore"
+   },
+   {
     "modelo": "ko_station (estacao do Magnet Train)",
     "porta_ds": [
      53,
@@ -717,6 +723,12 @@
   "desconhecidos": {},
   "warps": [],
   "construcoes": [
+   {
+    "modelo": "gate_b (casa de portao leste-oeste, Route 31 / Violet)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "casa de portao (gate_b, R31R0101) para Ferralia"
+   },
    {
     "modelo": "r34_educate (galpao da Route 34)",
     "porta_ds": null,
@@ -1337,6 +1349,12 @@
     "nota": "casa (PACIFIDLOG_TOWN_HOUSE4)"
    },
    {
+    "modelo": "kn_gate_b (casa de portao leste-oeste de Kanto, Route 7 / Saffron)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "casa de portao (kn_gate_b, R07R0101) para a Route 9"
+   },
+   {
     "modelo": null,
     "porta_ds": null,
     "warp": false,
@@ -1357,6 +1375,12 @@
   "desconhecidos": {},
   "warps": [],
   "construcoes": [
+   {
+    "modelo": "kn_gate_b (casa de portao leste-oeste de Kanto, Route 7 / Saffron)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "casa de portao (kn_gate_b, R07R0101) para a Passway"
+   },
    {
     "modelo": "kn_chika (entrada do Underground de Kanto; caixa do nsbmd)",
     "porta_ds": null,

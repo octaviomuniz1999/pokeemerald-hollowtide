@@ -9,6 +9,7 @@ Arquivo do setor (texto, revisavel no repositorio):
                 B  construcao (bloqueado; o modelo vem de [objetos])   D  porta (bloqueada com comportamento 0x69, como no HGSS)
                 ~  agua (lagoa)     T  arvore (floresta)    #  bloqueado (beira de penhasco, lados de rampa)
                 S  objeto (o tile fica bloqueado; o modelo vem de [objetos])
+                p P  ponte de tabuas sobre a agua (andavel / bloqueada com guarda-corpo): pontes()
                 v  ressalto (pulo so para o sul, 0x803B; beirada baixa desenhada na borda sul)
                 R  rocha solta (pedra na areia ou no mar; bloqueada, topo e faces de rocha, 1 tile acima do chao)
                 > <  caminho com seta de warp para leste (0x62) / oeste (0x63), como os tapetes das casas de portao:
@@ -23,7 +24,7 @@ que nao sao rampa, margem da agua, rampas inclinadas, fileiras de arvores (como 
 planas e rampas) e colisao (bloqueado, mato alto 0x02, agua 0x15, livre).
 Uso como modulo: gerar(bloco, blocos, arquivo) ; linha de comando: mapa_grade.py ARQUIVO (mostra a colisao)
 """
-import math, os, struct, sys
+import json, math, os, struct, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from land_data import Land
 from nsbmd import encode_dl, compose
@@ -40,9 +41,10 @@ UP = 511 << 10
 MAXQ = 4
 FLOOR = {"R": "wall01_g", ".": "grass01", "=": "road01", "e": "grass01", "f": "grass01", "g": "grass01", "h": "grass01", "c": "grass01",
          "T": "grass01", "#": "grass01", "S": "grass01", "~": None, "B": "grass01", "D": "road01", "v": "grass01"}
-PERM = {">": 0x0062, "<": 0x0063, "^": 0x0064, "_": 0x0065, "R": 0x8000, "T": 0x8000, "#": 0x8000, "S": 0x8000, "c": 0x8000, "B": 0x8000, "D": 0x8069, "e": 0x0002, "~": 0x0015, "v": 0x803B}
+PERM = {">": 0x0062, "<": 0x0063, "^": 0x0064, "_": 0x0065, "R": 0x8000, "T": 0x8000, "#": 0x8000, "S": 0x8000, "c": 0x8000, "B": 0x8000, "D": 0x8069, "e": 0x0002, "~": 0x0015, "v": 0x803B,
+        "p": 0x0000, "P": 0x8000}
 ORDER = ["grass01", "road01", "road01_r", "egrass", "egrass_u", "egrass_v", "egrass_ro", "egrass_ri", "wall01_g", "slope", "sea_un",
-         "sea_on", "pond_line", "sea_line02", "flower01", "flower02", "flower03", "fence_b", "rock01", "sea_rock", "tree01_un",
+         "sea_on", "pond_line", "sea_line02", "bridge_c", "bridge_b", "flower01", "flower02", "flower03", "fence_b", "rock01", "sea_rock", "tree01_un",
          "tree01_re", "tree01"]
 # mato alto do HGSS (medido no bloco 35 e conferido nos 103 blocos oficiais com mato, 23/12): o mato fica 0,1875 tile
 # acima do chao e 0,125 tile para o sul; a borda e de meio tile, FORA dos tiles de mato, com quatro pecas
@@ -89,6 +91,11 @@ def load(path):
             f = line.split()                             # modelo x z [dy]: x, z em tiles (podem ter fracao)
             out["objetos"].append((int(f[0]), float(f[1]), float(f[2]), float(f[3]) if len(f) > 3 else 0.0))
     assert len(out["tiles"]) == out["tamanho"][1] and len(out["alturas"]) == out["tamanho"][1], "numero de linhas da grade"
+    rel = path + ".json"                                 # retangulos dos mapas (gba2grade): as divisas entre eles
+    if os.path.exists(rel):
+        rep = json.load(open(rel))
+        out["mapas"] = {k: (r["origem"][0], r["origem"][1], r["origem"][0] + r["tam"][0], r["origem"][1] + r["tam"][1])
+                        for k, r in rep.items()}
     set_size(out)
     return out
 
@@ -255,7 +262,7 @@ SAIA_X, SAIA_N, SAIA_S = 9, 10, 7    # quanto a camera do HGSS alcanca do tile d
 def alcancaveis(tiles, minimo=30):
     """Tiles onde o jogador chega: os grupos andaveis grandes (4-vizinhos) e a agua ligada a eles (Surf)."""
     GH_, GW_ = len(tiles), len(tiles[0])
-    bloq = set("#TBSc~R ")
+    bloq = set("#TBSc~RP ")
     def grupos(ok):
         visto, out = set(), []
         for z in range(GH_):
@@ -605,6 +612,153 @@ def grama_estreita(tiles, alt, piso_bloq):
     return ["".join(r) for r in t2], forca, [(x - D, z - D, *r) for x, z, *r in mudou]
 
 
+# (23/12, diretor: divisa Route 1 -> Harvestvale) No GBA dois mapas vizinhos nunca aparecem lado a lado; no DS a
+# emenda fica a mostra. Onde um caminho chega na linha da divisa e recomeca do outro lado, com so grama andavel no meio
+# (ate DIVISA_VAO tiles, tudo na mesma altura), o meio vira caminho no desenho, coluna a coluna: o caminho segue com a
+# largura que tem e alarga ou estreita ja dentro do mapa, com as bordas e quinas oficiais. So o desenho muda (colisao,
+# marcas de mato e alturas saem do mapa original; grama e caminho sao iguais ao andar).
+DIVISA_VAO = 4
+DIVISAS = []                     # o que divisas() mudou no ultimo desenho (lista para conferencia)
+
+
+def divisas(tiles, alt, mapas):
+    W_, H_ = len(tiles[0]), len(tiles)
+    t2 = [list(r) for r in tiles]
+    D = _DESLOC
+    mudou = []
+    for a, ra in mapas.items():
+        for b, rb in mapas.items():
+            if a == b:
+                continue
+            for o in ("h", "v"):
+                if o == "h" and ra[3] == rb[1]:
+                    s, i0, i1 = rb[1], max(ra[0], rb[0]), min(ra[2], rb[2])
+                elif o == "v" and ra[2] == rb[0]:
+                    s, i0, i1 = rb[0], max(ra[1], rb[1]), min(ra[3], rb[3])
+                else:
+                    continue
+                pos = (lambda i, d: (i + D, s + d + D)) if o == "h" else (lambda i, d: (s + d + D, i + D))
+                for i in range(i0, i1):
+                    def c(d):
+                        x, z = pos(i, d)
+                        return t2[z][x] if 0 <= x < W_ and 0 <= z < H_ else "?"
+                    up = next((d for d in range(-1, -DIVISA_VAO - 2, -1) if c(d) == "="), None)
+                    dn = next((d for d in range(0, DIVISA_VAO + 1) if c(d) == "="), None)
+                    if up is None or dn is None or not 1 < dn - up <= DIVISA_VAO + 1:
+                        continue
+                    if not all(c(d) in ".fv" for d in range(up + 1, dn)):
+                        continue
+                    hs = {alt[pos(i, d)[1]][pos(i, d)[0]] for d in range(up, dn + 1)}
+                    if len(hs) != 1 or "r" in hs:
+                        continue
+                    for d in range(up + 1, dn):
+                        x, z = pos(i, d)
+                        mudou.append((x - D, z - D, t2[z][x], "caminho", f"divisa {a}/{b}"))
+                        t2[z][x] = "="
+    return ["".join(r) for r in t2], mudou
+
+
+# (23/12, diretor: "Pontes de madeira": sim) Ponte de tabuas do HGSS no lugar do aterro de areia sobre o rio. Pecas,
+# medidas e u/v copiadas da ponte do bloco 14 (celula (25,12) da matriz 0; as mesmas pecas nos blocos 15, 27, 28 e
+# 158-163): piso bridge_c 0,125 acima do chao, tabuas atravessadas (u na largura, v 16 texels por tile ao longo), viga
+# bridge_b de 0,5 tile em cada lado, face da viga ate 0,56 (a agua), sombra na linha da agua, e em cada ponta a cabeceira
+# de 0,5 tile apoiada na margem. Altura de andar 1,0 e colisao livre, como no HGSS (so o desenho sobe).
+# Largura: ate 3 tiles, a viga fica por fora dos tiles andaveis (piso de 2 + vigas = 3, a medida do bloco 14); mais
+# larga (Route 1, 5 tiles), a viga fica por dentro e o piso sao pistas de 2 tiles lado a lado, espelhadas (as tabuas
+# emendam no meio sem risca). Espuma sea_line02 no pe das vigas, como no bloco 14, entre as espumas das margens.
+PONTE_Y, PONTE_AGUA, PONTE_VIGA = 0.125, -0.438, 0.5
+
+
+def pontes(m, tiles, H):
+    """Desenha as pontes ('p' e 'P') e devolve o conjunto dos seus tiles."""
+    todos = {(x, z) for z in range(GH) for x in range(GW) if tiles[z][x] in "pP"}
+    resto = set(todos)
+
+    def peca(mat, pts, uvs, out, n):
+        u = [pts[1][i] - pts[0][i] for i in range(3)]; w = [pts[3][i] - pts[0][i] for i in range(3)]
+        nn = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0])
+        if sum(a * b for a, b in zip(nn, out)) < 0:
+            pts, uvs = pts[::-1], uvs[::-1]
+        m.quad(mat, [(*p, u_ * 16, v_ * 16) for p, (u_, v_) in zip(pts, uvs)], n)
+    while resto:
+        x0, z0 = min(resto, key=lambda c: (c[1], c[0]))
+        x1, z1 = x0, z0
+        while (x1, z0) in resto:
+            x1 += 1
+        while (x0, z1) in resto:
+            z1 += 1
+        cel = {(x, z) for x in range(x0, x1) for z in range(z0, z1)}
+        assert cel <= resto, f"ponte fora de esquadro em ({x0},{z0})"
+        resto -= cel
+        h = H[z0][x0]
+        assert all(H[z][x] == h for x, z in cel), f"ponte em desnivel ({x0},{z0})"
+        agua = lambda x, z: tiles[z][x] == "~"
+        ns = all(agua(x0 - 1, z) and agua(x1, z) for z in range(z0, z1))        # rio dos lados leste/oeste
+        lo = all(agua(x, z0 - 1) and agua(x, z1) for x in range(x0, x1))
+        assert ns != lo, f"ponte sem margem ({x0},{z0})"
+        # s = ao longo da ponte, t = atravessado; P = ponto do mundo; T0/T1 = normal para o lado t menor/maior
+        if ns:
+            s0, s1, t0, t1 = z0, z1, x0, x1
+            P = lambda s, t, y: (t, h + y, s)
+            Tn = {-1: ((-1, 0, 0), 0x200), 1: ((1, 0, 0), 0x1FF)}
+            Sn = {-1: None, 1: ((0, 0, 1), 0x1FF00000)}                          # a face norte a camera nao ve
+            linha = {-1: (0.094, 0x3F25BE9C), 1: (0.125, 0x6CD0D)}
+        else:
+            s0, s1, t0, t1 = x0, x1, z0, z1
+            P = lambda s, t, y: (s, h + y, t)
+            Tn = {-1: None, 1: ((0, 0, 1), 0x1FF00000)}
+            Sn = {-1: ((-1, 0, 0), 0x200), 1: ((1, 0, 0), 0x1FF)}
+            linha = {1: (0.118, 0x12768800)}
+        up = (0, 1, 0)
+        y, yf, V = PONTE_Y, PONTE_AGUA, PONTE_VIGA
+        fora = 0 if t1 - t0 > 3 else V
+        a, b = t0 - fora, t1 + fora                      # largura total
+        ia, ib = a + V, b - V                            # piso entre as vigas
+        cortes = sorted({s0, s1} | {s for s in range(s0, s1) if s % 8 == 0})
+        n_pistas = max(1, round((ib - ia) / 2))
+        for s_, e_ in zip(cortes, cortes[1:]):
+            for k in range(n_pistas):
+                p0, p1 = ia + (ib - ia) * k / n_pistas, ia + (ib - ia) * (k + 1) / n_pistas
+                u0, u1 = (-31, -1) if ns != bool(k % 2) else (-1, -31)
+                peca("bridge_c", [P(s_, p0, y), P(s_, p1, y), P(e_, p1, y), P(e_, p0, y)],
+                     [(u0, -16 * s_), (u1, -16 * s_), (u1, -16 * e_), (u0, -16 * e_)], up, UP)
+            for lado, ext, inn in ((-1, a, ia), (1, b, ib)):
+                peca("bridge_b", [P(s_, inn, y), P(s_, ext, y), P(e_, ext, y), P(e_, inn, y)],
+                     [(0, -8 * s_), (8, -8 * s_), (8, -8 * e_), (0, -8 * e_)], up, UP)
+                if Tn[lado]:
+                    out, n = Tn[lado]
+                    peca("bridge_b", [P(s_, ext, y), P(s_, ext, yf), P(e_, ext, yf), P(e_, ext, y)],
+                         [(8, -8 * s_), (16, -8 * s_), (16, -8 * e_), (8, -8 * e_)], out, n)
+                    d, n = linha[lado]
+                    peca("bridge_b", [P(s_, ext, yf), P(s_, ext + lado * d, yf - 0.083), P(e_, ext + lado * d, yf - 0.083),
+                                      P(e_, ext, yf)], [(16, 0)] * 4, (out[0], 1, out[2]), n)
+        for lado, ext in ((-1, a), (1, b)):              # espuma no pe da viga (todo o vao de agua, ate a da margem)
+            q0, q1 = s0 + 0.3, s1 - 0.3
+            for (d0, y0, v0), (d1, y1, v1) in (((0.38, -0.6, 64), (0.06, -0.391, 48)), ((0.06, -0.391, 48), (0, -0.091, 40))):
+                peca("sea_line02", [P(q0, ext + lado * d0, y0), P(q1, ext + lado * d0, y0), P(q1, ext + lado * d1, y1),
+                                    P(q0, ext + lado * d1, y1)], [(16 * q0, v0), (16 * q1, v0), (16 * q1, v1), (16 * q0, v1)],
+                     tuple(lado * c for c in (P(0, 1, 0)[0], 0, P(0, 1, 0)[2])), UP)
+        for ponta, s_ in ((-1, s0), (1, s1)):            # cabeceiras na margem
+            e_ = s_ + ponta * V
+            peca("bridge_b", [P(e_, ia, y), P(s_, ia, y), P(s_, ib, y), P(e_, ib, y)], [(0, 5), (9, 5), (9, 3), (0, 3)], up, UP)
+            for lado, ext, inn in ((-1, a, ia), (1, b, ib)):
+                peca("bridge_b", [P(e_, inn, y), P(s_, inn, y), P(s_, ext, y), P(e_, ext, y)],
+                     [(0, -8), (0, 1), (8, 1), (8, -8)], up, UP)
+                if Tn[lado]:
+                    out, n = Tn[lado]
+                    peca("bridge_b", [P(e_, ext, y), P(s_, ext, y), P(s_, ext, yf), P(e_, ext, yf)],
+                         [(8, 64), (8, 68), (16, 68), (16, 64)], out, n)
+                if Sn[ponta]:
+                    out, n = Sn[ponta]
+                    peca("bridge_b", [P(e_, inn, y), P(e_, ext, y), P(e_, ext, yf), P(e_, inn, yf)],
+                         [(8, 72), (8, 77), (16, 77), (16, 72)], out, n)
+            if Sn[ponta]:
+                out, n = Sn[ponta]
+                peca("bridge_b", [P(e_, ib, y), P(e_, ia, y), P(e_, ia, yf), P(e_, ib, yf)],
+                     [(8, 50), (8, 48), (16, 48), (16, 50)], out, n)
+    return todos
+
+
 def build_mesh(g):
     g = setas(g)
     rocha_tiles, rochas = pedras(g["tiles"])
@@ -613,6 +767,11 @@ def build_mesh(g):
     H, ramps = heights(g)
     ramp_cells = {(x, z) for x, z0, z1, _, _ in ramps for z in range(z0, z1)}
     m = Mesh()
+    guarda = {(x, z) for z in range(GH) for x in range(GW) if tiles[z][x] == "P"}      # guarda-corpo (cerca) na ponte
+    ponte = pontes(m, tiles, H)
+    if ponte:                                            # embaixo da ponte o rio continua (sem margem: a ponte cobre)
+        tiles = ["".join("~" if c in "pP" else c for c in r) for r in tiles]
+        g = dict(g, tiles=tiles)
     # chao plano: por (material, altura), sem rampas
     groups = {}
 
@@ -642,7 +801,10 @@ def build_mesh(g):
             for k in comp:
                 piso_bloq[k] = mat
 
-    global GRAMA_ESTREITA
+    global GRAMA_ESTREITA, DIVISAS
+    DIVISAS = []
+    if g.get("mapas"):
+        tiles, DIVISAS = divisas(tiles, g["alturas"], g["mapas"])
     tiles, piso_cam, GRAMA_ESTREITA = grama_estreita(tiles, g["alturas"], piso_bloq)
     for k in piso_cam:
         piso_bloq[k] = "road01"
@@ -848,6 +1010,8 @@ def build_mesh(g):
                 if a == b:
                     continue
                 wa, wb = tiles[z][x] == "~", tiles[z2][x2] == "~"
+                if wa != wb and ((x, z) if wa else (x2, z2)) in ponte:
+                    continue
                 if wa != wb and abs(H[z][x] - H[z2][x2]) < 1e-6:
                     bank(x, z, dx, dz, water_first=wa, h=H[z][x])
                     continue
@@ -1116,6 +1280,12 @@ def build_mesh(g):
     # cercas como as de New Bark (fence_b): trecho horizontal = quad inclinado na linha (y +0,02 -> +0,73, recua 0,71),
     # u 128 + 256 por tile; trecho vertical = faixa plana de 0,5 a +0,38, ligando as linhas, u 256 por tile, v 448 -> 320
     fence = {(x, z) for z in range(GH) for x in range(GW) if tiles[z][x] == "c"}
+    for x, z in guarda:                                  # guarda-corpo: 3 mouroes sobre a viga, a partir da cerca da margem
+        assert (x, z - 1) in fence or (x, z + 1) in fence, ("guarda-corpo sem cerca na margem", x, z)
+        h = H[z][x] + 0.38 + PONTE_Y
+        xa = x if (x + 1, z) in ponte else x + 0.5
+        za, zb = (z - 0.62, z + 0.88) if (x, z - 1) in fence else (z - 0.12, z + 1.38)
+        m.quad("fence_b", ccw([(xa, h, zb, 384, 448), (xa + 0.5, h, zb, 384, 320), (xa + 0.5, h, za, 0, 320), (xa, h, za, 0, 448)]))
     for z in range(GH):
         x = 0
         while x < GW:
@@ -1127,9 +1297,12 @@ def build_mesh(g):
                     h = H[z][x0]
                     # (23/12) partida nas divisas de bloco: a fileira de 66 tiles de Voltara (188-253, linhas 40 e 42)
                     # era um quad so, guardado no bloco do meio, e sumia quando esse bloco nao estava carregado
-                    xa = x0
-                    while xa < x:
-                        xb = min(x, (xa // 32 + 1) * 32)
+                    # na ponte a cerca da margem para na viga (meio tile), onde comeca o guarda-corpo
+                    na_ponte = lambda c: (c, z - 1) in guarda or (c, z + 1) in guarda
+                    xa = x0 + 0.5 if na_ponte(x0) else x0
+                    xf = x - 0.5 if na_ponte(x - 1) else x
+                    while xa < xf:
+                        xb = min(xf, (int(xa) // 32 + 1) * 32)
                         ua, ub = 128 + 256 * (xa - x0), 128 + 256 * (xb - x0)
                         m.quad("fence_b", [(xa, h + 0.02, z + 0.73, ua, 256), (xb, h + 0.02, z + 0.73, ub, 256),
                                            (xb, h + 0.73, z + 0.02, ub, 0), (xa, h + 0.73, z + 0.02, ua, 0)])

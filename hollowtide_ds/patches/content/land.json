@@ -227,20 +227,23 @@
     36,
     37,
     39,
-    41
+    41,
+    14
    ],
    "54": [
     126,
     127,
     128,
-    129
+    129,
+    14
    ],
    "14": [
     130,
     126,
     127,
     128,
-    129
+    129,
+    14
    ],
    "19": [
     131,
@@ -248,7 +251,8 @@
     126,
     127,
     128,
-    129
+    129,
+    14
    ],
    "29": [
     146,
@@ -564,6 +568,28 @@
      "tama_yuka2_pl"
     ],
     "_por_que": "23/12: a calcada de Celadon (road01/road01_r da area 15) vista das celulas do header 60 (area 2); vem do conjunto 15"
+   },
+   {
+    "conjunto": 5,
+    "de": 2,
+    "nomes": [
+     "bridge_b",
+     "bridge_b_pl",
+     "bridge_c",
+     "bridge_c_pl"
+    ],
+    "_por_que": "23/12 (pontes de madeira): as tabuas da ponte (bridge_b, bridge_c, material do bloco 14) da Route 4 (area 5), que este conjunto nao tem; vem do conjunto 2 (textura e paleta)"
+   },
+   {
+    "conjunto": 11,
+    "de": 2,
+    "nomes": [
+     "bridge_b",
+     "bridge_b_pl",
+     "bridge_c",
+     "bridge_c_pl"
+    ],
+    "_por_que": "23/12 (pontes de madeira): as tabuas da ponte (bridge_b, bridge_c, material do bloco 14) de Tradepost e de Pillarton (area 11), que este conjunto nao tem; vem do conjunto 2 (textura e paleta)"
    }
   ],
   "_route13_por_que": "02/12: Route 13 original (PalmRoute13) a direita da Route 7 (ligacao \"right\", deslocamento 8), header da Route 24 (R24, area 13, a mesma da Route 7), doadores dos blocos da Route 9 e da Route 25 como a Route 7 (137-139, 148 e o 149, que desenha o mar das lagoas). A Route 13 comeca na coluna 230 do desenho: 26 das 40 colunas caem na coluna de celulas 7, que tambem tem as 6 ultimas colunas da Route 7. A celula (7,10) fica com o header da Route 7 (o Colin, treinador da Route 7, esta nela) e os eventos da Route 13 nessa faixa (a placa e a Spell Tag) vao para a zona da Route 7; a celula (7,11) fica com o header da Route 13 e a bola da Pixie Plate da Route 7 (que cai nela) vai para a zona da Route 24",
