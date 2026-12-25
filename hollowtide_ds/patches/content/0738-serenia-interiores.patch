@@ -54,15 +54,6 @@
 \ No newline at end of file
 --- a/data/eventdata/zone_event/381_T04FS0101.json
 +++ b/data/eventdata/zone_event/381_T04FS0101.json
-@@ -24,7 +24,7 @@
-       "graphics_id": "SPRITE_SHOPM1_2",
-       "movement_type": 17,
-       "trainer_type": 0,
--      "hidden_flag": "FLAG_NOTHING",
-+      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
-       "script": "_EV_scr_seq_T04FS0101_001 + 1",
-       "initial_dir": 3,
-       "param0": 0,
 @@ -38,7 +38,7 @@
      },
      {

@@ -1,6 +1,6 @@
 --- a/data/eventdata/zone_event/094_R31R0101.json
 +++ b/data/eventdata/zone_event/094_R31R0101.json
-@@ -24,17 +24,18 @@
+@@ -24,17 +24,29 @@
      {
        "x": 1,
        "z": 7,
@@ -21,7 +21,102 @@
      }
    ],
 -  "coord_events": []
-+  "coord_events": [],
++  "coord_events": [
++    {
++      "script": "_EV_scr_seq_R31R0101_003 + 1",
++      "x": 7,
++      "z": 6,
++      "width": 1,
++      "length": 3,
++      "y": 0,
++      "value": 0,
++      "var": "VAR_TEMP_x4003"
++    }
++  ],
 +  "bg_events": []
  }
 \ No newline at end of file
+--- a/data/scr_seq/include/event_R31R0101.inc
++++ b/data/scr_seq/include/event_R31R0101.inc
+@@ -4,6 +4,7 @@
+ .equ _EV_scr_seq_R31R0101_000, 0
+ .equ _EV_scr_seq_R31R0101_001, 1
+ .equ _EV_scr_seq_R31R0101_002, 2
++.equ _EV_scr_seq_R31R0101_003, 3
+ 
+ .equ obj_R31R0101_counterm, 0
+ .equ obj_R31R0101_var_1, 1
+--- a/data/scr_seq/scr_seq_0231_R31R0101.s
++++ b/data/scr_seq/scr_seq_0231_R31R0101.s
+@@ -30,6 +30,7 @@
+ scrdef scr_seq_R31R0101_000
+ scrdef scr_seq_R31R0101_001
+ scrdef scr_seq_R31R0101_002
++scrdef scr_seq_R31R0101_003
+ scrdef_end
+ 
+ scr_seq_R31R0101_001:
+@@ -380,7 +381,60 @@
+ 	step 18, 5
+ 	step 69, 1
+ 	step_end
+-scr_seq_R31R0101_002:
+-	simple_npc_msg 0
++scr_seq_R31R0101_002:   // guarda: antes da insignia do Vessel, a estrada fechada; depois, aberta
++	play_se SEQ_SE_DP_SELECT
++	lockall
++	faceplayer
++	check_badge BADGE_PLAIN, VAR_SPECIAL_RESULT
++	compare VAR_SPECIAL_RESULT, 1
++	goto_if_eq _HT_GuardOpen
++	npc_msg 8
++	goto _HT_GuardEnd
++_HT_GuardOpen:
++	npc_msg 0
++_HT_GuardEnd:
++	wait_button
++	closemsg
++	releaseall
+ 	end
+-	.balign 4
++
++scr_seq_R31R0101_003:   // gatilho depois do guarda: sem a insignia do Vessel, quem vai para leste volta um passo
++	check_badge BADGE_PLAIN, VAR_TEMP_x4002
++	compare VAR_TEMP_x4002, 1
++	goto_if_eq _HT_GatePass
++	get_player_facing VAR_TEMP_x4002
++	compare VAR_TEMP_x4002, DIR_EAST
++	goto_if_ne _HT_GateEnd
++	scrcmd_609
++	lockall
++	apply_movement obj_R31R0101_counterm, _HT_GuardAlert
++	wait_movement
++	npc_msg 8
++	wait_button
++	closemsg
++	toggle_following_pokemon_movement 0   // o seguidor recua junto, como nas barreiras do HGSS (R22R0101, Route 32)
++	wait_following_pokemon_movement
++	following_pokemon_movement 56
++	apply_movement obj_player, _HT_StepBack
++	wait_movement
++	wait_following_pokemon_movement
++	toggle_following_pokemon_movement 1
++	following_pokemon_movement 48
++	releaseall
++_HT_GateEnd:
++	end
++_HT_GatePass:
++	setvar VAR_TEMP_x4003, 1
++	end
++
++	.balign 4
++_HT_GuardAlert:
++	step MOVEMENT_EMOTE_EXCLAMATION, 1
++	step_end
++	.balign 4
++_HT_StepBack:
++	step MOVEMENT_UNK_71, 1
++	step MOVEMENT_STEP_LEFT, 1
++	step MOVEMENT_UNK_72, 1
++	step_end
++	.balign 4

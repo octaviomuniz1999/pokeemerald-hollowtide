@@ -22,8 +22,8 @@ from qa_liga2 import REPO, HG
 from qa_cap1 import walk, advance
 
 # (nome, (x, z) de mundo, ida, volta, mapa do GBA)
-CASOS = [("ferralia_oeste", (52, 144), "RIGHT", "LEFT", "MAP_PALM_FERRALIA"),
-         ("ferralia_leste", (76, 144), "RIGHT", "LEFT", "MAP_PALM_FERRALIA"),
+CASOS = [("ferralia_oeste", (189, 502), "RIGHT", "LEFT", "MAP_PALM_FERRALIA"),
+         ("ferralia_leste", (213, 502), "RIGHT", "LEFT", "MAP_PALM_FERRALIA"),
          ("route10_faixa_voltara", (265, 84), "RIGHT", "LEFT", "MAP_PALM_ROUTE10"),
          ("route6_celula_pillarton", (125, 407), "RIGHT", "LEFT", "MAP_PALM_ROUTE06"),
          ("route6_celula_serenia", (168, 408), "RIGHT", "LEFT", "MAP_PALM_ROUTE06"),

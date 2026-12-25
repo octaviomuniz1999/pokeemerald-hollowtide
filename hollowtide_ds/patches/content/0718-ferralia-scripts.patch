@@ -70,7 +70,7 @@
  	wait_button
  	closemsg
  	releaseall
-@@ -161,21 +152,12 @@
+@@ -161,18 +152,22 @@
  	releaseall
  	end
  
@@ -79,26 +79,29 @@
 -	end
 -
 -scr_seq_T25_004:
--	play_se SEQ_SE_DP_SELECT
--	lockall
--	faceplayer
--	player_on_bike_check VAR_SPECIAL_RESULT
--	compare VAR_SPECIAL_RESULT, 1
--	goto_if_eq _01DD
--	npc_msg 2
--	wait_button
--	closemsg
--	releaseall
 +scr_seq_T25_003:   // Ferralia: Palm101_FountainKid
 +	simple_npc_msg 3
 +	end
 +
-+scr_seq_T25_004:   // Ferralia: Palm101_Commuter
-+	simple_npc_msg 4
- 	end
- 
- _01DD:
-@@ -185,19 +167,8 @@
++scr_seq_T25_004:   // Ferralia: passageiro (Palm101_Commuter)
+ 	play_se SEQ_SE_DP_SELECT
+ 	lockall
+ 	faceplayer
+-	player_on_bike_check VAR_SPECIAL_RESULT
++	check_badge BADGE_PLAIN, VAR_SPECIAL_RESULT
+ 	compare VAR_SPECIAL_RESULT, 1
+-	goto_if_eq _01DD
+-	npc_msg 2
++	goto_if_eq _HT_CommuterOpen
++	npc_msg 4
++	goto _HT_CommuterEnd
++_HT_CommuterOpen:
++	npc_msg 49
++_HT_CommuterEnd:
+ 	wait_button
+ 	closemsg
+ 	releaseall
+@@ -185,19 +180,8 @@
  	releaseall
  	end
  
@@ -120,7 +123,7 @@
  	end
  
  _0215:
-@@ -207,19 +178,8 @@
+@@ -207,19 +191,8 @@
  	releaseall
  	end
  
@@ -142,7 +145,7 @@
  	end
  
  _024D:
-@@ -229,17 +189,9 @@
+@@ -229,17 +202,9 @@
  	releaseall
  	end
  
@@ -163,7 +166,7 @@
  
  _0284:
  	compare VAR_SPECIAL_RESULT, 2
-@@ -292,14 +244,30 @@
+@@ -292,14 +257,30 @@
  
  	step 35, 1
  	step_end
@@ -198,7 +201,7 @@
  
  _032E:
  	npc_msg 16
-@@ -441,16 +409,15 @@
+@@ -441,16 +422,15 @@
  	releaseall
  	end
  
@@ -223,7 +226,7 @@
  
  _04B9:
  	compare VAR_TEMP_x4000, 355
-@@ -716,68 +683,86 @@
+@@ -716,76 +696,95 @@
  	step 14, 4
  	step 32, 1
  	step_end
@@ -288,6 +291,14 @@
 -	scrcmd_057 3
 -	scrcmd_058
 -	trainer_tips 43, VAR_SPECIAL_RESULT
+-	callstd std_signpost
+-	end
+-
+-scr_seq_T25_027:
+-	scrcmd_055 3, 0
+-	scrcmd_057 3
+-	scrcmd_058
+-	trainer_tips 44, VAR_SPECIAL_RESULT
 -	callstd std_signpost
 +scr_seq_T25_019:   // Ferralia: Palm101_CitySign
 +	play_se SEQ_SE_DP_SELECT
@@ -369,10 +380,19 @@
 +	wait_movement
 +	releaseall
 +_HT_GymOpen:
++	end
++
++scr_seq_T25_027:   // Ferralia: placa da estacao
++	play_se SEQ_SE_DP_SELECT
++	lockall
++	npc_msg 50
++	wait_button
++	closemsg
++	releaseall
  	end
  
- scr_seq_T25_027:
-@@ -804,3 +789,11 @@
+ scr_seq_T25_028:
+@@ -804,3 +803,11 @@
  	callstd std_signpost
  	end
  	.balign 4

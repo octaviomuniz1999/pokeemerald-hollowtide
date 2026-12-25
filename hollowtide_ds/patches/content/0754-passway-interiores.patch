@@ -77,15 +77,6 @@
 \ No newline at end of file
 --- a/data/eventdata/zone_event/388_T05FS0101.json
 +++ b/data/eventdata/zone_event/388_T05FS0101.json
-@@ -24,7 +24,7 @@
-       "graphics_id": "SPRITE_SHOPM1_2",
-       "movement_type": 17,
-       "trainer_type": 0,
--      "hidden_flag": "FLAG_NOTHING",
-+      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
-       "script": "_EV_scr_seq_T05FS0101_001 + 1",
-       "initial_dir": 3,
-       "param0": 0,
 @@ -38,7 +38,7 @@
      },
      {
@@ -338,3 +329,25 @@
 +.equ _EV_scr_seq_T03R0601_001, 1
 +.equ _EV_scr_seq_T03R0601_002, 2
  .endif //SCR_SEQ_T03R0601_H_
+--- a/data/scr_seq/scr_seq_0769_T05PC0101.s
++++ b/data/scr_seq/scr_seq_0769_T05PC0101.s
+@@ -20,6 +20,7 @@
+ #include "constants/species.h"
+ 
+ .include "data/scr_seq/include/event_T05PC0101.inc"
++.include "data/scr_seq/include/hollowtide_flags.inc"
+ 
+ 
+ // text archive to grab from: 477.txt
+@@ -47,6 +48,11 @@
+ 	end
+ 
+ scr_seq_T05PC0101_003:
++	goto_if_set FLAG_HT_POSTGAME_DATA, _HT_TrailOpen
+ 	simple_npc_msg 2
+ 	end
++
++_HT_TrailOpen:
++	simple_npc_msg 3
++	end
+ 	.balign 4

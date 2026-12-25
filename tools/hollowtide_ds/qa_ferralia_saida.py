@@ -66,7 +66,7 @@ def main(rom, estado, pasta):
     d = v.d
     F = lambda x, y: L.gba("Ferralia", x, y)
     # 1. sem a insignia
-    v.ir(*F(69, 40), espera=40); advance(d, 3)
+    v.ir(*F(74, 23), espera=40); advance(d, 3)
     d.press("UP", 4, 20); d.press("A", 4, 30)
     antes = le(v, pasta, "1_placa_sem_insignia")
     ok["placa_sem_insignia"] = len(antes) >= 1
@@ -93,11 +93,11 @@ def main(rom, estado, pasta):
     # bate com os vasos), e o warp do PC volta ao estado salvo, sem a insignia: o comando give_badge BADGE_PLAIN
     # (o mesmo do script do Vessel) entra antes do warp. A entrega de verdade e o passo 2.
     s = Teste(v, pasta, rom)
-    s.ir(FERRALIA, *F(69, 40), cod=struct.pack("<2H", 295, 2), lado=0)
+    s.ir(FERRALIA, *F(74, 23), cod=struct.pack("<2H", 295, 2), lado=0)
     w = w2 = d.where()
     d.press("UP", 4, 20); d.press("A", 4, 30)
     depois = le(v, pasta, "3_placa_com_insignia")
-    ok["placa_com_insignia"] = bool(depois) and depois != antes and w2[1:] == F(69, 40)
+    ok["placa_com_insignia"] = bool(depois) and depois != antes and w2[1:] == F(74, 23)
     print(f"placa {w2}; paginas sem/com insignia {len(antes)}/{len(depois)}, "
           f"iguais {depois == antes}")
     for k, c in ok.items():

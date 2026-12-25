@@ -235,7 +235,7 @@
 +We cleared the rockslide! The road to\nVoltara is open again.\rWatch out, though. They say the city\nkeeps losing power.
 +Aaah… This spring has warmed tired\ntravelers for hundreds of years.
 +An old mural is carved into the rock.\rIt shows travelers climbing a\nmountain under a dark sky.\rAt the center, someone holds up a\nround emblem…\rIt looks a lot like your Atlas\nMedallion.
-+Summit Trail\nClosed by order of the Pokémon League.
++Summit Trail\rOpen to Trainers with\nLeague permission.
 +Steam rises from the hot spring.\nWould you like to rest a while?
 +You and your Pokémon feel completely\nrefreshed!
 +Guardian: Hold it right there!\rThis trail is not a tourist route.\nThe winds up there are too strong,\rand the League has closed the way.
@@ -310,6 +310,20 @@
  Huh? What?\nWhat about that Pokémon?\fI don’t have any mail.\rZzz...
  This Mail isn’t for me.
  Oh, hey! I got an email!\r...\nHuh?\fI don’t know this Pokémon.\fI’ll just let you take care of it.\r
+--- a/data/text/custom/379.txt
++++ b/data/text/custom/379.txt
+@@ -1,4 +1,4 @@
+-You must be an adventuring Trainer.\nDid you challenge the Pokémon Gym yet?
++The cargo inspection is over.\nThe road to Route 4 is open.
+                                                                                              
+ Lyra: I knew it was you, {STRVAR_1 3, 0, 0}!\rHow did you get past me?\nHere is something neat for\fsurprising me, {STRVAR_1 3, 0, 0}!\r
+ Ethan: I knew it was you, {STRVAR_1 3, 0, 0}!\rHow did you get past me?\nHere is something neat for\fsurprising me, {STRVAR_1 3, 0, 0}!\r
+@@ -6,3 +6,4 @@
+ The Vs. Recorder can record\nyour Pokémon battles.\rI have to go now!\fI won’t let you pass me again!\r
+ Let’s go, MARILL!\r
+ Come on, MARILL!\r
++Hold on! The road to Route 4 is\nclosed for a cargo inspection.\rYou should talk to Vessel, the\nGym Leader, first.
+\ No newline at end of file
 --- a/data/text/custom/384.txt
 +++ b/data/text/custom/384.txt
 @@ -16,7 +16,7 @@
@@ -334,6 +348,20 @@
  Lyra: Grandpa!\r
  Lyra: Good work, Grandpa!\nThe Pokémon you raised for me has\fbeen as healthy as can be!\rYou look fit, too!\r
  Lyra: Hi, {STRVAR_1 3, 0, 0}!\r
+--- a/data/text/custom/388.txt
++++ b/data/text/custom/388.txt
+@@ -1,7 +1,7 @@
+-Excuse me, kid!\nI received this letter the other day\ffrom a friend of mine.\rHere’s the reply that I wrote.\rI am stuck here and was wondering\nif you could deliver it...\rHe’s on Route 31.\fCan you help a guy out? {YESNO 0}
+-Oh... Never mind, then...\nYou must be busy, too.
+-Huh?\nYour party is full!
+-Wow, thanks!\r
++Ferralia City is through the north\ndoor. South takes you to Route 3.\rThe east road is closed for a cargo\ninspection, so this is the only way in.
++Ferralia City is through the north\ndoor. South takes you to Route 3.\rThe east road is open again. Cross the\ncity to get to Route 4.
++I walked all the way up Route 3 to\nsee a battle at the Ferralia Gym.\rThey say Vessel’s steel sings.\nI want to hear it for myself!
++You beat Vessel? And I was still\nresting my feet in here!\rRoute 3 is a long walk. Next time,\nI’ll be in the front row.
+ {STRVAR_1 3, 0, 0} received the\nSPEAROW with Mail!
+ My friend is on Route 31.\rHe looks obviously eager to read\nletters, so you’ll know who he is\fright away!
+ My friend is on Route 31.\rOh, yeah.\nThere was a weird tree\fblocking the road.\fI wonder if it’s been cleared?
 --- a/data/text/custom/396.txt
 +++ b/data/text/custom/396.txt
 @@ -1,6 +1,6 @@
@@ -438,7 +466,7 @@
 -Yo! Legend in the making! That Gym\ndidn’t give you much trouble.\rThe way you took charge was\nreally inspiring.\fI mean that seriously.
 +Chelsia: You came! And the lake is\ncalm again, thanks to you.\rEvery night, the stars shine on this\nlake. Even when the water trembles,\rthey’re still up there, waiting.\rI’d like to show you the light my\nPokémon carry. Ready?
 +{STRVAR_1 3, 0, 0} received the Horizon Badge\nfrom Chelsia.\rThe Horizon Badge shows you can find\nyour way, even in the dark.\rPlease take this too.
-+That TM is Dazzling Gleam. It hits\nevery foe with a powerful flash.\rThat signal Team Palm\nrecorded… “external, north”.\rI keep thinking about it.\rTake care out there, {STRVAR_1 3, 0, 0}. Even\nwhen everything seems confusing, a\rlittle light helps you find the way.
++That TM is Dazzling Gleam. It hits\nevery foe with a powerful flash.\rThat signal Team Palm\nrecorded… “external, north”.\rI keep thinking about it.\rTake care out there, {STRVAR_1 3, 0, 0}. Even\nwhen everything seems confusing, a\rlittle light helps you find the way.\rThe mountain road north\nto Route 8 is open now.
 +Chelsia: Piplup and I watch the stars\nover the lake every night.\rLately they look a little clearer.\nI think that’s thanks to you.
 +Hey, future Champion {STRVAR_1 3, 0, 0}!\rThis is the Lake of Stars. Chelsia\nuses Fairy-type Pokémon.\rSteel and Poison moves work well!
 +You lit up every constellation!\nNow that’s what I call a bright future!
@@ -462,7 +490,7 @@
 \ No newline at end of file
 --- a/data/text/custom/467.txt
 +++ b/data/text/custom/467.txt
-@@ -1,19 +1,25 @@
+@@ -1,19 +1,26 @@
 -Kanto’s Power Plant?\rIt’s near the end of Route 9, the road\nthat heads east from here.\rI think there was an accident of\nsome sort there.
 -You’re collecting every single kind\nof Pokémon?\rThat must be quite a challenge, but\nit sounds fun, too.
 -The cape in the north is a good\nplace for dates.\rGirls like it!\rJust between you and me...\nMisty, the Gym Leader, is sometimes\fthere at the cape.\rGuess I don’t stand a chance!
@@ -507,6 +535,7 @@
 +Eevee can become many things.\rWhatever it becomes, I’m sure it will\nremember this garden.
 +The door is locked.
 +Serenia just ahead.\nPlease walk quietly.
++Jade is back from the shrine.\nThe Gym is open!
 \ No newline at end of file
 --- a/data/text/custom/468.txt
 +++ b/data/text/custom/468.txt
@@ -525,7 +554,7 @@
 -Sorry, I’ll be out for a while.\nMisty, Gym Leader
 +Jade: You remembered the mirrors.\nLau knew you would.\rLau trusts you. So do I. But\nthere’s something we must\runderstand before it’s too late.\rFirst, show me how clear your mind\ncan be!
 +{STRVAR_1 3, 0, 0} received the Serenity Badge\nfrom Jade.\rThe Serenity Badge helps you stay\ncalm when the world is not.\rTake this as well.
-+That TM is Psychic. A strong mind\nis the sharpest weapon.
++That TM is Psychic. A strong mind\nis the sharpest weapon.\rRoute 7 will take you on to Horizon.
 +Jade: That presence Lau senses...\nit’s sad, not angry.\rWhoever it is, they are still trying\nto protect something. Keep going.
 +Hey, future Champion {STRVAR_1 3, 0, 0}!\rThis is the Mirror Garden. Jade uses\nPsychic-type Pokémon.
  Since Misty’s out, we’ll be away, too.\nGym Trainers
@@ -565,10 +594,11 @@
 -To the north of Lavender is\nthe Rock Tunnel.\rGo through it to get to the\nPower Plant.
 -There’s a radio show that plays\nPoké Flute music.\rOh? Ah, your radio needs an EXPN Card\nto tune in to it.
 -If the Power Plant isn’t running, the\nMagnet Train won’t run either...\rIt also means the Radio Station\ncan’t broadcast...
+-The Director of the Radio Station\nsure was happy.\rHe said they’re back on the air,\nbecause the Power Plant is running\fsmoothly again.
 +The nurse here makes tea with herbs\nfrom the mountain. It smells so good!
 +In Passway, everyone helps travelers.\nThat’s our oldest tradition.
 +I came to climb the summit, but the\ntrail is closed. I’ll wait. Mountains\rare patient, and so am I.
- The Director of the Radio Station\nsure was happy.\rHe said they’re back on the air,\nbecause the Power Plant is running\fsmoothly again.
++The summit trail is open at last!\nTime to climb.
 --- a/data/text/custom/478.txt
 +++ b/data/text/custom/478.txt
 @@ -1,5 +1,10 @@
@@ -711,7 +741,7 @@
 +You beat Tchum! Now that’s what I\ncall breaking new ground!
 +Pillarton City Pokémon Gym
 +Pillarton City Pokémon Gym\rTchum’s Certified Trainers:\n{STRVAR_1 3, 0, 0}
-+That’s Bulldoze! Stomp the ground\nand slow down everyone you hit.\rSolid, simple, effective. Like a\ngood foundation!
++That’s Bulldoze! Stomp the ground\nand slow down everyone you hit.\rSolid, simple, effective. Like a\ngood foundation!\rThe garden path east\nto Route 6 is open now.
  Nope! Nothing here but trash.
  ...\nOh, you found a secret switch at the\fbottom of the trash can!\fBetter press it.
  Nope! Nothing here but trash.\nOh no, the electric fence is\flocked again!
@@ -790,7 +820,7 @@
  Erika: I am often free in the morning\non Sunday.\rCall me around then.
 --- a/data/text/custom/492.txt
 +++ b/data/text/custom/492.txt
-@@ -1,7 +1,14 @@
+@@ -1,7 +1,15 @@
 -Erika: Hello...\nLovely weather, isn’t it?\rIt’s so pleasant...\nI’m afraid I might doze off...\rMy name is Erika.\nI am the Leader of Celadon Gym.\r...Oh? You are from Johto, you say?\fHow nice...\rOh. I’m sorry, I didn’t realize that\nyou wished to challenge me.\rI know.\rI have been training myself on\nnot only flower arrangement\fbut also Pokémon battle.\rI shall not lose.\r
 +Nevard: Welcome to Harvestvale!\rI look after the coffee, and the\nPokémon who live on this land.\rThanks for bringing the water\nback. Now let’s see if your\rteam can bloom in battle, too!
  Erika: Oh!\nI concede defeat...\rYou are remarkably strong...\nI shall give you the Rainbow Badge...\r
@@ -801,7 +831,7 @@
 -Celadon City Pokémon Gym\rGym Leader: Erika\nCertified Trainer!\f{STRVAR_1 3, 0, 0}
 +{STRVAR_1 3, 0, 0} received the Harvest\nBadge from Nevard!
 +Nevard: Your first Badge. Hold on\nto that feeling.\rAnd take this, too!
-+Nevard: That TM teaches Bullet\nSeed.\rIt fires a burst of seeds, two to\nfive times in a row!
++Nevard: That TM teaches Bullet\nSeed.\rIt fires a burst of seeds, two to\nfive times in a row!\rThe road south to\nRoute 2 is open again.
 +Nevard: The fields change every\nseason, and so will you.\rKeep looking after your Pokémon.\nThey’ll look after you.
 +Harvestvale Pokémon Gym\nLeader: Nevard
 +Floodgate 1\nWater reaches the seedlings.
@@ -811,6 +841,7 @@
 +No pressure in this channel yet.\nAsk the guide about the order.
 +Beat the grower on the\ncenter path.
 +Beat the grower on the\ncenter path.
++The lever is locked tight.\nBeat Marc on the center path first.
 \ No newline at end of file
 --- a/data/text/custom/493.txt
 +++ b/data/text/custom/493.txt
@@ -907,6 +938,7 @@
 -Blaine: Oh, this is a good picture!
 -Blaine: Noooo!
 -Your Photo Album is full.\rAccess your PC to delete\nsome pictures.
+-There is a notice here...\rThe Cinnabar Gym has relocated\nto Seafoam Islands.\f           Blaine
 +Nami: Okay, nobody goes in the water\nfor now! Let’s get everyone organized!\r…Oh! You’re {STRVAR_1 3, 0, 0}, right? Nevard\ntold me about you.\rI’m Nami, the Gym Leader here.\nSorry, the Gym is closed. The tide\rkeeps rising, and people need help.\rI love traveling, but this is no\nsightseeing trip.\rThe water started rising when that\nTeam Palm “complex” showed up at sea.\rThose guys put an entire city at risk.
 +Nami: Help me keep people away from\nthe water, okay?\rThe ferry to the complex is suspended.\nI’m working on a way to get out there.
 +Sailor: Sorry! All ferries are\nsuspended until the tide calms down.
@@ -927,7 +959,7 @@
 +Sailor: Nami asked me to take you out\nto that Team Palm complex.\rThe sea is rough. Ready to go?
 +Sailor: The sea’s calm again, thanks\nto you and Nami.\rWant a ride out to the old complex?\nNami is still there, checking things.
 +Tidemouth Grand Hotel\n“Rest where the tide sings.”
- There is a notice here...\rThe Cinnabar Gym has relocated\nto Seafoam Islands.\f           Blaine
++Our doors are always open to you.
  Cinnabar Island\nThe Ravaged Town of the Past
 --- a/data/text/custom/520.txt
 +++ b/data/text/custom/520.txt
@@ -1207,7 +1239,7 @@
 +The Neighbors’ House
 +Dawnmere Village\nEast exit: Route 1\rWhere mornings begin in mist.
 +It’s not safe to cross the tall\ngrass without a Pokémon.\rProf. Alex’s lab is up the hill\nto the north.
-+Route 1\n← Harvestvale
++River Lookout\rProf. Alex logs the water level\nhere whenever the fog lifts.
  I like your Bag!
  Wait a sec!\r
  Did you leave your Pokégear at home?\rYou should ask your mom.
@@ -1287,7 +1319,7 @@
  You shouldn’t mess with someone\nelse’s PC!
 --- a/data/text/custom/550.txt
 +++ b/data/text/custom/550.txt
-@@ -1,22 +1,22 @@
+@@ -1,23 +1,23 @@
 -You’re a rookie Trainer, aren’t you?\nI can tell!\rThat’s OK! Everyone is a rookie\nat some point!\rIf you’d like, I can teach you a\nfew things.\fOK, then! Follow me!\r
 -Ohh... I’m sorry.\nI forgot that you weren’t wearing the\fRunning Shoes!\rI’ll try to go as slow as possible, so\ntry keeping up!\r
 -This is a Pokémon Center. They heal\nyour Pokémon in no time at all.\rYou’ll be relying on them a lot, so\nyou better learn about them.\r
@@ -1310,6 +1342,7 @@
 -Did you talk to the old man by the\nPokémon Center?\rHe’ll put a Map of Johto on your\nPokégear.
 -When you’re with Pokémon,\ngoing anywhere is fun.
 -Mr. Pokémon’s house is still farther\nup ahead.\rYou could use the Running Shoes if\nyou had a pair.\rBut beware of wild Pokémon and\nTrainers!\rWhen you run, the noise will\nattract them.
+-I battled the Trainers on the road.\nMy Pokémon lost.\rThey’re a mess! I must take them to\na Pokémon Center.
 +Use the key on the valve.\rIt’s on the west bank of the\ncanal, near the coffee fields.
 +The bosses won’t like this…\nTeam Palm always collects.
 +Villager: Hey, you! A trainer?\rTeam Palm shut off the canal\nvalve. The Gym’s gone dry, too.\rTheir recruit has the key. He’s at\nthe blue kiosk to the southwest.
@@ -1325,9 +1358,10 @@
 +Harvestvale Coffee Fields\nWatered by the village canal.
 +Drying Yard\nCoffee beans dry here in the sun.\rWhen the rain comes, everyone\nruns to roll up the mats!
 +Irrigation Schedule\nEach field gets its turn.\rA Team Palm flyer covers half of\nit: Water Under Contract.
- I battled the Trainers on the road.\nMy Pokémon lost.\rThey’re a mess! I must take them to\na Pokémon Center.
++Route 2\nThe road south is open again.
  A Pokémon I caught had an item.\nI think it’s Mystic Water.\rI don’t need it, so do you want it?\r
  Back to fishing for me, then.
+ You don’t have room for this.
 --- a/data/text/custom/551.txt
 +++ b/data/text/custom/551.txt
 @@ -1,3 +1,3 @@
@@ -1401,7 +1435,7 @@
 +My dad says the fountain water\ncomes all the way from the coast.\rIs that why it tastes salty?
 +Late again! The east line was\nclosed for “inspection” all week.
 +I moved here from Harvestvale.\nThe city is loud, but the jobs\rare here. I miss the coffee\nfields, though.
-+Ferralia Rail & Steel headquarters.\nStaff only, I’m afraid.
++Ferralia Rail & Steel headquarters.\nStaff only. The door stays locked.
 +This park is the city’s lung.\nI walk here every morning.\rThe grass is full of Pokémon that\nmoved in from the Serra.
 +Ferralia City\nThe heart of steel and rail.
 +Ferralia City Pokémon Gym\nLeader: Vessel\r“The steel that sings!”
@@ -1418,12 +1452,14 @@
  Hey, brat! You don’t belong here!\fGet lost!
  Hey, hey!\nI’ve got this covered!\rWhy don’t you go to the Radio Tower?
  Friendship with Pokémon?\rThat makes me laugh!
-@@ -45,3 +45,5 @@
+@@ -45,3 +45,7 @@
  Be Careful!\nGet Off Your Bike in the Tunnel
  The Global Terminal\rAn Amazing and Completely\nGlobal Terminal!\n
  Goldenrod Flower Shop\rA Small Shop Providing\nLots of Beauty
 +
 +East Line - Route 4
++The east line is finally open again!
++Ferralia Station\nLines to Voltara and Tradepost.
 \ No newline at end of file
 --- a/data/text/custom/582.txt
 +++ b/data/text/custom/582.txt

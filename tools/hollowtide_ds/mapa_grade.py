@@ -15,6 +15,8 @@ Arquivo do setor (texto, revisavel no repositorio):
                 > <  caminho com seta de warp para leste (0x62) / oeste (0x63), como os tapetes das casas de portao:
                      andar na direcao da seta em cima dele dispara o warp do tile (fim de estrada que leva a um portao)
                 ^ _  idem para o norte (0x64) / sul (0x65) (17/12, Storm Trail; 'v' ja e o ressalto)
+                s  rua de Goldenrod (andavel)   k  calcada com peca grande em cima (bloqueada: trem, caixas)
+                n u  porta de casa de portao para o sul (0x6F) / para o norte (0x6E): ver pecas_goldenrod.py
   [alturas]   32 linhas de 32 caracteres: altura do chao em tiles (0-9); r = rampa (sobe para o vizinho mais alto
               no eixo norte-sul)
   [objetos]   linhas "modelo x z [dy]" (construcoes da lista da area; x e z em tiles, podem ter fracao; altura = a do
@@ -41,14 +43,18 @@ UP = 511 << 10
 MAXQ = 4
 FLOOR = {"R": "wall01_g", ".": "grass01", "=": "road01", "e": "grass01", "f": "grass01", "g": "grass01", "h": "grass01", "c": "grass01",
          "T": "grass01", "#": "grass01", "S": "grass01", "~": None, "B": "grass01", "D": "road01", "v": "grass01"}
-PERM = {">": 0x0062, "<": 0x0063, "^": 0x0064, "_": 0x0065, "R": 0x8000, "T": 0x8000, "#": 0x8000, "S": 0x8000, "c": 0x8000, "B": 0x8000, "D": 0x8069, "e": 0x0002, "~": 0x0015, "v": 0x803B,
+PERM = {"k": 0x8000, "n": 0x006F, "u": 0x006E, ">": 0x0062, "<": 0x0063, "^": 0x0064, "_": 0x0065, "R": 0x8000, "T": 0x8000, "#": 0x8000, "S": 0x8000, "c": 0x8000, "B": 0x8000, "D": 0x8069, "e": 0x0002, "~": 0x0015, "v": 0x803B,
         "p": 0x0000, "P": 0x8000}
-ORDER = ["grass01", "road01", "road01_r", "egrass", "egrass_u", "egrass_v", "egrass_ro", "egrass_ri", "wall01_g", "slope", "sea_un",
-         "sea_on", "pond_line", "sea_line02", "bridge_c", "bridge_b", "flower01", "flower02", "flower03", "fence_b", "rock01", "sea_rock", "tree01_un",
+ORDER = ["grass01", "road01", "road01_r", "egrass", "egrass_u", "egrass_v", "egrass_ro", "egrass_ri", "wall01_g", "allpeak_p", "allpeak", "slope", "sea_un",
+         "sea_on", "pond_line", "sea_line02", "bridge_c", "bridge_b", "flower01", "flower02", "flower03",
+         # pecas de Goldenrod, do trem e das caixas (pecas_goldenrod.py)
+         "ko_road_a", "ko_road_r1", "ko_roadline_", "ko_land_b", "h_kage_lm1", "ko_foot_ko_foot", "lambert74", "bb_ko_opass",
+         "wak_h01_a", "t_aji_box01", "t_linear_body07", *(f"t_lambert{k}" for k in range(3, 15)), "fence_b", "rock01", "sea_rock", "tree01_un",
          "tree01_re", "tree01"]
 # mato alto do HGSS (medido no bloco 35 e conferido nos 103 blocos oficiais com mato, 23/12): o mato fica 0,1875 tile
 # acima do chao e 0,125 tile para o sul; a borda e de meio tile, FORA dos tiles de mato, com quatro pecas
 EGRASS_Y, EGRASS_Z = 0.1875, 0.125
+BRANCO = 0x3FFFFFFF               # no lugar da normal: cor de vertice branca (peca oficial com cor em vez de normal)
 
 
 def ccw(q):
@@ -70,7 +76,7 @@ SEA_LINE = [(-0.55, 0.40, 1024), (-0.16, 0.91, 640)]
 
 
 def load(path):
-    sec, out = None, {"doadores": [], "tiles": [], "alturas": [], "objetos": [], "bordas": [], "tamanho": (32, 32)}
+    sec, out = None, {"doadores": [], "tiles": [], "alturas": [], "objetos": [], "bordas": [], "pecas": [], "tamanho": (32, 32)}
     for line in open(path, encoding="utf-8"):
         line = line.rstrip("\n")
         if line.startswith("[") and line.endswith("]"):
@@ -84,6 +90,9 @@ def load(path):
         elif sec in ("tiles", "alturas"):
             assert len(line) == out["tamanho"][0], f"{sec}: linha com {len(line)} colunas: {line!r}"
             out[sec].append(line)
+        elif sec == "pecas":                             # pecas_goldenrod.py: nome e medidas
+            f = line.split()
+            out["pecas"].append((f[0], f[1:]))
         elif sec == "bordas":
             f = line.split()                             # x z DIR: tile andavel que nao deixa sair para DIR (N S L O)
             out["bordas"].append((int(f[0]), int(f[1]), f[2]))
@@ -228,7 +237,7 @@ class Mesh:
                 u, v = int(round(u)) - du, int(round(v)) - dv
                 cmds.append((0x22, [(u & 0xFFFF) | ((v & 0xFFFF) << 16)]))
                 if n != last:
-                    cmds.append((0x21, [n])); last = n
+                    cmds.append((0x20, [0x7FFF]) if n == BRANCO else (0x21, [n])); last = n
                 X, Y, Z = int(round((x - 16) * T)), int(round(y * T)), int(round((z - 16) * T))
                 p16 = lambda a, b: (a & 0xFFFF) | ((b & 0xFFFF) << 16)
                 if prev and prev[1] == Y:
@@ -244,12 +253,16 @@ class Mesh:
         return encode_dl(cmds)
 
 
+SETAS_CAM = "><^_nusk"            # letras desenhadas como caminho
+
+
 def setas(g):
-    """O desenho com as setas de warp (> < ^ _) como caminho: so a colisao (perms) as distingue."""
+    """O desenho com as setas de warp (> < ^ _), as portas de portao, a rua e a calcada bloqueada como caminho: so a colisao
+    (perms) e o pecas_goldenrod.py as distinguem."""
     t = g["tiles"]
-    if not any(c in r for r in t for c in "><^_"):
+    if not any(c in r for r in t for c in SETAS_CAM):
         return g
-    conv = lambda r: "".join("=" if c in "><^_" else c for c in r) if isinstance(r, str) else ["=" if c in "><^_" else c for c in r]
+    conv = lambda r: "".join("=" if c in SETAS_CAM else c for c in r) if isinstance(r, str) else ["=" if c in SETAS_CAM else c for c in r]
     return dict(g, tiles=[conv(r) for r in t])
 
 
@@ -547,6 +560,9 @@ def pedras(tiles):
 #   chao de caminho, como as cercas ko_fence_a da HeartGold em cima da calcada de Goldenrod.
 GRAMA_ESTREITA = []              # o que grama_estreita mudou no ultimo desenho (lista para conferencia)
 _DESLOC = 0                      # build_mesh_com_saia desenha numa moldura: as coordenadas da grade andam SAIA_P
+# (25/12) chao de caminho sob bloqueados sem vizinho andavel: a fileira fechada entre a cerca e o trem de Ferralia virava uma
+# faixa de grama no meio da calcada. (x0, z0, x1, z1) no desenho
+PISO_CAMINHO = [(232, 479, 239, 479)]
 ALARGAR = [
     (269, 174, 277, 174),        # Tidemouth: a faixa (269-277,173) desce para 173-174; o caminho de baixo fica com 3
 ]
@@ -759,6 +775,45 @@ def pontes(m, tiles, H):
     return todos
 
 
+# (24/12, diretor: "o slope esta bugado, so aparece uma linha", "parede inv + terreno mal acabado") Barranco com a peca
+# oficial do HeartGold (material wall01_g, igual nos quatro lados: medida em norte_hg.py nos 580 blocos da matriz 0). A
+# peca ocupa 1 tile inteiro, o tile BLOQUEADO do lado baixo: um pe raso, a face e, em cima, uma beirada plana de pedra de
+# 0,33 tile. E a beirada que faz aparecer o lado de tras do morro (a face virada para o norte a camera nao ve). Antes a
+# face caia sobre o tile em que se anda e o tile bloqueado ficava com chao liso (parede invisivel).
+# Perfil reto: (distancia da borda de fora do tile, altura, v); u 256 por tile.
+BEIRA_RETA = [(0.0, 0.0, 250), (0.21, 0.1, 202), (0.67, 1.0, 50), (1.0, 1.0, 8)]
+# Quina para fora (o alto so na diagonal noroeste) e para dentro (o alto a norte e a oeste): triangulos (x, y, z, u, v)
+# copiados do HeartGold (blocos de g(488,46) e g(1314,39); 424 e 355 usos); as outras tres sao giros de 90 graus, com a
+# mesma textura, como no original
+BEIRA_FORA = [
+    ((0, 0.1, 0.79, 271, 457), (0, 0, 1, 255, 505), (0.62, 0, 0.94, 335, 505)), ((0, 0.1, 0.79, 271, 457), (0.62, 0,
+    0.94, 335, 505), (0.44, 0.1, 0.75, 335, 457)), ((0.44, 0.1, 0.75, 335, 457), (0.62, 0, 0.94, 335, 505), (0.94, 0,
+    0.69, 431, 505)), ((0.44, 0.1, 0.75, 335, 457), (0.94, 0, 0.69, 431, 505), (0.75, 0.1, 0.5, 431, 457)), ((0.75, 0.1,
+    0.5, 431, 457), (0.94, 0, 0.69, 431, 505), (1, 0, 0, 511, 505)), ((0.75, 0.1, 0.5, 431, 457), (1, 0, 0, 511, 505),
+    (0.79, 0.1, 0, 495, 457)), ((0, 0.1, 0.79, 271, 457), (0.44, 0.1, 0.75, 335, 457), (0, 1, 0.33, 335, 310)), ((0.44,
+    0.1, 0.75, 335, 457), (0, 1, 0.33, 335, 310), (0.75, 0.1, 0.5, 431, 457)), ((0, 1, 0.33, 335, 310), (0.75, 0.1, 0.5,
+    431, 457), (0.33, 1, 0, 431, 310)), ((0.75, 0.1, 0.5, 431, 457), (0.33, 1, 0, 431, 310), (0.79, 0.1, 0, 495, 457)),
+    ((0.33, 1, 0, 431, 56), (0, 1, 0, 383, 8), (0, 1, 0.33, 335, 56))]
+BEIRA_DENTRO = [
+    ((0.33, 1, 1, 224, 48), (0.79, 0.1, 1, 224, 200), (0.33, 1, 0.33, 146, 48)), ((0.79, 0.1, 1, 224, 200), (0.33, 1,
+    0.33, 146, 48), (0.89, 0.1, 0.89, 146, 200)), ((0.33, 1, 0.33, 146, 48), (0.89, 0.1, 0.89, 146, 200), (1, 0.1, 0.79,
+    224, 200)), ((1, 0.1, 0.79, 224, -54), (0.89, 0.1, 0.89, 146, -54), (1, 0, 1, 146, -7)), ((0.89, 0.1, 0.89, 146,
+    -54), (1, 0, 1, 146, -7), (0.79, 0.1, 1, 224, -54)), ((0, 1, 0, 768, 7), (0, 1, 1, 512, 7), (0.33, 1, 1, 512, 51)),
+    ((0, 1, 0, 768, 7), (0.33, 1, 1, 512, 51), (0.33, 1, 0.33, 655, 51)), ((1, 1, 0, 512, 7), (0, 1, 0, 256, 7), (0.33,
+    1, 0.33, 386, 51)), ((1, 1, 0, 512, 7), (0.33, 1, 0.33, 386, 51), (1, 1, 0.33, 512, 51)), ((1, 1, 0.33, 224, 48),
+    (0.33, 1, 0.33, 146, 48), (1, 0.1, 0.79, 224, 200))]
+# mapas ja passados para a peca oficial, por lote (o conversor usa a mesma lista: gba2grade.beiras)
+BEIRA_OFICIAL = {"Dawnmere", "Route1", "Harvestvale", "Route2", "Brisa", "Route3",                 # lote 1
+                 "Route4", "Tradepost", "Route5", "Pillarton", "Route6", "Serenia"}               # lote 2 (24/12)
+
+
+def giro(tri, k):
+    """triangulo da peca de quina girado k vezes 90 graus (noroeste -> nordeste -> sudeste -> sudoeste)"""
+    for _ in range(k):
+        tri = [(1 - z, y, x, u, v) for x, y, z, u, v in tri]
+    return tri
+
+
 def build_mesh(g):
     g = setas(g)
     rocha_tiles, rochas = pedras(g["tiles"])
@@ -800,6 +855,12 @@ def build_mesh(g):
             mat = "road01" if viz and sum(v == "=" for v in viz) * 2 > len(viz) else None
             for k in comp:
                 piso_bloq[k] = mat
+
+    for x0, z0, x1, z1 in PISO_CAMINHO:
+        for z in range(z0 + _DESLOC, z1 + _DESLOC + 1):
+            for x in range(x0 + _DESLOC, x1 + _DESLOC + 1):
+                if 0 <= x < GW and 0 <= z < GH and tiles[z][x] == "B":
+                    piso_bloq[(x, z)] = "road01"
 
     global GRAMA_ESTREITA, DIVISAS
     DIVISAS = []
@@ -1000,6 +1061,72 @@ def build_mesh(g):
     # faces de penhasco: toda aresta entre tiles nao-rampa com alturas diferentes
     def top(x, z):
         return H[z][x] - (0.5 if tiles[z][x] == "~" else 0)
+    ret = [r for k, r in g.get("mapas", {}).items() if k in BEIRA_OFICIAL]
+    oficial = lambda x, z: any(a <= x - _DESLOC < c and b <= z - _DESLOC < d for a, b, c, d in ret)
+    peca = {(x, z) for z in range(GH) for x in range(GW) if tiles[z][x] in "#T" and (x, z) not in ramp_cells and oficial(x, z)}
+    # dentro da mata (arvore com arvore no alto e em volta) a beirada so aparecia em retalhos entre as copas: la fica a face reta
+    mata = lambda x, z: all(tiles[b][a] == "T" for a in range(max(0, x - 1), min(GW, x + 2)) for b in range(max(0, z - 1), min(GH, z + 2))
+                            if (a, b) == (x, z) or (a, b) not in ramp_cells and H[b][a] > H[z][x])
+    peca = {t for t in peca if not mata(*t)}
+
+    def alto(x, z, dx, dz):
+        """desnivel do vizinho seco e sem rampa acima do tile (0 = nao sobe)"""
+        xx, zz = x + dx, z + dz
+        if not (0 <= xx < GW and 0 <= zz < GH) or (xx, zz) in ramp_cells or tiles[zz][xx] == "~":
+            return 0
+        return max(0, H[zz][xx] - H[z][x])
+
+    def beiras_oficiais():
+        """barranco dentro do tile bloqueado do lado baixo, com a peca do HeartGold (BEIRA_RETA, _FORA, _DENTRO)"""
+        retas = []
+        # tile de mato na quina da pedra: a peca passa por baixo do mato e o tile continua com encontros
+        mato = {(x, z) for z in range(1, GH - 1) for x in range(1, GW - 1) if tiles[z][x] == "e" and oficial(x, z) and
+                not any(alto(x, z, *d) for d in ((0, -1), (1, 0), (0, 1), (-1, 0))) and
+                any(alto(x, z, dx, dz) and (x + dx, z) in peca and (x, z + dz) in peca for dx in (-1, 1) for dz in (-1, 1))}
+        for x, z in sorted(peca | mato, key=lambda t: (t[1], t[0])):
+            N, L, S, O = (alto(x, z, *d) for d in ((0, -1), (1, 0), (0, 1), (-1, 0)))
+            y = H[z][x]; feitos = set()
+            for k, (a, b) in enumerate(((N, O), (L, N), (S, L), (O, S))):       # quina para dentro
+                if a and a == b:
+                    feitos |= {k, (k - 1) % 4}
+                    for tri in BEIRA_DENTRO:
+                        canto(giro(tri, k), x, y, z, a)
+            for k, a in enumerate((N, L, S, O)):
+                if a and k not in feitos:
+                    retas.append((k, x, z, y, a))
+            # quina para fora: o alto so na diagonal (noroeste, nordeste, sudeste, sudoeste)
+            for k, ((dx, dz), a, b) in enumerate((((-1, -1), N, O), ((1, -1), N, L), ((1, 1), S, L), ((-1, 1), S, O))):
+                if not a and not b and alto(x, z, dx, dz):
+                    for tri in BEIRA_FORA:
+                        canto(giro(tri, k), x, y, z, alto(x, z, dx, dz))
+        # lado reto: tiles seguidos viram uma peca so (ate MAXQ, sem cruzar divisa de bloco)
+        falta = set(retas)
+        for t in sorted(retas):
+            if t not in falta:
+                continue
+            k, x, z, y, a = t; n = 1; passo = (1, 0) if k % 2 == 0 else (0, 1)
+            seg = lambda n: (k, x + passo[0] * n, z + passo[1] * n, y, a)
+            while n < MAXQ and seg(n) in falta and ((x if k % 2 == 0 else z) + n) % 32:
+                n += 1
+            for i in range(n):
+                falta.discard(seg(i))
+            for (d0, y0, v0), (d1, y1, v1) in zip(BEIRA_RETA, BEIRA_RETA[1:]):
+                def P(c, d, yy):                         # c ao longo da beira; d a partir da borda de fora do tile
+                    return {0: (x + c, y + yy * a, z + 1 - d), 2: (x + c, y + yy * a, z + d),
+                            1: (x + d, y + yy * a, z + c), 3: (x + 1 - d, y + yy * a, z + c)}[k]
+                fx, fz = {0: (0, 1), 1: (-1, 0), 2: (0, -1), 3: (1, 0)}[k]      # para onde a face olha
+                m_ = math.hypot(d1 - d0, (y1 - y0) * a); ny, nh = (d1 - d0) / m_, (y1 - y0) * a / m_
+                u = lambda c: 256 * ((x if k % 2 == 0 else z) + c)
+                face("wall01_g", [P(0, d0, y0), P(n, d0, y0), P(n, d1, y1), P(0, d1, y1)],
+                     [(u(0), v0), (u(n), v0), (u(n), v1), (u(0), v1)], (fx * nh, ny, fz * nh), nrm(fx * nh, ny, fz * nh))
+
+    def canto(tri, x, y, z, a):
+        p = [(x + q[0], y + q[1] * a, z + q[2]) for q in tri]
+        e, f = [p[1][i] - p[0][i] for i in range(3)], [p[2][i] - p[0][i] for i in range(3)]
+        n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]
+        s = math.sqrt(sum(c * c for c in n)) * (1 if n[1] >= 0 else -1); n = [c / s for c in n]
+        face("wall01_g", p + p[2:], [(q[3], q[4]) for q in tri] + [tri[2][3:]], n, nrm(*(min(c, 0.998) for c in n)))
+    beiras_oficiais()
     for z in range(GH):
         for x in range(GW):
             for dx, dz in ((1, 0), (0, 1)):
@@ -1009,6 +1136,8 @@ def build_mesh(g):
                 a, b = top(x, z), top(x2, z2)
                 if a == b:
                     continue
+                if ((x, z) if a < b else (x2, z2)) in peca and "~" not in (tiles[z][x], tiles[z2][x2]):
+                    continue                             # beiras_oficiais
                 wa, wb = tiles[z][x] == "~", tiles[z2][x2] == "~"
                 if wa != wb and ((x, z) if wa else (x2, z2)) in ponte:
                     continue
@@ -1081,6 +1210,8 @@ def build_mesh(g):
                 loz, lod = top(x, za), top(xa, za)
                 if not (lox < hi and loz < hi and lod < hi):
                     continue
+                if (xa, za) in peca and (xa, z) not in ramp_cells or tiles[za][xa] == "e" and {(xa, z), (x, za)} <= peca:
+                    continue                             # beiras_oficiais
                 T = (cx, hi, cz)
                 A = (cx + 0.5 * sx * min(1.0, hi - lox), lox, cz)   # pe da face leste/oeste (ou do lado da rampa)
                 B = (cx, loz, cz + 0.67 * sz)              # pe da face norte/sul
@@ -1100,6 +1231,8 @@ def build_mesh(g):
             if any(c in ramp_cells or tiles[c[1]][c[0]] == "~" for c in cel):
                 continue
             aN, bN, aS, bS = (top(*c) for c in cel)
+            if any(c in peca for c in cel):
+                continue                                 # beiras_oficiais
             if aN == bN or aS == bS or (aN > bN) != (aS > bS):
                 continue
             hiN, loN, hiS, loS = max(aN, bN), min(aN, bN), max(aS, bS), min(aS, bS)
@@ -1110,14 +1243,19 @@ def build_mesh(g):
             elif loN == loS and hiN > hiS:
                 wall_tri((x2, hiN, zs), (x2, hiS, zs), (x2 + out, loN, zs), sx, 1, loN)
     emit_banks()
-    # ressaltos (v: pulo so para o sul, comportamento 0x3B como nos de Johto): beirada baixa na borda sul do tile
+    # ressaltos (v: pulo so para o sul, 0x3B) com a peca oficial (24/12: era uma faixa da pedra do barranco, "so aparece
+    # uma linha"): mureta allpeak_p no corpo e allpeak nas duas pontas, chapada 0,06 acima do chao, como nos 450 ressaltos
+    # para o sul do HeartGold (pontas em g(1315,45) e g(1319,45); a do oeste e a do leste espelhada)
     for z in range(GH):
         for x in range(GW):
             if tiles[z][x] == "v":
-                h = H[z][x]
-                pts = [(x, h, z + 1), (x + 1, h, z + 1), (x + 1, h + 0.3, z + 0.55), (x, h + 0.3, z + 0.55)]
-                uvs = [(256 * (p[0] + p[2]), 248 if p[1] == h else 168) for p in pts]
-                m.quad("wall01_g", [(p[0], p[1], p[2], u, v) for p, (u, v) in zip(pts, uvs)], nrm(0, 0.55, 0.83))
+                h = H[z][x] + 0.06
+                o, l = x > 0 and tiles[z][x - 1] == "v", x + 1 < GW and tiles[z][x + 1] == "v"
+                if o and l:
+                    mat, u0, u1, v0, v1 = "allpeak_p", 256 * x, 256 * (x + 1), 7, 246
+                else:
+                    mat, u0, u1, v0, v1 = "allpeak", 504 if l else 248, 248 if l else 504, 264, 504
+                m.quad(mat, [(x, h, z + 1, u0, v1), (x + 1, h, z + 1, u1, v1), (x + 1, h, z, u1, v0), (x, h, z, u0, v0)])
     # lados das rampas (o desnivel entre a rampa e os vizinhos de fora), linha a linha da rampa: antes so a 1a linha
     # contava, e o vizinho mais baixo do meio ou do pe da rampa ficava com um vao preto vertical ao lado do caminho
     # (21/12). O pe do lado avanca 0,5 tile para fora, como as faces leste/oeste dos penhascos (vertical, a camera o via
@@ -1317,7 +1455,11 @@ def build_mesh(g):
                 while z < GH and (x, z) in fence:
                     z += 1
                 h = H[z0][x]
-                q = [(x, h + 0.38, z - 1 + 0.38, 256 * (z - 1 - z0), 448), (x + 0.5, h + 0.38, z - 1 + 0.38, 256 * (z - 1 - z0), 320),
+                # ponta solta ao sul: mais um mourao (a cerca parava em 0,38 e o ultimo tile bloqueava sem nada desenhado)
+                solta = oficial(x, z - 1) and not {(x - 1, z - 1), (x + 1, z - 1)} & fence
+                zf = z - 1 + (0.88 if solta else 0.38)
+                uf = 256 * (z - 1 - z0) + (128 if solta else 0)
+                q = [(x, h + 0.38, zf, uf, 448), (x + 0.5, h + 0.38, zf, uf, 320),
                      (x + 0.5, h + 0.38, z0 + 0.38, 0, 320), (x, h + 0.38, z0 + 0.38, 0, 448)]
                 m.quad("fence_b", ccw(q))
             else:
@@ -1453,10 +1595,20 @@ def build_bdhc(g, H, ramps):
 BORDA = {"L": 0x30, "O": 0x31, "N": 0x32, "S": 0x33, "NL": 0x34, "NO": 0x35, "SL": 0x36, "SO": 0x37}
 
 
+# (23/12) saida para quem tem save num tile que passou a bloquear (atras de predio): o tile continua bloqueado, com o
+# comportamento de ressalto (0x38-0x3B, o pulo do HGSS) na direcao de fora. So pula quem esta do lado de dentro; de fora
+# e parede. Ver saidas_de_save no gba2grade.py
+SAIDA_SAVE = {"PL": 0x8038, "PO": 0x8039, "PN": 0x803A, "PS": 0x803B}
+
+
 def perms(g):
     p = [PERM.get(g["tiles"][z][x], 0) for z in range(GH) for x in range(GW)]
     for x, z, d in g.get("bordas", ()):
         if 0 <= x < GW and 0 <= z < GH:
+            if d in SAIDA_SAVE:                          # saida de mao unica para save antigo em tile que passou a bloquear
+                assert p[z * GW + x] == 0x8000, ("saida de save fora de tile bloqueado", x, z, hex(p[z * GW + x]))
+                p[z * GW + x] = SAIDA_SAVE[d]
+                continue
             assert p[z * GW + x] in (0, 0x0002), ("borda em tile bloqueado ou especial", x, z, hex(p[z * GW + x]))
             p[z * GW + x] = BORDA[d]
     return p

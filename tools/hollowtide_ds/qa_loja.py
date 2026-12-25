@@ -30,27 +30,31 @@ from qa_cap1 import walk, goto, face, advance, starter_screen
 from lunia_mundo import CELLS, D
 
 POKE_BALL, POTION, FLAG_154, FLAG_GOT_POKEDEX = 4, 17, 154, 107
+AIR_MAIL, STEEL_MAIL = 146, 142
 RAM0 = 0x02000000
 BAG_HOOKS = (0x02078240, 0x02078340)         # Bag_GetItemPocket, Bag_GetItemSlotForAdd (hg-engine, r0 = BAG_DATA)
 BAG_SIZE = 0x988                             # ate registeredItems (bag.o do hg-engine)
 DAWNMERE, ROUTE1, HARVESTVALE, CASA, QUARTO, LAB, MART_HV = 60, 33, 67, 63, 64, 61, 68
-NPCS_D = {D(23, 18), D(11, 24), D(23, 10)}
+NPCS_D = {D(23, 18), D(11, 24), D(27, 10)}
 # lojas das cidades da historia: (nome, mapa, x, z, lado do jogador) diante do balcao; tipo pokemart = por insignias.
-# "oculto": o balconista da loja especial esta escondido pela flag do HGSS (FLAG_HIDE_CHERRYGROVE_MART_SPECIAL_CLERK em
-# Harvestvale; FLAG_GOT_TRAINER_CARD, ligada na cena da mae, nas outras), como antes desta correcao: a lista nao abre
-LOJAS = [("harvestvale", 68, 3, 6, 2, "pokemart"), ("harvestvale_especial", 68, 3, 4, 2, "oculto"),
+# As cinco lojas especiais de Harvestvale, T11, T04, T05 e T03 voltaram em 23/12 (antes escondidas pela flag do HGSS e pela
+# FLAG_GOT_TRAINER_CARD); o 1o item da lista de cada uma e conferido com a lista oficial do HeartGold (ESPECIAL)
+LOJAS = [("harvestvale", 68, 3, 6, 2, "pokemart"), ("harvestvale_especial", 68, 3, 4, 2, "especial"),
          ("brisa", 227, 3, 6, 2, "pokemart"), ("brisa_especial", 227, 3, 4, 2, "especial"),
          ("ferralia_depto_2f", 192, 22, 7, 3, "especial"), ("ferralia_depto_2f_b", 192, 22, 5, 3, "especial"),
          ("ferralia_depto_3f", 193, 22, 7, 3, "especial"), ("ferralia_depto_4f", 194, 22, 7, 3, "especial"),
          ("ferralia_depto_5f", 195, 22, 7, 3, "especial"),
          ("t10r0101", 300, 16, 20, 0, "especial"),
          ("t06", 360, 3, 6, 2, "pokemart"), ("t06_especial", 360, 3, 4, 2, "especial"),
-         ("t11", 409, 3, 6, 2, "pokemart"), ("t11_especial", 409, 3, 4, 2, "oculto"),
-         ("t04", 426, 3, 6, 2, "pokemart"), ("t04_especial", 426, 3, 4, 2, "oculto"),
-         ("t05", 433, 3, 6, 2, "pokemart"), ("t05_especial", 433, 3, 4, 2, "oculto"),
-         ("t03", 474, 3, 6, 2, "pokemart"), ("t03_especial", 474, 3, 4, 2, "oculto"),
+         ("t11", 409, 3, 6, 2, "pokemart"), ("t11_especial", 409, 3, 4, 2, "especial"),
+         ("t04", 426, 3, 6, 2, "pokemart"), ("t04_especial", 426, 3, 4, 2, "especial"),
+         ("t05", 433, 3, 6, 2, "pokemart"), ("t05_especial", 433, 3, 4, 2, "especial"),
+         ("t03", 474, 3, 6, 2, "pokemart"), ("t03_especial", 474, 3, 4, 2, "especial"),
          ("t08", 478, 3, 6, 2, "pokemart"),
          ("t02", 500, 3, 6, 2, "pokemart"), ("t02_especial", 500, 3, 4, 2, "especial")]
+# vendedores especiais que voltaram: (1o item, preco) da lista oficial do HeartGold (Air Mail, ou Steel Mail na de Pewter)
+ESPECIAL = {**{n: (AIR_MAIL, 50) for n in ("harvestvale_especial", "t11_especial", "t04_especial", "t05_especial")},
+            "t03_especial": (STEEL_MAIL, 50)}
 CLIENTE = (MART_HV, 7, 5, 0)                 # cliente de Harvestvale (7,4): o jogador abaixo dela, virado para cima
 
 
@@ -365,9 +369,11 @@ def main(rom, estado, pasta):
         if tipo == "pokemart":
             b = subiu.get(POKE_BALL, (0, 0))
             confere(ok, f"loja_{nome}", abriu and b[1] == b[0] + 1 and caiu == 200, f"{w}: 1o item {subiu}, dinheiro -{caiu}")
-        elif tipo == "oculto":
-            confere(ok, f"loja_{nome}", not abriu and w and w[0] == mapa, f"{w}: balconista escondido pela flag do HGSS, "
-                    f"lista abriu {abriu}")
+        elif nome in ESPECIAL:
+            item, preco = ESPECIAL[nome]
+            q = subiu.get(item, (0, 0))
+            confere(ok, f"loja_{nome}", abriu and w and w[0] == mapa and q[1] == q[0] + 1 and caiu == preco,
+                    f"{w}: vendedor especial, lista abriu {abriu}, comprou {subiu} (item {item}), dinheiro -{caiu}")
         else:
             confere(ok, f"loja_{nome}", abriu and w and w[0] == mapa, f"{w}: lista abriu {abriu}, comprou {subiu}, "
                     f"dinheiro -{caiu}")

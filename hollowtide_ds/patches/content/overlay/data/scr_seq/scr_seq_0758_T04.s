@@ -104,9 +104,14 @@ scr_seq_T04_004:
 	simple_npc_msg 11
 	end
 
-// guarda do ginasio (Palm141_GymGuard)
+// guarda do ginasio (Palm141_GymGuard); com o santuario resolvido, o ginasio aberto (23/12)
 scr_seq_T04_005:
+	goto_if_set FLAG_HT_SERENIA_DONE, _HT_GymGuardOpen
 	simple_npc_msg 12
+	end
+
+_HT_GymGuardOpen:
+	simple_npc_msg 25
 	end
 
 // jardineiro: o EEVEE depois do santuario (Palm260_GiftEevee)

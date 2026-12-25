@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """Teste dirigido da Route 4 original (30/11), na ROM de conteudo + provas/visual (warp pelo PC do quarto).
 
-Casos: o portao leste de Ferralia (seta de warp -> casa de portao R31R0101 -> Route 4) e a volta; os tres treinadores
+Casos: o portao leste de Ferralia (seta de warp -> casa de portao R31R0101 -> Route 4, com a insignia do Vessel desde 24/12: o
+guarda barra quem nao tem, qa_route4_guarda.py) e a volta; os tres treinadores
 pela visao (Yue, Qiao, Mara); as placas oeste e leste e a porta trancada do galpao; o comerciante; os tres itens.
 Uso: qa_route4.py ROM ESTADO_DO_QUARTO PASTA
 """
-import os, sys
+import os, struct, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from qa_visual import Visita
 from qa_cap1 import walk, advance
 from qa_route3 import batalha
+from qa_storm2 import Teste
 import lunia_mundo as L
 
 FERRALIA, ROUTE4, PORTAO = 76, 38, 97
+INSIGNIA = struct.pack("<2H", 295, 2)                      # give_badge BADGE_PLAIN
 
 
 def andar(d, passos):
@@ -32,8 +35,8 @@ def andar(d, passos):
 
 CASOS = [
     # nome, mapa de inicio, (x, y) do GBA, passos, lado para ler ou None, condicao
-    ("ferralia_para_o_portao", "Ferralia", (67, 40), ["RIGHT"] * 6, None, "portao"),
-    ("portao_para_a_route4", "Ferralia", (67, 40), ["RIGHT"] * 6 + ["RIGHT"] * 12, None, "route4"),
+    ("ferralia_para_o_portao", "Ferralia", (73, 25), ["RIGHT"] * 6, None, "portao"),
+    ("portao_para_a_route4", "Ferralia", (73, 25), ["RIGHT"] * 6 + ["RIGHT"] * 12, None, "route4"),
     ("route4_volta_ao_portao", "Route4", (2, 16), ["LEFT"] * 4, None, "portao"),
     ("treinadora_yue", "Route4", (12, 17), ["RIGHT"] * 7, None, "batalha"),
     ("treinador_qiao", "Route4", (33, 16), ["RIGHT"] * 7, None, "batalha"),
@@ -52,9 +55,13 @@ def main(rom, estado, pasta):
     os.makedirs(pasta, exist_ok=True)
     v = Visita(rom, estado, pasta)
     d = v.d
+    s = Teste(v, pasta, rom)
     ok_total = True
     for nome, mapa, (x, y), passos, ler, cond in CASOS:
-        v.ir(*L.gba(mapa, x, y), espera=40)
+        if nome == "portao_para_a_route4":                 # so passa com a insignia do Vessel
+            s.ir(FERRALIA, *L.gba(mapa, x, y), cod=INSIGNIA)
+        else:
+            v.ir(*L.gba(mapa, x, y), espera=40)
         advance(d, 3); d.wait(20)
         houve = andar(d, passos)
         d.wait(90)

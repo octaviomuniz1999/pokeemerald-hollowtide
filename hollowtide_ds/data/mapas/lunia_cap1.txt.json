@@ -337,7 +337,7 @@
     "modelo": "as_h01 (casa de Olivine)",
     "porta_ds": [
      101,
-     206
+     207
     ],
     "warp": true,
     "nota": "casa (LILYCOVE_CITY_HOUSE3)"
@@ -346,7 +346,7 @@
     "modelo": "as_h01 (casa de Olivine)",
     "porta_ds": [
      112,
-     206
+     207
     ],
     "warp": false,
     "nota": "casa (LILYCOVE_CITY_HOUSE4)"
@@ -425,288 +425,6 @@
     ],
     "warp": false,
     "nota": "casa da praia de porta trancada (Palm280_DoorLocked na porta), a mesma casa azul de Breezeport"
-   }
-  ]
- },
- "Ferralia": {
-  "gba": "PalmFerralia",
-  "origem": [
-   25,
-   92
-  ],
-  "tam": [
-   72,
-   64
-  ],
-  "desconhecidos": {},
-  "warps": [
-   [
-    45,
-    116,
-    "MAP_RUSTBORO_CITY_POKEMON_CENTER_1F"
-   ],
-   [
-    61,
-    116,
-    "MAP_RUSTBORO_CITY_MART"
-   ],
-   [
-    37,
-    103,
-    "MAP_RUSTBORO_CITY_HOUSE1"
-   ],
-   [
-    62,
-    103,
-    "MAP_RUSTBORO_CITY_HOUSE2"
-   ],
-   [
-    73,
-    139,
-    "MAP_RUSTBORO_CITY_HOUSE3"
-   ],
-   [
-    30,
-    104,
-    "MAP_RUSTBORO_CITY_FLAT2_1F"
-   ],
-   [
-    33,
-    119,
-    "MAP_RUSTBORO_CITY_FLAT1_1F"
-   ],
-   [
-    74,
-    104,
-    "MAP_MAUVILLE_CITY_GYM"
-   ],
-   [
-    53,
-    104,
-    "MAP_PALM_STATION_FERRALIA"
-   ],
-   [
-    54,
-    104,
-    "MAP_PALM_STATION_FERRALIA"
-   ]
-  ],
-  "construcoes": [
-   {
-    "modelo": null,
-    "porta_ds": null,
-    "warp": false,
-    "nota": "buracos no muro de arvores -> arvore"
-   },
-   {
-    "modelo": "ko_station (estacao do Magnet Train)",
-    "porta_ds": [
-     53,
-     104
-    ],
-    "warp": true,
-    "nota": "estacao (PALM_STATION_FERRALIA)"
-   },
-   {
-    "modelo": "ko_game (cassino)",
-    "porta_ds": [
-     89,
-     100
-    ],
-    "warp": false,
-    "nota": "predio de porta trancada"
-   },
-   {
-    "modelo": "ko_depart (loja de departamentos de Goldenrod)",
-    "porta_ds": [
-     30,
-     104
-    ],
-    "warp": true,
-    "nota": "predio alto (RUSTBORO_CITY_FLAT2_1F)"
-   },
-   {
-    "modelo": "ko_h01 (casa de Goldenrod)",
-    "porta_ds": [
-     37,
-     103
-    ],
-    "warp": true,
-    "nota": "casa (RUSTBORO_CITY_HOUSE1)"
-   },
-   {
-    "modelo": "ko_h03x (predio de Goldenrod, sem entrada)",
-    "porta_ds": null,
-    "warp": false,
-    "nota": "predio alto sem porta"
-   },
-   {
-    "modelo": "ko_flower (floricultura)",
-    "porta_ds": [
-     45,
-     102
-    ],
-    "warp": false,
-    "nota": "casa de porta trancada"
-   },
-   {
-    "modelo": "ko_h01 (casa de Goldenrod)",
-    "porta_ds": [
-     62,
-     103
-    ],
-    "warp": true,
-    "nota": "casa (RUSTBORO_CITY_HOUSE2)"
-   },
-   {
-    "modelo": "ko_gym (ginasio de Goldenrod)",
-    "porta_ds": [
-     74,
-     104
-    ],
-    "warp": true,
-    "nota": "ginasio (MAUVILLE_CITY_GYM); fechado por gatilho ate o patio de cargas"
-   },
-   {
-    "modelo": "ko_seimei (casa do avaliador de nomes)",
-    "porta_ds": [
-     71,
-     117
-    ],
-    "warp": false,
-    "nota": "predio de porta trancada"
-   },
-   {
-    "modelo": "pc (Centro Pokemon)",
-    "porta_ds": [
-     45,
-     116
-    ],
-    "warp": true,
-    "nota": "Centro Pokemon"
-   },
-   {
-    "modelo": "fs (Poke Mart)",
-    "porta_ds": [
-     61,
-     116
-    ],
-    "warp": true,
-    "nota": "Poke Mart"
-   },
-   {
-    "modelo": "ko_cycle (bicicletaria)",
-    "porta_ds": [
-     78,
-     117
-    ],
-    "warp": false,
-    "nota": "predio de porta trancada"
-   },
-   {
-    "modelo": "ko_game (cassino)",
-    "porta_ds": [
-     33,
-     119
-    ],
-    "warp": true,
-    "nota": "predio (RUSTBORO_CITY_FLAT1_1F)"
-   },
-   {
-    "modelo": "ko_funsui (fonte)",
-    "porta_ds": null,
-    "warp": false,
-    "nota": "fonte da praca"
-   },
-   {
-    "modelo": "ko_h03x (predio de Goldenrod, sem entrada)",
-    "porta_ds": null,
-    "warp": false,
-    "nota": "predio alto sem porta"
-   },
-   {
-    "modelo": "ko_h03x (predio de Goldenrod, sem entrada)",
-    "porta_ds": null,
-    "warp": false,
-    "nota": "predio alto sem porta"
-   },
-   {
-    "modelo": "ko_h03x (predio de Goldenrod, sem entrada)",
-    "porta_ds": null,
-    "warp": false,
-    "nota": "predio alto sem porta"
-   },
-   {
-    "modelo": "ko_h01 (casa de Goldenrod)",
-    "porta_ds": [
-     31,
-     128
-    ],
-    "warp": false,
-    "nota": "casa de porta trancada"
-   },
-   {
-    "modelo": "ko_h01 (casa de Goldenrod)",
-    "porta_ds": [
-     37,
-     128
-    ],
-    "warp": false,
-    "nota": "casa de porta trancada"
-   },
-   {
-    "modelo": "ko_cycle (bicicletaria)",
-    "porta_ds": [
-     47,
-     139
-    ],
-    "warp": false,
-    "nota": "predio de porta trancada"
-   },
-   {
-    "modelo": "ko_flower (floricultura)",
-    "porta_ds": [
-     31,
-     139
-    ],
-    "warp": false,
-    "nota": "casa de porta trancada"
-   },
-   {
-    "modelo": "ko_h01 (casa de Goldenrod)",
-    "porta_ds": [
-     57,
-     139
-    ],
-    "warp": false,
-    "nota": "casa de porta trancada"
-   },
-   {
-    "modelo": "ko_h01 (casa de Goldenrod)",
-    "porta_ds": [
-     73,
-     139
-    ],
-    "warp": true,
-    "nota": "casa (RUSTBORO_CITY_HOUSE3)"
-   },
-   {
-    "modelo": "ko_flower (floricultura)",
-    "porta_ds": [
-     79,
-     139
-    ],
-    "warp": false,
-    "nota": "casa de porta trancada"
-   },
-   {
-    "modelo": "ko_seimei (casa do avaliador de nomes)",
-    "porta_ds": [
-     88,
-     139
-    ],
-    "warp": false,
-    "nota": "predio de porta trancada"
    }
   ]
  },
@@ -908,7 +626,7 @@
     "modelo": "pc (Centro Pokemon)",
     "porta_ds": [
      76,
-     400
+     401
     ],
     "warp": true,
     "nota": "Centro Pokemon"
@@ -1874,5 +1592,192 @@
   "desconhecidos": {},
   "warps": [],
   "construcoes": []
+ },
+ "Ferralia": {
+  "gba": null,
+  "origem": [
+   160,
+   448
+  ],
+  "tam": [
+   96,
+   64
+  ],
+  "desconhecidos": {},
+  "warps": [
+   [
+    202,
+    461,
+    "ginasio"
+   ],
+   [
+    180,
+    469,
+    "avaliador de nomes"
+   ],
+   [
+    214,
+    469,
+    "estacao"
+   ],
+   [
+    186,
+    485,
+    "casa 1"
+   ],
+   [
+    190,
+    485,
+    "casa 2"
+   ],
+   [
+    195,
+    485,
+    "Centro Pokemon"
+   ],
+   [
+    208,
+    485,
+    "loja de departamentos"
+   ],
+   [
+    209,
+    496,
+    "bicicletaria"
+   ],
+   [
+    214,
+    496,
+    "casa 3"
+   ]
+  ],
+  "construcoes": [
+   {
+    "modelo": "ginasio",
+    "porta_ds": [
+     202,
+     461
+    ],
+    "warp": true,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "avaliador de nomes",
+    "porta_ds": [
+     180,
+     469
+    ],
+    "warp": true,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "sede da Ferralia Rail & Steel",
+    "porta_ds": [
+     188,
+     469
+    ],
+    "warp": false,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "estacao",
+    "porta_ds": [
+     214,
+     469
+    ],
+    "warp": true,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "casa 1",
+    "porta_ds": [
+     186,
+     485
+    ],
+    "warp": true,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "casa 2",
+    "porta_ds": [
+     190,
+     485
+    ],
+    "warp": true,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "Centro Pokemon",
+    "porta_ds": [
+     195,
+     485
+    ],
+    "warp": true,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "loja de departamentos",
+    "porta_ds": [
+     208,
+     485
+    ],
+    "warp": true,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "bicicletaria",
+    "porta_ds": [
+     209,
+     496
+    ],
+    "warp": true,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "casa 3",
+    "porta_ds": [
+     214,
+     496
+    ],
+    "warp": true,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "floricultura",
+    "porta_ds": [
+     180,
+     496
+    ],
+    "warp": false,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "salao de jogos",
+    "porta_ds": [
+     188,
+     496
+    ],
+    "warp": false,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "casa 4",
+    "porta_ds": [
+     195,
+     496
+    ],
+    "warp": false,
+    "nota": "ferralia_cidade.py"
+   },
+   {
+    "modelo": "galpao",
+    "porta_ds": [
+     234,
+     490
+    ],
+    "warp": false,
+    "nota": "ferralia_cidade.py"
+   }
+  ]
  }
 }

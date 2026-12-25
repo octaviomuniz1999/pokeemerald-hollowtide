@@ -1,6 +1,6 @@
 --- a/data/eventdata/zone_event/057_T20.json
 +++ b/data/eventdata/zone_event/057_T20.json
-@@ -5,40 +5,32 @@
+@@ -5,40 +5,40 @@
      {
        "script": "_EV_scr_seq_T20_013 + 1",
        "type": 1,
@@ -36,20 +36,22 @@
        "type": 1,
 -      "x": 688,
 -      "z": 407,
--      "y": 0,
--      "player_facing_dir": 4
--    },
--    {
--      "script": "19",
--      "type": 1,
--      "x": 677,
--      "z": 396,
 +      "x": 80,
 +      "z": 37,
        "y": 0,
        "player_facing_dir": 4
+     },
+     {
+       "script": "19",
+       "type": 1,
+-      "x": 677,
+-      "z": 396,
++      "x": 86,
++      "z": 31,
+       "y": 0,
+       "player_facing_dir": 4
      }
-@@ -47,24 +39,24 @@
+@@ -47,24 +47,24 @@
      {
        "id": "obj_T20_gswoman1",
        "graphics_id": "SPRITE_GSWOMAN1",
@@ -79,7 +81,7 @@
        "trainer_type": 0,
        "hidden_flag": "FLAG_NOTHING",
        "script": "_EV_scr_seq_T20_015 + 1",
-@@ -72,62 +64,62 @@
+@@ -72,62 +72,62 @@
        "param0": 0,
        "param1": 0,
        "param2": 0,
@@ -110,7 +112,7 @@
        "movement_range_z": 0,
 -      "x": 695,
 -      "z": 403,
-+      "x": 85,
++      "x": 89,
 +      "z": 31,
        "y": 0
      }
@@ -160,7 +162,7 @@
        "dest_header_id": "MAP_T20R0102",
        "dest_warp_id": 0,
        "y": 0
-@@ -136,10 +128,10 @@
+@@ -136,10 +136,10 @@
    "coord_events": [
      {
        "script": "_EV_scr_seq_T20_002 + 1",

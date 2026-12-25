@@ -1,0 +1,55 @@
+--- a/hooks
++++ b/hooks
+@@ -676,3 +676,6 @@
+ 
+ # Hollowtide (epilogo, trovoada): clima do cabecalho com a tempestade desligada depois do epilogo (src/ht_clima.c)
+ arm9 HT_MapHeader_GetWeatherType 0203B3E4 2
++
++# Hollowtide (Ferralia nova): save das ruas da cidade antiga abre na frente do Centro novo (src/ht_ferralia.c)
++arm9 HT_CheckFlag966 02066800 3
+--- /dev/null
++++ b/src/ht_ferralia.c
+@@ -0,0 +1,43 @@
++#include "config.h"
++#include "types.h"
++#include "save.h"
++
++// Hollowtide (24/12, Ferralia nova): save gravado nas ruas da cidade antiga abre na frente do Centro Pokemon novo.
++// Substitui CheckFlag966 (0x02066800), que so o CONTINUE chama, antes de restaurar o save. Com a flag 966 o jogo usa o
++// caminho dele do fim dos creditos: vai para o dynamicWarp e cria do zero o jogador, o seguidor e os NPCs do mapa.
++// Cidade antiga: mapa 76, x 25-96, z 92-155 (hoje mata). A nova comeca em (160, 448): as duas areas nao se tocam.
++// Os outros lugares guardados no save (entrada, anterior, saida especial) tambem trocam: quem salvou dentro de um
++// predio sai pela porta nova (warp por numero), mas eles ainda guardariam a rua antiga.
++
++struct HT_Location {    // Location do HGSS: mapa, warp (-1 = usa x e z), x, z, lado (1 = para baixo)
++    s32 mapId, warpId, x, z, dir;
++};
++
++#define HT_FLAG_966       0x966
++#define HT_MAP_FERRALIA   76
++#define HT_N_LOCATIONS    5     // atual, entrada, anterior, dynamicWarp, specialSpawn (inicio do LocalFieldData)
++#define HT_DYNAMIC_WARP   3
++
++static BOOL HT_IsOldFerralia(const struct HT_Location *loc)
++{
++    // (25/12) e a fileira fechada atras do trem, (72 a 79, 31) da cidade: de la nao se sai andando
++    return loc->mapId == HT_MAP_FERRALIA
++        && (loc->x < 160 || loc->z < 448 || (loc->z == 479 && loc->x >= 232 && loc->x <= 239));
++}
++
++BOOL LONG_CALL HT_CheckFlag966(SCRIPT_STATE *flags)
++{
++    static const struct HT_Location center = { HT_MAP_FERRALIA, -1, 195, 486, 1 };   // o mesmo ponto do Voar (voo.json)
++    struct HT_Location *loc = ((struct HT_Location *LONG_CALL (*)(void *))(0x0203B9C4 | 1))(SaveBlock2_get());   // Save_LocalFieldData_Get
++    BOOL ret = CheckScriptFlagPassSave(flags, HT_FLAG_966);
++
++    if (!ret && HT_IsOldFerralia(&loc[0])) {
++        loc[HT_DYNAMIC_WARP] = center;
++        ret = TRUE;
++    }
++    for (int i = 0; i < HT_N_LOCATIONS; i++) {
++        if (HT_IsOldFerralia(&loc[i]))
++            loc[i] = center;
++    }
++    return ret;
++}

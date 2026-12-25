@@ -208,11 +208,20 @@ scr_seq_T21_006:
 	releaseall
 	end
 
+// placa da Route 2 na saida sul: muda depois do Nevard (23/12)
 scr_seq_T21_007:
 	play_se SEQ_SE_DP_SELECT
 	lockall
+	goto_if_set FLAG_HT_DEFEATED_NEVARD, _HT_Route2SignOpen
 	buffer_players_name 0
 	npc_msg 9
+	wait_button
+	closemsg
+	releaseall
+	end
+
+_HT_Route2SignOpen:
+	npc_msg 19
 	wait_button
 	closemsg
 	releaseall

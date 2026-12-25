@@ -82,9 +82,14 @@ scr_seq_T09_002:
 	simple_npc_msg 5
 	end
 
-// recepcionista do hotel (Palm201_HotelClerk)
+// recepcionista do hotel (Palm201_HotelClerk); depois do complexo, o hotel aberto (23/12)
 scr_seq_T09_003:
+	goto_if_set FLAG_HT_TIDEMOUTH_COMPLEX_DONE, _HT_HotelClerkOpen
 	simple_npc_msg 6
+	end
+
+_HT_HotelClerkOpen:
+	simple_npc_msg 20
 	end
 
 // marinheiro do porto (Palm201_PortGuard)

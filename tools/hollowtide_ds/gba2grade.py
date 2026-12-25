@@ -14,10 +14,13 @@ Construcoes (CONSTRUCOES): cada planta do GBA recebe um modelo do HGSS com a por
 o modelo deixa); o tile da porta vira D (bloqueado com comportamento 0x69, como no HGSS).
 Uso: gba2grade.py SAIDA.txt   |   gba2grade.py --folha MAPA PNG
 """
-import collections, json, os, re, struct, sys
+import collections, itertools, json, math, os, re, struct, sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(REPO, "tools", "hollowtide_qa"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ferralia_cidade
+import mapa_grade
 
 # --- tabela metatile -> letra (General = primario, 0x000-0x1FF; secundarios a partir de 0x200) -----------------------
 GENERAL = {
@@ -164,7 +167,7 @@ MODELOS = {
 # tiles trocados para acompanhar a porta (letra, altura). A colisao e a uniao da planta do GBA com a do modelo.
 CONSTRUCOES = {
     "Dawnmere": [
-        dict(rect=(10, 4, 16, 8), modelo=0x13A, porta=(13, 8), warp=True, altura=2,
+        dict(rect=(10, 4, 16, 8), modelo=0x13A, porta=(13, 8), warp=True, altura=2, regra=False,     # regra: o diretor deixou de lado (23/12)
              nota="laboratorio do Prof. Alex: o unico laboratorio do HGSS que cabe na planta do GBA (colunas 10-16) tem a "
                   "porta no centro, 1 tile a oeste do warp do GBA (14,8); a escada vai junto (14,9 -> 13,9)",
              ajustes=[((13, 9), "=", "r"), ((14, 9), "=", "r"), ((15, 9), "S", "2")]),
@@ -186,7 +189,9 @@ CONSTRUCOES = {
         # diretor, 25/11: "bancadas invisiveis a sudoeste da cidade": as barracas, o armazem e o celeiro do GBA tinham
         # so colisao; recebem modelos da area 7 que cabem na lista 0 (VRAM pequena)
         dict(rect=(3, 29, 4, 31), modelo=0x73, pos=(4.5, 30.6), porta=None, warp=False, altura=1, nota="barraca do mercado"),
-        dict(rect=(7, 29, 8, 31), modelo=0x73, pos=(8.5, 30.6), porta=None, warp=False, altura=1, nota="barraca do mercado"),
+        dict(rect=(7, 29, 8, 31), modelo=0x73, pos=(8.5, 30.6), porta=None, warp=False, altura=1, nota="barraca do mercado",
+             # o balcao das duas (x 99,3 a 107,6 no mundo, linha 31) nao tem parede no modelo oficial: fecha aqui
+             ajustes=[((x, 30), "B", "1") for x in range(3, 10)] + [((x, 31), "B", "1") for x in range(2, 11)]),
         dict(rect=(12, 29, 14, 32), modelo=0x71, pos=(13.7, 31.0), porta=None, warp=False, altura=1, nota="armazem"),
         dict(rect=(30, 6, 32, 7), modelo=0x71, pos=(31.3, 7.8), porta=None, warp=False, altura=1, nota="celeiro"),
     ],
@@ -199,8 +204,9 @@ CONSTRUCOES = {
         dict(rect=(22, 14, 25, 16), modelo=0x28, porta=(23, 16), warp=True, altura=1, nota="Centro Pokemon"),
         dict(rect=(3, 21, 6, 24), modelo=0x6D, porta=(4, 24), warp=True, altura=1, nota="casa (LILYCOVE_CITY_HOUSE1)"),
         dict(rect=(14, 21, 17, 24), modelo=0x6D, porta=(15, 24), warp=True, altura=1, nota="casa (LILYCOVE_CITY_HOUSE2)"),
-        dict(rect=(3, 27, 6, 30), modelo=0x6D, porta=(4, 30), warp=True, altura=1, nota="casa (LILYCOVE_CITY_HOUSE3)"),
-        dict(rect=(14, 27, 17, 30), modelo=0x6D, porta=(15, 30), warp=False, altura=1, nota="casa (LILYCOVE_CITY_HOUSE4)"),
+        # (23/12) as duas de baixo 1 tile ao sul (no GBA, portas em y 30): o telhado tapava o jogador na saida das de cima
+        dict(rect=(3, 28, 6, 31), mudou=True, modelo=0x6D, porta=(4, 31), warp=True, altura=1, nota="casa (LILYCOVE_CITY_HOUSE3)"),
+        dict(rect=(14, 28, 17, 31), mudou=True, modelo=0x6D, porta=(15, 31), warp=False, altura=1, nota="casa (LILYCOVE_CITY_HOUSE4)"),
         dict(rect=(63, 21, 66, 24), modelo=0x66, porta=(64, 24), warp=False, altura=1, nota="casa (DEWFORD_TOWN_HOUSE2)"),
         dict(rect=(63, 27, 66, 30), modelo=0x66, porta=(64, 30), warp=False, altura=1, nota="casa do esquecedor de golpes"),
         dict(rect=(44, 21, 50, 27), modelo=0x6F, porta=(47, 27), warp=True, altura=1,
@@ -208,7 +214,11 @@ CONSTRUCOES = {
         dict(rect=(52, 25, 57, 33), modelo=0x69, porta=(56, 33), warp=False, altura=1,
              nota="loja de departamentos (decorativa: decisao do diretor 24/11, nao existe no jogo); nenhum modelo da area 7 tem o tamanho dela"),
         dict(rect=(60, 39, 66, 43), modelo=0x76, porta=(63, 43), warp=False, altura=1, nota="casa de praia (sem warp no GBA)"),
-        dict(rect=(61, 48, 68, 54), modelo=0x6E, pos=(64.5, 51.0), porta=None, warp=False, altura=1,
+        # (23/12) 4,5 tiles a oeste e meio ao sul, na mesma ponta de areia: a torre tapava o faroleiro (64,46), o caminho ate
+        # ele e a casa de praia
+        dict(rect=(57, 49, 63, 54), mudou=True, abertos=[(58, 42), (61, 42)],   # dos lados da ponta da torre: visto no emulador
+             ajustes=[((56, y), "=", "1") for y in range(51, 55)],    # areia sob a parede oeste (era agua): 1 coluna
+             modelo=0x6E, pos=(60.0, 51.5), porta=None, warp=False, altura=1,
              nota="farol (decisao do diretor 24/11: o farol de Olivine; o GBA nao tem farol): na ponta de areia abaixo do "
                   "faroleiro (64,46) e da casa dele, decorativo, sem entrada"),
     ],
@@ -223,7 +233,8 @@ CONSTRUCOES = {
         # e no Storm). Com altura=1 cada construcao ficava num buraco 3 niveis abaixo da calcada, cercado de paredao
         # ("barranco" atras e dos lados dos predios); no GBA as plantas ficam no chao da vila
         dict(rect=(24, 4, 33, 12), modelo=0x58, porta=(28, 12), warp=True, altura=4, nota="estacao (PALM_STATION_FERRALIA)",
-             ajustes=[((29, 12), "D", "4")]),
+             # (25,6): warp sem uso guardado no telhado (eventos_gba); fica bloqueado
+             ajustes=[((29, 12), "D", "4"), ((25, 6), "B", "4")]),
         dict(rect=(60, 4, 68, 8), modelo=0x4F, porta=(64, 8), warp=False, altura=4, nota="predio de porta trancada"),
         dict(rect=(3, 5, 9, 12), modelo=0x4C, porta=(5, 12), warp=True, altura=4, nota="predio alto (RUSTBORO_CITY_FLAT2_1F)"),
         dict(rect=(10, 8, 14, 11), modelo=0x51, porta=(12, 11), warp=True, altura=4, nota="casa (RUSTBORO_CITY_HOUSE1)"),
@@ -274,8 +285,10 @@ CONSTRUCOES = {
     "Pillarton": [
         # usina da represa (porta trancada, Palm280_DoorLocked em 47,7): o terminal do porto de Vermilion
         dict(rect=(44, 3, 50, 7), modelo=0xDA, porta=(47, 7), warp=False, altura=2, nota="usina, porta trancada",
+             abertos=[(43, 7), (51, 7)],     # (24/12, testador) quinas da frente: chao limpo, a parede recua ali
              limpar=((43, 3, 51, 7), "=")),
-        dict(rect=(9, 14, 12, 16), modelo=0x28, porta=(10, 16), warp=True, altura=1, nota="Centro Pokemon"),
+        # (23/12) 1 tile ao sul do GBA: o telhado tapava o pe da escada da represa (10-11, 11), passagem obrigatoria
+        dict(rect=(9, 15, 12, 17), mudou=True, modelo=0x28, porta=(10, 17), warp=True, altura=1, nota="Centro Pokemon"),
         dict(rect=(16, 14, 19, 16), modelo=0x27, porta=(17, 16), warp=True, altura=1, nota="Poke Mart"),
         # ginasio (FORTREE_CITY_GYM): fechado ate a agua voltar (a porta 43,18 e um gatilho na etapa 2)
         dict(rect=(40, 14, 45, 18), modelo=0xDB, porta=(43, 18), warp=True, altura=1, nota="ginasio do Tchum"),
@@ -318,7 +331,8 @@ CONSTRUCOES = {
         # Star Pavilion: a Celadon Mansion (a porta fica atras de um patamar, como no GBA, onde a escada desce da porta
         # ate a linha 12); o GBA tem dois tiles de porta (46 e 47, 9): a do modelo e a 47. O gatilho na frente
         # devolve o jogador ate o lago (etapa 3: a porta leva a Celadon Mansion 1F)
-        dict(rect=(42, 4, 51, 9), modelo=0xF4, porta=(47, 9), warp=True, altura=1, nota="Star Pavilion"),
+        dict(rect=(42, 4, 51, 9), modelo=0xF4, porta=(47, 9), warp=True, altura=1, nota="Star Pavilion",
+             ajustes=[((49, 9), ".", "1")]),        # ao lado da porta: sem uma tira de 1 tile entre dois caminhos
     ],
     "Passway": [
         # (23/12) plantas na altura do chao da vila (4), como em Ferralia: com altura=1 ficavam em buracos com paredao
@@ -423,10 +437,10 @@ CONSTRUCOES = {
     "Liga": [
         dict(rect=(13, 0, 23, 5), modelo=0x92, porta=(18, 5), warp=True, altura=3, nota="Liga Pokemon (pke_league)"),
         dict(rect=(17, 25, 20, 26), modelo=0x122, porta=(18, 27), warp=True, altura=1, nota="saida do tunel (kn_chika)"),
-        dict(rect=(14, 11, 15, 14), modelo=0x93, pos=(18.0, 12.0), porta=None, warp=False, altura=2,
+        dict(rect=(14, 11, 15, 14), modelo=0x93, pos=(18.0, 12.0), porta=None, warp=False, altura=2, regra=False,   # pilares como no HeartGold
              ajustes=[((x, y), "B", "3" if y < 14 else "2") for x in (14, 15, 21, 22) for y in range(11, 15)],
              nota="portal de cima (pke_gate; pilares no nivel do lado de cada linha)"),
-        dict(rect=(22, 19, 23, 22), modelo=0x93, pos=(26.0, 20.0), porta=None, warp=False, altura=2,
+        dict(rect=(22, 19, 23, 22), modelo=0x93, pos=(26.0, 20.0), porta=None, warp=False, altura=2, regra=False,   # pilares como no HeartGold
              ajustes=[((x, y), "B", "2") for x in (29, 30) for y in range(19, 23)], nota="portal de baixo (pke_gate)"),
     ],
     # (17/12, Cap. 12 etapa 1b) Storm Ridge: a cabana da Joy (PALM_STORM_CABIN, o posto medico da Liga, porta 13,37) e
@@ -472,7 +486,8 @@ REDESENHO = {
     # sudoeste e os canais da saida sul viram campo; a agua que encosta em terra vira flor, o miolo vira mato alto
     # 23/12 (pontes de madeira e estrada continua ate Harvestvale): ver PONTES e ESTRADAS
     "Route1": [((0, 38, 23, 52), "lago_para_campo"), ((19, 33, 23, 36), "ponte")],
-    "Route4": [((29, 16, 34, 17), "ponte")],
+    # (24/12) margens do rio na ultima linha do mundo: chao que bloqueava sem nada a vista vira arvore
+    "Route4": [((29, 16, 34, 17), "ponte"), ((28, 31, 28, 31), "arvore"), ((35, 31, 35, 31), "arvore")],
     "Tradepost": [((28, 20, 31, 21), "ponte")],
     "Pillarton": [((26, 21, 29, 22), "ponte"), ((26, 33, 29, 34), "ponte")],
     # 23/12, segunda leva (diretor: "pode"): as quatro travessias da Route 5 e a do rio da Route 12
@@ -495,6 +510,10 @@ def redesenhar(key, tiles, w, h):
                 borda = any((x + dx, y + dy) not in agua for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
                             if 0 <= x + dx < w and 0 <= y + dy < h)
                 tiles[y * w + x] = "f" if borda else "e"
+        elif regra == "arvore":                             # chao na ultima linha do mundo: bloqueava sem nada a vista
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    assert tiles[y * w + x] == ".", (key, x, y); tiles[y * w + x] = "T"
         elif regra == "ponte":
             # tabuado do GBA sobre o rio -> ponte de tabuas do HGSS (mapa_grade.pontes): '=' vira 'p'; os cantos
             # bloqueados ('#', o guarda-corpo do GBA) viram 'P' e a cerca da margem entra 1 tile na ponte ('c')
@@ -514,6 +533,281 @@ PORTOES = {0x23, 0x24, 0xF7}      # casas de portao (podem ficar no enchimento, 
 PORTAO_FORA = set()
 
 
+PLANTAS = []                     # construcoes carimbadas (para bloqueio_pelo_modelo)
+BLOQUEIO_MUDOU = []              # (x, y, antes, depois, motivo, construcao) - relatorio da regra do modelo
+COBERTURA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cobertura_construcoes.json")
+COBERTURA_LIDA = {}
+ANDA = set(".=f")                # chao que a regra pode bloquear atras do predio (mato alto e outros: so relatorio)
+LIVRE = set(".=fevp<>^_")        # andavel para a busca de caminho
+RECANTO = 40                     # maior recanto vazio atras de predio que pode ficar fechado (tiles)
+RECANTOS_FECHADOS = set()
+EVENTO_MUDOU = [("Dawnmere", (23, 10), (27, 10))]      # como no eventos_gba.py
+PLANTA_MUDOU = set()             # tiles de construcao que saiu do lugar numa versao ja entregue (mudou=True): saida de save
+ABERTOS = set()                  # tiles que a regra acha tapados e no emulador o jogador aparece ("abertos")
+PLACA_BLOQUEADA = set()          # placas em tile andavel do GBA, bloqueadas em build_global
+FIXOS = set()                    # tiles bloqueados postos a mao nos "ajustes" (pilares, fundo de caverna)
+
+
+def _cobertura():
+    if not COBERTURA_LIDA:
+        for k, v in json.load(open(COBERTURA)).items():
+            COBERTURA_LIDA[k] = {q if q == "base" else int(q): {(t[0], t[1]): t[2] if len(t) > 2 else 0 for t in l} for q, l in v.items()}
+    return COBERTURA_LIDA
+
+
+def ponto_do_objeto(c):
+    """ponto do modelo, em coordenadas de borda de tile do mapa do GBA"""
+    if c.get("pos"):
+        return c["pos"]
+    dt = MODELOS[c["modelo"]]["dtile"]
+    return c["porta"][0] + 0.5 - dt[0], c["porta"][1] + 0.5 - dt[1]
+
+
+def _livres(grid):
+    return {(x, y) for y, l in enumerate(grid) for x, c in enumerate(l) if c in LIVRE}
+
+
+VIZ4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+
+def _corta(livres, t):
+    """tirar o tile t do chao livre separa o que? Devolve as partes que ficam separadas da maior (listas de tiles); []
+    se nada se separa. A busca cresce por todos os lados ao mesmo tempo e para quando eles se encontram."""
+    ini = [(t[0] + dx, t[1] + dy) for dx, dy in VIZ4 if (t[0] + dx, t[1] + dy) in livres]
+    if len(ini) < 2:
+        return []
+    dono = {q: i for i, q in enumerate(ini)}; pai = list(range(len(ini)))
+    def raiz(i):
+        while pai[i] != i:
+            i = pai[i]
+        return i
+    filas = [collections.deque([q]) for q in ini]
+    while len({raiz(i) for i in range(len(ini))}) > 1:
+        vivos = {raiz(i) for i in range(len(ini)) if filas[i]}
+        if len(vivos) <= 1:                              # os outros lados acabaram: estao separados
+            r = vivos.pop() if vivos else raiz(0)
+            partes = collections.defaultdict(list)
+            for q, i in dono.items():
+                if raiz(i) != r:
+                    partes[raiz(i)].append(q)
+            return list(partes.values())
+        for i in range(len(ini)):
+            for _ in range(min(len(filas[i]), 64)):
+                x, y = filas[i].popleft()
+                for dx, dy in VIZ4:
+                    q = (x + dx, y + dy)
+                    if q == t or q not in livres:
+                        continue
+                    if q in dono:
+                        pai[raiz(dono[q])] = raiz(i)
+                    else:
+                        dono[q] = i; filas[i].append(q)
+    return []
+
+
+def bloqueio_pelo_modelo(report, grid, alt, owner, pessoas, gatilhos, eventos):
+    """(23/12, diretor: "block invisivel"; testador: jogador todo tapado atras dos predios) O bloqueio de cada
+    construcao segue o modelo do HeartGold (cobertura_construcoes.json, de perfis_construcoes.py; construcao com
+    regra=False fica como esta):
+      - da planta do GBA, fica bloqueado o tile debaixo das paredes do modelo ou onde o jogador sumiria atras dele; o
+        resto vira o chao em volta (caminho ou grama, pela maioria dos vizinhos fora da planta), andavel;
+      - fora da planta: tile andavel debaixo das paredes do modelo, ou onde o jogador sumiria, fica bloqueado (do mais
+        tapado para o mais visivel), salvo se separar o chao de um lado do outro ou tirar o acesso a um evento. Um
+        recanto sem saida, sem evento, porta nem mato, de ate RECANTO tiles, pode ficar fechado.
+    Nenhuma passagem nova: a fileira que ligaria duas areas separadas (personagens e gatilhos do GBA contam como parede)
+    continua bloqueada, com um arbusto a vista. A porta, o 'limpar' e os 'ajustes' de cada construcao nao mudam. Roda sobre o desenho
+    inteiro pronto, para as passagens contarem tambem pelos mapas vizinhos."""
+    perf = _cobertura()
+    obs = [p for p in PLANTAS if p["regra"]]
+    for p in obs:
+        k = f"{p['modelo']}:{round(p['X'] % 1, 3):g}:{round(p['Z'] % 1, 3):g}"
+        assert k in perf, (p["mapa"], p["nota"], k, "sem cobertura: rode perfis_construcoes.py ROM_HEARTGOLD")
+        p["cob"], p["cx"], p["cz"] = perf[k], math.floor(p["X"]), math.floor(p["Z"])
+    por_mapa = collections.defaultdict(list)
+    for p in obs:
+        por_mapa[p["mapa"]].append(p)
+    com_borda = {(report[k]["origem"][0] + x, report[k]["origem"][1] + y) for k, l in BORDAS.items() for x, y, _ in l}
+    portas = {p["porta"] for p in obs if p["porta"]}
+    plantas = {t: p for p in obs for t in p["planta"]}
+    fixos = FIXOS | {t for p in PLANTAS if not p["regra"] for t in p["planta"]}
+
+    def bloqueia(x, y, donos):
+        """(motivo, construcao, % do corpo que aparece)"""
+        if (x, y) in ABERTOS:
+            return None, None, 100
+        pior = (None, None, 100)
+        for p in donos:
+            d = (x - p["cx"], y - p["cz"]); a = alt[y][x]
+            dy = (int(a) - p["h"]) if a != "r" else 0
+            if dy == 0 and d in p["cob"]["base"]:
+                return "base", p, 0
+            v = p["cob"].get(dy, {}).get(d)
+            if v is not None and v < pior[2]:
+                pior = ("escondido", p, v)
+        return pior
+
+    # 1) libera a planta que o modelo nao cobre e os bloqueios soltos de tileset secundario sem modelo (degraus, parapeitos
+    # e pontas que o GBA desenhava e o DS nao desenha)
+    dono_de = lambda t: plantas[t]["nota"] if t in plantas else "bloqueio sem modelo"
+    soltar = set()
+    for y, l in enumerate(grid):
+        for x, c in enumerate(l):
+            t = (x, y); p = plantas.get(t); k = owner[y][x]
+            if c != "B" or k in (None, "Ferralia") or t in portas or (p and p["mapa"] != k) or t in fixos \
+                    or (not p and t in eventos - pessoas):
+                continue
+            if bloqueia(x, y, por_mapa[k])[0] is None:
+                soltar.add(t)
+    area, tam = {}, collections.Counter()
+    chao = _livres(grid) - pessoas - gatilhos            # personagem e gatilho contam como parede: nada de rodear a cena
+    for n, t in enumerate(sorted(chao)):
+        if t in area:
+            continue
+        area[t] = n; pilha = [t]
+        while pilha:
+            x, y = pilha.pop(); tam[n] += 1
+            for dx, dy in VIZ4:
+                q = (x + dx, y + dy)
+                if q in chao and q not in area:
+                    area[q] = n; pilha.append(q)
+    # canto fechado minusculo e sem evento nao e "outra area"
+    com_evento = {area.get((x + dx, y + dy)) for x, y in eventos for dx, dy in VIZ4 + ((0, 0),)}
+    miudas = {n for n, k in tam.items() if k <= 6 and n not in com_evento}
+    area = {t: n for t, n in area.items() if n not in miudas}
+    # a partir da maior area em volta, tile a tile: so fica a fileira que separa uma area da outra
+    ordem = sorted({area[q] for t in soltar for q in ((t[0] + dx, t[1] + dy) for dx, dy in VIZ4) if q in area},
+                   key=lambda n: -tam[n])
+    falta = set(soltar)
+    for n in ordem + [None]:
+        fila = collections.deque(sorted(t for t in falta if n is None or any(area.get((t[0] + dx, t[1] + dy)) == n for dx, dy in VIZ4)))
+        while fila:
+            t = fila.popleft(); x, y = t
+            if t not in falta:
+                continue
+            falta.discard(t)
+            viz = [q for q in ((x + dx, y + dy) for dx, dy in VIZ4) if q in area]
+            h = alt[y][x]
+            if any("r" not in (alt[b][a], h) and alt[b][a] != h for a, b in viz):
+                BLOQUEIO_MUDOU.append((x, y, "B", "B", "mantido: degrau para o chao em volta", dono_de(t)))
+                continue
+            if len({area[q] for q in viz}) > 1:
+                grid[y][x] = "T"                         # aparece como arbusto, em vez de parede invisivel
+                BLOQUEIO_MUDOU.append((x, y, "B", "T", "arbusto: ligaria areas separadas", dono_de(t)))
+                continue
+            viz4 = [(x + dx, y + dy) for dx, dy in VIZ4]
+            if PLACA_BLOQUEADA & set(viz4) and not any(grid[b][a] in LIVRE or (a, b) in soltar for a, b in viz4):
+                BLOQUEIO_MUDOU.append((x, y, "B", "B", "mantido: um tile so, que a placa fechou", dono_de(t)))
+                continue
+            area[t] = area[viz[0]] if viz else -len(area) - 1
+            cont = collections.Counter(grid[y + dy][x + dx] for dx, dy in VIZ4 if (x + dx, y + dy) not in plantas)
+            ch = "=" if cont["="] > cont["."] + cont["f"] else "."
+            grid[y][x] = ch
+            BLOQUEIO_MUDOU.append((x, y, "B", ch, "liberado: fora do modelo", dono_de(t)))
+            fila.extend(q for q in ((x + dx, y + dy) for dx, dy in VIZ4) if q in falta)
+    # 2) fora da planta: debaixo das paredes ou onde o jogador sumiria atras do predio
+    cand = {}
+    for p in obs:
+        for dy, l in p["cob"].items():
+            for dx, dz in l:
+                x, y = p["cx"] + dx, p["cz"] + dz
+                if (x, y) in cand or (x, y) in plantas or (x, y) in eventos or not (0 <= x < len(grid[0]) and 0 <= y < len(grid)) \
+                        or grid[y][x] not in LIVRE:
+                    continue
+                m, dono, v = bloqueia(x, y, por_mapa[p["mapa"]])
+                if m:
+                    cand[(x, y)] = (v, m, dono)
+    livres = _livres(grid) - pessoas
+    for (x, y), (v, m, dono) in sorted(cand.items(), key=lambda t: (t[1][0], -t[0][1], t[0][0])):
+        c = grid[y][x]; por = None; partes = []
+        if (x, y) in com_borda:                          # beirada com bloqueio de lado (BORDAS): precisa ficar andavel
+            por = "beirada"
+        elif c not in ANDA:
+            por = f"tile '{c}'"
+        else:
+            partes = _corta(livres, (x, y))
+            for q in partes:
+                qs = set(q)
+                perto = {(a + dx, b + dz) for a, b in q for dx, dz in VIZ4} & eventos
+                perde = [e for e in perto if e in qs or not any(
+                    n in livres and n not in qs and n != (x, y) for n in ((e[0] + dx, e[1] + dz) for dx, dz in VIZ4))]
+                if len(q) > RECANTO or perde or any(grid[b][a] not in ".=f" for a, b in q):
+                    por = "passagem"
+            if not por and any((x + dx, y + dz) in eventos and not any(
+                    (x + dx + ex, y + dz + ez) in livres and (x + dx + ex, y + dz + ez) != (x, y)
+                    for ex, ez in VIZ4) for dx, dz in VIZ4):
+                por = "unico tile ao lado de um evento"
+        if por:
+            BLOQUEIO_MUDOU.append((x, y, c, c, f"{m} ({v}% a vista): mantido livre, {por}", dono["nota"]))
+            continue
+        novas = {t for q in partes for t in q if t in soltar}
+        for a, b in novas:                               # sobra da planta que ficaria ilhada: continua bloqueada
+            grid[b][a] = "B"; livres.discard((a, b))
+        partes = [q for q in ([t for t in q if t not in novas] for q in partes) if q]
+        for q in partes:                                 # recanto atras do predio: fica fechado (ninguem mais entra)
+            RECANTOS_FECHADOS.update(q)
+            BLOQUEIO_MUDOU.append((x, y, c, c, f"fecha um recanto vazio de {len(q)} tile(s)", dono["nota"]))
+            if any(grid[b + dz][a + dx] == "~" for a, b in q for dx, dz in VIZ4):
+                # na beira da agua o Surf ainda chegaria, e o ressalto de quem salvou ali o levaria para tras do predio
+                for a, b in q:
+                    BLOQUEIO_MUDOU.append((a, b, grid[b][a], "B", "bloqueado: recanto na beira da agua", dono["nota"]))
+                    grid[b][a] = "B"; livres.discard((a, b))
+        livres.discard((x, y))
+        BLOQUEIO_MUDOU.append((x, y, c, "B", f"bloqueado: {m}", dono["nota"]))
+        grid[y][x] = "B"; alt[y][x] = str(dono["h"])
+
+
+def saidas_de_save(grid):
+    """Quem salvou num tile que a regra dos predios passou a bloquear sai andando se o tile tiver um vizinho livre (o jogo
+    so olha o tile de destino). No meio de uma area bloqueada maior, ou num recanto que ficou fechado, os tiles do caminho
+    de saida ganham o comportamento de ressalto para fora (mapa_grade.SAIDA_SAVE): o jogador pula de dois em dois tiles
+    ate o chao livre. So recebe o ressalto um tile cujo lado de dentro tambem e fechado, para ninguem entrar por ele.
+    Devolve [(x, z, "PN")...] e os tiles que ficaram sem saida (tem de ser zero)."""
+    W, H = len(grid[0]), len(grid)
+    novos = {(r[0], r[1]) for r in BLOQUEIO_MUDOU if r[2] in LIVRE and r[3] == "B"} | PLANTA_MUDOU
+    bolso = RECANTOS_FECHADOS - novos
+    livre = lambda x, y: 0 <= x < W and 0 <= y < H and (x, y) not in bolso and grid[y][x] in LIVRE
+    DIR = {"PN": (0, -1), "PL": (1, 0), "PO": (-1, 0), "PS": (0, 1)}
+    parede = lambda t: 0 <= t[0] < W and 0 <= t[1] < H and grid[t[1]][t[0]] == "B"
+    def resolve(grupo, todos, ordem):
+        """todos = o grupo e a parede do predio encostada nele (serve de apoio para o pulo)"""
+        marca, vai, falta = {}, {}, set(todos)
+        while falta & grupo:
+            achou = {}
+            for t in falta:
+                for d in ordem:
+                    q = (t[0] + DIR[d][0], t[1] + DIR[d][1])
+                    if livre(*q) or (q in bolso and q in vai):
+                        achou[t] = (None, None if livre(*q) else q); break
+            if not achou:
+                for t in sorted(falta & grupo) + sorted(falta - grupo):
+                    for d in ordem:
+                        dx, dy = DIR[d]; n, l = (t[0] + dx, t[1] + dy), (t[0] + 2 * dx, t[1] + 2 * dy)
+                        if n not in bolso and parede(n) and marca.get(n, d) == d and (livre(*l) or l in vai):
+                            marca[n] = d; achou[t] = (n, None if livre(*l) else l); break
+            if not achou:
+                break
+            vai.update(achou); falta -= set(achou)
+        usa = {}
+        for t in grupo & set(vai):                       # so as marcas dos caminhos de quem precisa sair
+            while t:
+                n, t = vai[t]
+                if n:
+                    usa[n] = marca[n]
+        return usa, falta & grupo
+    marca, presos, falta = {}, [], novos | bolso
+    while falta:                                         # cada area fechada: a ordem de direcoes que solta todos os tiles
+        grupo, pilha = set(), [min(falta)]
+        while pilha:
+            t = pilha.pop()
+            if t in falta:
+                falta.discard(t); grupo.add(t); pilha += [(t[0] + dx, t[1] + dy) for dx, dy in VIZ4]
+        perto = {(x + dx, y + dy) for x, y in grupo for dx in range(-3, 4) for dy in range(-3, 4)}
+        todos = grupo | {t for t in perto if parede(t)}
+        m, f = min((resolve(grupo, todos, o) for o in itertools.permutations(DIR)), key=lambda r: (len(r[1]), len(r[0])))
+        marca.update(m); presos += sorted(f)
+    return [(x, y, d) for (x, y), d in sorted(marca.items(), key=lambda t: (t[0][1], t[0][0]))], presos
+
+
 def construcoes(key, gx, gy, grid, alt):
     """Carimba as construcoes do mapa no desenho global; devolve as linhas de [objetos] e o relatorio."""
     objs, rel = [], []
@@ -524,13 +818,8 @@ def construcoes(key, gx, gy, grid, alt):
             rel.append({"modelo": None, "porta_ds": None, "warp": False, "nota": c["nota"]})
             continue
         M = MODELOS[c["modelo"]]
-        if c.get("pos"):                                 # ponto do objeto dado direto (construcao sem porta)
-            ox, oz = c["pos"]
-            px, pz = None, None
-        else:
-            px, pz = c["porta"]
-            ox = px + 0.5 - M["dtile"][0]                # ponto do objeto (coordenadas de borda de tile, mapa do GBA)
-            oz = pz + 0.5 - M["dtile"][1]
+        ox, oz = ponto_do_objeto(c)
+        px, pz = (None, None) if c.get("pos") else c["porta"]     # pos: construcao sem porta
         x0, y0, x1, y1 = c["rect"]
         cells = {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)}
         if pz is not None:
@@ -539,6 +828,8 @@ def construcoes(key, gx, gy, grid, alt):
                       if ox + M["x0"] + 0.25 <= x + 0.5 <= ox + M["x1"] - 0.25 and y + 0.5 >= oz + M["z0"] - 0.25}
         h = str(c["altura"])
         for x, y in cells:
+            if c.get("mudou"):
+                PLANTA_MUDOU.add((gx + x, gy + y))
             grid[gy + y][gx + x] = "B"; alt[gy + y][gx + x] = h
             if c["modelo"] in PORTOES:
                 PORTAO_FORA.add((gx + x, gy + y))
@@ -552,8 +843,14 @@ def construcoes(key, gx, gy, grid, alt):
                         grid[gy + y][gx + x] = ch; alt[gy + y][gx + x] = h
         for (x, y), ch, a in c.get("ajustes", []):
             grid[gy + y][gx + x] = ch; alt[gy + y][gx + x] = a
+            if ch == "B":
+                FIXOS.add((gx + x, gy + y))
+        ABERTOS.update((gx + x, gy + y) for x, y in c.get("abertos", ()))
         X, Z = gx + ox - 0.5, gy + oz - 0.5             # [objetos] usa indice de tile (o Land.obj soma 0,5)
         objs.append(f"{c['modelo']} {X:g} {Z:g} 0")
+        PLANTAS.append(dict(mapa=key, modelo=c["modelo"], X=gx + ox, Z=gy + oz, h=int(c["altura"]), nota=c["nota"], regra=c.get("regra", True),
+                            planta={(gx + x, gy + y) for x, y in cells},
+                            porta=(gx + px, gy + pz) if pz is not None else None))
         if M["porta"]:
             dm, ddx, ddz, ddy = M["porta"]
             objs.append(f"{dm} {X + ddx:g} {Z + ddz:g} {ddy:g}")
@@ -566,7 +863,8 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         "Route2": ("PalmRoute02", 35, 107),        # ligacoes do GBA: Route 2 abaixo de Harvestvale (deslocamento 0)
         "Brisa": ("PalmBrisa", 35, 155),           # e Breezeport abaixo da Route 2 (deslocamento 0)
         "Route3": ("PalmRoute03", -21, 135),       # Route 3 a oeste de Breezeport (ligacao "left", deslocamento -20)
-        "Ferralia": ("PalmFerralia", -37, 71),     # Ferralia acima da Route 3 (ligacao "up", deslocamento -16)
+        # (24/12) Ferralia saiu daqui: desenho proprio em ferralia_cidade.py, no canto sudeste do desenho (a versao do
+        # GBA ficava em -37, 71, colada na Route 3 e em Harvestvale)
         # Route 4 e Tradepost (30/11): no GBA a Route 4 sai do lado leste de Ferralia, onde no desenho estao
         # Harvestvale e a Route 2 (as ligacoes do GBA nao formam um plano). Ficam no fundo do desenho, na coluna 0
         # (x 12 no desenho: a divisa Route 4 | Tradepost cai numa divisa de celula), com espaco ao norte para a
@@ -628,7 +926,7 @@ _LAB = ([(x, 2, "S") for x in range(9, 18)] + [(9, 3, "NO")] + [(x, 3, "N") for 
         [(8, y, "L") for y in range(3, 10)] + [(9, y, "O") for y in range(4, 9)] + [(9, 9, "SO"), (10, 9, "S")] +
         [(17, y, "L") for y in range(4, 10)] + [(18, y, "O") for y in range(3, 10)] + [(9, 10, "N"), (10, 10, "N")])
 BORDAS = {"Dawnmere": _LAB}
-SETAS = {"Ferralia": [(70, 40, ">"), (70, 41, ">")], "Route4": [(0, 16, "<"), (0, 17, "<")],
+SETAS = {"Route4": [(0, 16, "<"), (0, 17, "<")],
          # (02/12) Passway -> portao (R07R0101) -> Route 9: a estrada leste da vila e o comeco da Route 9
          "Passway": [(35, 18, ">"), (35, 19, ">"), (17, 0, "^"), (18, 0, "^")], "Route9": [(0, 18, "<"), (0, 19, "<")],
          # (17/12) Storm Trail <-> Passway: no GBA a trilha continua a Passway para o norte (ligacao "up", trilha x =
@@ -646,7 +944,7 @@ LAMPIOES = {"gTileset_Lilycove": {0x361, 0x364},          # 0x362 e topo de lamp
             "gTileset_Rustboro": {0x21A}}                  # Ferralia: base do poste (o topo 0x212 e andavel)
 # Metatiles de tileset secundario com letra propria (a tabela GENERAL acima so vale para EverGrande/Petalburg):
 # a cerca de ferro e os trilhos de madeira de Ferralia viravam construcao ('B', parede invisivel sem modelo)
-SECUNDARIOS = {"gTileset_Rustboro": {0x2A7: "c", 0x2BE: "c", 0x319: "c", 0x352: "c", 0x35E: "c", 0x35F: "c"}}
+SECUNDARIOS = {"gTileset_Rustboro": {0x2A7: "c", 0x2BE: "c", 0x319: "c", 0x352: "c", 0x35E: "c", 0x35F: "c", 0x360: "c"}}
 # Modelo de placa por mapa (padrao board_b, 0x1E, a placa das areas de Johto). Nas areas de Kanto (headers de
 # Vermilion, Saffron, Cerulean/Routes 9-10 e Celadon/Route 7) o board_b sai como uma caixa de correio vermelha (03/12:
 # visto em Voltara, depois conferido nas placas ja entregues da Route 7, da Route 9 e da Passway): os blocos de Kanto
@@ -666,9 +964,21 @@ PLACA_MODELO = {k: _KANTO for k in ("Tradepost", "Route5", "Pillarton", "Route6"
                                     # (18/12) Route 12: header da Route 12 de Kanto (area 14, lista 13, que tem o
                                     # board_c); a placa cai nas celulas da Route 5 (lista 10), tambem Kanto
                                     "Route12")}
+# (24/12) Route 3: o board_b tambem sai como caixa de correio nessa area; placa de rota das Routes 38/39 (0x20, blocos 55, 56 e 62)
+PLACA_MODELO["Route3"] = {"_": 0x20}
 PLACA_MODELO["Voltara"] = {"_": 0x1D, "Palm191_StationSign": 0x1F, "Palm191_DataSign": 0x1F, "Palm191_GymSign": 0x21}
+# (24/12, diretor: "pode") Regiao de Johto: a caixa de correio (board_b, 0x1E) fica so na casa do jogador e na dos vizinhos, como em
+# New Bark. O resto segue o uso do HeartGold: 0x1D madeira (cidade e avisos ao ar livre), 0x20 placa de rota, 0x1F predio, 0x21 ginasio
+PLACA_MODELO["Dawnmere"] = {"_": 0x1D, "Palm040_LabSign": 0x1F, "Palm040_HomeSign": 0x1E, "Palm040_NeighborSign": 0x1E}
+PLACA_MODELO["Route1"] = PLACA_MODELO["Route2"] = {"_": 0x20}
+PLACA_MODELO["Harvestvale"] = {"_": 0x1D, "Palm060_ClosedRoad": 0x20, "Palm060_KioskSign": 0x1F, "Palm060_GymSign": 0x21}
+PLACA_MODELO["Route4"] = {"_": 0x20}        # rota da area de Goldenrod: tambem saia como caixa de correio
+PLACA_MODELO["Brisa"] = {"_": 0x1D, "Palm090_TheaterSign": 0x1F, "Palm090_PalmPoster": 0x1F, "Palm090_EastSign": 0x20}
 MODELO_LAMPIAO = {"gTileset_Lilycove": 0xF8,                  # as_light, o poste de Olivine
                   "gTileset_Rustboro": 0x5F}                  # ko_light, o poste de Goldenrod (Ferralia)
+# (24/12, coordenador) Poste do GBA que no DS cobria a placa atras dele (o as_light tem 3 tiles de altura): (de, para, letra do
+# tile de onde ele sai), locais. Breezeport: o cartaz da Team Palm (27,21). Route 2: a placa sul (17,40)
+LAMPIAO_MOVIDO = {"Brisa": [((27, 23), (28, 23), "=")], "Route2": [((17, 43), (16, 43), "=")]}
 ESCADAS = {0x0AF}                           # escada do GBA: rampa no DS (entre os vizinhos norte e sul)
 # Recorte de um mapa do GBA (largura, altura a partir do canto de cima a esquerda). Ever Grande (09/12, a Liga): so a
 # parte alta, a ilha da Liga do Hollowtide (o tunel da Route 11 sai nela; a parte baixa, Victory Road e Centro, nao
@@ -932,13 +1242,109 @@ ROCHA_ALTA = {"Liga": 5}
 # pedra cercada de chao, e elas ficavam '#' no nivel do chao: parede invisivel, sem modelo
 # (17/12, etapa 1b) crista e cume: as pedras encostadas nos paredoes (14,13; 16,13; 21,33 na crista; 5,5 e 18,4 no
 # topo do cume)
-PEDRA_SOLTA = {"StormTrail": {0x0E2}, "StormRidge": {0x0E2}, "StormSummit": {0x0E2}}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
+# (24/12) Pillarton (9,25) e Route 6 (10-11,18; 43-44,18): a mesma pedra, encostada em outra ou numa placa
+PEDRA_SOLTA = {"Pillarton": {0x0E2}, "Route6": {0x0E2}, "StormTrail": {0x0E2}, "StormRidge": {0x0E2}, "StormSummit": {0x0E2}}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
 
 # Retangulos do desenho (x0, y0, x1, y1, inclusivo) onde o mar de um mapa nao continua alem dele (o enchimento fica
 # floresta). Storm Summit (17/12, etapa 1b): o mar de Breezeport descia ate a linha 267 e encostava no topo do cume
 # (aberto no GBA, linha 266): com Surf o jogador sairia do cume para Breezeport. As celulas do cume (3-4, 8) ficam
 # so com arvores; o mar acaba na linha 255 (o resto dele, a leste da coluna 159, fica como estava)
-SEM_MAR = [(96, 256, 159, 287)]
+# (24/12) o lugar da Ferralia antiga (hoje mata) tambem: o mar a oeste da Route 3 entrava nele ate a casa de portao
+SEM_MAR = [(96, 256, 159, 287), ferralia_cidade.ANTIGA]
+
+
+# (24/12, diretor: "block invisivel", "parede inv + terreno mal acabado") Beiras de morro. No GBA a pedra do barranco e o
+# tile bloqueado; no DS rocha_no_alto deixa a faixa inteira no nivel de cima e a pedra saia UM TILE PARA FORA, sobre o
+# chao em que se anda, com a faixa bloqueada lisa atras dela (853 tiles no jogo). Nestes mapas:
+#  - faixa simples (encosta no alto e no baixo): desce para o nivel de baixo, e a peca oficial do HeartGold ocupa o
+#    proprio tile bloqueado (mapa_grade.beiras_oficiais);
+#  - faixa dupla: a fileira de baixo ja leva a pedra; a de cima, que bloqueava em chao liso, vira chao.
+BEIRAS = mapa_grade.BEIRA_OFICIAL
+PEDRA_PLANA = {"Brisa", "Pillarton"}                                  # mapas em que ela vira chao (olhado um a um)
+PRACA_ALTA = {"Pillarton"}                              # o alto e calcado: a pedra liberada vira o chao da praca
+MARGEM_MAR = {("Route3", 0)}                             # colunas de borda do mapa que encostam no mar do desenho
+BEIRA_LIVRE = {}                                         # {mapa: [(x, y)]} que beiras() liberou, para conferencia
+
+
+BEIRA_FECHA = {}                                         # {mapa: [(x, y)]} que beiras() fechou (quina da pedra)
+
+
+def beiras(key, tiles, hh, w, h, eventos):
+    V4 = ((1, 0), (-1, 0), (0, 1), (0, -1)); V8 = V4 + ((1, 1), (1, -1), (-1, 1), (-1, -1))
+    dentro = lambda x, y: 0 <= x < w and 0 <= y < h
+    alt = lambda x, y: hh[y * w + x]
+    desce = {}
+    for y in range(h):
+        for x in range(w):
+            i = y * w + x
+            if tiles[i] != "#" or hh[i] == "r":
+                continue
+            nb = [int(alt(x + dx, y + dy)) for dx, dy in V4 if dentro(x + dx, y + dy) and tiles[(y + dy) * w + x + dx] not in "#~"
+                  and alt(x + dx, y + dy) != "r"]
+            if nb and min(nb) < int(hh[i]):
+                desce[i] = min(nb)
+    for i, v in desce.items():
+        hh[i] = v
+    # quina: onde a faixa anda em degraus, o tile baixo que so toca o alto na diagonal e chao livre e as duas pontas da
+    # pedra ficavam soltas. O tile de pedra da diagonal (ja bloqueado) desce tambem: a faixa vira a quina dentro dela e
+    # nenhum tile livre fecha. So quando a diagonal nao e pedra o tile baixo vira pedra
+    sobe = lambda x, y, a: dentro(x, y) and alt(x, y) != "r" and tiles[y * w + x] != "~" and int(alt(x, y)) > a
+    fecha, mudou = [], True
+    while mudou:
+        mudou = False
+        for y in range(h):
+            for x in range(w):
+                i = y * w + x
+                if tiles[i] not in ".fe=" or hh[i] == "r":
+                    continue
+                a = int(hh[i])
+                for dx, dy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    if not sobe(x + dx, y + dy, a) or sobe(x + dx, y, a) or sobe(x, y + dy, a):
+                        continue
+                    if any(tiles[t] != "#" or hh[t] == "r" for t in (y * w + x + dx, (y + dy) * w + x)):
+                        continue
+                    d = (y + dy) * w + x + dx
+                    if tiles[d] == "#":
+                        hh[d] = a; mudou = True
+                    elif tiles[i] in ".f" and (x, y) not in eventos:
+                        tiles[i] = "#"; fecha.append((x, y)); mudou = True
+                        break
+    BEIRA_FECHA[key] = fecha
+    # reentrancia de 1 tile (alto do mesmo nivel em tres lados): a borda dava a volta no tile e virava um retalho solto
+    for y in range(h):
+        for x in range(w):
+            i = y * w + x
+            if tiles[i] == "#" and hh[i] != "r":
+                v = [alt(x + dx, y + dy) for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)) if sobe(x + dx, y + dy, int(hh[i]))]
+                if len(v) >= 3 and len(set(v)) == 1:
+                    hh[i] = v[0]; tiles[i] = "."
+    livres = []
+    for y in range(h):
+        for x in range(w):
+            i = y * w + x
+            if tiles[i] != "#" or hh[i] == "r":
+                continue
+            a = int(hh[i])
+            viz = [(x + dx, y + dy) for dx, dy in V8 if dentro(x + dx, y + dy)]
+            if any(alt(*t) != "r" and int(alt(*t)) > a for t in viz):
+                continue                                 # leva pedra
+            if any(alt(*t) != "r" and int(alt(*t)) < a for t in viz) and \
+                    all(tiles[t[1] * w + t[0]] in "#TcBS" for t in viz if alt(*t) != "r" and int(alt(*t)) < a):
+                livres.append((x, y))
+    # pedra do GBA no meio de um chao de um nivel so: nao ha desnivel nem peca, vira chao
+    for y in range(h if key in PEDRA_PLANA else 0):
+        for x in range(w):
+            i = y * w + x
+            if tiles[i] == "#" and hh[i] != "r" and (x, y) not in livres and \
+                    all(alt(x + dx, y + dy) == hh[i] for dx, dy in V8 if dentro(x + dx, y + dy)):
+                livres.append((x, y))
+    # na margem (coluna 0 da Route 3, junto do mar) a pedra segurava quem vem com Surf: vira arvore, como o resto da coluna
+    agua = lambda x, y: any(tiles[(y + dy) * w + x + dx] == "~" if dentro(x + dx, y + dy) else (key, x) in MARGEM_MAR
+                            for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)))
+    for x, y in livres:
+        # na praca de Pillarton a lagoa ja encosta em chao livre: ali nao ha desembarque novo para fechar
+        tiles[y * w + x] = "=" if key in PRACA_ALTA else "T" if agua(x, y) else "."
+    BEIRA_LIVRE[key] = livres
 
 
 def heights(w, h, elev, tiles=None):
@@ -1270,6 +1676,7 @@ def build_global():
     alt = [["1"] * W for _ in range(H)]
     owner = [[None] * W for _ in range(H)]
     report, objetos = {}, []
+    pessoas, gatilhos, eventos = set(), set(), set()                   # tiles dos eventos do GBA, para a regra dos predios
     for key, (name, ox, oy) in MAPS.items():
         j, w, h, tiles, elev, unknown = convert(name)
         redesenhar(key, tiles, w, h)
@@ -1330,6 +1737,9 @@ def build_global():
             for x in range(xa, xb + 1):
                 assert tiles[y * w + x] in ".f=" and hh[y * w + x] == hh[y * w + xa], (key, x, y, tiles[y * w + x])
                 tiles[y * w + x] = "="
+        if key in BEIRAS:
+            beiras(key, tiles, hh, w, h, {(e["x"], e["y"]) for k_ in ("object_events", "bg_events", "coord_events", "warp_events")
+                                          for e in j.get(k_, [])})
         gx, gy = ox + MARGIN[0], oy + MARGIN[1]
         for y in range(h):
             for x in range(w):
@@ -1345,22 +1755,39 @@ def build_global():
             if 0 <= nx_ < w and 0 <= ny_ < h and grid[gy + ny_][gx + nx_] not in "T#BcR~":
                 grid[gy + ny_][gx + nx_] = "T"            # (fora do mapa: o enchimento ja e arvore)
         objs, rel = construcoes(key, gx, gy, grid, alt)
+        for k_ in ("object_events", "bg_events", "coord_events", "warp_events"):
+            ts_ = {(gx + e["x"], gy + e["y"]) for e in j.get(k_, []) if 0 <= e["x"] < w and 0 <= e["y"] < h}
+            eventos |= ts_
+            if k_ == "object_events":
+                pessoas |= ts_
+            elif k_ == "coord_events":
+                gatilhos |= ts_
         if key in PATAMARES:
             patamares(PATAMARES[key], grid, alt, gx, gy, w, h)
         objetos += objs
         sec = load_map(name)[1]["secondary_tileset"]
         lamps = LAMPIOES.get(sec, ())
+        movidos = {de: para for de, para, _ in LAMPIAO_MOVIDO.get(key, ())}
         for i, v in enumerate(vals):
             if v & 0x3FF in lamps:
-                objetos.append(f"{MODELO_LAMPIAO[sec]} {gx + i % w} {gy + i // w} 0")
+                x, y = movidos.pop((i % w, i // w), (i % w, i // w))
+                objetos.append(f"{MODELO_LAMPIAO[sec]} {gx + x} {gy + y} 0")
+        assert not movidos, (key, movidos)
+        for (x, y), (x2, y2), c in LAMPIAO_MOVIDO.get(key, ()):
+            assert grid[gy + y][gx + x] == "S" and grid[gy + y2][gx + x2] in "=.f" and \
+                alt[gy + y][gx + x] == alt[gy + y2][gx + x2], (key, x, y)
+            grid[gy + y][gx + x], grid[gy + y2][gx + x2] = c, "S"
         for b in j.get("bg_events", []):                 # placas do GBA: modelo de placa do HGSS (board_b) no tile
             if b.get("type") == "sign" and not re.search(r"Lamp|Keeper|DoorLocked|SubstationDoor|ShowPokemonCenterSign|ShowPokemartSign", b.get("script", "")):
                 # placa de verdade (board_b, nas listas 0 e 6); lampioes e portas ficam sem modelo
                 pm = PLACA_MODELO.get(key, {})
                 objetos.append(f"{pm.get(b['script'], pm.get('_', 30))} {gx + b['x']} {gy + b['y']} 0")
+                if grid[gy + b["y"]][gx + b["x"]] in "=.f":   # placa em tile andavel do GBA (Breezeport): bloqueia
+                    grid[gy + b["y"]][gx + b["x"]] = "S"; PLACA_BLOQUEADA.add((gx + b["x"], gy + b["y"]))
         report[key] = {"gba": name, "origem": (gx, gy), "tam": (w, h), "desconhecidos": dict(unknown),
                        "warps": [(wv["x"] + gx, wv["y"] + gy, wv["dest_map"]) for wv in j.get("warp_events", [])],
                        "construcoes": rel}
+    pecas = ferralia_cidade.aplicar(grid, alt, owner, report, objetos)
     # divisa entre mapas: tile de grama na primeira ou ultima coluna/linha de um mapa, entre caminho dos dois lados
     # (atravessando a divisa), vira caminho. No GBA a Route 101 comeca com uma coluna de grama e o caminho de
     # Dawnmere parava nela: no DS ficava um corte de grama no meio da saida leste (auditoria de 25/11).
@@ -1418,9 +1845,14 @@ def build_global():
                 dist[(nx, ny)] = dist[(x, y)] + 1; fila.append((nx, ny))
                 if (nx, ny) not in PORTAO_FORA:
                     alt[ny][nx] = alt[y][x]
+    for k_, a_, b_ in EVENTO_MUDOU:                      # pessoa do GBA que no DS fica em outro tile
+        (ox_, oy_) = report[k_]["origem"]
+        for s_ in (pessoas, eventos):
+            s_.discard((ox_ + a_[0], oy_ + a_[1])); s_.add((ox_ + b_[0], oy_ + b_[1]))
     for key, cfg in MATA_FORA.items():
         mata_fora(cfg, grid, alt, *report[key]["origem"])
-    return grid, alt, owner, report, objetos
+    bloqueio_pelo_modelo(report, grid, alt, owner, pessoas, gatilhos, eventos)
+    return grid, alt, owner, report, objetos, pecas
 
 
 # (24/12, testador) mata de fora ao sul do largo do tunel da Liga, em coordenadas da Liga (linha 33 em diante = fora do
@@ -1486,17 +1918,24 @@ def folha(name, out):
 if __name__ == "__main__":
     if sys.argv[1] == "--folha":
         folha(sys.argv[2], sys.argv[3]); sys.exit()
-    grid, alt, owner, report, objetos = build_global()
+    grid, alt, owner, report, objetos, pecas = build_global()
     for k, r in report.items():
         print(k, r["gba"], "origem", r["origem"], "tam", r["tam"], "metatiles sem tabela:", r["desconhecidos"])
     # doadores da area 2 (New Bark/Route 29); o 6 (Route 30, mesma area) da o material slope das escadas (22/12) e o
     # 14 (o pier da celula (25,12)) as tabuas da ponte, bridge_b e bridge_c (23/12)
     out = ["; desenho global de Dawnmere + Route 1 + Harvestvale, convertido do GBA por gba2grade.py (nao editar a mao)",
            "[doadores]", "2 0 5 4 6 14", "[tamanho]", f"{len(grid[0])} {len(grid)}", "[tiles]"] + ["".join(r) for r in grid] + ["[alturas]"] + ["".join(r) for r in alt] + ["[objetos]"] + objetos
+    out += ["[pecas]"] + pecas
     out += ["[bordas]"] + [f"{report[k]['origem'][0] + x} {report[k]['origem'][1] + y} {d}"
                            for k, lst in BORDAS.items() for x, y, d in lst]
+    pulos, presos = saidas_de_save(grid)
+    out += [f"{x} {y} {d}" for x, y, d in pulos]
+    print(f"saidas de save: {len(pulos)} tile(s) com ressalto para fora; sem saida: {presos}")
     open(sys.argv[1], "w").write("\n".join(out) + "\n")
     json.dump(report, open(sys.argv[1] + ".json", "w"), indent=1)
+    print(f"bloqueio pelo modelo: {sum(1 for r in BLOQUEIO_MUDOU if r[2] != r[3])} tile(s) mudam")
+    for r in BLOQUEIO_MUDOU:                             # relatorio por tile (x, y do desenho)
+        print("bloqueio", *r[:5], "|", r[5])
     for k, lst in MATO_MUDADO.items():                   # forma do mato (suavizar_mato): mapas e tiles trocados
         if lst:
             print(f"mato alto {k}: {sum(b == '.' for *_, b in lst)} tile(s) de mato -> grama, "

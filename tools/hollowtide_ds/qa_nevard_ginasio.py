@@ -3,17 +3,22 @@
 do estado do quarto (ds_intro.py na mesma ROM), sem teleporte nem edicao de memoria (so leitura da posicao).
 Build: build.sh ROM HG hollowtide_ds/patches/content hollowtide_ds/provas/qa_forte (o Tyranitar do qa_forte atravessa o
 Cap. 1, como no qa_cp03d --cap1).
-Fase 1 (emulador 1): Cap. 1 ate o ginasio (porta trancada antes da irrigacao, aberta depois) -> canal 1 fechado (nao
-passa: as comportas 2 e 3 ficam atras dele, entao nao ha como pular a ordem) -> comporta 1 -> comporta 1 de novo (ja
-aberta) -> comporta 2 sem o Josh (recusa, canal 2 fechado) -> sai e volta (a 1 continua aberta, a 2 fechada) -> Josh ->
-comporta 2 -> SAVE pelo menu -> fecha o emulador.
-Fase 2 (emulador novo): CONTINUE (comportas 1 e 2 abertas, 3 fechada) -> comporta 3 sem o Tommy (recusa) -> Tommy ->
-comporta 3 -> derrota para o Nevard (o Tyranitar fica no PC de Harvestvale; volta-se ao ginasio com o inicial so) ->
-volta (tudo como estava) -> busca o Tyranitar -> vitoria, insignia e TM uma vez -> fala de novo (sem TM) -> sai e reentra
-(tudo aberto).
+Tres lutas obrigatorias (diretor, 23/12): o Marc (corredor da entrada) libera a roda 1, o Josh a 2 e o Tommy a 3.
+Prova (sem emulador): com a colisao dos blocos da ROM e as exigencias do script das rodas, tirando qualquer um dos tres
+nao ha caminho ate o Nevard; com os tres ha.
+Fase 1 (emulador 1): Cap. 1 ate o ginasio (porta trancada antes da irrigacao, aberta depois) -> canal 1 fechado -> roda 1
+sem o Marc (recusa, canal fechado) -> derrota para o Marc (o Tyranitar fica no PC de Harvestvale) -> volta com 0 comportas:
+a roda continua a recusar -> vence o Marc -> sai e volta (0 comportas; ele nao luta de novo) -> roda 1 -> roda 1 de novo (ja
+aberta) -> roda 2 sem o Josh (recusa) -> sai e volta (1 comporta) -> Josh -> roda 2 -> sai e volta (2 comportas) -> SAVE pelo
+menu -> fecha o emulador.
+Fase 2 (emulador novo): CONTINUE (comportas 1 e 2 abertas, 3 fechada) -> roda 3 sem o Tommy (recusa) -> Tommy -> roda 3 ->
+derrota para o Nevard -> volta (3 comportas, tudo como estava) -> vitoria, insignia e TM uma vez -> fala de novo (sem TM)
+-> sai e reentra (tudo aberto).
+Saves antigos (opcional, NEVARD_SAVES_ANTIGOS=pasta com antigo_0, antigo_1, antigo_2, antigo_3 e antigo_n.dsv, gravados dentro
+do ginasio numa ROM de antes de 24/12 sem lutar com o Marc; --grava-antigos os cria): CONTINUE em cada um, sem ficar preso.
 Estufa nova (21/12, estufa_nevard.txt): rodas das comportas na parede (o jogador fala de lado), canais de 3 linhas com a
-passarela em x 9-11, Josh (10,26) e Tommy (10,16) no corredor do meio, Marc (17,8), Nevard (10,2), tapete (9..11,44).
-abrir_ate_o_nevard() faz a ordem real (roda 1, Josh, roda 2, Tommy, roda 3) para o qa_cp03d --cap1.
+passarela em x 9-11, Marc (10,38), Josh (10,26) e Tommy (10,16) no corredor do meio, Nevard (10,2), tapete (9..11,44).
+abrir_ate_o_nevard() faz a ordem real (Marc, roda 1, Josh, roda 2, Tommy, roda 3) para o qa_cp03d --cap1.
 Capturas de cada estado na PASTA. Uso: qa_nevard_ginasio.py ROM ESTADO_QUARTO PASTA
 """
 import json, os, struct, subprocess, sys, collections
@@ -24,19 +29,19 @@ from qa_save import save_menu, dsv
 from lunia_mundo import CELLS, D, R1, HV
 
 DAWNMERE, ROUTE1, LAB, HARVESTVALE, GYM = 60, 33, 61, 67, 395
-NPCS = {D(23, 18), D(11, 24), D(23, 10), R1(12, 6), R1(22, 25), R1(17, 39), R1(13, 24), R1(21, 25), R1(18, 39),
+NPCS = {D(23, 18), D(11, 24), D(27, 10), R1(12, 6), R1(22, 25), R1(17, 39), R1(13, 24), R1(21, 25), R1(18, 39),
         HV(11, 6), HV(7, 32)}
 # estufa nova (21/12, estufa_nevard.txt, matriz 258: x 0-20, y 0-45): canais 1/2/3 nas linhas 33-35, 21-23 e 9-11, com a
 # passarela em x 9-11; tapete da saida em (9..11, 44); palco do Nevard em x 6-14, y 1-3
-JOSH, TOMMY, MARC, NEVARD = (10, 26), (10, 16), (17, 8), (10, 2)
-JOSH_VEIO, TOMMY_VEIO = (10, 28), (10, 18)                # onde cada um para depois de vir ate o jogador (visao 3)
+JOSH, TOMMY, MARC, NEVARD = (10, 26), (10, 16), (10, 38), (10, 2)
+JOSH_VEIO, TOMMY_VEIO, MARC_VEIO = (10, 28), (10, 18), (10, 40)                # onde cada um para depois de vir ate o jogador (visao 3)
 ALAVANCA = {1: (2, 36), 2: (18, 24), 3: (2, 12)}           # onde o jogador fica para girar cada roda (bg ao lado)
 LADO = {1: "LEFT", 2: "RIGHT", 3: "LEFT"}                  # para onde o jogador olha: a roda fica na parede
 VOLTA = {"LEFT": "RIGHT", "RIGHT": "LEFT", "UP": "DOWN", "DOWN": "UP"}
 CANAL = {1: (10, 36), 2: (10, 24), 3: (10, 12)}            # logo ao sul de cada canal, na coluna da passarela
 DEPOIS = {1: (10, 32), 2: (10, 20), 3: (10, 8)}            # 4 passos para cima, do outro lado do canal
 ENTRADA, DIANTE_NEVARD = (10, 44), (10, 3)
-VISAO = {(10, 27), (10, 28), (10, 29), (10, 17), (10, 18), (10, 19), (18, 8), (19, 8)}   # Josh e Tommy (sul), Marc (leste)
+VISAO = {(10, z + k) for z in (38, 26, 16) for k in (1, 2, 3)}                            # Marc, Josh e Tommy (sul)
 LOG = []
 
 
@@ -101,6 +106,36 @@ class Gym:
         return path[::-1]
 
 
+def prova(g):
+    """Sem emulador: nao ha como chegar ao Nevard sem as 3 lutas. Exigencias lidas do script (overlay); colisao, da ROM."""
+    import re
+    src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../hollowtide_ds/patches/content/overlay/data/scr_seq/"
+                            "scr_seq_0786_T07GYM0101.s"), encoding="utf-8").read()
+    pede = {}
+    for k in (1, 2, 3):
+        corpo = src[src.index(f"scr_seq_T07GYM0101_{k + 2:03d}:"):]
+        corpo = corpo[:corpo.index(f"\tsetflag FLAG_HT_NEVARD_GATE_{k}\n")]
+        pede[k] = {int(n) for n in re.findall(r"goto_if_not_defeated (\d+)", corpo)}
+    quem = {471: ("Marc", MARC), 463: ("Josh", JOSH), 507: ("Tommy", TOMMY)}
+
+    def chega(sem):
+        """Abre tudo o que der, vencendo cada treinador ao alcance menos os de sem; True se chega ao Nevard."""
+        abertas, venceu = set(), set()
+        while True:
+            antes = (len(abertas), len(venceu))
+            for n, (_, (x, z)) in quem.items():
+                if n not in sem and g.caminho(ENTRADA, (x, z + 1), abertas, ()):
+                    venceu.add(n)
+            for k in (1, 2, 3):
+                if pede[k] <= venceu and (k == 1 or k - 1 in abertas) and g.caminho(ENTRADA, ALAVANCA[k], abertas, ()):
+                    abertas.add(k)
+            if (len(abertas), len(venceu)) == antes:
+                return bool(g.caminho(ENTRADA, DIANTE_NEVARD, abertas, ()))
+    r = {"com os tres": chega(set()), **{f"sem {quem[n][0]}": chega({n}) for n in quem}}
+    L("prova das 3 lutas:", {k: sorted(v) for k, v in pede.items()}, r)
+    return r == {"com os tres": True, "sem Marc": False, "sem Josh": False, "sem Tommy": False}
+
+
 def ande(d, g, goal, abertas, out, tag, avoid=(), lutar=False):
     """Anda dentro do ginasio ate goal pela colisao do estado esperado; se uma batalha comecar, luta (lutar=True) ou para."""
     n = 0
@@ -138,7 +173,7 @@ def le(d, out, tag, espera=40, lado="UP"):
     for i in range(espera):
         d.wait(10)
         if d.box_visible():
-            d.wait(40); vis = True; break
+            d.wait(260); vis = True; break
     d.shot(f"{out}/{tag}.png")
     advance(d, 6); d.wait(30)
     return vis
@@ -151,7 +186,7 @@ def comporta(d, out, tag, lado="UP"):
     for i in range(80):
         d.wait(10)
         if d.box_visible():
-            d.wait(40); vis = True; break
+            d.wait(260); vis = True; break
     d.shot(f"{out}/{tag}.png")
     advance(d, 6); d.wait(30)
     d.press(VOLTA[lado], 16, 24); d.press(lado, 16, 24); d.wait(10)    # um passo de verdade: o ponteiro do avatar muda no warp
@@ -326,10 +361,11 @@ def canal(d, g, out, k, abertas, avoid=()):
 
 
 def abrir_ate_o_nevard(d, rom, out, tag="gym"):
-    """Para o qa_cp03d --cap1 (e o --dev): de dentro do ginasio fechado, a ordem real do GBA: roda 1, Josh, roda 2,
-    Tommy, roda 3 e o Nevard. Devolve (batalhas no caminho, chegou diante do Nevard)."""
+    """Para o qa_cp03d --cap1 (e o --dev): de dentro do ginasio fechado, a ordem real: Marc, roda 1, Josh,
+    roda 2, Tommy, roda 3 e o Nevard. Devolve (batalhas no caminho, chegou diante do Nevard)."""
     g = Gym(rom); mexe(d); n = 0
-    roda(d, g, out, f"{tag}_roda1", 1, set())
+    n += treinador(d, g, out, f"{tag}_marc", (10, 41), set(), VISAO - {(10, 41)})
+    roda(d, g, out, f"{tag}_roda1", 1, set(), avoid=VISAO | {MARC_VEIO})
     n += treinador(d, g, out, f"{tag}_josh", (10, 29), {1}, VISAO - {(10, 29)})
     roda(d, g, out, f"{tag}_roda2", 2, {1}, avoid=VISAO | {JOSH_VEIO})
     ande(d, g, DEPOIS[2], {1, 2}, out, tag, avoid=VISAO | {JOSH_VEIO})
@@ -349,8 +385,17 @@ def fase1(rom, estado, out):
             L("Cap. 1 nao chegou ao ginasio:", d.where()); return
     g = Gym(rom); mexe(d)
     d.shot(f"{out}/g01_entrada.png"); R["entrada"] = d.where(); L("entrada", d.where())
-    R["ordem_canal1_fechado"], _, ab = canal(d, g, out, 1, set()); d.shot(f"{out}/g02_canal1_fechado.png")
+    R["ordem_canal1_fechado"], _, ab = canal(d, g, out, 1, set(), avoid=VISAO); d.shot(f"{out}/g02_canal1_fechado.png")
     L("canal 1 fechado (UP x4):", ab)
+    V = VISAO
+    R["c1_sem_marc_fala"] = roda(d, g, out, "g02b_comporta1_sem_marc", 1, set(), avoid=V)
+    R["c1_sem_marc_fechada"], _, ab = canal(d, g, out, 1, set(), avoid=V); L("comporta 1 sem o Marc:", ab)
+    perde_para_o_marc(d, g, rom, out)
+    R["marc"] = treinador(d, g, out, "g02d_marc", (10, 41), set(), V - {(10, 41)})
+    fora, volta = sair_e_voltar(d, g, out, "g02e_saida_0", set(), avoid=V | {MARC_VEIO})
+    R["reentra_0"] = bool(fora and fora[0] == HARVESTVALE and volta and volta[0] == GYM); L("sai e volta, 0 comportas:", fora, volta)
+    R["marc_nao_luta_de_novo"] = ande(d, g, (10, 39), set(), out, "g02f_marc_vencido")
+    R["reentra_0_canal1_fechado"], _, ab = canal(d, g, out, 1, set()); L("0 comportas, canal 1:", ab)
     R["c1_fala"] = roda(d, g, out, "g03_comporta1_fala", 1, set()); d.shot(f"{out}/g04_comporta1_aberta.png")
     _, R["c1_aberta"], ab = canal(d, g, out, 1, {1}); L("comporta 1 -> UP x4:", ab)
     ande(d, g, ALAVANCA[1], {1}, out, "g")
@@ -365,6 +410,9 @@ def fase1(rom, estado, out):
     R["c2_fala"] = roda(d, g, out, "g09_comporta2_fala", 2, {1}, avoid=VISAO | {JOSH_VEIO})
     d.shot(f"{out}/g10_comporta2_aberta.png")
     _, R["c2_aberta"], ab = canal(d, g, out, 2, {1, 2}, avoid=VISAO | {JOSH_VEIO}); L("comporta 2 -> UP x4:", ab)
+    fora, volta = sair_e_voltar(d, g, out, "g10b_saida_2", {1, 2}, avoid=VISAO | {JOSH_VEIO})
+    R["reentra_2"] = bool(fora and fora[0] == HARVESTVALE and volta and volta[0] == GYM); L("sai e volta, 2 comportas:", fora, volta)
+    _, R["reentra_2_aberta"], ab = canal(d, g, out, 2, {1, 2}, avoid=VISAO); L("2 comportas, canal 2:", ab)
     save_menu(d, out, "g11_save"); d.wait(60); mexe(d)
     R["pos_salva"] = d.where(); L("salvo em", R["pos_salva"], dsv(rom)[1])
     json.dump(R, open(f"{out}/fase1.json", "w"))
@@ -481,14 +529,111 @@ def paginas(d, out=None, tag="", n=12):
     return k
 
 
-def fase2(rom, out):
-    R.update(json.load(open(f"{out}/fase1.json")))
+def perde_para_o_marc(d, g, rom, out):
+    """Derrota para o Marc: o Tyranitar fica no PC, o inicial vai so; acorda no Centro, busca o Tyranitar e volta."""
+    sair(d, g, out, "g", set(), avoid=VISAO); mexe(d)
+    ate_o_pc(d, rom, out, "hv"); pc(d, out, "g02c_pc_deposita", "deposit"); curar(d, out, "g02c_pc_cura"); sair_do_pc(d)
+    ate_o_ginasio(d, rom, out, "hv")
+    ande(d, g, (10, 42), set(), out, "g", avoid=VISAO)
+    d.press("UP", 16, 24)
+    for _ in range(40):
+        d.wait(30)
+        if not d.top_is_field():
+            break
+        if d.box_visible():
+            d.press("B", 4, 20)
+    d.wait(200); R["marc_derrota_turnos"] = perder(d, out, "g02c_marc_derrota_batalha")
+    d.wait(300); advance(d, 20); d.wait(200)
+    d.press("DOWN", 16, 30); d.press("UP", 16, 30); d.wait(10)
+    w = R["marc_derrota_acordou"] = d.where(); L("derrota para o Marc em", R["marc_derrota_turnos"], "turnos; acordou em", w)
+    if w and w[0] == PC_MAPA:
+        pc(d, out, "g02c_pc_retira", "withdraw"); pc(d, out, "g02c_pc_deposita_inicial", "deposit")
+        pc(d, out, "g02c_pc_retira_inicial", "withdraw"); sair_do_pc(d)     # o Tyranitar passa a ser o primeiro
+    L("de volta ao ginasio:", ate_o_ginasio(d, rom, out, "hv"))
+    R["derrota_marc_ainda_pede"] = roda(d, g, out, "g02c_comporta1_ainda_pede", 1, set(), avoid=VISAO)
+    R["derrota_marc_canal_fechado"], _, ab = canal(d, g, out, 1, set(), avoid=VISAO); L("depois da derrota, canal 1:", ab)
+
+
+def continuar(rom):
     d = DS(rom); L("dsv ao abrir:", dsv(rom)[1])
     for i in range(200):
         d.wait(60); d.press("START" if i % 2 else "A", 4, 30)
         if i > 10 and d.top_is_field():
             break
     d.wait(200); advance(d, 3)
+    return d
+
+
+def grava_antigos(rom, estado_dentro, out):
+    """Na ROM de ANTES de 24/12, de um estado dentro do ginasio fechado: grava antigo_0..3 e antigo_n.dsv sem lutar com o Marc."""
+    import shutil
+    os.makedirs(out, exist_ok=True)
+    d = DS(rom); d.load(estado_dentro); d.wait(30); mexe(d); g = Gym(rom)
+    def grava(n):
+        save_menu(d, out, f"antigo_{n}"); d.wait(300)
+        for _ in range(6):                                # "You saved...", depois o menu
+            d.press("B", 4, 60)
+        d.wait(60); mexe(d)
+        shutil.copy(dsv(rom)[0], f"{out}/antigo_{n}.dsv"); L("gravado", n, d.where(), dsv(rom)[1])
+    longe = VISAO                                         # o lugar novo do Marc e livre no mapa antigo: so um desvio a mais
+    grava("0")
+    L(roda(d, g, out, "a1", 1, set())); grava("1")
+    L(treinador(d, g, out, "a_josh", (10, 29), {1}, longe - {(10, 29)}))
+    L(roda(d, g, out, "a2", 2, {1}, avoid=longe | {JOSH_VEIO}), ande(d, g, DEPOIS[2], {1, 2}, out, "a", avoid=longe | {JOSH_VEIO})); grava("2")
+    L(treinador(d, g, out, "a_tommy", (10, 19), {1, 2}, longe - {(10, 19)}))
+    L(roda(d, g, out, "a3", 3, {1, 2}, avoid=longe | {TOMMY_VEIO}), ande(d, g, DEPOIS[3], {1, 2, 3}, out, "a", avoid=longe | {TOMMY_VEIO})); grava("3")
+    ande(d, g, DIANTE_NEVARD, {1, 2, 3}, out, "a", avoid=longe | {TOMMY_VEIO}); falar_nevard(d); d.wait(200); fight(d, 40)
+    for _ in range(16):
+        d.press("B", 4, 45)
+    advance(d, 20); mexe(d); grava("n")
+
+
+def antigo(rom, out, n):
+    """Um save antigo (ja copiado para o .dsv da ROM): CONTINUE e segue jogando. Imprime ANTIGO n ok/FALHOU."""
+    d = continuar(rom)
+    for k in (("UP", "DOWN") if n == "0" else ("DOWN", "UP")):      # o antigo_0 foi salvo no tapete: para baixo ele sairia
+        d.press(k, 16, 30)
+    d.wait(10)
+    g = Gym(rom); w = d.where(); d.shot(f"{out}/antigo_{n}_continue.png"); L("antigo", n, "CONTINUE em", w)
+    ab = {"0": set(), "1": {1}, "2": {1, 2}, "3": {1, 2, 3}, "n": {1, 2, 3}}[n]
+    c = {}
+    if n == "0":
+        c["pede_o_marc"] = roda(d, g, out, "antigo_0_roda1", 1, ab, avoid=VISAO)
+        c["fechado"], _, _ = canal(d, g, out, 1, ab, avoid=VISAO)
+        c["marc"] = treinador(d, g, out, "antigo_0_marc", (10, 41), ab, VISAO - {(10, 41)}) == 1
+        c["abre"] = roda(d, g, out, "antigo_0_abre", 1, ab, avoid=VISAO | {MARC_VEIO})
+        _, c["passa"], _ = canal(d, g, out, 1, {1}, avoid=VISAO | {MARC_VEIO})
+    elif n in "123":
+        c["passa_no_continue"] = canal(d, g, out, int(n), ab, avoid=VISAO)[1]
+        fora, volta = sair_e_voltar(d, g, out, f"antigo_{n}_saida", ab, avoid=VISAO)
+        c["sai_e_volta"] = bool(fora and fora[0] == HARVESTVALE and volta and volta[0] == GYM)
+        for k in sorted(ab):
+            c[f"canal_{k}"] = canal(d, g, out, k, ab, avoid=VISAO)[1]
+        if n == "1":
+            c["josh"] = treinador(d, g, out, "antigo_1_josh", (10, 29), ab, VISAO - {(10, 29)}) == 1
+            c["roda2"] = roda(d, g, out, "antigo_1_roda2", 2, ab, avoid=VISAO | {JOSH_VEIO})
+            c["canal_2"] = canal(d, g, out, 2, {1, 2}, avoid=VISAO | {JOSH_VEIO})[1]
+        if n == "2":
+            c["tommy"] = treinador(d, g, out, "antigo_2_tommy", (10, 19), ab, VISAO - {(10, 19)}) == 1
+            c["roda3"] = roda(d, g, out, "antigo_2_roda3", 3, ab, avoid=VISAO | {TOMMY_VEIO})
+            c["canal_3"] = canal(d, g, out, 3, {1, 2, 3}, avoid=VISAO | {TOMMY_VEIO})[1]
+        if n == "3":
+            c["nevard"] = ande(d, g, DIANTE_NEVARD, ab, out, "antigo_3_nevard", avoid=VISAO) and falar_nevard(d)
+    else:                                                 # Nevard vencido: atravessa a visao dos tres sem nenhuma luta
+        fora, volta = sair_e_voltar(d, g, out, "antigo_n_saida", ab)
+        c["sai_e_volta"] = bool(fora and fora[0] == HARVESTVALE and volta and volta[0] == GYM)
+        c["visao_do_marc"] = ande(d, g, (10, 39), ab, out, "antigo_n_marc")
+        c["roda1_aberta"] = le(d, out, "antigo_n_roda1", lado="LEFT") if ande(d, g, ALAVANCA[1], ab, out, "a") else False
+        c["visao_do_josh"] = ande(d, g, (10, 27), ab, out, "antigo_n_josh")
+        c["visao_do_tommy"] = ande(d, g, (10, 17), ab, out, "antigo_n_tommy")
+        c["nevard_sem_luta"] = ande(d, g, DIANTE_NEVARD, ab, out, "a") and le(d, out, "antigo_n_nevard") and d.top_is_field()
+    L("antigo", n, c)
+    print(f"ANTIGO {n}", "ok" if all(c.values()) else "FALHOU " + " ".join(k for k, v in c.items() if not v))
+
+
+def fase2(rom, out):
+    R.update(json.load(open(f"{out}/fase1.json")))
+    d = continuar(rom)
     d.press("DOWN", 16, 30); d.press("UP", 16, 30); d.wait(10)   # o gancho do avatar so dispara quando o jogador anda
     g = Gym(rom)
     R["continue_pos"] = d.where(); d.shot(f"{out}/g12_continue.png"); L("CONTINUE em", R["continue_pos"])
@@ -547,12 +692,14 @@ def fase2b(d, g, rom, out):
 
 def main(rom, estado, out):
     os.makedirs(out, exist_ok=True)
-    for f in ("fase1.json", "fase2.json"):
+    retoma = os.environ.get("NEVARD_RETOMA") and os.path.exists(f"{out}/fase1.json")   # fase 1 pronta (e o .dsv dela no lugar)
+    for f in ("fase1.json", "fase2.json")[1 if retoma else 0:]:
         if os.path.exists(f"{out}/{f}"):
             os.remove(f"{out}/{f}")
     p = dsv(rom)[0]
-    if os.path.exists(p):
+    if os.path.exists(p) and not retoma:
         os.remove(p)
+    provado = prova(Gym(rom))
     for args in (["--fase1", rom, estado, out], ["--fase1", rom, estado, out], ["--fase2", rom, out]):
         if args[0] == "--fase1" and os.path.exists(f"{out}/fase1.json"):
             continue                                      # 2a tentativa so se o Cap. 1 nao chegou ao ginasio (robo de batalha)
@@ -568,7 +715,13 @@ def main(rom, estado, out):
                 "c3_sem_tommy_fala": True, "c3_sem_tommy_fechada": True, "c3_fala": True, "c3_aberta": True,
                 "ate_nevard_1": True, "nevard_1_batalha": True, "volta_depois_derrota_tudo_aberto": True,
                 "nevard_2_batalha": True, "reentrada": True, "reentrada_tudo_aberto": True, "reentrada_c3_aberta": True}
+    esperado.update({k: True for k in ("c1_sem_marc_fala", "c1_sem_marc_fechada", "derrota_marc_ainda_pede", "derrota_marc_canal_fechado",
+                                       "reentra_0", "marc_nao_luta_de_novo", "reentra_0_canal1_fechado", "reentra_2", "reentra_2_aberta")})
     falhas = [k for k, v in esperado.items() if R.get(k) != v]
+    if not provado: falhas.append("prova_das_3_lutas")
+    if R.get("marc") != 1: falhas.append("marc")
+    if not (R.get("marc_derrota_acordou") and R["marc_derrota_acordou"][0] == PC_MAPA and R.get("marc_derrota_turnos", -1) > 0):
+        falhas.append("derrota_marc")
     if R.get("entrada") and list(R["entrada"]) != [GYM, *ENTRADA]: falhas.append("entrada")   # warp 0 = meio do tapete
     if R.get("josh") != 1: falhas.append("josh")
     if R.get("tommy") != 1: falhas.append("tommy")
@@ -578,6 +731,19 @@ def main(rom, estado, out):
     if not (R.get("depois_vitoria") and R["depois_vitoria"][0] == GYM): falhas.append("vitoria")
     # fala de novo: so a fala 5 (2 paginas, ~4 toques com a escrita); com o TM de novo seriam >= 8 (obteve, guardou, fala 4)
     if not (0 < R.get("fala_de_novo_paginas", 0) <= 4): falhas.append("fala_de_novo_sem_tm")
+    pasta = os.environ.get("NEVARD_SAVES_ANTIGOS")
+    if pasta:
+        import shutil
+        for n in "0123n":
+            shutil.copy(f"{pasta}/antigo_{n}.dsv", p)
+            r = subprocess.run([sys.executable, os.path.abspath(__file__), "--antigo", rom, out, n], capture_output=True, text=True)
+            linhas = [l for l in r.stdout.splitlines() if l.startswith(("antigo", "ANTIGO"))]
+            print("\n".join(linhas))
+            if f"ANTIGO {n} ok" not in linhas:
+                falhas.append(f"antigo_{n}"); print(r.stderr[-800:])
+        os.remove(p)
+    else:
+        print("saves antigos: nao testados (defina NEVARD_SAVES_ANTIGOS)")
     for k, v in sorted(R.items()):
         print(f"  {k}: {v}")
     print("falhas:", falhas or "nenhuma")
@@ -589,6 +755,10 @@ if __name__ == "__main__":
         rom, estado, out, alvo = sys.argv[2:6]; os.makedirs(out, exist_ok=True)
         d = DS(rom); d.load(estado); d.wait(30)
         print(chegar(d, rom, out)); d.save(alvo)
+    elif sys.argv[1] == "--grava-antigos":
+        grava_antigos(*sys.argv[2:5])
+    elif sys.argv[1] == "--antigo":
+        antigo(*sys.argv[2:5])
     elif sys.argv[1] == "--fase1":
         fase1(*sys.argv[2:5])
     elif sys.argv[1] == "--dev-fase2b":                   # so desenvolvimento: da comporta 3 aberta em diante

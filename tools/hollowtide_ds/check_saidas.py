@@ -4,7 +4,7 @@ como sai da cidade"). Regra: nenhuma saida pode terminar em arvore, agua ou pare
 estrada continuando.
 
 Saidas conferidas no desenho global (lunia_cap1.txt):
-  - setas de warp ('<' '>' '^' '_'): o tile seguinte na direcao da seta (onde o passo esbarra) tem de ser parte de uma
+  - setas de warp ('<' '>' '^' '_') e portas de casa de portao ('n' 'u'): o tile seguinte na direcao da seta (onde o passo esbarra) tem de ser parte de uma
     construcao com modelo (casa de portao, entrada de caverna...) listada em [objetos], ou a seta tem de ficar numa
     escada (altura 'r' nela ou no tile de tras). Arvore, agua, rocha ou cerca la = FALHA;
   - portas ('D'): tem de haver um modelo de construcao (MODELOS do gba2grade) a ate 4 tiles, senao e porta no vazio.
@@ -14,8 +14,8 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import gba2grade
 
-PASSO = {">": (1, 0), "<": (-1, 0), "^": (0, -1), "_": (0, 1)}
-NOME = {">": "leste", "<": "oeste", "^": "norte", "_": "sul"}
+PASSO = {">": (1, 0), "<": (-1, 0), "^": (0, -1), "_": (0, 1), "u": (0, -1), "n": (0, 1)}
+NOME = {">": "leste", "<": "oeste", "^": "norte", "_": "sul", "u": "norte (porta)", "n": "sul (porta)"}
 GRADE = os.path.join(os.path.dirname(__file__), "../../hollowtide_ds/data/mapas/lunia_cap1.txt")
 
 
@@ -58,7 +58,7 @@ def main(p):
                 fora = not (0 <= nx < W and 0 <= ny < H)
                 nxt = "fim do desenho" if fora else T[ny][nx]
                 esc = A[y][x] == "r" or (0 <= y - dy < H and 0 <= x - dx < W and A[y - dy][x - dx] == "r")
-                mod = None if fora else cobre(objs, nx, ny, 0.25)
+                mod = None if fora else cobre(objs, nx, ny + (ch == "n"), 0.25)   # n: o gate_a fica 2 tiles ao sul da porta norte
                 # porta coberta: arvore encostada na porta (nas 2 colunas/linhas junto dela, dos lados da estrada)
                 lado = [(x - k * dx + px, y - k * dy + py) for k in (0, 1)
                         for px, py in (((0, 1), (0, -1)) if dx else ((1, 0), (-1, 0)))]

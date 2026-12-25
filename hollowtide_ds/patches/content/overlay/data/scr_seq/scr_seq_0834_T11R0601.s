@@ -43,7 +43,7 @@ scrdef scr_seq_T11R0601_008
 scrdef_end
 
 scr_seq_T11R0601_006:
-	scrcmd_582 MAP_T25, 1290, 209
+	scrcmd_582 MAP_T06, 79, 488   // ponto de saida especial: a frente da estacao de Tradepost (era a de Saffron)
 	goto_if_set FLAG_RESTORED_POWER, _003F
 	goto _0045
 

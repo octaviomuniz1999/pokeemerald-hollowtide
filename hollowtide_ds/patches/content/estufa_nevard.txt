@@ -7,7 +7,7 @@
 #.BBBBBB.....BBBBBB.#
 #.BBBBBB.....BBBBBB.#
 #.BBBBBB.....BBBBBB.#
-#................M..#
+#...................#
 #CCCCCCCCDDDCCCCCCCC#
 #CCCCCCCCDDDCCCCCCCC#
 #CCCCCCCCDDDCCCCCCCC#
@@ -37,7 +37,7 @@
 #CCCCCCCCDDDCCCCCCCC#
 #W..................#
 #...................#
-#.BBBBBB.....BBBBBB.#
+#.BBBBBB..M..BBBBBB.#
 #.BBBBBB.....BBBBBB.#
 #.BBBBBB.....BBBBBB.#
 #.BBBBBB.....BBBBBB.#

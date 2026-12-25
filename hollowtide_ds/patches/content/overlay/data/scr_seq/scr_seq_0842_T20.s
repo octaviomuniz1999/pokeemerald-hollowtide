@@ -123,7 +123,7 @@ scr_seq_T20_014:
 	releaseall
 	end
 
-// placa da Route 1 na saida oeste (nova; CP-DS-01: modelo e colisao em land.json, placa em 0621)
+// placa do mirante do rio (Palm064_RiverLookout), 24/12; ate la, a placa da Route 1 do prototipo (0621), fora do mapa
 scr_seq_T20_018:
 	play_se SEQ_SE_DP_SELECT
 	lockall

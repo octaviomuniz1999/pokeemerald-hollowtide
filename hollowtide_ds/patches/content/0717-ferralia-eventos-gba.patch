@@ -1,13 +1,13 @@
 --- a/data/eventdata/zone_event/073_T25.json
 +++ b/data/eventdata/zone_event/073_T25.json
-@@ -5,96 +5,136 @@
+@@ -5,96 +5,88 @@
      {
        "script": "_EV_scr_seq_T25_019 + 1",
        "type": 1,
 -      "x": 350,
 -      "z": 350,
-+      "x": 64,
-+      "z": 139,
++      "x": 206,
++      "z": 499,
        "y": 0,
        "player_facing_dir": 4
      },
@@ -16,8 +16,8 @@
        "type": 1,
 -      "x": 340,
 -      "z": 350,
-+      "x": 70,
-+      "z": 103,
++      "x": 198,
++      "z": 462,
        "y": 0,
        "player_facing_dir": 4
      },
@@ -26,8 +26,8 @@
        "type": 1,
 -      "x": 362,
 -      "z": 334,
-+      "x": 52,
-+      "z": 106,
++      "x": 185,
++      "z": 470,
        "y": 0,
        "player_facing_dir": 4
      },
@@ -36,8 +36,8 @@
        "type": 1,
 -      "x": 362,
 -      "z": 356,
-+      "x": 82,
-+      "z": 119,
++      "x": 217,
++      "z": 487,
        "y": 0,
        "player_facing_dir": 4
      },
@@ -46,30 +46,22 @@
        "type": 1,
 -      "x": 368,
 -      "z": 375,
--      "y": 0,
--      "player_facing_dir": 4
--    },
--    {
--      "script": "_EV_scr_seq_T25_024 + 1",
--      "type": 1,
--      "x": 353,
--      "z": 361,
-+      "x": 94,
-+      "z": 131,
-+      "y": 0,
-+      "player_facing_dir": 4
-+    },
-+    {
-+      "script": "_EV_scr_seq_T25_024 + 1",
-+      "type": 1,
-+      "x": 89,
-+      "z": 100,
++      "x": 234,
++      "z": 470,
        "y": 0,
        "player_facing_dir": 4
      },
      {
-       "script": "_EV_scr_seq_T25_025 + 1",
+       "script": "_EV_scr_seq_T25_024 + 1",
        "type": 1,
+-      "x": 353,
+-      "z": 361,
+-      "y": 0,
+-      "player_facing_dir": 4
+-    },
+-    {
+-      "script": "_EV_scr_seq_T25_025 + 1",
+-      "type": 1,
 -      "x": 355,
 -      "z": 334,
 -      "y": 0,
@@ -80,12 +72,14 @@
 -      "type": 1,
 -      "x": 346,
 -      "z": 336,
--      "y": 0,
--      "player_facing_dir": 4
--    },
--    {
--      "script": "_EV_scr_seq_T25_027 + 1",
--      "type": 1,
++      "x": 188,
++      "z": 469,
+       "y": 0,
+       "player_facing_dir": 4
+     },
+     {
+       "script": "_EV_scr_seq_T25_027 + 1",
+       "type": 1,
 -      "x": 349,
 -      "z": 375,
 -      "y": 0,
@@ -112,92 +106,44 @@
 -      "type": 2,
 -      "x": 369,
 -      "z": 380,
-+      "x": 69,
-+      "z": 159,
++      "x": 217,
++      "z": 470,
 +      "y": 0,
 +      "player_facing_dir": 4
 +    },
 +    {
 +      "script": "_EV_scr_seq_T25_024 + 1",
 +      "type": 1,
-+      "x": 45,
-+      "z": 102,
++      "x": 180,
++      "z": 496,
 +      "y": 0,
 +      "player_facing_dir": 4
 +    },
 +    {
 +      "script": "_EV_scr_seq_T25_024 + 1",
 +      "type": 1,
-+      "x": 71,
-+      "z": 117,
++      "x": 188,
++      "z": 496,
 +      "y": 0,
 +      "player_facing_dir": 4
 +    },
 +    {
 +      "script": "_EV_scr_seq_T25_024 + 1",
 +      "type": 1,
-+      "x": 78,
-+      "z": 117,
++      "x": 195,
++      "z": 496,
 +      "y": 0,
 +      "player_facing_dir": 4
 +    },
 +    {
 +      "script": "_EV_scr_seq_T25_024 + 1",
 +      "type": 1,
-+      "x": 31,
-+      "z": 128,
-+      "y": 0,
-+      "player_facing_dir": 4
-+    },
-+    {
-+      "script": "_EV_scr_seq_T25_024 + 1",
-+      "type": 1,
-+      "x": 37,
-+      "z": 128,
-+      "y": 0,
-+      "player_facing_dir": 4
-+    },
-+    {
-+      "script": "_EV_scr_seq_T25_024 + 1",
-+      "type": 1,
-+      "x": 31,
-+      "z": 139,
-+      "y": 0,
-+      "player_facing_dir": 4
-+    },
-+    {
-+      "script": "_EV_scr_seq_T25_024 + 1",
-+      "type": 1,
-+      "x": 47,
-+      "z": 139,
-+      "y": 0,
-+      "player_facing_dir": 4
-+    },
-+    {
-+      "script": "_EV_scr_seq_T25_024 + 1",
-+      "type": 1,
-+      "x": 57,
-+      "z": 139,
-+      "y": 0,
-+      "player_facing_dir": 4
-+    },
-+    {
-+      "script": "_EV_scr_seq_T25_024 + 1",
-+      "type": 1,
-+      "x": 79,
-+      "z": 139,
-+      "y": 0,
-+      "player_facing_dir": 4
-+    },
-+    {
-+      "script": "_EV_scr_seq_T25_024 + 1",
-+      "type": 1,
-+      "x": 88,
-+      "z": 139,
++      "x": 234,
++      "z": 490,
        "y": 0,
        "player_facing_dir": 4
      }
-@@ -102,138 +142,138 @@
+@@ -102,138 +94,138 @@
    "object_events": [
      {
        "id": "obj_T25_gswoman2",
@@ -224,8 +170,8 @@
 +      "param2": 0,
 +      "movement_range_x": 0,
 +      "movement_range_z": 0,
-+      "x": 75,
-+      "z": 107,
++      "x": 205,
++      "z": 463,
        "y": 0
      },
      {
@@ -253,8 +199,8 @@
 +      "param2": 0,
 +      "movement_range_x": 0,
 +      "movement_range_z": 0,
-+      "x": 54,
-+      "z": 107,
++      "x": 189,
++      "z": 470,
        "y": 0
      },
      {
@@ -282,8 +228,8 @@
 +      "param2": 0,
 +      "movement_range_x": 0,
 +      "movement_range_z": 0,
-+      "x": 70,
-+      "z": 131,
++      "x": 212,
++      "z": 471,
        "y": 0
      },
      {
@@ -306,8 +252,8 @@
 -      "x": 356,
 -      "z": 354,
 +      "movement_range_z": 0,
-+      "x": 53,
-+      "z": 128,
++      "x": 197,
++      "z": 470,
        "y": 0
      },
      {
@@ -324,8 +270,8 @@
 +      "param2": 0,
 +      "movement_range_x": 0,
 +      "movement_range_z": 0,
-+      "x": 56,
-+      "z": 148,
++      "x": 184,
++      "z": 499,
 +      "y": 0
 +    },
 +    {
@@ -341,8 +287,8 @@
 +      "param2": 0,
 +      "movement_range_x": 0,
 +      "movement_range_z": 0,
-+      "x": 37,
-+      "z": 112,
++      "x": 188,
++      "z": 487,
 +      "y": 0
 +    },
 +    {
@@ -396,8 +342,8 @@
 -      "movement_range_z": 0,
 -      "x": 352,
 -      "z": 351,
-+      "x": 87,
-+      "z": 127,
++      "x": 227,
++      "z": 490,
        "y": 0
      },
      {
@@ -425,12 +371,12 @@
 +      "param2": 0,
 +      "movement_range_x": 0,
 +      "movement_range_z": 0,
-+      "x": 66,
-+      "z": 139,
++      "x": 198,
++      "z": 496,
        "y": 0
      },
      {
-@@ -241,7 +281,7 @@
+@@ -241,7 +233,7 @@
        "graphics_id": "SPRITE_ROCKETM",
        "movement_type": 0,
        "trainer_type": 0,
@@ -439,7 +385,7 @@
        "script": "_EV_scr_seq_T25_014 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -258,7 +298,7 @@
+@@ -258,7 +250,7 @@
        "graphics_id": "SPRITE_ROCKETM",
        "movement_type": 0,
        "trainer_type": 0,
@@ -448,7 +394,7 @@
        "script": "_EV_scr_seq_T25_015 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -275,7 +315,7 @@
+@@ -275,7 +267,7 @@
        "graphics_id": "SPRITE_ROCKETM",
        "movement_type": 0,
        "trainer_type": 0,
@@ -457,7 +403,7 @@
        "script": "_EV_scr_seq_T25_012 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -292,7 +332,7 @@
+@@ -292,7 +284,7 @@
        "graphics_id": "SPRITE_ROCKETM",
        "movement_type": 0,
        "trainer_type": 0,
@@ -466,7 +412,7 @@
        "script": "_EV_scr_seq_T25_013 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -306,19 +346,19 @@
+@@ -306,19 +298,19 @@
      },
      {
        "id": "obj_T25_rocketm_6",
@@ -493,12 +439,12 @@
 +      "param2": 0,
 +      "movement_range_x": 0,
 +      "movement_range_z": 0,
-+      "x": 88,
-+      "z": 121,
++      "x": 219,
++      "z": 489,
        "y": 0
      },
      {
-@@ -326,7 +366,7 @@
+@@ -326,7 +318,7 @@
        "graphics_id": "SPRITE_ROCKETM",
        "movement_type": 0,
        "trainer_type": 0,
@@ -507,7 +453,7 @@
        "script": "_EV_scr_seq_T25_011 + 1",
        "initial_dir": 0,
        "param0": 0,
-@@ -341,18 +381,18 @@
+@@ -341,18 +333,18 @@
      {
        "id": "obj_T25_rocketm_8",
        "graphics_id": "SPRITE_ROCKETM",
@@ -533,12 +479,12 @@
 +      "param2": 0,
 +      "movement_range_x": 0,
 +      "movement_range_z": 0,
-+      "x": 91,
-+      "z": 127,
++      "x": 223,
++      "z": 489,
        "y": 0
      },
      {
-@@ -360,7 +400,7 @@
+@@ -360,7 +352,7 @@
        "graphics_id": "SPRITE_ROCKETM",
        "movement_type": 0,
        "trainer_type": 0,
@@ -547,7 +493,7 @@
        "script": 0,
        "initial_dir": 0,
        "param0": 0,
-@@ -377,7 +417,7 @@
+@@ -377,7 +369,7 @@
        "graphics_id": "SPRITE_ROCKETM",
        "movement_type": 0,
        "trainer_type": 0,
@@ -556,7 +502,7 @@
        "script": "_EV_scr_seq_T25_016 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -392,18 +432,18 @@
+@@ -392,18 +384,18 @@
      {
        "id": "obj_T25_rocketm_11",
        "graphics_id": "SPRITE_ROCKETM",
@@ -582,12 +528,12 @@
 +      "param2": 0,
 +      "movement_range_x": 0,
 +      "movement_range_z": 0,
-+      "x": 92,
-+      "z": 120,
++      "x": 229,
++      "z": 492,
        "y": 0
      },
      {
-@@ -411,7 +451,7 @@
+@@ -411,7 +403,7 @@
        "graphics_id": "SPRITE_ROCKETM",
        "movement_type": 0,
        "trainer_type": 0,
@@ -596,7 +542,7 @@
        "script": "_EV_scr_seq_T25_031 + 1",
        "initial_dir": 0,
        "param0": 0,
-@@ -428,7 +468,7 @@
+@@ -428,7 +420,7 @@
        "graphics_id": "SPRITE_GSWOMAN2",
        "movement_type": 0,
        "trainer_type": 0,
@@ -605,7 +551,7 @@
        "script": "_EV_scr_seq_T25_030 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -445,7 +485,7 @@
+@@ -445,7 +437,7 @@
        "graphics_id": "SPRITE_GSWOMAN2",
        "movement_type": 0,
        "trainer_type": 0,
@@ -614,32 +560,40 @@
        "script": "_EV_scr_seq_T25_032 + 1",
        "initial_dir": 1,
        "param0": 0,
-@@ -460,135 +500,149 @@
+@@ -460,135 +452,149 @@
    ],
    "warp_events": [
      {
 -      "x": 358,
 -      "z": 325,
-+      "x": 51,
-+      "z": 97,
++      "x": 201,
++      "z": 504,
        "dest_header_id": "MAP_R35R0101",
-       "dest_warp_id": 0,
-       "y": 0
-     },
-     {
+-      "dest_warp_id": 0,
+-      "y": 0
+-    },
+-    {
 -      "x": 359,
 -      "z": 325,
-+      "x": 51,
-+      "z": 97,
++      "dest_warp_id": 1,
++      "y": 0
++    },
++    {
++      "x": 202,
++      "z": 504,
        "dest_header_id": "MAP_R35R0101",
-       "dest_warp_id": 0,
-       "y": 0
-     },
-     {
+-      "dest_warp_id": 0,
+-      "y": 0
+-    },
+-    {
 -      "x": 366,
 -      "z": 334,
-+      "x": 74,
-+      "z": 104,
++      "dest_warp_id": 1,
++      "y": 0
++    },
++    {
++      "x": 202,
++      "z": 461,
        "dest_header_id": "MAP_T25GYM0101",
        "dest_warp_id": 0,
        "y": 0
@@ -647,8 +601,8 @@
      {
 -      "x": 370,
 -      "z": 374,
-+      "x": 33,
-+      "z": 119,
++      "x": 209,
++      "z": 496,
        "dest_header_id": "MAP_T25R0201",
        "dest_warp_id": 0,
        "y": 0
@@ -656,8 +610,8 @@
      {
 -      "x": 371,
 -      "z": 332,
-+      "x": 56,
-+      "z": 97,
++      "x": 213,
++      "z": 463,
        "dest_header_id": "MAP_T25R0601",
        "dest_warp_id": 0,
        "y": 0
@@ -665,8 +619,8 @@
      {
 -      "x": 352,
 -      "z": 368,
-+      "x": 45,
-+      "z": 116,
++      "x": 195,
++      "z": 485,
        "dest_header_id": "MAP_T25PC0101",
        "dest_warp_id": 0,
        "y": 0
@@ -674,8 +628,8 @@
      {
 -      "x": 351,
 -      "z": 360,
-+      "x": 57,
-+      "z": 97,
++      "x": 214,
++      "z": 463,
        "dest_header_id": "MAP_T25SP0101",
        "dest_warp_id": 0,
        "y": 0
@@ -683,8 +637,8 @@
      {
 -      "x": 342,
 -      "z": 349,
-+      "x": 50,
-+      "z": 98,
++      "x": 215,
++      "z": 463,
        "dest_header_id": "MAP_D23R0101",
        "dest_warp_id": 0,
        "y": 0
@@ -692,8 +646,8 @@
      {
 -      "x": 365,
 -      "z": 368,
-+      "x": 61,
-+      "z": 116,
++      "x": 208,
++      "z": 485,
        "dest_header_id": "MAP_T25R1001",
        "dest_warp_id": 0,
        "y": 0
@@ -701,8 +655,8 @@
      {
 -      "x": 348,
 -      "z": 349,
-+      "x": 53,
-+      "z": 104,
++      "x": 214,
++      "z": 469,
        "dest_header_id": "MAP_T25R0501",
        "dest_warp_id": 0,
        "y": 0
@@ -710,8 +664,8 @@
      {
 -      "x": 347,
 -      "z": 334,
-+      "x": 51,
-+      "z": 98,
++      "x": 216,
++      "z": 463,
        "dest_header_id": "MAP_D37R0101",
        "dest_warp_id": 0,
        "y": 0
@@ -719,8 +673,8 @@
      {
 -      "x": 347,
 -      "z": 374,
-+      "x": 51,
-+      "z": 98,
++      "x": 216,
++      "z": 463,
        "dest_header_id": "MAP_D37R0101",
        "dest_warp_id": 1,
        "y": 0
@@ -728,8 +682,8 @@
      {
 -      "x": 341,
 -      "z": 366,
-+      "x": 62,
-+      "z": 103,
++      "x": 190,
++      "z": 485,
        "dest_header_id": "MAP_T25R0401",
        "dest_warp_id": 0,
        "y": 0
@@ -737,8 +691,8 @@
      {
 -      "x": 373,
 -      "z": 362,
-+      "x": 37,
-+      "z": 103,
++      "x": 186,
++      "z": 485,
        "dest_header_id": "MAP_T25R0301",
        "dest_warp_id": 0,
        "y": 0
@@ -746,8 +700,8 @@
      {
 -      "x": 376,
 -      "z": 335,
-+      "x": 73,
-+      "z": 139,
++      "x": 214,
++      "z": 496,
        "dest_header_id": "MAP_T25R0801",
        "dest_warp_id": 0,
        "y": 0
@@ -755,8 +709,8 @@
      {
 -      "x": 352,
 -      "z": 334,
-+      "x": 30,
-+      "z": 104,
++      "x": 180,
++      "z": 469,
        "dest_header_id": "MAP_T25R0901",
        "dest_warp_id": 0,
        "y": 0
@@ -764,22 +718,22 @@
      {
 -      "x": 316,
 -      "z": 348,
-+      "x": 56,
-+      "z": 98,
++      "x": 217,
++      "z": 463,
        "dest_header_id": "MAP_T25R1201",
 +      "dest_warp_id": 0,
 +      "y": 0
 +    },
 +    {
-+      "x": 95,
-+      "z": 132,
++      "x": 237,
++      "z": 473,
 +      "dest_header_id": "MAP_R31R0101",
 +      "dest_warp_id": 0,
 +      "y": 0
 +    },
 +    {
-+      "x": 95,
-+      "z": 133,
++      "x": 237,
++      "z": 474,
 +      "dest_header_id": "MAP_R31R0101",
        "dest_warp_id": 0,
        "y": 0
@@ -792,8 +746,8 @@
 -      "z": 376,
 -      "width": 10,
 +      "script": "_EV_scr_seq_T25_026 + 1",
-+      "x": 74,
-+      "z": 105,
++      "x": 202,
++      "z": 462,
 +      "width": 1,
        "length": 1,
        "y": 0,

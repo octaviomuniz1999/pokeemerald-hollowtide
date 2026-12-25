@@ -14,6 +14,7 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0702-route1-eventos-gba.patch     (zone_event/030_R29.json)
   0703-harvestvale-eventos-gba.patch (zone_event/064_T21.json)
   0704-harvestvale-saida-sul.patch  (scr_seq_0850_T21.s: a saida para a Route 2 e a do sul, como no GBA)
+  0705-harvestvale-loja-especial.patch (zone_event/065_T21FS0101.json: o vendedor especial aparece, 23/12)
   0706-route2-r30-eventos-gba.patch (zone_event/031_R30.json: Route 2, linhas 0-31 do GBA)
   0710-breezeport-eventos-gba.patch (zone_event/074_T26.json: Breezeport, mais o fim da Route 2 na linha dividida;
                                     20/12: as saidas das casas R0301, R0501 e R0601 nos ids certos)
@@ -26,7 +27,9 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0719-ferralia-ginasio-eventos.patch (zone_event/133_T25GYM0101.json: Vessel e os treinadores do ginasio)
   0721-route4-eventos-gba.patch     (zone_event/035_R34.json: Route 4 original, header da Route 34)
   0722-route4-scripts.patch         (scr_seq_0237_R34.s e scr_seq_0141.s: comerciante, placas, porta e itens)
-  0723-portao-ferralia-route4.patch (zone_event/094_R31R0101.json: a casa de portao entre Ferralia e a Route 4)
+  0723-portao-ferralia-route4.patch (zone_event/094_R31R0101.json, event_R31R0101.inc e scr_seq_0231_R31R0101.s: a casa de
+                                    portao entre Ferralia e a Route 4 e o guarda, que so deixa passar com a insignia)
+  0781-portao-ferralia-route3.patch (zone_event/098_R35R0101.json: a casa de portao entre a Route 3 e Ferralia)
   0724-tradepost-eventos-gba.patch  (zone_event/051_T06.json: Tradepost original, header de Vermilion)
   0725-tradepost-scripts.patch      (event_T06.inc: scripts 014-017 do overlay; scr_seq_0141.s: a Great Ball)
   0726-tradepost-interiores-portas.patch (saidas da estacao de Saffron e da casa do relembrador de Blackthorn; NPCs
@@ -113,14 +116,16 @@ estes patches: reverta-os com patch -R antes de regenerar):
                                    ganha o tipo 2 (Doge escondido) e a tabela de quadros do fim; o epilogo com o Kyogre,
                                    o Doge e a tabela de quadros da cena (0774); trovoada nos headers 32 e 90. Scripts:
                                    overlays 0949 (cume) e 0135 (epilogo))
-Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA
+Uso: eventos_gba.py HG_ENGINE PASTA_SAIDA   |   eventos_gba.py --ferralia HG_ENGINE PASTA_SAIDA
 """
 import difflib, json, os, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
+import ferralia_cidade as FC
 from lunia_mundo import X0, Z0, ORIGENS, gba   # canto do desenho na matriz 0 e de cada mapa do GBA no desenho
 HG = None
 _FLAGS = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "hollowtide_ds/data/flags.json")))
+_TRANCADAS = list(FC.TRANCADAS.values())                # portas sem interior de Ferralia (placa "trancada")
 CARGO = _FLAGS["FLAG_HT_FERRALIA_CARGO_DONE"]           # flag do HGSS por tras da do Hollowtide (para o JSON de zona)
 TRADEPOST = _FLAGS["FLAG_HT_TRADEPOST_DONE"]
 AGUA = _FLAGS["FLAG_HT_PILLARTON_WATER"]
@@ -132,13 +137,16 @@ ZONAS = {
         # script do evento do DS -> (tile do GBA, lado para onde olha) no LittlerootTown
         objetos={"_EV_scr_seq_T20_015 + 1": ((23, 18), "baixo"),     # guia (Palm040_Guide)
                  "_EV_scr_seq_T20_001 + 1": ((11, 24), "baixo"),     # vizinho (Palm040_Neighbor)
-                 "_EV_scr_seq_T20_017 + 1": ((23, 10), "baixo")},    # mirante (Palm051_OverlookNpc)
+                 "_EV_scr_seq_T20_017 + 1": ((27, 10), "baixo")},    # mirante (Palm051_OverlookNpc; GBA 23,10, tapado pelo telhado da casa)
         placas={"_EV_scr_seq_T20_013 + 1": (15, 9),                  # Palm040_LabSign
                 "_EV_scr_seq_T20_007 + 1": (11, 19),                 # Palm040_HomeSign
                 "_EV_scr_seq_T20_016 + 1": (18, 16),                 # Palm040_NeighborSign
                 "_EV_scr_seq_T20_014 + 1": (17, 19)},                # Palm040_TownSign
         # placa da Route 1 do CP-DS-01 (script 19): sai; no GBA a Route 1 tem as placas norte e sul (0702)
         tirar_placas={"19"},
+        # placa do mirante do rio (Palm064_RiverLookout), 24/12: tinha so o modelo. Usa o script 018 do overlay 0842 (19,
+        # contado de 1), que sobrou da placa da Route 1
+        novos_bg=[{"script": "19", "type": 1, "gba": (24, 10), "player_facing_dir": 4}],
         # warps por destino; o GBA tem 3 portas. Os dois warps do HGSS sem par ficam nas portas decorativas (tiles
         # bloqueados, inalcancaveis), para os interiores continuarem com a volta valida.
         warps={"MAP_T20R0201": (2, 9),     # casa do jogador (T20R0201/0202) = BRENDANS_HOUSE (o jogo novo comeca nela)
@@ -188,6 +196,11 @@ ZONAS = {
                "_EV_scr_seq_T21_002 + 1": ("gba", 17, 35, 3, 1),     # saida sul para a Route 2 (Palm080_LeaveColheita)
                "_EV_scr_seq_T21_003 + 1": ("gba", 5, 22, 1, 1)},     # porta do ginasio fechada: o tile abaixo da porta
     ),
+    # loja de Harvestvale (0705): (23/12, diretor: "pode") o vendedor especial do HeartGold volta, com a lista oficial
+    # (std_special_mart 0). O HGSS o esconde pela FLAG_HIDE_CHERRYGROVE_MART_SPECIAL_CLERK, ligada no jogo novo (0149) e que nada
+    # em Lunia desliga; sem flag no objeto, ele aparece tambem nos saves antigos
+    "065_T21FS0101": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
+                          objetos={"_EV_scr_seq_T21FS0101_003 + 1": ((2, 4), None, {"hidden_flag": "FLAG_NOTHING"})}),
     # Route 2 (PalmRoute02): as linhas 0-31 caem nas celulas de header R30, as 32-47 nas de header R31 (as duas zonas
     # que ja eram a Route 2 do prototipo)
     "031_R30": dict(
@@ -223,7 +236,7 @@ ZONAS = {
         tirar_placas=set(),
         warps={"MAP_T26GYM0101": (47, 27),        # Teatro (ginasio da Jay)
                "MAP_T26PC0101": (23, 16), "MAP_T26FS0101": (14, 16),
-               "MAP_T26R0301": (4, 24), "MAP_T26R0501": (15, 24), "MAP_T26R0601": (4, 30),
+               "MAP_T26R0301": (4, 24), "MAP_T26R0501": (15, 24), "MAP_T26R0601": (4, 31),
                "MAP_R31R0101": (56, 33)},         # guarita do prototipo: sem uso (porta decorativa da loja, bloqueada)
         coord={"23": ("gba", 47, 28, 1, 1),       # porta do Teatro fechada ate as luzes: o tile abaixo da porta
                "24": ("gba", 0, 32, 1, 28)},      # saida para a Route 3: a borda oeste do GBA (Palm090_ToRoute03)
@@ -264,6 +277,8 @@ ZONAS = {
                       "std_hiddenitem_r39_t26_full_heal"},            # itens escondidos do HGSS: o GBA nao tem
         # os warps da fazenda (casa e celeiro da Route 39) ficam no telhado da casa da praia (tiles bloqueados)
         warps={"MAP_R39R0101": (19, 58), "MAP_R39R0201": (20, 58)},
+        # (24/12) casa de portao no fim da estrada (R35R0101, a da saida norte de Goldenrod): warps 2 e 3, porta sul dela
+        novos_warp=[((x - ORIGENS["Route3"][0], z_ - ORIGENS["Route3"][1]), "MAP_R35R0101", 0) for x, z_ in FC.PORTAO_R3_FORA],
         coord={}, tirar_coord={"_EV_scr_seq_R39_002 + 1"},
         novos_obj=[{"de": "040_R39", "script": "TRAINER_SAILOR_EUGENE - 1 + _std_npc_trainer", "mapa": "Route3",
                     "gba": (30, 8), "lado": "baixo",                  # Davi (Palm100_RouteDAVI)
@@ -275,53 +290,57 @@ ZONAS = {
     # falas do GBA (0718); os da invasao da Equipe Rocket que sobram ficam escondidos. O evento do patio de cargas
     # (dono do patio e os dois recrutas, que destrava o ginasio) e o interior do ginasio ficam para a proxima etapa:
     # ate la a porta do ginasio fica trancada.
+    # (24/12) Ferralia nova: posicoes das portas, placas e pessoas em ferralia_cidade.py (desenho proprio, casas de portao
+    # da Route 3 e da Route 4)
     "073_T25": dict(
         origem=ORIGENS["Ferralia"],
-        objetos={"_EV_scr_seq_T25_000 + 1": ((41, 47), "baixo", {"graphics_id": "SPRITE_MAN1", "hidden_flag": "FLAG_NOTHING"}),
-                 "_EV_scr_seq_T25_001 + 1": ((62, 35), "cima", {"graphics_id": "SPRITE_WORKMAN", "hidden_flag": "FLAG_NOTHING"}),
-                 "_EV_scr_seq_T25_002 + 1": ((50, 15), "baixo", {"graphics_id": "SPRITE_GENTLEMAN", "hidden_flag": "FLAG_NOTHING"}),
-                 "_EV_scr_seq_T25_003 + 1": ((28, 36), "baixo", {"graphics_id": "SPRITE_BOY1", "hidden_flag": "FLAG_NOTHING"}),
-                 "_EV_scr_seq_T25_004 + 1": ((45, 39), "baixo", {"graphics_id": "SPRITE_MAN2", "hidden_flag": "FLAG_NOTHING"}),
-                 "_EV_scr_seq_T25_005 + 1": ((12, 20), "baixo", {"graphics_id": "SPRITE_WOMAN2", "hidden_flag": "FLAG_NOTHING"}),
-                 "_EV_scr_seq_T25_006 + 1": ((29, 15), "baixo", {"graphics_id": "SPRITE_ASSISTANTM", "hidden_flag": "FLAG_NOTHING"}),
-                 "_EV_scr_seq_T25_007 + 1": ((31, 56), "baixo", {"graphics_id": "SPRITE_OLDWOMAN1", "hidden_flag": "FLAG_NOTHING"}),
+        objetos={"_EV_scr_seq_T25_000 + 1": (*FC.PESSOAS["000"], {"graphics_id": "SPRITE_MAN1", "hidden_flag": "FLAG_NOTHING"}),
+                 "_EV_scr_seq_T25_001 + 1": (*FC.PESSOAS["001"], {"graphics_id": "SPRITE_WORKMAN", "hidden_flag": "FLAG_NOTHING"}),
+                 "_EV_scr_seq_T25_002 + 1": (*FC.PESSOAS["002"], {"graphics_id": "SPRITE_GENTLEMAN", "hidden_flag": "FLAG_NOTHING"}),
+                 "_EV_scr_seq_T25_003 + 1": (*FC.PESSOAS["003"], {"graphics_id": "SPRITE_BOY1", "hidden_flag": "FLAG_NOTHING"}),
+                 "_EV_scr_seq_T25_004 + 1": (*FC.PESSOAS["004"], {"graphics_id": "SPRITE_MAN2", "hidden_flag": "FLAG_NOTHING"}),
+                 "_EV_scr_seq_T25_005 + 1": (*FC.PESSOAS["005"], {"graphics_id": "SPRITE_WOMAN2", "hidden_flag": "FLAG_NOTHING"}),
+                 "_EV_scr_seq_T25_006 + 1": (*FC.PESSOAS["006"], {"graphics_id": "SPRITE_ASSISTANTM", "hidden_flag": "FLAG_NOTHING"}),
+                 "_EV_scr_seq_T25_007 + 1": (*FC.PESSOAS["007"], {"graphics_id": "SPRITE_OLDWOMAN1", "hidden_flag": "FLAG_NOTHING"}),
                  # patio de cargas: Vessel e os dois recrutas da Team Palm; somem com FLAG_HT_FERRALIA_CARGO_DONE (a flag
                  # do HGSS por tras dela: o JSON de zona nao inclui hollowtide_flags.inc)
-                 "_EV_scr_seq_T25_008 + 1": ((63, 29), "esquerda", {"graphics_id": "SPRITE_BIGMAN", "hidden_flag": CARGO}),
-                 "_EV_scr_seq_T25_009 + 1": ((67, 28), "esquerda", {"script": "448 - 1 + _std_npc_trainer", "trainer_type": 1,
+                 "_EV_scr_seq_T25_008 + 1": (*FC.PESSOAS["008"], {"graphics_id": "SPRITE_BIGMAN", "hidden_flag": CARGO}),
+                 "_EV_scr_seq_T25_009 + 1": (*FC.PESSOAS["009"], {"script": "448 - 1 + _std_npc_trainer", "trainer_type": 1,
                                                                    "param0": 2, "hidden_flag": CARGO}),
-                 "_EV_scr_seq_T25_010 + 1": ((66, 35), "cima", {"script": "447 - 1 + _std_npc_trainer", "trainer_type": 1,
+                 "_EV_scr_seq_T25_010 + 1": (*FC.PESSOAS["010"], {"script": "447 - 1 + _std_npc_trainer", "trainer_type": 1,
                                                                "param0": 2, "hidden_flag": CARGO})},
         esconder={"_EV_scr_seq_T25_011 + 1",
                   "_EV_scr_seq_T25_012 + 1", "_EV_scr_seq_T25_013 + 1", "_EV_scr_seq_T25_014 + 1", "_EV_scr_seq_T25_015 + 1",
                   "_EV_scr_seq_T25_016 + 1", "_EV_scr_seq_T25_030 + 1", "_EV_scr_seq_T25_031 + 1", "_EV_scr_seq_T25_032 + 1", 0},
-        placas={"_EV_scr_seq_T25_019 + 1": (39, 47),                 # Palm101_CitySign
-                "_EV_scr_seq_T25_020 + 1": (45, 11),                 # Palm101_GymSign
-                "_EV_scr_seq_T25_021 + 1": (27, 14),                 # Palm101_HQSign
-                "_EV_scr_seq_T25_022 + 1": (57, 27),                 # Palm101_YardSign
-                "_EV_scr_seq_T25_023 + 1": (69, 39),                 # Palm101_Route4Sign
-                "_EV_scr_seq_T25_024 + 1": (64, 8),                  # Palm280_DoorLocked (mais 11 portas em novos_bg)
-                "_EV_scr_seq_T25_025 + 1": (44, 67)},                # placa do plato da Route 3 (GBA 28,3 da Route 3):
-                                                                      # o tile cai numa celula de Ferralia
-        tirar_placas={"_EV_scr_seq_T25_026 + 1", "_EV_scr_seq_T25_027 + 1", "_EV_scr_seq_T25_028 + 1",
-                      "_EV_scr_seq_T25_029 + 1", "std_hiddenitem_r34_t25_super_potion"},
+        placas={"_EV_scr_seq_T25_019 + 1": FC.PLACAS["cidade"][0],   # Palm101_CitySign
+                "_EV_scr_seq_T25_020 + 1": FC.PLACAS["ginasio"][0],  # Palm101_GymSign
+                "_EV_scr_seq_T25_021 + 1": FC.PLACAS["sede"][0],     # Palm101_HQSign
+                "_EV_scr_seq_T25_022 + 1": FC.PLACAS["patio"][0],    # Palm101_YardSign
+                "_EV_scr_seq_T25_023 + 1": FC.PLACAS["Route 4"][0],  # Palm101_Route4Sign
+                "_EV_scr_seq_T25_027 + 1": FC.PLACAS["estacao"][0],  # placa da estacao (24/12, texto proprio)
+                "_EV_scr_seq_T25_024 + 1": _TRANCADAS[0]},           # Palm280_DoorLocked (as outras em novos_bg)
+        tirar_placas={"_EV_scr_seq_T25_026 + 1", "_EV_scr_seq_T25_028 + 1",
+                      "_EV_scr_seq_T25_029 + 1", "_EV_scr_seq_T25_025 + 1",      # 025: placa do plato da Route 3 (040_R39)
+                      "std_hiddenitem_r34_t25_super_potion"},
         novos_bg=[{"script": "_EV_scr_seq_T25_024 + 1", "type": 1, "gba": p, "player_facing_dir": 4}
-                  for p in ((20, 10), (46, 25), (53, 25), (6, 36), (12, 36), (6, 47), (22, 47), (32, 47), (54, 47), (63, 47))],
+                  for p in _TRANCADAS[1:]],
         # o ginasio abre depois do patio de cargas: gatilho no tile da frente da porta (script 026, sem placa agora)
-        novos_coord=[{"script": "_EV_scr_seq_T25_026 + 1", "gba": (49, 13), "width": 1, "length": 1, "value": 0,
+        novos_coord=[{"script": "_EV_scr_seq_T25_026 + 1", "gba": (FC.PORTAS["ginasio"][0], FC.PORTAS["ginasio"][1] + 1), "width": 1, "length": 1, "value": 0,
                       "var": "VAR_TEMP_x4003"}],
         # portas do GBA -> interiores de Goldenrod no mesmo papel; os warps de Goldenrod sem par vao para o telhado da
         # estacao (tiles bloqueados)
-        warps={"MAP_T25R0501": (28, 12), "MAP_T25PC0101": (20, 24), "MAP_T25R1001": (36, 24),
-               "MAP_T25R0301": (12, 11), "MAP_T25R0401": (37, 11), "MAP_T25R0801": (48, 47),
-               "MAP_T25R0901": (5, 12), "MAP_T25R0201": (8, 27),
-               "MAP_T25GYM0101": (49, 12), "MAP_R35R0101": (26, 5), "MAP_T25R0601": (31, 5), "MAP_T25SP0101": (32, 5),
-               "MAP_D23R0101": (25, 6), "MAP_D37R0101": (26, 6), "MAP_T25R1201": (31, 6)},
-        # portao leste (30/11): a estrada termina em setas de warp (70,40 e 70,41; a coluna 71 e da celula da Route 2) que levam a casa de portao
-        # R31R0101 e dela a Route 4 (warps 17 e 18 de Goldenrod; a porta oeste do portao volta para o 17). O gatilho do
-        # portao fechado (script 017) sai
+        warps={"MAP_T25R0501": FC.PORTAS["estacao"], "MAP_T25PC0101": FC.PORTAS["Centro Pokemon"],
+               "MAP_T25R1001": FC.PORTAS["loja de departamentos"], "MAP_T25R0301": FC.PORTAS["casa 1"],
+               "MAP_T25R0401": FC.PORTAS["casa 2"], "MAP_T25R0801": FC.PORTAS["casa 3"],
+               "MAP_T25R0901": FC.PORTAS["avaliador de nomes"], "MAP_T25R0201": FC.PORTAS["bicicletaria"],
+               "MAP_T25GYM0101": FC.PORTAS["ginasio"], "MAP_R35R0101": FC.PORTAO_R3, "MAP_T25R0601": (53, 15),
+               "MAP_T25SP0101": (54, 15), "MAP_D23R0101": (55, 15), "MAP_D37R0101": (56, 15), "MAP_T25R1201": (57, 15)},
+        # portao da Route 3 (24/12): os warps 0 e 1 (a saida norte de Goldenrod) levam a porta norte do R35R0101
+        destinos={0: ("MAP_R35R0101", 1), 1: ("MAP_R35R0101", 1)},
+        # portao da Route 4: a rua termina em setas de warp que levam a casa de portao R31R0101 (warps 17 e 18; a porta
+        # oeste do portao volta para o 17). O gatilho do portao fechado (script 017) sai
         coord={}, tirar_coord={"_EV_scr_seq_T25_017 + 1"},
-        novos_warp=[((70, 40), "MAP_R31R0101", 0), ((70, 41), "MAP_R31R0101", 0)],
+        novos_warp=[(p, "MAP_R31R0101", 0) for p in FC.PORTAO_R4],
     ),
     # Route 4 (PalmRoute04), header da Route 34 (area 5, a de Goldenrod). Tres dos treinadores da Route 34 viram Yue,
     # Qiao e Mara (ids ja convertidos no 0100); a moca da creche vira o comerciante; as duas bolas de item da Route 34 e
@@ -354,10 +373,21 @@ ZONAS = {
     ),
     # Casa de portao entre Ferralia e a Route 4 (30/11): a do HGSS entre a Route 31 e Violet (portas oeste e leste). A
     # porta oeste leva a Ferralia (warp 17 de Goldenrod, a seta 70,40), a leste a Route 4 (warp 3 da Route 34, a seta
-    # 0,16). O porteiro fica (fala generica de ginasio)
+    # 0,16). O porteiro fica. Desde 24/12 ele barra quem vem de Ferralia sem a insignia do
+    # Vessel: gatilho na coluna logo depois dele (x = 7, as tres linhas do corredor), script 003 (guarda_route4)
     "094_R31R0101": dict(
         origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
         destinos={0: ("MAP_T25", 17), 1: ("MAP_R34", 3)},
+        novos_coord=[{"script": "_EV_scr_seq_R31R0101_003 + 1", "gba": (7, 6), "width": 1, "length": 3, "value": 0,
+                      "var": "VAR_TEMP_x4003",
+                      "_por_que": "24/12 (diretor: pode): a placa e o porteiro da Route 3 ja dizem que a estrada leste esta "
+                                  "fechada, e dava para pular o ginasio de Ferralia"}],
+    ),
+    # Casa de portao entre a Route 3 e Ferralia (24/12): a do HGSS na saida norte de Goldenrod. Porta sul: Route 3 (warp 2 da
+    # Route 39); porta norte: Ferralia (warp 0). As falas (sem o Spearow Kenya e sem o Radio Card) no overlay: scr_seq_0241_R35R0101.s
+    "098_R35R0101": dict(
+        origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+        destinos={0: ("MAP_R39", 2), 1: ("MAP_T25", 0)},
     ),
     # Tradepost (PalmTradepost), header de Vermilion (T06). Script novo inteiro no overlay (scr_seq_0776_T06.s, 18
     # scripts; os 014-017 entram no event_T06.inc pelo 0725). Os NPCs de Vermilion viram os do GBA; as seis pedras
@@ -516,7 +546,7 @@ ZONAS = {
                       "var": "VAR_TEMP_x4005"},                                                             # ginasio
                      {"script": "_EV_scr_seq_R11_013 + 1", "gba": (54, 20), "width": 1, "length": 2, "value": 0,
                       "var": "VAR_TEMP_x4006"}],                                                            # portao leste
-        warps={"MAP_R11R0101": [(10, 16), (17, 16)], "MAP_D01R0101": (43, 18)},
+        warps={"MAP_R11R0101": [(10, 17), (17, 16)], "MAP_D01R0101": (43, 18)},
         destinos={0: ("MAP_T11PC0101", 0), 1: ("MAP_T11FS0101", 0), 2: ("MAP_T06GYM0101", 0)},
         coord={},
     ),
@@ -622,7 +652,7 @@ ZONAS = {
     ),
     # interiores de Serenia (01/12, etapa 3): os de Cerulean, com as falas dos interiores de Fortree que o GBA liga as
     # portas (bancos 470, 468, 471, 473); posicoes do HGSS. Ficam de fora o garoto do PokeNav (Centro), o da Rare Candy
-    # e o 2o balcao (Mart), a troca do PLUSLE e o ZIGZAGOON (casa 1) e a casa 2 inteira (o jogo da moeda da TM Hidden
+    # e a troca do PLUSLE e o ZIGZAGOON (casa 1) e a casa 2 inteira (o jogo da moeda da TM Hidden
     # Power e o tutor do Sleep Talk)
     "383_T04PC0101": dict(origem=(0, 0),
                           objetos={"_EV_scr_seq_T04PC0101_001 + 1": ((11, 16), "baixo", {"graphics_id": "SPRITE_GENTLEMAN"}),
@@ -631,7 +661,6 @@ ZONAS = {
     "381_T04FS0101": dict(origem=(0, 0),
                           objetos={"_EV_scr_seq_T04FS0101_002 + 1": ((10, 9), None, {"graphics_id": "SPRITE_WOMAN2"}),
                                    "_EV_scr_seq_T04FS0101_003 + 1": ((10, 4), None, {"graphics_id": "SPRITE_GSGIRL1"})},
-                          esconder={"_EV_scr_seq_T04FS0101_001 + 1"},
                           placas={}, tirar_placas=set(), warps={}, coord={}),
     "384_T04R0101": dict(origem=(0, 0),
                          objetos={"_EV_scr_seq_T04R0101_000 + 1": ((5, 5), None, {"graphics_id": "SPRITE_GSOLDWOMAN1"})},
@@ -693,11 +722,10 @@ ZONAS = {
                                    "_EV_scr_seq_T11PC0101_001 + 1": ((14, 13), "esquerda")},
                           placas={}, tirar_placas=set(), warps={}, coord={},
                           destinos={0: ("MAP_R11", 0)}),
-    # Mart: o GBA tem um vendedor so; sai o 2o balcao de Saffron (std_special_mart)
+    # Mart: (23/12, diretor: "pode") o vendedor especial do HeartGold volta, com a lista oficial (std_special_mart 15)
     "365_T11FS0101": dict(origem=(0, 0),
                           objetos={"_EV_scr_seq_T11FS0101_002 + 1": ((10, 4), "baixo", {"graphics_id": "SPRITE_GSOLDMAN1"}),
                                    "_EV_scr_seq_T11FS0101_003 + 1": ((7, 9), None, {"graphics_id": "SPRITE_OLDWOMAN1"})},
-                          esconder={"_EV_scr_seq_T11FS0101_001 + 1"},
                           placas={}, tirar_placas=set(), warps={}, coord={},
                           destinos={0: ("MAP_R11", 1)}),
     # Ginasio de Pillarton (01/12, etapa 2: GBA FortreeCity_Gym do Hollowtide, Tchum e seis treinadores) no interior do
@@ -996,12 +1024,11 @@ ZONAS = {
                                    "_EV_scr_seq_T05PC0101_003 + 1": ((4, 17), "baixo", {"graphics_id": "SPRITE_GSOLDMAN1"})},
                           placas={}, tirar_placas=set(), warps={}, coord={},
                           destinos={0: ("MAP_R16R0301", 0)}),
-    # Mart = FallarborTown_Mart: o homem e a mulher; saem o balcao especial (um clerk so no GBA), o SKITTY (o HGSS nao
+    # Mart = FallarborTown_Mart: o homem e a mulher; o balcao especial voltou em 23/12; saem o SKITTY (o HGSS nao
     # tem o sprite parado dele) e a tutora do Metronome (tutores do Emerald ficam de fora, como o do Mimic e o do Sleep Talk)
     "388_T05FS0101": dict(origem=(0, 0),
                           objetos={"_EV_scr_seq_T05FS0101_002 + 1": ((8, 7), "baixo", {"graphics_id": "SPRITE_GSMIDDLEMAN1"}),
                                    "_EV_scr_seq_T05FS0101_003 + 1": ((10, 3), None, {"graphics_id": "SPRITE_WOMAN2"})},
-                          esconder={"_EV_scr_seq_T05FS0101_001 + 1"},
                           placas={}, tirar_placas=set(), warps={}, coord={},
                           destinos={0: ("MAP_R16R0301", 1)}),
     # casa 1 = a pousada (PacifidlogTown_House1): o estalajadeiro (descanso que cura o time, overlay 0771) e a hospede;
@@ -1329,8 +1356,8 @@ ZONAS = {
     # (09/12) a casa 4 era a casa 6 de Lavender, que no HGSS e o memorial com tumulos: passa para a casa 7 de Cianwood
     # (09/12) os NPCs do GBA (Palm202_*): os do HGSS com fala simples ficam nos lugares deles, com a fala e o sprite do NPC
     # do GBA, parados; os outros saem. Centro: o velho e a moca nos dois NPCs de Cinnabar e a menina num objeto novo
-    # (script 003 do overlay 0816); Mart: o homem da capa de chuva e o senhor do barco (sai o balconista da loja especial
-    # de Pewter); motel: o dono (sai o NIDORAN); casa 2: a moradora do WAILMER (saem o homem, a menina, o SPEAROW e o
+    # (script 003 do overlay 0816); Mart: o homem da capa de chuva e o senhor do barco (o balconista da loja especial de
+    # Pewter voltou em 23/12); motel: o dono (sai o NIDORAN); casa 2: a moradora do WAILMER (saem o homem, a menina, o SPEAROW e o
     # RATTATA); casa 4: o morador e a moradora (sai a menininha; o AZUMARILL do GBA fica de fora: sem sprite
     # parado no HGSS)
     "460_T09PC0101": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
@@ -1342,7 +1369,6 @@ ZONAS = {
     "427_T03FS0101": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
                           objetos={"_EV_scr_seq_T03FS0101_002 + 1": ((6, 9), "baixo", {"graphics_id": "SPRITE_GSMIDDLEMAN1"}),
                                    "_EV_scr_seq_T03FS0101_003 + 1": ((10, 9), "baixo", {"graphics_id": "SPRITE_GSGENTLEMAN"})},
-                          esconder={"_EV_scr_seq_T03FS0101_000 + 1"},
                           destinos={0: ("MAP_T09", 1)}),
     "425_T03R0201": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
                          objetos={"_EV_scr_seq_T03R0201_000 + 1": ((4, 5), "baixo")},
@@ -1748,6 +1774,82 @@ def zona(hg, out, nome, arquivo):
     open(os.path.join(out, arquivo), "w").write(diff(rel, old, new))
 
 
+def guarda_route4(hg, out):
+    """Guarda da casa de portao da Route 4 (24/12), no 0723. Sem a insignia do Vessel (BADGE_PLAIN), quem anda para leste volta
+    um passo; quem vem da Route 4 (olha para oeste) passa sempre. A insignia e conferida no proprio gatilho, e nao numa
+    variavel ligada antes: assim vale tambem no CONTINUE dentro da casa e nos saves antigos. Com a insignia, a variavel
+    temporaria desliga o gatilho ate a proxima entrada. Falas: banco 379, mensagens 8 (sem) e 0 (com a insignia), no texts.json."""
+    rel = "data/scr_seq/include/event_R31R0101.inc"
+    old = open(os.path.join(hg, rel)).read()
+    a_ = ".equ _EV_scr_seq_R31R0101_002, 2\n"
+    assert a_ in old
+    parts = [diff(rel, old, old.replace(a_, a_ + ".equ _EV_scr_seq_R31R0101_003, 3\n"))]
+    rel = "data/scr_seq/scr_seq_0231_R31R0101.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old.replace("scrdef scr_seq_R31R0101_002\n", "scrdef scr_seq_R31R0101_002\nscrdef scr_seq_R31R0101_003\n")
+    a_ = "scr_seq_R31R0101_002:\n\tsimple_npc_msg 0\n\tend\n"
+    assert new != old and a_ in new
+    new = new.replace(a_, """scr_seq_R31R0101_002:   // guarda: antes da insignia do Vessel, a estrada fechada; depois, aberta
+\tplay_se SEQ_SE_DP_SELECT
+\tlockall
+\tfaceplayer
+\tcheck_badge BADGE_PLAIN, VAR_SPECIAL_RESULT
+\tcompare VAR_SPECIAL_RESULT, 1
+\tgoto_if_eq _HT_GuardOpen
+\tnpc_msg 8
+\tgoto _HT_GuardEnd
+_HT_GuardOpen:
+\tnpc_msg 0
+_HT_GuardEnd:
+\twait_button
+\tclosemsg
+\treleaseall
+\tend
+
+scr_seq_R31R0101_003:   // gatilho depois do guarda: sem a insignia do Vessel, quem vai para leste volta um passo
+\tcheck_badge BADGE_PLAIN, VAR_TEMP_x4002
+\tcompare VAR_TEMP_x4002, 1
+\tgoto_if_eq _HT_GatePass
+\tget_player_facing VAR_TEMP_x4002
+\tcompare VAR_TEMP_x4002, DIR_EAST
+\tgoto_if_ne _HT_GateEnd
+\tscrcmd_609
+\tlockall
+\tapply_movement obj_R31R0101_counterm, _HT_GuardAlert
+\twait_movement
+\tnpc_msg 8
+\twait_button
+\tclosemsg
+\ttoggle_following_pokemon_movement 0   // o seguidor recua junto, como nas barreiras do HGSS (R22R0101, Route 32)
+\twait_following_pokemon_movement
+\tfollowing_pokemon_movement 56
+\tapply_movement obj_player, _HT_StepBack
+\twait_movement
+\twait_following_pokemon_movement
+\ttoggle_following_pokemon_movement 1
+\tfollowing_pokemon_movement 48
+\treleaseall
+_HT_GateEnd:
+\tend
+_HT_GatePass:
+\tsetvar VAR_TEMP_x4003, 1
+\tend
+
+\t.balign 4
+_HT_GuardAlert:
+\tstep MOVEMENT_EMOTE_EXCLAMATION, 1
+\tstep_end
+\t.balign 4
+_HT_StepBack:
+\tstep MOVEMENT_UNK_71, 1
+\tstep MOVEMENT_STEP_LEFT, 1
+\tstep MOVEMENT_UNK_72, 1
+\tstep_end
+""")
+    parts.append(diff(rel, old, new))
+    open(os.path.join(out, "0723-portao-ferralia-route4.patch"), "a").write("".join(parts))
+
+
 def route12(hg, out):
     """Route 12 River Bend (18/12, etapa 2): eventos da Route 12 de Kanto nas posicoes do GBA (0777); o script de nivel
     da Route 12 de Kanto (Cameron e Snorlax) vazio e a Mystic Water no script da bola do Ice Heal das Seafoam (0778). A
@@ -1857,6 +1959,7 @@ def main(hg, out):
     zona(hg, out, "057_T20", "0700-dawnmere-eventos-gba.patch")
     zona(hg, out, "030_R29", "0702-route1-eventos-gba.patch")
     zona(hg, out, "064_T21", "0703-harvestvale-eventos-gba.patch")
+    zona(hg, out, "065_T21FS0101", "0705-harvestvale-loja-especial.patch")
     zona(hg, out, "031_R30", "0706-route2-r30-eventos-gba.patch")
     # (20/12) com as saidas das casas de Breezeport: o id de cada uma tem de ser o do warp da zona 077 que entra nela
     t26 = json.load(open(os.path.join(hg, "data/eventdata/zone_event/074_T26.json")))
@@ -1927,11 +2030,12 @@ def main(hg, out):
     placa = lambda n, k, nota: (f"scr_seq_T25_{n}:   // Ferralia: {nota}\n\tplay_se SEQ_SE_DP_SELECT\n\tlockall\n"
                                 f"\tnpc_msg {k}\n\twait_button\n\tclosemsg\n\treleaseall\n\tend\n")
     trocas = [("000", npc, 0, "Palm101_Greeter"), ("001", npc, 1, "Palm101_YardWorker"),
-              ("003", npc, 3, "Palm101_FountainKid"), ("004", npc, 4, "Palm101_Commuter"), ("005", npc, 5, "Palm101_Resident"),
+              ("003", npc, 3, "Palm101_FountainKid"), ("005", npc, 5, "Palm101_Resident"),
               ("006", npc, 6, "Palm101_HQGuard"), ("007", npc, 7, "Palm101_ParkLady"),
               ("019", placa, 8, "Palm101_CitySign"), ("020", placa, 9, "Palm101_GymSign"), ("021", placa, 10, "Palm101_HQSign"),
               ("022", placa, 11, "Palm101_YardSign"),
-              ("024", placa, 13, "porta trancada (Palm280_DoorLocked)"), ("025", placa, 15, "placa do plato da Route 3")]
+              ("024", placa, 13, "porta trancada (Palm280_DoorLocked)"), ("025", placa, 15, "placa do plato da Route 3"),
+              ("027", placa, 50, "placa da estacao")]        # 24/12: Ferralia nova (texto proprio, no estilo da de Voltara)
     for n, f, k, nota in trocas:
         a = new.index(f"scr_seq_T25_{n}:\n")
         b = new.index("\n\n", a) + 1                      # o script vai ate a primeira linha em branco
@@ -1953,6 +2057,11 @@ def main(hg, out):
                 "\tcheck_badge BADGE_PLAIN, VAR_SPECIAL_RESULT\n\tcompare VAR_SPECIAL_RESULT, 1\n"
                 "\tgoto_if_eq _HT_Route4SignOpen\n\tnpc_msg 12\n\tgoto _HT_Route4SignEnd\n_HT_Route4SignOpen:\n"
                 "\tnpc_msg 48\n_HT_Route4SignEnd:\n\twait_button\n\tclosemsg\n\treleaseall\n\tend\n"),
+        # passageiro (Palm101_Commuter), 23/12 (diretor: "pode"): com a insignia do Vessel a linha leste abriu (msg 49)
+        "004": ("scr_seq_T25_004:   // Ferralia: passageiro (Palm101_Commuter)\n\tplay_se SEQ_SE_DP_SELECT\n\tlockall\n"
+                "\tfaceplayer\n\tcheck_badge BADGE_PLAIN, VAR_SPECIAL_RESULT\n\tcompare VAR_SPECIAL_RESULT, 1\n"
+                "\tgoto_if_eq _HT_CommuterOpen\n\tnpc_msg 4\n\tgoto _HT_CommuterEnd\n_HT_CommuterOpen:\n"
+                "\tnpc_msg 49\n_HT_CommuterEnd:\n\twait_button\n\tclosemsg\n\treleaseall\n\tend\n"),
         # fa do ginasio (Palm101_GymFan): a fala muda depois do patio
         "002": ("scr_seq_T25_002:   // Ferralia: fa do ginasio (Palm101_GymFan)\n\tplay_se SEQ_SE_DP_SELECT\n\tlockall\n"
                 "\tfaceplayer\n\tgoto_if_set FLAG_HT_FERRALIA_CARGO_DONE, _HT_GymFanOpen\n\tnpc_msg 2\n\twait_button\n"
@@ -2007,6 +2116,8 @@ def main(hg, out):
     parts.append(diff(rel, old, new))
     open(os.path.join(out, "0722-route4-scripts.patch"), "w").write("".join(parts))
     zona(hg, out, "094_R31R0101", "0723-portao-ferralia-route4.patch")
+    guarda_route4(hg, out)
+    zona(hg, out, "098_R35R0101", "0781-portao-ferralia-route3.patch")
     # Tradepost: eventos de Vermilion nas posicoes do GBA; os scripts 014-017 no include; a Great Ball; as saidas da
     # estacao e da casa do relembrador
     zona(hg, out, "051_T06", "0724-tradepost-eventos-gba.patch")
@@ -2222,6 +2333,17 @@ def main(hg, out):
         k_ = old.index("\n.endif")
         novos = "".join(f".equ _EV_scr_seq_{mapa_}_{n:03d}, {n}\n" for n in novos_n if f"_EV_scr_seq_{mapa_}_{n:03d}," not in old)
         parts.append(diff(rel, old, old[:k_] + "\n" + novos.rstrip("\n") + old[k_:]))
+    # o alpinista do Centro (Palm182_PcExpert), 23/12 (diretor: "pode"): com a trilha do cume aberta (FLAG_HT_POSTGAME_DATA,
+    # a mesma da escada do guardiao no overlay 0208) a fala muda (msg 3 do banco 477)
+    rel = next(f"data/scr_seq/{n}" for n in os.listdir(os.path.join(hg, "data/scr_seq")) if n.endswith("_T05PC0101.s"))
+    old = open(os.path.join(hg, rel)).read()
+    inc = '.include "data/scr_seq/include/event_T05PC0101.inc"\n'
+    a_ = "scr_seq_T05PC0101_003:\n\tsimple_npc_msg 2\n\tend\n"
+    assert inc in old and a_ in old
+    new = old.replace(inc, inc + '.include "data/scr_seq/include/hollowtide_flags.inc"\n')
+    new = new.replace(a_, "scr_seq_T05PC0101_003:\n\tgoto_if_set FLAG_HT_POSTGAME_DATA, _HT_TrailOpen\n\tsimple_npc_msg 2\n\tend\n\n"
+                          "_HT_TrailOpen:\n\tsimple_npc_msg 3\n\tend\n")
+    parts.append(diff(rel, old, new))
     open(os.path.join(out, "0754-passway-interiores.patch"), "w").write("".join(parts))
     # Route 9: eventos da Route 10 de Kanto nas posicoes do GBA e a casa de portao com a Passway (0755); o script de
     # nivel da Route 10 vazio e os itens (0141) (0756). Os scripts 000-006 do overlay ja tem .equ no include
@@ -2402,6 +2524,12 @@ def main(hg, out):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "--ferralia":                      # so as zonas de Ferralia e dos portoes (HG_ENGINE com 0714, 0717 e
+        HG = sys.argv[2]                                 # 0781 revertidos)
+        for z_, arq in (("040_R39", "0714-route3-eventos-gba.patch"), ("073_T25", "0717-ferralia-eventos-gba.patch"),
+                        ("098_R35R0101", "0781-portao-ferralia-route3.patch")):
+            zona(HG, sys.argv[3], z_, arq)
+        sys.exit()
     if sys.argv[1] == "--storm-trilha":                  # so o patch novo, sobre o hg-engine montado pelo build.sh
         HG = sys.argv[2]
         storm_trilha(*sys.argv[2:4])

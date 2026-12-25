@@ -1382,3 +1382,111 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - Dawnmere, Harvestvale, Breezeport, Route 1 e Route 2 usavam a caixa de correio vermelha como placa. Passam a usar as
   placas oficiais do HeartGold (madeira ou metal), como na nova Ferralia. Textos e posições não mudam.
 - _Por quê:_ caixa de correio não se lê como placa.
+
+## Ferralia nova: o mapa (24/12, diretor aprovou a proposta: "pode")
+
+- Desenho próprio (o GBA deixou de ser referência de desenho): `tools/hollowtide_ds/ferralia_cidade.py` guarda planta,
+  prédios, placas, portas e posições das pessoas; `pecas_goldenrod.py` copia rua, meio-fio, cercas, arco, viaduto, trem e
+  caixas dos blocos oficiais de Goldenrod. Nenhuma peça nova.
+- Lugar no mundo: origem (160, 448), 96x64, células (5-7, 14-15), header 76. A cidade antiga (x 25-96, z 92-155) virou mata.
+- Entradas: casa de portão ao norte da Route 3 (interior R35R0101) e a da Route 4 (R31R0101) na ponta leste da rua.
+- Tile que o prédio ou o trem cobre inteiro é bloqueado, como parte da planta. Meio corpo coberto continua andável.
+- Portas sem interior ligado têm a fala de porta trancada (sede, floricultura, salão de jogos, casa 4, galpão).
+- Placas da Route 3 e da cidade usam modelo de placa, não a caixa de correio.
+- Falas do portão da Route 3, placa da estação, destino do trem e saves da cidade antiga: ver "Ferralia nova: pessoas, trens e
+  saves".
+
+## Ferralia nova: pessoas, trens e saves (24/12, etapa B)
+
+- **Saves antigos:** quem salvou nas ruas da cidade antiga (mapa 76 com x < 160 ou z < 448, inclui a ponta norte da Route 3)
+  abre em (195, 486), na frente do Center novo. `src/ht_ferralia.c` (0791) troca `CheckFlag966`, que só o CONTINUE usa: o jogo
+  segue o caminho dele de depois dos créditos (dynamicWarp; jogador, seguidor e NPCs criados do zero). Quem salvou dentro de
+  um prédio abre nele e sai pela porta nova. Itens, insígnias e a cena do pátio pela metade continuam.
+- **Placa da estação** (217, 470): "Ferralia Station / Lines to Voltara and Tradepost.", no formato da placa de Voltara.
+- **Guarda da sede:** "Staff only. The door stays locked.", porque ele fica ao lado da porta trancada.
+- **Casa de portão da Route 3** (`R35R0101`): saem o Spearow do porteiro e o Radio Card da moça. Falas próprias, uma antes e outra
+  depois da insígnia do Vessel. A casa da Route 4 (`R31R0101`) já servia e não muda.
+- **Trens:** o ponto de saída especial (`scrcmd_582`) é a frente de cada estação: Ferralia (214, 470) e Tradepost (79, 488).
+- Testes: `qa_ferralia_vida.py` (falas, trens, pátio com derrota) e `qa_ferralia_saves.py` (saves feitos na ROM de 23/12d).
+- _Por quê:_ etapa B da cidade aprovada; os textos usam só o que a história já diz.
+
+## Placas da região de Johto (24/12, diretor: "pode")
+
+- Dawnmere, Route 1, Harvestvale, Route 2 e Breezeport usavam a caixa de correio vermelha (`board_b`, 0x1E) em toda placa.
+  Agora seguem o uso do HeartGold: madeira (0x1D) na placa da cidade e nos avisos ao ar livre, placa de rota (0x20),
+  placa de prédio (0x1F) e a de ginásio (0x21). `PLACA_MODELO` no `gba2grade.py`.
+- Continuam caixas de correio, porque estão ao lado de casa e dizem de quem ela é: a do jogador e a dos vizinhos, em Dawnmere.
+- Route 4: as duas placas também passam à placa de rota (0x20). Listas: 0 e 6 ganham 29, 31 e 33; na região da Route 4 o 30 dá
+  lugar ao 32.
+- Placa é sempre tile bloqueado, mesmo quando o GBA deixava pisar (4 em Breezeport) ou dentro da água (fonte de Passway).
+- Dois postes andam um tile para não cobrir a placa (`LAMPIAO_MOVIDO`): Breezeport, cartaz da Team Palm; Route 2, placa sul.
+
+## 24/12/2026 — Frases e vendedores aplicados (lista de 23/12, diretor: "pode")
+- **Líderes:** a frase é a última página da entrega (depois da TM): Nevard, Tchum, Jade e Chelsia.
+- **Falas com condição** (antes dela, a fala de sempre): 2ª placa da Route 2 (Nevard vencido), passageiro de Ferralia (insígnia
+  do Vessel), guarda de Serenia (santuário resolvido), alpinista do Centro de Passway (trilha aberta no pós-jogo).
+  A placa da trilha em Passway é a mesma sempre; a frase não cabe numa linha e ganha a segunda página.
+- **Recepcionista da rua em Tidemouth:** o hotel abre no mesmo momento em que o complexo acaba, então "will reopen soon" seria
+  falso. Vale a fala de hotel aberto que já existia na recepção: "Our doors are always open to you."
+- **Vendedores especiais:** os cinco aparecem sem depender de flag (também nos saves antigos), no balcão deles, com as listas do
+  HeartGold. O de Harvestvale é o `0705-harvestvale-loja-especial.patch`.
+- **Placa do mirante de Dawnmere (86,31):** tinha só o modelo. Agora mostra o texto do roteiro original
+  (`Palm064_RiverLookout`): "River Lookout / Prof. Alex logs the water level here whenever the fog lifts."
+- Testes: `qa_frases.py` (novo: texto na ROM, fala antes e depois, luta com os quatro líderes e a passagem aberta para cada
+  lado) e `qa_loja.py` (os cinco vendedores vendem o 1º item da lista oficial; save antigo).
+- _Por quê:_ o jogador ficava sem rumo depois de algumas insígnias.
+
+## 24/12/2026 — Paredes invisíveis em volta dos prédios, etapa 1 (defeito do diretor: "block invisivel", "parede inv")
+- A colisão passa a seguir o contorno do prédio como a câmera do jogo o mostra (`perfis_construcoes.py`, medido por modelo):
+  tile à vista fica livre, tile em que o jogador sumiria fica fechado. Paradas sem parede à vista: 519 -> 54.
+- Mudaram de lugar, para o jogador não sumir atrás: farol de Breezeport (4,5 tiles a oeste), duas casas de Breezeport e o Center
+  de Pillarton (1 tile ao sul), o observador do mirante de Dawnmere (4 tiles a leste); 3 arbustos novos (Route 4, Tradepost).
+- Verificadores: `check_predios.py` e `check_saidas.py`. Falta a etapa 2: beiras de morro.
+- _Por quê:_ o jogador esbarrava no nada em volta dos prédios.
+
+## 24/12/2026 — Beiras de morro, lote 1: Dawnmere à Route 3 (defeito do diretor: "parede inv + terreno mal acabado")
+- Barranco oficial do HeartGold com quinas, laterais e fundo (`mapa_grade.BEIRA_OFICIAL`), ligado em Dawnmere, Route 1,
+  Harvestvale, Route 2, Breezeport e Route 3. O ressalto da Route 2 ("so aparece uma linha") virou a mureta oficial com pontas.
+- Beiras com parede e sem desenho nesses mapas: 292 -> 0. 240 tiles liberados, nenhum fechado.
+- Liga e laboratório não mudam sem o diretor ver antes.
+- _Por quê:_ o jogador esbarrava no nada e o morro acabava num risco.
+
+## 24/12/2026 — Ginásio do Nevard: 3 lutas obrigatórias aplicadas (decisão de 23/12, diretor: "colocaria 3 lutas obrigatorias")
+- Marc (471) libera a roda 1, Josh (463) a 2 e Tommy (507) a 3. Times e níveis não mudam.
+- O Marc sai de (17,8) para (10,38), no corredor da entrada, olhando para o sul com visão 3, como o Josh e o Tommy: no lugar
+  antigo ele ficava atrás das três comportas, e a roda 1 nunca abriria. Só o personagem muda; os blocos do mapa saem iguais.
+- Roda 1 sem vencê-lo (texto próprio, 492:14): "The lever is locked tight. / Beat Marc on the center path first."
+- **Saves antigos:** comporta já aberta continua aberta, e quem já venceu o Nevard não luta com ninguém de novo. Quem salvou
+  dentro do ginásio com a roda 1 fechada volta com o Marc ainda no lugar antigo; ao tocar na roda, o mapa recarrega no mesmo
+  ponto e ele aparece no corredor.
+- Teste: `qa_nevard_ginasio.py` (prova de que não há caminho sem uma das três lutas, derrota e volta, sair e voltar com 0, 1,
+  2 e 3 comportas, SAVE e CONTINUE, e os saves antigos com `NEVARD_SAVES_ANTIGOS`).
+- _Por quê:_ pedido do diretor; um dos três treinadores podia ser ignorado.
+
+## 24/12/2026 — Beiras de morro, lote 2: Route 4 a Serenia
+- Pillarton recebe o mesmo barranco oficial, inteiro; a volta da praça do ginásio, que bloqueava sem nada à vista, agora se anda.
+  Cinco pedras soltas (Pillarton e Route 6) viram a rocha oficial; duas árvores fecham o fim do rio da Route 4.
+- Tradepost, Route 5 e Serenia são planos e não mudam. `check_predios` acusa também desembarque novo com Surf.
+- _Por quê:_ mesma regra do lote 1.
+
+## 24/12/2026 — Guarda da casa de portão da Route 4 (diretor: "pode")
+- **Sem a insígnia do Vessel**, quem passa do guarda (`R31R0101`, coluna x = 7, as três linhas) para leste ouve a fala e volta um
+  passo, com o seguidor recuando junto, como nas barreiras do HeartGold (Route 32, portão da Liga). Falando com o guarda, a
+  mesma fala. **Com a insígnia**, passa livre e o guarda diz "The cargo inspection is over.
+  The road to Route 4 is open." (379/0), no lugar da pergunta do HeartGold sobre o ginásio, errada para quem já venceu.
+- Fala nova (banco 379, mensagem 8): "Hold on! The road to Route 4 is closed for a cargo inspection. / You should talk to Vessel, the
+  Gym Leader, first." Junta a placa leste (581/12) e a fala do portão antigo (581/14).
+- Só barra quem anda para leste: quem está na Route 4 sem a insígnia (save antigo, desmaio) atravessa e volta a Ferralia.
+- A insígnia é conferida no próprio gatilho; por isso vale também no CONTINUE dentro da casa e em save antigo.
+- Gerador: `guarda_route4` no `eventos_gba.py` (0723). Testes: `qa_route4_guarda.py` (novo, também com `--saves`) e
+  `qa_route4.py` (atravessa com a insígnia).
+- _Por quê:_ a placa e o porteiro da Route 3 já dizem que a estrada está fechada, e dava para pular o ginásio.
+
+## 24/12/2026 — Paredes em volta dos prédios, correção 1 (reprovada pelo testador: o jogador sumia atrás do prédio)
+- O tile atrás do prédio só fica livre se pelo menos 36% do boneco inteiro aparece; antes a conta usava só o boné. 438 tiles
+  medidos no emulador (`visto_no_emulador.json`). Dos 43 apontados, 42 fecham; Breezeport (52,33) é um poste na calçada e fica.
+- Pillarton: a areia ao lado do prédio, (43,7) e (51,7), fica livre. Ferralia: calçada em volta do trem livre, cerca até a mata.
+- **Correção 2 (25/12, diretor):** fecham os três lugares em que o jogador ainda sumia: atrás do trem de Ferralia (71-79,31), com a
+  cerca de trás descendo até o trem; atrás do telhado da casa de portão, (78,39); e ao lado do farol de Breezeport, (63,52). O arco
+  da entrada e os postes de Ferralia ficam como estão. Save salvo atrás do trem abre na frente do Centro (`0791`).
+- _Por quê:_ nem parede invisível, nem jogador escondido.

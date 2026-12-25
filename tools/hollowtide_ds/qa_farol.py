@@ -21,7 +21,7 @@ def main(rom, state, out):
     def step(tag):
         w = d.where(); log.append((tag, w)); d.shot(f"{out}/{tag}.png"); print(tag, w, flush=True)
 
-    for goal, tag in ((HV(18, 34), "h"), (R2(19, 46), "r2"), (BR(58, 44), "br"), (BR(62, 46), "br")):
+    for goal, tag in ((HV(18, 34), "h"), (R2(19, 46), "r2"), (BR(63, 44), "br"), (BR(65, 46), "br")):
         goto(d, rom, goal, CELLS, MAPS, out, tag, fight_ok=True, max_steps=700)
     d.wait(60); step("1_farol_e_faroleiro")
     goto(d, rom, BR(56, 44), CELLS, MAPS, out, "br", fight_ok=True); d.wait(60); step("2_casa_do_faroleiro")

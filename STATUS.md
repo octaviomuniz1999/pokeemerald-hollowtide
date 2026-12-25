@@ -1,6 +1,6 @@
 # STATUS — Pokémon Hollowtide DS
 
-Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
+Atualizado em 25/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
 
 ## Pronto (no DS, testado e entregue)
 - Base: HeartGold + hg-engine, terreno 3D próprio, textos em inglês, SAVE/CONTINUE validado.
@@ -37,21 +37,19 @@ Atualizado em 23/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   e da cabana mantidas; música da Route 12 (HeartGold ou Route 104 do original); rio da Route 12 continuando ao sul
   até perto da Route 4; placas antigas da Route 5 com caixa de fala comum.
 - O diretor está jogando (23c, agora 23d; save com 8 insígnias, na ilha da Liga) e mandando prints.
-- Aprovado pelo testador em 24/12, entra na próxima cópia: casas de portão visíveis (Route 4 e Route 9 a oeste, Passway a
-  leste), estrada da Route 1 até Harvestvale, 10 pontes de tábuas e fundos dos morros e prédios no nível da rua. Fica
-  para a nova Ferralia a casa do lado leste da cidade, e para a montanha as saídas norte da Passway e sul da Storm Trail.
-- Aprovado em 24/12: placa leste de Ferralia, fala do Vessel e verificador de treinadores repetidos ou fortes demais.
-- Cópia 24 PROVISÓRIA (24/12, SHA-1 cd7981b4…) aprovada pelo testador: água e flores do Nevard, portões, pontes, placa de
-  Ferralia e prédios que aparecem ao entrar a pé. Regressão completa ainda por fazer.
-- Na fila do testador: paredes invisíveis em volta dos prédios (519 -> 54) e a nova Ferralia.
-- Nova Ferralia: mapa pronto (etapa A). `programador` na etapa B: falas, cena do pátio, trens e saves antigos.
-- `programador` (2): frases dos líderes, placas, cinco vendedores e 3 lutas obrigatórias no Nevard; depois escurecimento no
-  mar com Surf (aprovado) e NPCs que surgem do nada.
-- `mapas`, na fila: placas no lugar das caixas de correio (aprovado), beiras de morro com parede invisível (853), canto
-  nordeste de Breezeport e mar vazio com marcação errada, montanha afastada, casa de portão Passway | Storm Trail, boca de
-  caverna no cume, morros sem fundo, pedras e costa.
-- Água e flores animadas da estufa do Nevard: aprovadas pelo testador, entram na próxima cópia (flores: escolha do
-  diretor, 24/12).
+- Cópia 24 PROVISÓRIA (SHA-1 cd7981b4…): água e flores do Nevard, portões, 10 pontes, prédios que aparecem ao entrar a pé.
+- Cópia 25 PROVISÓRIA (SHA-1 c3d5d129…), aprovada pelo testador: nova Ferralia, placas no lugar das caixas de correio, frases
+  dos líderes e placas que seguem a história, cinco vendedores, placa do mirante, 3 lutas obrigatórias do Nevard, morros de
+  Dawnmere a Pillarton com o barranco oficial, guarda da Route 4 até a insígnia do Vessel e paredes invisíveis em volta dos
+  prédios (519 -> cerca de 50). O diretor decidiu em 25/12 que o arco da entrada e os postes de Ferralia ficam como estão.
+  Testes por partes; regressão completa ainda por fazer.
+- Pronto, espera o testador (cópia seguinte): escurecimento no mar com Surf entre Breezeport, Passway e Tidemouth; morros da
+  Route 7 à Route 12; costa norte de Passway sem embarque; nomes certos na tela "VS".
+- `programador`: NPCs que surgem do nada (47 casos, solução provada); depois o teste do mar sem o embarque de Passway.
+- `mapas`: lote 4 dos morros: Passway, Storm Trail e cume, com a montanha afastada, casa de portão e boca de caverna.
+- Perguntas ao diretor (25/12): retrato da Cynthia do Platinum na tela "VS"; barranco oficial na Liga; prainha com escada
+  para desembarcar em Passway.
+- Miudeza: NPC operador de Tradepost (14,9) fica quase todo atrás do Center.
 - Varredura do `terreno`: parte 1 pronta (mapas externos). Faltam a conferência na tela da Route 4 em diante e os interiores.
 - Save da 1ª cópia de 23/12 continua na 23b (testado por CONTINUE em 6 saves). Save de 18/12: não testado.
 - Defeito da 23b já corrigido (vale a partir da 23c): cercas longas bloqueavam sem aparecer.

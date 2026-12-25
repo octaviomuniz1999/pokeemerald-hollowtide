@@ -99,15 +99,6 @@
        "movement_type": 17,
        "trainer_type": 0,
        "hidden_flag": "FLAG_NOTHING",
-@@ -58,7 +58,7 @@
-       "graphics_id": "SPRITE_SHOPM1_2",
-       "movement_type": 17,
-       "trainer_type": 0,
--      "hidden_flag": "FLAG_NOTHING",
-+      "hidden_flag": "FLAG_GOT_TRAINER_CARD",
-       "script": "_EV_scr_seq_T11FS0101_001 + 1",
-       "initial_dir": 3,
-       "param0": 0,
 @@ -109,9 +109,11 @@
      {
        "x": 4,

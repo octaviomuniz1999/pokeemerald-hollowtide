@@ -3,7 +3,7 @@
 (a porygon liga FLAG_GOT_TRAINER_CARD, a da cena da mae, que esconde os NPCs do HGSS que saem).
 
 Para cada NPC que recebeu a fala do GBA (Centro, Mart e casas de Cerulean = os interiores de Fortree no GBA): warp para a frente dele, vira, aperta A, confere a caixa de texto e salva a captura (revisar). A
-sala do Mart tambem e fotografada sem o 2o balcao. Mesmo laco do qa_tradepost_interiores.
+sala do Mart tambem e fotografada com os dois vendedores (o especial voltou em 23/12). Mesmo laco do qa_tradepost_interiores.
 Uso: qa_serenia_interiores.py ROM ESTADO_DO_QUARTO PASTA
 """
 import os, sys
@@ -17,7 +17,7 @@ CASOS = [
     ("centro_homem", CENTRO, 4, 18, "UP"),
     ("mart_moca", MART, 10, 10, "UP"),
     ("mart_menina", MART, 10, 5, "UP"),
-    ("mart_sem_2o_balcao", MART, 5, 6, None),
+    ("mart_dois_vendedores", MART, 5, 6, None),
     ("casa1_especialista", CASA1, 5, 6, "UP"),
     ("casa2_vazia", CASA2, 5, 5, None),
     ("casa3_colecionador", CASA3, 5, 7, "UP"),

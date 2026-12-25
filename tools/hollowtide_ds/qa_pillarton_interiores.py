@@ -4,7 +4,7 @@
 
 Para cada NPC que recebeu a fala do GBA (Centro de Saffron, Mart de Saffron, casa de Vermilion = os interiores de
 Lavaridge no GBA): warp para a frente dele, vira, aperta A, confere a caixa de texto e salva a captura (revisar). A
-sala do Mart tambem e fotografada sem o 2o balcao. Mesmo laco do qa_tradepost_interiores.
+sala do Mart tambem e fotografada com os dois vendedores (o especial voltou em 23/12). Mesmo laco do qa_tradepost_interiores.
 Uso: qa_pillarton_interiores.py ROM ESTADO_DO_QUARTO PASTA
 """
 import os, sys
@@ -19,7 +19,7 @@ CASOS = [
     ("centro_garoto", CENTRO, 3, 19, "UP"),
     ("mart_especialista", MART, 10, 5, "UP"),
     ("mart_senhora", MART, 7, 10, "UP"),
-    ("mart_sem_2o_balcao", MART, 5, 5, None),
+    ("mart_dois_vendedores", MART, 5, 5, None),
     ("casa_senhor", CASA, 2, 5, "UP"),
     ("casa_sem_garoto", CASA, 5, 6, None),
 ]

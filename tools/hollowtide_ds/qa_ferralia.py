@@ -15,16 +15,16 @@ import lunia_mundo as L
 
 FERRALIA, ROUTE3 = 76, 43
 CASOS = [
-    # nome, inicio (GBA de Ferralia), passos, condicao final, ler (lado) ou None
-    ("porta_do_centro", (20, 25), ["UP"] * 3, "interior", None),
-    ("porta_do_mart", (36, 25), ["UP"] * 3, "interior", None),
-    ("porta_da_estacao", (28, 13), ["UP"] * 3, "interior", None),
-    ("porta_da_casa", (12, 12), ["UP"] * 3, "interior", None),
-    ("ginasio_trancado", (49, 15), ["UP"] * 3, "fica", None),   # o gatilho de 49,13 so dispara ao pisar nele
-    ("placa_da_cidade", (39, 48), [], "fica", "UP"),
-    ("recepcionista", (41, 48), [], "fica", "UP"),
-    ("portao_leste", (67, 40), ["RIGHT"] * 6, "portao", None),
-    ("descida_para_route3", (42, 60), ["DOWN"] * 8, "route3", None),
+    # nome, inicio (local da cidade, ferralia_cidade.py), passos, condicao final, ler (lado) ou None
+    ("porta_do_centro", (35, 39), ["UP"] * 3, "interior", None),
+    ("porta_do_mart", (48, 39), ["UP"] * 3, "interior", None),
+    ("porta_da_estacao", (54, 23), ["UP"] * 3, "interior", None),
+    ("porta_da_casa", (26, 39), ["UP"] * 3, "interior", None),
+    ("ginasio_trancado", (42, 16), ["UP"] * 3, "fica", None),   # o gatilho de 42,14 so dispara ao pisar nele
+    ("placa_da_cidade", (46, 52), [], "fica", "UP"),
+    ("recepcionista", (38, 49), [], "fica", "UP"),
+    ("portao_leste", (73, 25), ["RIGHT"] * 6, "portao", None),
+    ("portao_sul", (41, 53), ["DOWN"] * 4, "portao_sul", None),
 ]
 
 
@@ -57,6 +57,8 @@ def main(rom, estado, pasta):
             ok = mapa == FERRALIA and caixa
         elif cond == "portao":                            # casa de portao da Route 4 (R31R0101)
             ok = mapa == 97
+        elif cond == "portao_sul":                        # casa de portao da Route 3 (R35R0101)
+            ok = mapa == 101
         else:
             ok = mapa == ROUTE3
         ok_total &= ok

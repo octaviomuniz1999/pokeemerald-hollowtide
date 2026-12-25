@@ -51,7 +51,12 @@
      22,
      24,
      25,
+     29,
      30,
+     31,
+     32,
+     33,
+     35,
      37,
      38,
      39,
@@ -59,8 +64,6 @@
      41,
      45,
      50,
-     79,
-     87,
      102,
      103,
      105,
@@ -90,8 +93,8 @@
      15,
      16,
      24,
-     30,
      31,
+     32,
      36,
      39,
      40,
@@ -154,17 +157,18 @@
    },
    {
     "lista": 4,
-    "acrescentar": [
-     45,
-     115
-    ],
+    "acrescentar": [],
     "remover": [
-     32,
-     33,
+     30,
      34,
-     35
+     39,
+     84,
+     85,
+     89,
+     96
     ],
-    "_por_que": "23/12: saem 32 a 35 (sem uso em Lunia) para as tabuas das pontes caberem no teto de texturas. Ferralia (25/11): o ginasio (hw_gym) e a barraca (as_bench) da borda oeste de Harvestvale ficam a uns 7 tiles da borda leste de Ferralia e aparecem na tela de quem esta la (lista 4 = Goldenrod); check_construcoes.py"
+    "_por_que": "24/12 (Ferralia nova): a cidade nao se liga a pe a nada, so por casas de portao; a lista fica com os 24 modelos vistos nela. As placas 32 e 33 e a casa de portao 35 voltam; saem os sem uso e os da borda de Harvestvale (45 e 115), que nao se ve mais.",
+    "_antes": "23/12: saem 32 a 35 (sem uso em Lunia) para as tabuas das pontes caberem no teto de texturas. Ferralia (25/11): o ginasio (hw_gym) e a barraca (as_bench) da borda oeste de Harvestvale ficam a uns 7 tiles da borda leste de Ferralia e aparecem na tela de quem esta la (lista 4 = Goldenrod); check_construcoes.py"
    },
    {
     "lista": 9,
@@ -251,12 +255,12 @@
     57
    ],
    "76": [
-    42,
     38,
     39,
-    43,
-    40,
     41,
+    43,
+    42,
+    40,
     35
    ],
    "38": [
@@ -467,7 +471,16 @@
   "_serenia_por_que": "01/12: Serenia original (PalmSerenia) a direita da Route 6, header de Cerulean (T04, area 13: a mesma da Route 6, sem emenda de textura na divisa), doadores dos blocos de Cerulean (141-144) e o 146 da Route 25 (o mato alto da ponta leste da Route 6, na celula (5,12): Cerulean nao tem o material egrass). Construcoes da lista 12: Centro, Mart, o ginasio e a casa de Cerulean. A celula (5,12) tem metade da Route 6 e metade de Serenia (16 colunas cada): fica com Serenia (o Centro, o Mart, duas casas, a placa e a senhora estao nela); a treinadora Hana, a placa leste e o PP Up da Route 6 vao para a zona de Serenia, e o mato da ponta leste da Route 6 nessa celula fica sem encontros. A agua (o tanque e a lagoa) vem do bloco 149 da Route 25, o unico da area 13 que DESENHA o mar: o nsbmd.compose pega o material de um doador que o desenha, e sem nenhum pega um que so o lista, sem textura ligada (a agua saia branca)",
   "_route7_por_que": "01/12: Route 7 original (PalmRoute07) acima de Serenia, header da Route 9 (area 13, a mesma de Serenia e da Route 6), doadores dos blocos da Route 9 (137-139) e o 148 da Route 25 (a borda da lagoa, pond_line, que a Route 9 nao tem). A agua da lagoa vem do bloco 149 da Route 25 (o unico da area 13 que desenha o mar; sem ele a agua saia branca)",
   "_horizon_por_que": "01/12: Horizon original (PalmHorizon) acima da Route 7, header de Celadon (T07, area 15: uma cidade com ginasio e a Celadon Mansion, que vira o Star Pavilion; o ginasio de estufa da Erika para a lider de Fada), doadores dos blocos de Celadon (170-173). A linha de baixo de Horizon (y 36-43 do GBA) cai nas celulas da Route 7 (linha 10): as celulas (6,10) e (7,10) ficam com o header da Route 7, e os eventos de Horizon nessa faixa vao para a zona da Route 7. O lago de Horizon (sea_on/sea_un) vem do bloco 174 (da area 15, ao lado de Celadon), o unico da area que desenha o mar: os de Celadon desenham so a lagoa (pond_*)",
+  "doadores_renomeados": {
+   "76": [
+    {"bloco": 264, "materiais": ["linear_body07", "lambert3", "lambert4", "lambert5", "lambert6", "lambert7", "lambert8", "lambert9", "lambert10", "lambert11", "lambert12", "lambert13", "lambert14"]},
+    {"bloco": 499, "materiais": ["aji_box01"]}
+   ]
+  },
+  "_ferralia_nova_por_que": "24/12 (planta e amostras aprovadas pelo diretor): Ferralia com desenho proprio (ferralia_cidade.py) nas celulas (5-7, 14-15), mesmos header, lista e conjunto de Goldenrod. A ordem dos doadores mudou para que cada material venha de um bloco que o desenha (rua, meio-fio, arco, trilho elevado: 38, 39, 41). O trem parado (bloco 264, a plataforma do Magnet Train) e as caixas (bloco 499, o esconderijo da Rocket) do patio de cargas entram como doadores so com esses materiais, renomeados t_NOME, com as texturas deles no conjunto 5 (texturas_area). O lugar da cidade antiga (x 25-96, z 92-155) virou mata",
   "texturas_area": [
+   {"conjunto": 5, "de": 48, "nomes": ["lb_body_a", "lb_body_a_pl", "lb_body_b", "lb_body_b_pl", "lb_body_c", "lb_body_c_pl", "lb_body_d", "lb_body_d_pl", "lb_body_e", "lb_body_e_pl", "lb_body_f", "lb_body_f_pl", "lb_body_g", "lb_body_g_pl", "lb_door_a", "lb_door_a_pl", "lb_ent_a.1", "lb_ent_a.1_pl", "lb_light_a.1", "lb_light_a.1_pl", "lb_win_a.1", "lb_win_a.1_pl", "lb_win_b", "lb_win_b_pl", "lb_win_c.1", "lb_win_c.1_pl"], "_por_que": "24/12: o Magnet Train parado no patio de cargas de Ferralia"},
+   {"conjunto": 5, "de": 63, "nomes": ["aj_box01", "aj_box01_pl"], "_por_que": "24/12: as caixas de carga do patio de Ferralia"},
    {
     "conjunto": 13,
     "de": 15,
@@ -479,6 +492,7 @@
     ],
     "_por_que": "01/12: a calcada de Celadon (o material road01 dos blocos de Horizon, header de Celadon, area 15) e vista das celulas da Route 7 (header da Route 9, area 13), que carregam o conjunto de texturas de chao da area 13: sem estas duas texturas e paletas, o caminho de Horizon ficava branco visto da Route 7"
    },
+   {"conjunto": 12, "de": 2, "nomes": ["allpeakgs", "allpeak_pgs", "apeak"], "_por_que": "24/12: o ressalto oficial da Route 2 (area 2) e visto do mar a leste por quem vem de Tidemouth com Surf (area 12)"},
    {
     "conjunto": 12,
     "de": 13,

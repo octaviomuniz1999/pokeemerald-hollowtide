@@ -88,14 +88,14 @@
    "gba": "Palm040_TextNeedStarter"
   },
   "8": {
-   "gba": "Route101_Text_RouteSign",
+   "gba": "Palm064_RiverLookout_Text",
+   "_por_que": "24/12: a placa do mirante do rio (86,31) nao abria fala; texto do GBA, no lugar da placa da Route 1 do prototipo, sem uso desde o CP-DS-03B. O nome fica numa pagina e a frase na outra, como nas outras placas de tres linhas",
    "replace": [
     [
-     "↓ Harvestvale",
-     "← Harvestvale"
+     "River Lookout\\n",
+     "River Lookout\\r"
     ]
-   ],
-   "_por_que": "placa nova da prova de mapa CP-DS-01 na saída oeste de Dawnmere: no DS a Route 1 (Route 29) e Harvestvale ficam a oeste — sem uso desde a etapa 6 do CP-DS-03B (a placa saiu com o protótipo)"
+   ]
   }
  },
  "373": {
@@ -174,7 +174,9 @@
   },
   "18": {
    "gba": "Palm064_WaterBoard_Text"
-  }
+  },
+  "19": "Route 2\\nThe road south is open again.",
+  "_19_por_que": "23/12 (diretor: pode): a placa da Route 2 na saida sul, depois do Nevard (antes, a 9). Texto proprio; a 19 era do Cherrygrove, sem uso."
  },
  "492": {
   "_": "ginásio do Nevard (interior do ginásio da Erika; script em overlay/data/scr_seq/scr_seq_0786_T07GYM0101.s)",
@@ -188,7 +190,14 @@
    "gba": "RustboroCity_Gym_Text_StoneBadgeInfoTakeThis"
   },
   "4": {
-   "gba": "RustboroCity_Gym_Text_ExplainRockTomb"
+   "gba": "RustboroCity_Gym_Text_ExplainRockTomb",
+   "_por_que": "23/12 (diretor: pode; o jogador ficava sem rumo depois da insignia): a ultima fala da entrega diz para onde ir (texto proprio)",
+   "replace": [
+    [
+     "five times in a row!",
+     "five times in a row!\\rThe road south to Route 2 is open again."
+    ]
+   ]
   },
   "5": {
    "gba": "RustboroCity_Gym_Text_RoxannePostBattle"
@@ -224,7 +233,9 @@
     ["beside the\\nfield on the left.", "on the\\ncenter path."]
    ],
    "_por_que": "diretor 22/12: na estufa nova o treinador fica no corredor do meio, não ao lado do canteiro"
-  }
+  },
+  "14": "The lever is locked tight.\\nBeat Marc on the center path first.",
+  "_14_por_que": "24/12 (diretor, 23/12: 3 lutas obrigatorias): a roda da comporta 1 sem vencer o Marc. Texto proprio, mensagem nova no fim do banco; diz o nome dele e onde ele esta, na mesma sala da roda."
  },
  "553": {
   "_": "casa de Harvestvale (Cherrygrove R0301): texto genérico do HGSS com o nome da região trocado",
@@ -595,7 +606,13 @@
   },
   "6": {
    "gba": "Palm101_HQGuard_Text",
-   "_por_que": "Ferralia original (25/11): fala do GBA no script de Goldenrod reaproveitado (0718)"
+   "_por_que": "Ferralia original (25/11): fala do GBA no script de Goldenrod reaproveitado (0718). 24/12: na cidade nova ele fica ao lado da porta trancada da sede, e a fala diz isso (texto proprio)",
+   "replace": [
+    [
+     "Staff only, I’m afraid.",
+     "Staff only. The door stays locked."
+    ]
+   ]
   },
   "7": {
    "gba": "Palm101_ParkLady_Text",
@@ -650,7 +667,29 @@
    "_por_que": "Ferralia (25/11): patio de cargas e ginasio do GBA: a porta do ginasio, fechada ate o patio (no GBA era um metatile de porta fechada, sem fala; aqui a fala do fa explica)"
   },
   "48": "East Line - Route 4",
-  "_48_por_que": "23/12 (diretor: 5 minutos procurando a saida de Ferralia depois do Vessel): a placa leste, com a insignia do Vessel, diz so o destino; sem ela continua a 12 (estrada fechada). Texto proprio (o GBA agora e so esqueleto). Mensagem nova no fim do banco (a 20 e de um recruta de Goldenrod, ainda usada pelo script)."
+  "_48_por_que": "23/12 (diretor: 5 minutos procurando a saida de Ferralia depois do Vessel): a placa leste, com a insignia do Vessel, diz so o destino; sem ela continua a 12 (estrada fechada). Texto proprio (o GBA agora e so esqueleto). Mensagem nova no fim do banco (a 20 e de um recruta de Goldenrod, ainda usada pelo script).",
+  "49": "The east line is finally open again!",
+  "_49_por_que": "23/12 (diretor: pode): o passageiro, com a insignia do Vessel (antes, a 4). Texto proprio, mensagem nova no fim do banco.",
+  "50": "Ferralia Station\\nLines to Voltara and Tradepost.",
+  "_50_por_que": "24/12 (Ferralia nova): placa da estacao, nova (scr_seq_T25_027), no formato da placa da estacao de Voltara (529/12: \"Voltara Station / Lines to Ferralia and Tradepost.\"). Os dois destinos sao os que o atendente vende. Texto proprio"
+ },
+ "379": {
+  "_": "casa de portao entre Ferralia e a Route 4 (R31R0101), script 0231 pelo eventos_gba.py",
+  "0": "The cargo inspection is over.\\nThe road to Route 4 is open.",
+  "_0_por_que": "24/12: guarda, com a insignia do Vessel. A fala do HGSS (\"Did you challenge the Pokémon Gym yet?\") soava errada para quem acabou de vencer o ginasio. Fecha a historia da estrada (582/2: \"The east road to Route 4 is open now.\")",
+  "8": "Hold on! The road to Route 4 is\\nclosed for a cargo inspection.\\rYou should talk to Vessel, the\\nGym Leader, first.",
+  "_8_por_que": "24/12 (diretor: pode): guarda, sem a insignia do Vessel, no gatilho e falando com ele. Junta a placa leste (581/12: \"Closed for cargo inspection.\") e a fala do portao antigo do GBA (581/14: \"The road is closed for a cargo inspection. Talk to the Gym Leader.\"). Mensagem nova no fim do banco"
+ },
+ "388": {
+  "_": "casa de portao entre a Route 3 e Ferralia (R35R0101), script 0241 do overlay. 24/12: o porteiro dava o Spearow Kenya do HGSS e a moca falava do Radio Card; textos proprios, so com o que a historia ja diz",
+  "0": "Ferralia City is through the north\\ndoor. South takes you to Route 3.\\rThe east road is closed for a cargo\\ninspection, so this is the only way in.",
+  "_0_por_que": "porteiro, antes da insignia do Vessel (a estrada leste fechada: placa 581/12)",
+  "1": "Ferralia City is through the north\\ndoor. South takes you to Route 3.\\rThe east road is open again. Cross the\\ncity to get to Route 4.",
+  "_1_por_que": "porteiro, depois da insignia do Vessel (582/2: a estrada leste abriu)",
+  "2": "I walked all the way up Route 3 to\\nsee a battle at the Ferralia Gym.\\rThey say Vessel’s steel sings.\\nI want to hear it for myself!",
+  "_2_por_que": "viajante, antes da insignia (placa do ginasio, 581/9: \"The steel that sings!\"); vale com o ginasio fechado ou aberto",
+  "3": "You beat Vessel? And I was still\\nresting my feet in here!\\rRoute 3 is a long walk. Next time,\\nI’ll be in the front row.",
+  "_3_por_que": "viajante, depois da insignia"
  },
  "582": {
   "_": "ginasio de Ferralia (interior do ginasio de Goldenrod, scripts 886)",
@@ -1303,7 +1342,13 @@
   },
   "7": {
    "gba": "FortreeCity_Gym_Text_ExplainAerialAce",
-   "_por_que": "02/12 (decisao delegada pelo diretor): o Tchum da a TM Bulldoze do GBA (TM106, 0753); esta e a fala da TM, que o GBA mostra depois de dar o item"
+   "_por_que": "Pillarton (02/12): a fala da TM Bulldoze. 23/12 (diretor: pode; o jogador ficava sem rumo depois da insignia): a ultima fala da entrega diz para onde ir (texto proprio)",
+   "replace": [
+    [
+     "good foundation!",
+     "good foundation!\\rThe garden path east to Route 6 is open now."
+    ]
+   ]
   }
  },
  "532": {
@@ -1446,7 +1491,9 @@
   "24": {
    "gba": "Palm140_SignEast_Text",
    "_por_que": "Route 6 original (01/12): placa leste da Route 6, na zona de Serenia (a ponta leste da Route 6 cai na celula com o header de Serenia)"
-  }
+  },
+  "25": "Jade is back from the shrine.\\nThe Gym is open!",
+  "_25_por_que": "23/12 (diretor: pode): o guarda do ginasio, depois do santuario (antes, a 12). Texto proprio, mensagem nova no fim do banco."
  },
  "469": {
   "_": "ginasio de Serenia (interior do ginasio de Cerulean, scripts 760 no overlay)",
@@ -1463,7 +1510,13 @@
   },
   "2": {
    "gba": "Palm150_TextTM",
-   "_por_que": "Serenia etapa 2 (01/12): ginasio da Jade (GBA PalmJadeGym do Hollowtide) no interior do ginasio de Cerulean"
+   "_por_que": "Serenia etapa 2 (01/12): ginasio da Jade (GBA PalmJadeGym do Hollowtide) no interior do ginasio de Cerulean. 23/12 (diretor: pode; o jogador ficava sem rumo depois da insignia): a ultima fala da entrega diz para onde ir (texto proprio)",
+   "replace": [
+    [
+     "is the sharpest weapon.",
+     "is the sharpest weapon.\\rRoute 7 will take you on to Horizon."
+    ]
+   ]
   },
   "3": {
    "gba": "Palm150_TextJadeAfter",
@@ -1696,7 +1749,13 @@
   },
   "2": {
    "gba": "Palm173_TextTM",
-   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia. 02/12: a fala inteira do GBA, com a frase da TM Dazzling Gleam (TM127, 0753)"
+   "_por_que": "Horizon etapa 2 (01/12): ginasio da Chelsia. 02/12: a fala inteira do GBA, com a frase da TM Dazzling Gleam (TM127, 0753). 23/12 (diretor: pode; o jogador ficava sem rumo depois da insignia): a ultima fala da entrega diz para onde ir (texto proprio)",
+   "replace": [
+    [
+     "find the way.",
+     "find the way.\\rThe mountain road north to Route 8 is open now."
+    ]
+   ]
   },
   "3": {
    "gba": "Palm173_TextChelsiaAfter",
@@ -1917,7 +1976,13 @@
   },
   "6": {
    "gba": "Palm181_StairSign_Text",
-   "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750) (a placa da trilha do cume)"
+   "_por_que": "Passway Village original (02/12): a placa da trilha do cume. 23/12 (diretor: pode): vale antes e depois de a trilha abrir (texto proprio; a do GBA dizia sempre fechada). A frase nao cabe na linha: o nome fica numa pagina e a frase na outra, como nas placas de Harvestvale",
+   "replace": [
+    [
+     "\\nClosed by order of the Pokémon League.",
+     "\\rOpen to Trainers with League permission."
+    ]
+   ]
   },
   "7": {
    "gba": "Palm181_TextSpring",
@@ -1945,7 +2010,9 @@
   "2": {
    "gba": "Palm182_PcExpert_Text",
    "_por_que": "Passway etapa 2 (02/12): fala do GBA"
-  }
+  },
+  "3": "The summit trail is open at last!\\nTime to climb.",
+  "_3_por_que": "23/12 (diretor: pode): o alpinista, com a trilha do cume aberta no pos-jogo (antes, a 2). Texto proprio; a 3 era do Centro de Lavender, sem uso."
  },
  "476": {
   "_": "Mart de Passway (T05FS0101, o de Lavender) = FallarborTown_Mart no GBA",
@@ -2436,7 +2503,9 @@
   "19": {
    "gba": "Palm270_TextSignOpen",
    "_por_que": "Tidemouth etapa 3 (09/12): fala do GBA no script de Cinnabar (overlay 0815, script 009) (a placa do hotel, aberto depois do complexo)"
-  }
+  },
+  "20": "Our doors are always open to you.",
+  "_20_por_que": "23/12 (diretor: pode; se o hotel ja reabriu, vale a fala de hotel aberto): depois do complexo o hotel abre no mesmo momento, e a recepcionista da rua diz a fala da recepcao (GBA Palm271_TextNoRest, banco 482/3) no lugar da 6 (hotel fechado). A 20 era de Cinnabar, sem uso."
  },
  "520": {
   "_": "Centro de Tidemouth (Centro de Cinnabar, MAP_T09PC0101; overlay 0816)",

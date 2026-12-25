@@ -21,6 +21,8 @@ Entrada no land.json: {"global": "lunia_cap1.txt", "matriz": 0, "celula": [21, 1
   "doadores_por_header": {"77": [58, 59, ...]}: celulas cujo header e de outra area (Breezeport = Olivine, area 7) usam
   doadores dessa area; "substituir": {"flower02": "flower01", "fence_b": null} para materiais que ela nao tem;
   "substituir_por_header": {"76": {...}} quando cada area precisa da sua troca (Ferralia = Goldenrod).
+  "doadores_renomeados": {"76": [{"bloco": 264, "materiais": [...]}]}: doador de outra area so com esses materiais, com o
+  nome t_NOME (o trem e as caixas do patio de Ferralia: pecas_goldenrod.py).
   "texturas_area": [{"conjunto": 13, "de": 15, "nomes": [...]}]: texturas e paletas de chao de outra area copiadas
   para o conjunto da area (a/0/4/4), quando os blocos dela sao vistos das celulas de outra area.
 """
@@ -33,7 +35,8 @@ from matrix import Matrix
 
 
 SEAM = 1 / 16
-SEAM_MATS = {"grass01", "road01", "egrass", "egrass_u", "egrass_v", "sea_un", "sea_on", "flower01", "flower02", "flower03"}
+SEAM_MATS = {"grass01", "road01", "egrass", "egrass_u", "egrass_v", "sea_un", "sea_on", "flower01", "flower02", "flower03",
+             "ko_road_a", "ko_road_r1"}
 
 
 def subgrid(g, bx, by):
@@ -52,6 +55,9 @@ def gerar_blocos(path, base_block, blocos, doadores_bloco=None, substituir=None,
     da area do header da celula); substituir: {material: outro} para o que a area nao tem (None = nao desenha)."""
     g = mg.load(path)
     mesh, H, ramps = mg.build_mesh_com_saia(g)   # 23/12: com a moldura da borda externa (mapa_grade)
+    if g["pecas"]:                               # 24/12: rua, cercas e pecas de Goldenrod (Ferralia nova)
+        import pecas_goldenrod
+        pecas_goldenrod.desenhar(mesh, g, blocos)
     W, HH = g["tamanho"]
     nbx, nby = W // 32, HH // 32
     parts = {}
@@ -117,6 +123,9 @@ def gerar_blocos(path, base_block, blocos, doadores_bloco=None, substituir=None,
                         if edge:
                             ld.perms[z * 32 + x] |= 0x8000
             ld.objs = [Land.obj(mdl, x, z, Hs[int(z)][int(x)] + dy) for mdl, x, z, dy in sub["objetos"]]
+            for mdl, x, z, dy in sub["objetos"]:         # placa (board_a a board_f) dentro da agua (fonte de Passway)
+                if 0x1D <= mdl <= 0x22 and sub["tiles"][int(z)][int(x)] == "~":
+                    ld.perms[int(z) * 32 + int(x)] |= 0x8000   # com Surf dava para subir nela
             ld.sizes[2], ld.sizes[3] = len(model), len(hb)
             ld.rest = model + hb
             out[(bx, by)] = ld.pack()
@@ -150,11 +159,19 @@ def apply_global(rom, narc, entry, base_dir):
         bx, by = map(int, k.split(","))
         hdr[(bx, by)] = h
     por_header = {int(k): v for k, v in entry.get("doadores_por_header", {}).items()}   # blocos de outra area
+    fontes = [bytes(f) for f in narc.files]              # os blocos doadores
+    if "doadores_renomeados" in entry:                   # materiais t_NOME de um bloco de outra area (pecas_goldenrod.py)
+        import pecas_goldenrod
+        for h, lst in entry["doadores_renomeados"].items():
+            por_header[int(h)] = list(por_header[int(h)])
+            for d in lst:
+                por_header[int(h)].append(len(fontes))
+                fontes.append(pecas_goldenrod.doador(fontes, d["bloco"], d["materiais"]))
     doadores_bloco = {c: por_header[h] for c, h in hdr.items() if h in por_header}
     # materiais trocados por celula: "substituir_por_header" ({"76": {...}}) ou o "substituir" geral
     sub_h = {int(k): v for k, v in entry.get("substituir_por_header", {}).items()}
     subs = {c: sub_h.get(h, entry.get("substituir") or {}) for c, h in hdr.items() if h in por_header}
-    blocks, (nbx, nby) = gerar_blocos(path, entry.get("base", 0), [bytes(f) for f in narc.files], doadores_bloco,
+    blocks, (nbx, nby) = gerar_blocos(path, entry.get("base", 0), fontes, doadores_bloco,
                                       subs, entry.get("barreira", False))
     for item in entry.get("trocar_modelos", []):          # objeto do desenho com outro modelo oficial, por header da celula
         n = 0

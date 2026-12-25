@@ -64,35 +64,35 @@ def main(rom_path, estado, pasta):
         log.append((nome, ok)); print(f"{nome:28} {w} {extra} {'ok' if ok else 'FALHOU'}")
     F = lambda x, y: L.gba("Ferralia", x, y)
     # 1. porta fechada
-    v.ir(*F(49, 15), espera=40); advance(d, 3)
+    v.ir(*F(42, 16), espera=40); advance(d, 3)
     walk(d, ["UP"] * 3); d.wait(60)
     caixa = d.box_visible(); advance(d, 8); d.wait(60)
     w = d.where()
-    passo("1_ginasio_fechado", caixa and w[0] == FERRALIA and w[2] >= F(49, 13)[1])
-    # 2. Vessel pede ajuda (Vessel em 63,29 olhando para a esquerda: falar de 62,29)
-    d2 = F(62, 29)
+    passo("1_ginasio_fechado", caixa and w[0] == FERRALIA and w[2] >= F(42, 14)[1])
+    # 2. Vessel pede ajuda (Vessel em 59,41, na entrada do patio, olhando para a esquerda: falar de 58,41)
+    d2 = F(58, 41)
     walk(d, ["DOWN"] * 1)
     v.ir(*d2, espera=40)                                  # warp de novo: as flags da sessao sao do estado salvo
     advance(d, 3)
     passo("2_vessel_pede_ajuda", falar(d, "RIGHT")); advance(d, 12); d.wait(40)
-    # 3. recrutas: o 1 em 67,28 olha para a esquerda (visao 2); o 2 em 66,35 olha para cima (visao 2)
-    npcs = [F(63, 29), F(67, 28), F(66, 35)]
+    # 3. recrutas: o 1 em 69,44 olha para a esquerda (visao 2); o 2 em 63,41 olha para cima (visao 2)
+    npcs = [F(59, 41), F(69, 44), F(63, 41), F(67, 42)]
     vai = lambda alvo, tag: goto(d, rom, alvo, L.CELLS, (FERRALIA,), pasta, tag, fight_ok=True, avoid=npcs)
-    b1, _ = vai(F(65, 28), "recruta1")
+    b1, _ = vai(F(67, 44), "recruta1")
     b1 = b1 or encontro(d)
     passo("3a_recruta_1", b1 > 0 if isinstance(b1, int) else bool(b1))
     # o recruta 1 para ao lado do jogador; de frente para ele a tela de baixo mostra "TALK" e nao o menu, que o robo le
     # como fora do campo: um passo para baixo antes de seguir
     advance(d, 4); walk(d, ["DOWN", "DOWN"])
-    b2, _ = vai(F(66, 33), "recruta2")
+    b2, _ = vai(F(63, 40), "recruta2")
     b2 = b2 or encontro(d)
     passo("3b_recruta_2", b2 > 0 if isinstance(b2, int) else bool(b2))
-    # 4. Vessel agradece (falar de 62,29, olhando para a direita)
-    vai(F(62, 29), "vessel")
+    # 4. Vessel agradece (falar de 58,41, olhando para a direita)
+    vai(F(58, 41), "vessel")
     ok4 = falar(d, "RIGHT"); advance(d, 16); d.wait(90)
     passo("4_vessel_agradece", ok4)
-    # 5. a porta do ginasio abre: anda ate a frente da porta (o gatilho de 49,13 agora so termina) e entra
-    goto(d, rom, F(49, 14), L.CELLS, (FERRALIA,), pasta, "porta", fight_ok=False)
+    # 5. a porta do ginasio abre: anda ate a frente da porta (o gatilho de 42,14 agora so termina) e entra
+    goto(d, rom, F(42, 15), L.CELLS, (FERRALIA,), pasta, "porta", fight_ok=False)
     walk(d, ["UP"] * 3); d.wait(200)
     w = d.where()
     passo("5_ginasio_aberto", w is not None and w[0] == GINASIO)

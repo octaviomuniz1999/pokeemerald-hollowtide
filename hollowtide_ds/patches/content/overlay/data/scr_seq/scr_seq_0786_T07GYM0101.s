@@ -27,8 +27,9 @@
 // Hollowtide: ginasio do Nevard em Harvestvale (interior do ginasio da Erika). Falas do GBA (RustboroCity_Gym_Text_*).
 // Comportas (GBA: Palm065_Gate1-3): cada uma e uma roda na parede da estufa (bg_event no tile da roda, bloqueado,
 // falando de lado); ligar grava a flag e recarrega o mapa no mesmo ponto (warp), e o gancho HT_MapMatrix_Load troca o
-// bloco do ginasio pela flag (comportas.json). Ordem 1-2-3; a 2 pede o Josh (463) e a 3 o Tommy (507); com o Nevard
-// vencido, tudo aberto. Estufa nova (21/12, estufa_nevard.txt): rodas em (1,36), (19,24) e (1,12).
+// bloco do ginasio pela flag (comportas.json). Ordem 1-2-3; a 1 pede o Marc (471), a 2 o Josh (463) e a 3 o Tommy (507):
+// 3 lutas obrigatorias (diretor, 23/12). Comporta ja aberta num save antigo continua aberta; com o Nevard vencido, tudo
+// aberto. Estufa nova (21/12, estufa_nevard.txt): rodas em (1,36), (19,24) e (1,12).
 
 .data
 
@@ -106,6 +107,7 @@ scr_seq_T07GYM0101_003:
 	lockall
 	goto_if_set FLAG_HT_DEFEATED_NEVARD, _HT_GateOpen
 	goto_if_set FLAG_HT_NEVARD_GATE_1, _HT_GateOpen
+	goto_if_not_defeated 471, _HT_GateMarc
 	setflag FLAG_HT_NEVARD_GATE_1
 	play_se SEQ_SE_DP_SELECT
 	fade_screen 6, 1, 0, RGB_BLACK
@@ -114,6 +116,21 @@ scr_seq_T07GYM0101_003:
 	fade_screen 6, 1, 1, RGB_BLACK
 	wait_fade
 	npc_msg 7
+	goto _HT_GateEnd
+
+// comporta 1 sem o Marc. Num save de antes de 24/12 gravado dentro do ginasio, o CONTINUE traz o Marc no lugar antigo
+// (17,8), atras das tres comportas: recarrega o mapa no mesmo ponto, e ele aparece no corredor da entrada (10,38)
+_HT_GateMarc:
+	get_person_coords obj_T07GYM0101_picnicgirl_2, VAR_SPECIAL_x8004, VAR_SPECIAL_x8005
+	compare VAR_SPECIAL_x8005, 36
+	goto_if_ge _HT_GateMarcSay
+	fade_screen 6, 1, 0, RGB_BLACK
+	wait_fade
+	warp MAP_T07GYM0101, 0, 2, 36, DIR_WEST
+	fade_screen 6, 1, 1, RGB_BLACK
+	wait_fade
+_HT_GateMarcSay:
+	npc_msg 14
 	goto _HT_GateEnd
 
 // comporta 2 (roda em 19,24; o jogador em 18,24, virado para leste)

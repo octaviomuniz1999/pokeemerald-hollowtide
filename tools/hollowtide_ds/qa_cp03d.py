@@ -13,10 +13,13 @@ from ds_driver import DS
 from qa_cap1 import walk, goto, face, advance, starter_screen, fight, route2, GYM_CELLS, GYM_NPCS, GYM_MATRIX, BREEZEPORT
 CAP1 = "--cap1" in sys.argv                              # build de conteudo: segue pelo Nevard, a ponte e a Route 2
 
+from qa_liga3 import Flags
 from lunia_mundo import X0, Z0, CELLS, D, R1, HV, R2, gba
 BR = lambda x, y: gba("Brisa", x, y)
 DAWNMERE, ROUTE1, LAB, HARVESTVALE, GYM = 60, 33, 61, 67, 395
-NPCS = {D(23, 18), D(11, 24), D(23, 10),              # guia, vizinho, mirante (fora da colisao dos blocos)
+# (25/12) flag de "treinador vencido" (1360 + slot) de Liang, Mei Lan e Qin: o robo pode lutar com um no caminho do outro
+ROTA2 = [1360 + s for s in (488, 489, 490)]
+NPCS = {D(23, 18), D(11, 24), D(27, 10),              # guia, vizinho, mirante (fora da colisao dos blocos)
         R1(12, 6), R1(22, 25), R1(17, 39), R1(13, 24),  # andarilho, Kai, Min, Potion (Route 1)
         R1(21, 25), R1(18, 39),                          # Kai e Min depois de virem ate o jogador
         HV(11, 6), HV(7, 32),                            # fazendeiro e recruta (Harvestvale)
@@ -31,6 +34,7 @@ def main(rom, state, out):
     NPCS.update(BR(x, y) for x, y in NPCS_BR)            # NPCs de Breezeport (alguns andam: o robo recalcula)
     os.makedirs(out, exist_ok=True)
     d = DS(rom); d.load(state); d.wait(30)
+    fl = Flags(d)
     log = []
 
     def step(tag, extra=""):
@@ -149,11 +153,13 @@ def main(rom, state, out):
             d.press("DOWN", 16, 24)
         d.wait(80); step("29_route2_entrada", "esperado header 34 (R30) na Route 2 original")
         go(R2(16, 4), "r2", fight_ok=True); ler("30_placa_norte_r2")
+        antes = [fl(f) for f in ROTA2]
         nl = visao(R2(23, 13), "liang"); step("31_liang", f"batalhas: {nl}")
         go(R2(7, 27), "r2", fight_ok=True); ler("32_super_potion")
         nm2 = visao(R2(19, 27), "meilan"); step("33_mei_lan", f"batalhas: {nm2}")
         go(R2(14, 37), "r2", fight_ok=True); ler("34_porta_trancada")
         nq = visao(R2(18, 35), "qin"); step("35_qin", f"batalhas: {nq}")
+        venceu = [a is False and fl(f) is True for a, f in zip(antes, ROTA2)]; print("Route 2, vencidos:", antes, venceu)
         go(R2(17, 41), "r2", fight_ok=True); ler("36_placa_sul_r2")
         # Breezeport original (PalmBrisa): da Route 2 se desce a pe, sem guarita
         go(R2(19, 46), "r2", fight_ok=True)
@@ -197,7 +203,7 @@ def main(rom, state, out):
         checks.update({"Nevard": r["27_depois_do_nevard"] and r["27_depois_do_nevard"][0] == GYM,
                        "volta do ginasio": r["28_saida_do_ginasio"] == (HARVESTVALE, *HV(5, 22)),
                        "Route 2 a pe": r["29_route2_entrada"] and r["29_route2_entrada"][0] == 34,
-                       "Liang": nl >= 1, "Mei Lan": nm2 >= 1, "Qin": nq >= 1,
+                       "Liang": venceu[0], "Mei Lan": venceu[1], "Qin": venceu[2],
                        "Breezeport a pe": r["37_breezeport_entrada"] and r["37_breezeport_entrada"][0] == BREEZEPORT,
                        "teatro fechado": r["40_depois_do_teatro"] == (BREEZEPORT, *BR(47, 29)),
                        "saida oeste fechada": r["42_depois_da_saida_oeste"] == (BREEZEPORT, *BR(1, 33)),
