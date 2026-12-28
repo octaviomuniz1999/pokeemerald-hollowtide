@@ -43,12 +43,12 @@ Atualizado em 28/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   Dawnmere a Pillarton com o barranco oficial, guarda da Route 4 até a insígnia do Vessel e paredes invisíveis em volta dos
   prédios (519 -> cerca de 50). O diretor decidiu em 25/12 que o arco da entrada e os postes de Ferralia ficam como estão.
   Testes por partes; regressão completa ainda por fazer.
-- Cópia 28 (SHA-1 190345e2…), aprovada pelo testador: escurecimento no mar com Surf entre Breezeport, Passway e Tidemouth; morros da
+- Cópia 28 (SHA-1 190345e2…), aprovada pelo testador e entregue em 28/12: escurecimento no mar com Surf entre Breezeport, Passway e Tidemouth; morros da
   Route 7 à Route 12; Passway, trilha e cume com casa de portão nas duas pontas e boca de caverna; pessoas à vista antes da
   divisa (47 casos); nomes certos na tela "VS" e na tela de SAVE (32 interiores); pedras do mar atrás das casas de portão da
   Passway; 8 quinas de prédio reabertas; saves antigos da montanha e do mar abrem em lugar livre (versão no save).
 - Regressão: completa na j32 (75 testes); na cópia 28, que só difere na Passway, nas quinas, nos nomes e na rota de um teste, as
-  partes tocadas (21 testes), ainda rodando em 28/12. Na j32, 3 falhas de teste, não do jogo: rota velha no porto de Tidemouth
+  partes tocadas (21 testes), 21/21 ok em 28/12, e as falas nas divisas de novo, ok. Na j32, 3 falhas de teste, não do jogo: rota velha no porto de Tidemouth
   (corrigida), arquivos de apoio que faltavam no teste dos saves da montanha e uma fala em Horizon lida a mais (3 repetições ok).
 - Espera o diretor e o testador: 5 arbustos oficiais ao pé dos arcos da ilha da Liga (`mapas`), nos tiles fechados sem nada à vista, e a fresta de grama em x=222 na Passway.
 - Perguntas ao diretor: desenho do Teatro dos Ecos (sala única, cartaz com silhuetas, três holofotes); retrato da Cynthia do
