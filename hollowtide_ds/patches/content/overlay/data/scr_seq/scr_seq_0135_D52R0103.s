@@ -88,7 +88,7 @@ _HT_SemParceiro:
 	setvar VAR_HT_EPILOGUE, 2
 	fade_screen 6, 1, 0, RGB_BLACK
 	wait_fade
-	warp MAP_T31, 0, 121, 274, DIR_NORTH
+	warp MAP_T31, 0, 121, 267, DIR_NORTH
 	fade_screen 6, 1, 1, RGB_BLACK
 	wait_fade
 	releaseall

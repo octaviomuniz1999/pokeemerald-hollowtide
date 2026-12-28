@@ -21,7 +21,7 @@ from hgss_catalog import HDR
 from land_data import Land
 from matrix import Matrix
 import lunia_mundo as L
-import nsbmd, nsbtx
+import mar, nsbmd, nsbtx
 
 OESTE_LESTE, NORTE, SUL = 9, 10, 7                            # alcance da camera a partir do jogador, em tiles
 AGUA = range(0x10, 0x1A)
@@ -41,6 +41,25 @@ def caixa(b):
     return f(x), f(x + w), f(y + h), f(z), f(z + d)
 
 
+def fundo(b):
+    """min(z - altura) do modelo, em tiles: quanto ao sul ele comeca a aparecer. Sai dos vertices, porque o cume do telhado fica no
+    meio da casa e nao no fundo da caixa (a casa de portao da Passway, 25/12: caixa -9,4, vertices -7,0); se os vertices nao
+    refazem a caixa (modelo com matrizes proprias), vale a caixa."""
+    x0, x1, y1, z0, z1 = caixa(b)
+    i = b.find(b"MDL0")
+    m = i + struct.unpack("<I", nsbmd.read_dict(b, i + 8)[1][0])[0]
+    formas = m + struct.unpack_from("<I", b, m + 12)[0]
+    f = struct.unpack_from("<i", b, m + 28)[0] / 4096 / 4096 / 16
+    vs = []
+    for d in nsbmd.read_dict(b, formas)[1]:
+        h = formas + struct.unpack("<I", d)[0]
+        ofs, n = struct.unpack_from("<II", b, h + 8)
+        vs += [(x * f, y * f, z * f) for p in nsbmd.polygons(nsbmd.decode_dl(b[h + ofs:h + ofs + n])) for x, y, z, *_ in p["v"]]
+    X, Y, Z = zip(*vs)
+    igual = all(abs(p - q) < 0.15 for p, q in zip((min(X), max(X), max(Y), min(Z), max(Z)), (x0, x1, y1, z0, z1)))
+    return min(z - y for _, y, z in vs) if igual else z0 - y1
+
+
 class Mundo:
     def __init__(self, rom_path):
         r = ndspy.rom.NintendoDSRom.fromFile(rom_path)
@@ -53,6 +72,7 @@ class Mundo:
         self.m = Matrix(N("a/0/4/1")[0])
         lands = N("a/0/6/5")
         self.hdr, self.perm, self.objs, self.blocos, self._mat = {}, {}, [], {}, {}
+        self.alturas, self.portas = [], set()                 # altura (tiles) de cada construcao de objs; tiles de porta de casa
         caixas = {}
         for c in L.CELLS:
             k = c[1] * self.m.w + c[0]
@@ -60,6 +80,8 @@ class Mundo:
             self.hdr[c] = self.m.headers[k]
             self.blocos[c] = ld.rest[:ld.sizes[2]]
             for i, p in enumerate(ld.perms):
+                if p & 0xFF == 0x69:
+                    self.portas.add((c[0] * 32 + i % 32, c[1] * 32 + i // 32))
                 if not p & 0x8000:
                     self.perm[(c[0] * 32 + i % 32, c[1] * 32 + i // 32)] = p & 0xFF
             for o in ld.objs:
@@ -67,12 +89,21 @@ class Mundo:
                 if md not in caixas:
                     caixas[md] = caixa(bytes(self.bm[md]))
                 self.objs.append((md, c[0] * 32 + x, c[1] * 32 + z, caixas[md]))
+                self.alturas.append(y)
 
     def area(self, header):
         return self._h[self._b + 24 * header + 1]
 
     def lista(self, header):
-        return struct.unpack_from("<H", self.areas[self.area(header)])[0]
+        return self.lista_da_area(self.area(header))
+
+    def lista_da_area(self, area):
+        return struct.unpack_from("<H", self.areas[area])[0]
+
+    def area_em(self, t):
+        """Area que o jogo monta com o jogador no tile: a do header, menos na agua que o gancho do mar troca (mar.py)."""
+        h = self.header(t)
+        return mar.area_do_tile(h, t[0], t[1], self.area(h))
 
     def modelos(self, lista):
         f = self.listas[lista]
@@ -163,7 +194,7 @@ def main(rom_path):
         vis = m.visiveis(q)
         print(f"\nregiao de {len(q)} tiles: {', '.join(k for k, _ in collections.Counter(map(lugar, q)).most_common())}")
         print(f"  {len(vis)} modelos visiveis, {m.bytes_modelos(vis)} bytes: {sorted(vis)}")
-        for k, n in collections.Counter(m.lista(m.header(t)) for t in q).most_common():
+        for k, n in collections.Counter(m.lista_da_area(m.area_em(t)) for t in q).most_common():
             l = set(m.modelos(k))
             print(f"  lista {k} ({n} tiles, {len(l)} modelos, {m.bytes_modelos(l)} bytes, texturas {len(m.tex[k])}): "
                   f"faltam {sorted(set(vis) - l)}; sobram {sorted(l - set(vis))}")

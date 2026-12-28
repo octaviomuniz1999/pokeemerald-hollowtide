@@ -9,17 +9,25 @@
 +arm9 HT_CheckFlag966 02066800 3
 --- /dev/null
 +++ b/src/ht_ferralia.c
-@@ -0,0 +1,43 @@
+@@ -0,0 +1,120 @@
 +#include "config.h"
 +#include "types.h"
 +#include "save.h"
 +
-+// Hollowtide (24/12, Ferralia nova): save gravado nas ruas da cidade antiga abre na frente do Centro Pokemon novo.
++// Hollowtide: saves de versoes antigas dos mapas. Tudo num lugar so: o CONTINUE (HT_CheckFlag966).
++//
++// 1. (24/12, Ferralia nova) save gravado nas ruas da cidade antiga abre na frente do Centro Pokemon novo.
 +// Substitui CheckFlag966 (0x02066800), que so o CONTINUE chama, antes de restaurar o save. Com a flag 966 o jogo usa o
 +// caminho dele do fim dos creditos: vai para o dynamicWarp e cria do zero o jogador, o seguidor e os NPCs do mapa.
 +// Cidade antiga: mapa 76, x 25-96, z 92-155 (hoje mata). A nova comeca em (160, 448): as duas areas nao se tocam.
 +// Os outros lugares guardados no save (entrada, anterior, saida especial) tambem trocam: quem salvou dentro de um
 +// predio sai pela porta nova (warp por numero), mas eles ainda guardariam a rua antiga.
++//
++// 2. (25/12) versao dos mapas no save: VAR_HT_SAVE_VERSION. 0 = save de antes de 25/12. A montagem do campo (src/ht_mar.c)
++// grava a versao atual, e o CONTINUE compara antes disso: jogo novo e save ja aberto uma vez ficam em dia. Quando um mapa mudar
++// de lugar, some 1 em HT_SAVE_VERSION e ponha as linhas em sMoves com esse numero: valem para todo save de versao menor.
++// Se o jogador esta numa delas, abre no destino; se ela so esta guardada (a porta por onde entrou num predio), o lugar anda
++// junto com o mapa, e a saida (warp por numero) e a corda caem na porta de agora.
 +
 +struct HT_Location {    // Location do HGSS: mapa, warp (-1 = usa x e z), x, z, lado (1 = para baixo)
 +    s32 mapId, warpId, x, z, dir;
@@ -30,11 +38,77 @@
 +#define HT_N_LOCATIONS    5     // atual, entrada, anterior, dynamicWarp, specialSpawn (inicio do LocalFieldData)
 +#define HT_DYNAMIC_WARP   3
 +
++#define HT_VAR_SAVE_VERSION 0x411C  // VAR_HT_SAVE_VERSION (VAR_UNK_411C, hollowtide_flags.inc)
++#define HT_SAVE_VERSION     2
++
++struct HT_MapMove {
++    u16 version;                    // a versao que mudou o mapa
++    u16 mapId, x0, z0, x1, z1;      // onde o save antigo esta
++    s16 dz;                         // quanto o mapa andou
++    u16 toMap, toX, toZ;            // onde o CONTINUE abre
++};
++
++#define HT_MAP_STORM_TRAIL 32
++#define HT_MAP_STORM_RIDGE 90       // crista e cume
++#define HT_MAP_PASSWAY     422
++#define HT_STORM_BORDER_Z  320      // dali para baixo o header e o da trilha
++
++static const struct HT_MapMove sMoves[] = {
++    // montanha 7 linhas ao norte e relevo novo: o pe da trilha
++    { 1, HT_MAP_STORM_TRAIL, 0, 0, 0xFFFF, 0xFFFF, -7, HT_MAP_STORM_TRAIL, 122, 372 },
++    { 1, HT_MAP_STORM_RIDGE, 0, 0, 0xFFFF, 0xFFFF, -7, HT_MAP_STORM_TRAIL, 122, 372 },
++    // debaixo da casa de portao nova, no alto da escada da Passway: a frente da porta
++    { 1, HT_MAP_PASSWAY, 237, 204, 242, 209, 0, HT_MAP_PASSWAY, 239, 210 },
++    // (25/12) surfando atras do telhado dela, onde agora ha pedras do mar dos quatro lados: em terra, na frente da porta
++    { 2, HT_MAP_PASSWAY, 237, 197, 241, 199, 0, HT_MAP_PASSWAY, 239, 210 },
++    { 2, HT_MAP_PASSWAY, 242, 199, 242, 199, 0, HT_MAP_PASSWAY, 239, 210 },
++    { 2, HT_MAP_PASSWAY, 240, 196, 240, 196, 0, HT_MAP_PASSWAY, 239, 210 },
++    // (28/12) o mesmo atras do telhado da casa de portao leste: em terra, na frente dela
++    { 2, HT_MAP_PASSWAY, 259, 215, 260, 215, 0, HT_MAP_PASSWAY, 255, 222 },
++    { 2, HT_MAP_PASSWAY, 262, 215, 262, 215, 0, HT_MAP_PASSWAY, 255, 222 },
++};
++
++void HT_MarkSaveVersion(void)
++{
++    SetScriptVar(HT_VAR_SAVE_VERSION, HT_SAVE_VERSION);
++}
++
++static const struct HT_MapMove *HT_FindMove(const struct HT_Location *loc, u32 version)
++{
++    for (u32 i = 0; i < NELEMS(sMoves); i++) {
++        const struct HT_MapMove *m = &sMoves[i];
++        if (version < m->version && loc->mapId == m->mapId && loc->x >= m->x0 && loc->x <= m->x1 && loc->z >= m->z0 && loc->z <= m->z1)
++            return m;
++    }
++    return NULL;
++}
++
++// abre: FALSE se o CONTINUE ja vai para outro lugar (fim dos creditos, Ferralia antiga); os guardados andam do mesmo jeito
++static BOOL HT_MoveOldSave(struct HT_Location *loc, BOOL abre)
++{
++    u32 version = GetScriptVar(HT_VAR_SAVE_VERSION);
++    const struct HT_MapMove *m = HT_FindMove(&loc[0], version);
++
++    for (int i = 1; i < HT_N_LOCATIONS; i++) {
++        const struct HT_MapMove *g = HT_FindMove(&loc[i], version);
++        if (g != NULL) {
++            loc[i].z += g->dz;
++            if (loc[i].mapId == HT_MAP_STORM_RIDGE && loc[i].z >= HT_STORM_BORDER_Z)
++                loc[i].mapId = HT_MAP_STORM_TRAIL;
++        }
++    }
++    if (m == NULL || !abre)
++        return FALSE;
++    loc[0] = (struct HT_Location){ m->toMap, -1, m->toX, m->toZ, 1 };
++    loc[HT_DYNAMIC_WARP] = loc[0];
++    return TRUE;
++}
++
 +static BOOL HT_IsOldFerralia(const struct HT_Location *loc)
 +{
-+    // (25/12) e a fileira fechada atras do trem, (72 a 79, 31) da cidade: de la nao se sai andando
++    // (25/12) e a fileira fechada atras do trem, (69 a 79, 31) da cidade: de la nao se sai andando
 +    return loc->mapId == HT_MAP_FERRALIA
-+        && (loc->x < 160 || loc->z < 448 || (loc->z == 479 && loc->x >= 232 && loc->x <= 239));
++        && (loc->x < 160 || loc->z < 448 || (loc->z == 479 && loc->x >= 229 && loc->x <= 239));
 +}
 +
 +BOOL LONG_CALL HT_CheckFlag966(SCRIPT_STATE *flags)
@@ -51,5 +125,8 @@
 +        if (HT_IsOldFerralia(&loc[i]))
 +            loc[i] = center;
 +    }
++    if (HT_MoveOldSave(loc, !ret))
++        ret = TRUE;
++    HT_MarkSaveVersion();
 +    return ret;
 +}

@@ -1997,6 +1997,13 @@
    "_por_que": "Passway Village original (02/12): fala do GBA no script da zona MAP_R16R0301 (overlay 0208); banco da Route 16, inalcancavel (o cabecalho aponta para ele pelo 0750) (a escada do guardiao, fechada)"
   }
  },
+ "402": {
+  "_": "Casa de portao entre a Passway e a Storm Trail (MAP_R43R0101; overlay 0255), aberta so no pos-jogo; no HGSS era a do Lake of Rage",
+  "0": "The summit trail is open, but the storm\\nhasn’t let up.\\rThere’s a cabin on the ridge.\\nRest there if you need to.",
+  "_0_por_que": "25/12: texto proprio, curto; a tempestade no cume (Palm181_Watcher/Guardian), a trilha aberta (477, 3) e a cabana da Joy na crista (636, 1)",
+  "1": "The sky over the summit is clear again.\\nEnjoy the climb!",
+  "_1_por_que": "25/12: texto proprio; depois do epilogo (VAR_HT_EPILOGUE >= 3), quando a tempestade passa (0790)"
+ },
  "477": {
   "_": "Centro de Passway (T05PC0101, o de Lavender) = FallarborTown_PokemonCenter_1F no GBA",
   "0": {

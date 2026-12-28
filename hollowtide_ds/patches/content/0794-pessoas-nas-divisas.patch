@@ -1,0 +1,1204 @@
+Hollowtide (24/12): pessoas e itens nas divisas de zona. GERADO por tools/hollowtide_ds/divisas.py --gera.
+copia em <- original (id, lugar, flag que esconde)
+  MAP_R06 <- MAP_R11 1 SPRITE_GSOLDMAN1 (84,405) -
+  MAP_R06 <- MAP_R11 4 SPRITE_WOMAN2 (100,410) -
+  MAP_R06 <- MAP_R11 8 SPRITE_MAN1 (114,405) -
+  MAP_R06 <- MAP_R12 5 SPRITE_CAMPBOY_2 (59,463) -
+  MAP_R06 <- MAP_R12 21 SPRITE_MONSTARBALL (63,468) FLAG_HIDE_ITEMBALL_D11R0104_BIG_PEARL
+  MAP_R06 <- MAP_T06 5 SPRITE_WORKMAN (91,485) FLAG_GOT_TM47_FROM_ROUTE_28_CELEBRITY
+  MAP_R07 <- MAP_R16R0301 0 SPRITE_GSMAN2 (241,213) -
+  MAP_R07 <- MAP_R16R0301 1 SPRITE_GSOLDMAN1 (225,213) -
+  MAP_R07 <- MAP_R16R0301 2 SPRITE_CAMPBOY (243,223) -
+  MAP_R07 <- MAP_R16R0301 3 SPRITE_MOUNT_2 (252,223) -
+  MAP_R07 <- MAP_R16R0301 4 SPRITE_WOMAN2 (251,214) -
+  MAP_R09 <- MAP_R24 0 SPRITE_ITAKO (256,345) -
+  MAP_R09 <- MAP_R24 1 SPRITE_MYSTERY_2 (240,354) -
+  MAP_R09 <- MAP_R24 2 SPRITE_MOUNT_2 (255,358) -
+  MAP_R09 <- MAP_R24 4 SPRITE_MONSTARBALL (237,359) FLAG_HIDE_ITEMBALL_R44_ULTRA_BALL
+  MAP_R09 <- MAP_R24 5 SPRITE_MONSTARBALL (226,358) FLAG_HIDE_ITEMBALL_R09_FULL_RESTORE
+  MAP_R09 <- MAP_T07 5 SPRITE_GSGIRL1 (201,315) -
+  MAP_R09 <- MAP_T07 7 SPRITE_GSMAN2 (224,315) -
+  MAP_R11 <- MAP_R06 8 SPRITE_GSMIDDLEMAN1 (89,420) FLAG_GOT_TM03_FROM_MISTY
+  MAP_R11 <- MAP_R25 1 SPRITE_GSGIRL1 (130,403) -
+  MAP_R11 <- MAP_R25 16 SPRITE_MONSTARBALL (128,415) FLAG_HIDE_ITEMBALL_R09_LIGHT_CLAY
+  MAP_R24 <- MAP_R09 2 SPRITE_PICNICGIRL_2 (220,373) -
+  MAP_R24 <- MAP_R09 3 SPRITE_MAN5 (225,342) -
+  MAP_R24 <- MAP_R09 19 SPRITE_MONSTARBALL (249,350) FLAG_HIDE_ITEMBALL_R44_MAX_REPEL
+  MAP_R25 <- MAP_T04 14 SPRITE_WOMAN5 (167,403) -
+  MAP_R29 <- MAP_T20 6 SPRITE_GSMIDDLEMAN1 (89,31) -
+  MAP_R29 <- MAP_T21 0 SPRITE_GSOLDMAN1 (108,97) -
+  MAP_R30 <- MAP_T26 11 SPRITE_GSBOY2 (118,163) -
+  MAP_R34 <- MAP_T06 3 SPRITE_GSMAN1 (72,502) -
+  MAP_T04 <- MAP_R09 2 SPRITE_PICNICGIRL_2 (220,373) -
+  MAP_T04 <- MAP_R25 2 SPRITE_ITAKO (154,402) -
+  MAP_T06 <- MAP_R06 0 SPRITE_FISHING_2 (89,473) -
+  MAP_T06 <- MAP_R34 2 SPRITE_MIDDLEWOMAN1 (60,493) -
+  MAP_T07 <- MAP_R07 1 SPRITE_MOUNT_2 (245,277) -
+  MAP_T07 <- MAP_R09 18 SPRITE_GSWOMAN1 (204,322) -
+  MAP_T09 <- MAP_W19 2 SPRITE_GSSWIMMERW (258,124) -
+  MAP_T09 <- MAP_W19 18 SPRITE_MONSTARBALL (243,118) FLAG_HIDE_ITEMBALL_R12_CALCIUM
+  MAP_T11 <- MAP_R10 5 SPRITE_GSMAN2 (218,48) -
+  MAP_T11 <- MAP_W19 0 SPRITE_GSGIRL1 (249,102) -
+  MAP_T11 <- MAP_W19 17 SPRITE_MONSTARBALL (242,97) FLAG_HIDE_ITEMBALL_W19_TM55
+  MAP_T11 <- MAP_W19 19 SPRITE_MONSTARBALL (262,98) FLAG_HIDE_ITEMBALL_R12_YELLOW_FLUTE
+  MAP_T26 <- MAP_R30 1 SPRITE_GSGIRL2 (113,155) -
+  MAP_T26 <- MAP_R30 10 SPRITE_MONSTARBALL (104,154) FLAG_HIDE_ITEMBALL_R30_POTION
+  MAP_T31 <- MAP_R28 7 SPRITE_MONSTARBALL (130,323) FLAG_HIDE_ITEMBALL_D17R0104_PP_UP (no lugar da posta a mao)
+  MAP_W19 <- MAP_T11 10 SPRITE_SEAMAN_2 (257,94) -
+  MAP_W21 <- MAP_T09 7 SPRITE_GSOLDWOMAN1 (232,165) -
+  MAP_R16R0301 <- MAP_R07 7 SPRITE_GSBOY1 (236,225) -
+--- a/data/eventdata/zone_event/011_R06.json
++++ b/data/eventdata/zone_event/011_R06.json
+@@ -204,6 +204,108 @@
+       "x": 89,
+       "z": 420,
+       "y": 0
++    },
++    {
++      "id": 1,
++      "graphics_id": "SPRITE_GSOLDMAN1",
++      "movement_type": 17,
++      "trainer_type": 0,
++      "hidden_flag": 19,
++      "script": 65535,
++      "initial_dir": 3,
++      "param0": 0,
++      "param1": 2,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 84,
++      "z": 405,
++      "y": 0
++    },
++    {
++      "id": 4,
++      "graphics_id": "SPRITE_WOMAN2",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": 19,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 3,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 100,
++      "z": 410,
++      "y": 0
++    },
++    {
++      "id": 8,
++      "graphics_id": "SPRITE_MAN1",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 19,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 5,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 114,
++      "z": 405,
++      "y": 0
++    },
++    {
++      "id": 5,
++      "graphics_id": "SPRITE_CAMPBOY_2",
++      "movement_type": 17,
++      "trainer_type": 0,
++      "hidden_flag": 20,
++      "script": 65535,
++      "initial_dir": 3,
++      "param0": 0,
++      "param1": 3416,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 59,
++      "z": 463,
++      "y": 0
++    },
++    {
++      "id": 21,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": 20,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 7226,
++      "param2": 1254,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 63,
++      "z": 468,
++      "y": 0
++    },
++    {
++      "id": 5,
++      "graphics_id": "SPRITE_WORKMAN",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 54,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 13,
++      "param2": 311,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 91,
++      "z": 485,
++      "y": 0
+     }
+   ],
+   "warp_events": [
+--- a/data/eventdata/zone_event/012_R07.json
++++ b/data/eventdata/zone_event/012_R07.json
+@@ -170,6 +170,91 @@
+       "movement_range_z": 0,
+       "x": 236,
+       "z": 225,
++      "y": 0
++    },
++    {
++      "id": 0,
++      "graphics_id": "SPRITE_GSMAN2",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 422,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 1,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 241,
++      "z": 213,
++      "y": 0
++    },
++    {
++      "id": 1,
++      "graphics_id": "SPRITE_GSOLDMAN1",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": 422,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 2,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 225,
++      "z": 213,
++      "y": 0
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_CAMPBOY",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 422,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 3,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 243,
++      "z": 223,
++      "y": 0
++    },
++    {
++      "id": 3,
++      "graphics_id": "SPRITE_MOUNT_2",
++      "movement_type": 17,
++      "trainer_type": 0,
++      "hidden_flag": 422,
++      "script": 65535,
++      "initial_dir": 3,
++      "param0": 0,
++      "param1": 4,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 252,
++      "z": 223,
++      "y": 0
++    },
++    {
++      "id": 4,
++      "graphics_id": "SPRITE_WOMAN2",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": 422,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 5,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 251,
++      "z": 214,
+       "y": 0
+     }
+   ],
+--- a/data/eventdata/zone_event/014_R09.json
++++ b/data/eventdata/zone_event/014_R09.json
+@@ -383,6 +383,125 @@
+       "x": 249,
+       "z": 350,
+       "y": 0
++    },
++    {
++      "id": 0,
++      "graphics_id": "SPRITE_ITAKO",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": 28,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 3478,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 256,
++      "z": 345,
++      "y": 196608
++    },
++    {
++      "id": 1,
++      "graphics_id": "SPRITE_MYSTERY_2",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 28,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 3424,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 240,
++      "z": 354,
++      "y": 196608
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_MOUNT_2",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 28,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 3433,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 255,
++      "z": 358,
++      "y": 196608
++    },
++    {
++      "id": 4,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": 28,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 7148,
++      "param2": 1203,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 237,
++      "z": 359,
++      "y": 0
++    },
++    {
++      "id": 5,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": 28,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 7201,
++      "param2": 1302,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 226,
++      "z": 358,
++      "y": 0
++    },
++    {
++      "id": 5,
++      "graphics_id": "SPRITE_GSGIRL1",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 55,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 6,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 201,
++      "z": 315,
++      "y": 0
++    },
++    {
++      "id": 7,
++      "graphics_id": "SPRITE_GSMAN2",
++      "movement_type": 14,
++      "trainer_type": 0,
++      "hidden_flag": 55,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 8,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 224,
++      "z": 315,
++      "y": 0
+     }
+   ],
+   "coord_events": [],
+--- a/data/eventdata/zone_event/016_R11.json
++++ b/data/eventdata/zone_event/016_R11.json
+@@ -236,6 +236,57 @@
+       "movement_range_z": 0,
+       "x": 1355,
+       "z": 304,
++      "y": 0
++    },
++    {
++      "id": 8,
++      "graphics_id": "SPRITE_GSMIDDLEMAN1",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 14,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 3,
++      "param2": 384,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 89,
++      "z": 420,
++      "y": 0
++    },
++    {
++      "id": 1,
++      "graphics_id": "SPRITE_GSGIRL1",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 29,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 3477,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 130,
++      "z": 403,
++      "y": 0
++    },
++    {
++      "id": 16,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": 29,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 7202,
++      "param2": 1303,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 128,
++      "z": 415,
+       "y": 0
+     }
+   ],
+--- a/data/eventdata/zone_event/025_R24.json
++++ b/data/eventdata/zone_event/025_R24.json
+@@ -103,6 +103,57 @@
+       "x": 226,
+       "z": 358,
+       "y": 0
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_PICNICGIRL_2",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 17,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 3414,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 220,
++      "z": 373,
++      "y": 0
++    },
++    {
++      "id": 3,
++      "graphics_id": "SPRITE_MAN5",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 17,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 3417,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 225,
++      "z": 342,
++      "y": 0
++    },
++    {
++      "id": 19,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": 17,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 7146,
++      "param2": 1201,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 249,
++      "z": 350,
++      "y": 0
+     }
+   ],
+   "coord_events": [],
+--- a/data/eventdata/zone_event/026_R25.json
++++ b/data/eventdata/zone_event/026_R25.json
+@@ -300,6 +300,23 @@
+       "x": 128,
+       "z": 415,
+       "y": 0
++    },
++    {
++      "id": 14,
++      "graphics_id": "SPRITE_WOMAN5",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 52,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 3495,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 167,
++      "z": 403,
++      "y": 0
+     }
+   ],
+   "warp_events": [],
+--- a/data/eventdata/zone_event/030_R29.json
++++ b/data/eventdata/zone_event/030_R29.json
+@@ -104,6 +104,40 @@
+       "x": 133,
+       "z": 84,
+       "y": 0
++    },
++    {
++      "id": 6,
++      "graphics_id": "SPRITE_GSMIDDLEMAN1",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 60,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 18,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 89,
++      "z": 31,
++      "y": 0
++    },
++    {
++      "id": 0,
++      "graphics_id": "SPRITE_GSOLDMAN1",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 67,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 1,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 108,
++      "z": 97,
++      "y": 0
+     }
+   ],
+   "warp_events": [],
+--- a/data/eventdata/zone_event/031_R30.json
++++ b/data/eventdata/zone_event/031_R30.json
+@@ -62,6 +62,23 @@
+       "x": 104,
+       "z": 154,
+       "y": 0
++    },
++    {
++      "id": 11,
++      "graphics_id": "SPRITE_GSBOY2",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 77,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 3489,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 118,
++      "z": 163,
++      "y": 0
+     }
+   ],
+   "warp_events": [],
+--- a/data/eventdata/zone_event/035_R34.json
++++ b/data/eventdata/zone_event/035_R34.json
+@@ -316,6 +316,23 @@
+       "x": 29,
+       "z": 503,
+       "y": 0
++    },
++    {
++      "id": 3,
++      "graphics_id": "SPRITE_GSMAN1",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 54,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 5,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 72,
++      "z": 502,
++      "y": 0
+     }
+   ],
+   "warp_events": [
+--- a/data/eventdata/zone_event/049_T04.json
++++ b/data/eventdata/zone_event/049_T04.json
+@@ -322,6 +322,40 @@
+       "movement_range_z": 0,
+       "x": 172,
+       "z": 388,
++      "y": 0
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_PICNICGIRL_2",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 17,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 3414,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 220,
++      "z": 373,
++      "y": 0
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_ITAKO",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 29,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 3501,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 154,
++      "z": 402,
+       "y": 0
+     }
+   ],
+--- a/data/eventdata/zone_event/051_T06.json
++++ b/data/eventdata/zone_event/051_T06.json
+@@ -381,6 +381,40 @@
+       "movement_range_z": 1,
+       "x": 1298,
+       "z": 311,
++      "y": 0
++    },
++    {
++      "id": 0,
++      "graphics_id": "SPRITE_FISHING_2",
++      "movement_type": 17,
++      "trainer_type": 0,
++      "hidden_flag": 14,
++      "script": 65535,
++      "initial_dir": 3,
++      "param0": 0,
++      "param1": 3511,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 89,
++      "z": 473,
++      "y": 0
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_MIDDLEWOMAN1",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 38,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 3411,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 60,
++      "z": 493,
+       "y": 0
+     }
+   ],
+--- a/data/eventdata/zone_event/052_T07.json
++++ b/data/eventdata/zone_event/052_T07.json
+@@ -264,6 +264,40 @@
+       "movement_range_z": 0,
+       "x": 1200,
+       "z": 256,
++      "y": 0
++    },
++    {
++      "id": 1,
++      "graphics_id": "SPRITE_MOUNT_2",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 15,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 3399,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 245,
++      "z": 277,
++      "y": 0
++    },
++    {
++      "id": 18,
++      "graphics_id": "SPRITE_GSWOMAN1",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 17,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 4,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 204,
++      "z": 322,
+       "y": 0
+     }
+   ],
+--- a/data/eventdata/zone_event/054_T09.json
++++ b/data/eventdata/zone_event/054_T09.json
+@@ -186,6 +186,40 @@
+       "movement_range_z": 0,
+       "x": 232,
+       "z": 165,
++      "y": 0
++    },
++    {
++      "id": 2,
++      "graphics_id": "SPRITE_GSSWIMMERW",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 91,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 3426,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 258,
++      "z": 124,
++      "y": 0
++    },
++    {
++      "id": 18,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": 91,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 7207,
++      "param2": 1228,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 243,
++      "z": 118,
+       "y": 0
+     }
+   ],
+--- a/data/eventdata/zone_event/056_T11.json
++++ b/data/eventdata/zone_event/056_T11.json
+@@ -253,6 +253,74 @@
+       "movement_range_z": 0,
+       "x": 257,
+       "z": 94,
++      "y": 0
++    },
++    {
++      "id": 5,
++      "graphics_id": "SPRITE_GSMAN2",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 18,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 3434,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 218,
++      "z": 48,
++      "y": 0
++    },
++    {
++      "id": 0,
++      "graphics_id": "SPRITE_GSGIRL1",
++      "movement_type": 17,
++      "trainer_type": 0,
++      "hidden_flag": 91,
++      "script": 65535,
++      "initial_dir": 3,
++      "param0": 0,
++      "param1": 3452,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 249,
++      "z": 102,
++      "y": 0
++    },
++    {
++      "id": 17,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": 91,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 7229,
++      "param2": 1199,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 242,
++      "z": 97,
++      "y": 0
++    },
++    {
++      "id": 19,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": 91,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 7208,
++      "param2": 1229,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 262,
++      "z": 98,
+       "y": 0
+     }
+   ],
+--- a/data/eventdata/zone_event/074_T26.json
++++ b/data/eventdata/zone_event/074_T26.json
+@@ -294,6 +294,40 @@
+       "movement_range_z": 0,
+       "x": 118,
+       "z": 163,
++      "y": 0
++    },
++    {
++      "id": 1,
++      "graphics_id": "SPRITE_GSGIRL2",
++      "movement_type": 17,
++      "trainer_type": 0,
++      "hidden_flag": 34,
++      "script": 65535,
++      "initial_dir": 3,
++      "param0": 0,
++      "param1": 3488,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 113,
++      "z": 155,
++      "y": 0
++    },
++    {
++      "id": 10,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": 34,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 7002,
++      "param2": 1088,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 104,
++      "z": 154,
+       "y": 0
+     }
+   ],
+--- a/data/eventdata/zone_event/087_T31.json
++++ b/data/eventdata/zone_event/087_T31.json
+@@ -80,23 +80,6 @@
+       "y": 0
+     },
+     {
+-      "id": 3,
+-      "graphics_id": "SPRITE_MONSTARBALL",
+-      "movement_type": 0,
+-      "trainer_type": 0,
+-      "hidden_flag": "FLAG_HIDE_ITEMBALL_D17R0104_PP_UP",
+-      "script": "std_itemball_d01r0101_pp_max",
+-      "initial_dir": 0,
+-      "param0": 0,
+-      "param1": 0,
+-      "param2": 0,
+-      "movement_range_x": 0,
+-      "movement_range_z": 0,
+-      "x": 130,
+-      "z": 323,
+-      "y": 0
+-    },
+-    {
+       "id": 4,
+       "graphics_id": "SPRITE_MONSTARBALL",
+       "movement_type": 0,
+@@ -179,6 +162,23 @@
+       "movement_range_z": 0,
+       "x": 122,
+       "z": 274,
++      "y": 0
++    },
++    {
++      "id": 7,
++      "graphics_id": "SPRITE_MONSTARBALL",
++      "movement_type": 0,
++      "trainer_type": 0,
++      "hidden_flag": 32,
++      "script": 65535,
++      "initial_dir": 0,
++      "param0": 0,
++      "param1": 7189,
++      "param2": 1151,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 130,
++      "z": 323,
+       "y": 0
+     }
+   ],
+--- a/data/eventdata/zone_event/088_W19.json
++++ b/data/eventdata/zone_event/088_W19.json
+@@ -351,6 +351,23 @@
+       "x": 262,
+       "z": 98,
+       "y": 0
++    },
++    {
++      "id": 10,
++      "graphics_id": "SPRITE_SEAMAN_2",
++      "movement_type": 16,
++      "trainer_type": 0,
++      "hidden_flag": 59,
++      "script": 65535,
++      "initial_dir": 2,
++      "param0": 0,
++      "param1": 3430,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 257,
++      "z": 94,
++      "y": 0
+     }
+   ],
+   "warp_events": [],
+--- a/data/eventdata/zone_event/090_W21.json
++++ b/data/eventdata/zone_event/090_W21.json
+@@ -307,6 +307,23 @@
+       "movement_range_z": 0,
+       "x": 197,
+       "z": 171,
++      "y": 0
++    },
++    {
++      "id": 7,
++      "graphics_id": "SPRITE_GSOLDWOMAN1",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 57,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 8,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 232,
++      "z": 165,
+       "y": 0
+     }
+   ],
+--- a/data/eventdata/zone_event/377_R16R0301.json
++++ b/data/eventdata/zone_event/377_R16R0301.json
+@@ -86,6 +86,23 @@
+       "x": 251,
+       "z": 214,
+       "y": 0
++    },
++    {
++      "id": 7,
++      "graphics_id": "SPRITE_GSBOY1",
++      "movement_type": 15,
++      "trainer_type": 0,
++      "hidden_flag": 15,
++      "script": 65535,
++      "initial_dir": 1,
++      "param0": 0,
++      "param1": 6,
++      "param2": 0,
++      "movement_range_x": 0,
++      "movement_range_z": 0,
++      "x": 236,
++      "z": 225,
++      "y": 0
+     }
+   ],
+   "warp_events": [
+--- a/hooks
++++ b/hooks
+@@ -686,3 +686,10 @@
+ # Hollowtide (tela "VS"): o nome e o do treinador da luta, nao o do lider do HeartGold gravado no efeito (src/ht_vs.c)
+ 0115 HT_VsTrainerName 0225F158 2
+ 0117 HT_VsTrainerName 0225F470 2
++
++# Hollowtide (pessoas nas divisas de zona): copias com flag de sumico, treinador e fala (src/ht_divisas.c)
++arm9 HT_CreateZoneObjects 0205EA08 1
++arm9 HT_CopyToOriginal 0205F014 3
++arm9 HT_OriginalToCopy 0205F058 3
++arm9 HT_EventSet_Script 0203FE74 3
++arm9 HT_LoadZoneScripts 0204018C 2
+--- /dev/null
++++ b/src/ht_divisas.c
+@@ -0,0 +1,145 @@
++#include "config.h"
++#include "types.h"
++#include "script.h"
++#include "message.h"
++
++// Hollowtide (24/12, pessoas nas divisas de zona). GERADO por tools/hollowtide_ds/divisas.py (motivo e regra la).
++// No HGSS a COPIA de um objeto da zona vizinha (script 0xFFFF, zona do original no campo da flag) nasce sempre, e falar com
++// ela trava o jogo. Nas copias de Lunia param1 e o script do original e param2 e a flag que o esconde; aqui:
++//  - a copia nao nasce com a flag ligada, e quem o original deixou de mostrar nao fica para tras como fantasma;
++//  - a copia que passa a uma terceira zona e a mesma, nao uma segunda;
++//  - ao trocar de papel o objeto troca tambem o tipo de treinador e os parametros: copia nao enxerga o jogador;
++//  - falar com a copia por cima da linha roda o script do original, com os textos da zona dele.
++
++struct HT_ObjEvent {        // 0x20 bytes, como no arquivo de eventos
++    u16 id, gfx, movement, type, flag, script;
++    s16 dir;
++    u16 param[3];
++    s16 rangeX, rangeZ;
++    u16 x, z;
++    s32 y;
++};
++
++struct HT_CreateWork {      // montado em 0x0205E9AC
++    u32 mapId;
++    s32 count, i;
++    void *mgr;
++    struct HT_ObjEvent *events;
++};
++
++#define HT_COPIA         0xFFFF
++#define HT_HEAP_FIELD    11
++#define HT_SCRIPT_GLOBAL 2000           // dali para cima (treinador 3xxx, item 7xxx) o script vale em qualquer zona
++#define HT_ID_FALADO     200            // id livre em toda zona de fora (o seguidor e 253, o jogador 255)
++
++#define FN(ret, addr, ...) ((ret LONG_CALL (*)(__VA_ARGS__))((addr) | 1))
++#define Mgr_GetFieldSystem    FN(void *, 0x0205F1E4, void *)
++#define Mgr_NextObject        FN(BOOL, 0x0205EEF4, void *, void **, s32 *, u32)
++#define Mgr_CreateFromEvent   FN(void *, 0x0205E1D0, void *, struct HT_ObjEvent *, u32)
++#define Obj_Delete            FN(void, 0x0205E3CC, void *)
++#define Obj_GetID             FN(u32, 0x0205F24C, void *)
++#define Obj_SetID             FN(void, 0x0205F248, void *, u32)
++#define Obj_GetMap            FN(u32, 0x0205F254, void *)
++#define Obj_SetMap            FN(void, 0x0205F250, void *, u32)
++#define Obj_SetFlag           FN(void, 0x0205F270, void *, u32)
++#define Obj_SetScript         FN(void, 0x0205F278, void *, u32)
++#define Obj_SetTrainerType    FN(void, 0x0205F268, void *, u32)
++#define Obj_SetParamN         FN(void, 0x0205F2D0, void *, s32, u32)
++#define Obj_GetParamN         FN(s32, 0x0205F2F4, void *, u32)
++#define Obj_IsCopy            FN(BOOL, 0x0205F7D4, void *)
++#define Obj_SetCopy           FN(void, 0x0205F7B8, void *, BOOL)
++#define Obj_GetOriginalMap    FN(u32, 0x0205F544, void *)
++#define Field_FlagCheck       FN(BOOL, 0x020403FC, void *, u16)
++
++// o objeto id da zona map que ja esta no campo, no papel de original ou de copia
++static void *HT_FindObject(void *mgr, u32 id, u32 map)
++{
++    void *obj;
++    s32 i = 0;
++
++    while (Mgr_NextObject(mgr, &obj, &i, 1)) {
++        if (Obj_GetID(obj) == id && (Obj_IsCopy(obj) ? Obj_GetOriginalMap(obj) : Obj_GetMap(obj)) == map)
++            return obj;
++    }
++    return NULL;
++}
++
++// substitui 0x0205EA08: cria os objetos da zona que entra (warp ou divisa; na divisa os que ficam ja foram poupados)
++void LONG_CALL HT_CreateZoneObjects(struct HT_CreateWork *work)
++{
++    void *fieldSystem = Mgr_GetFieldSystem(work->mgr);
++
++    for (work->i = 0; work->i < work->count; work->i++) {
++        struct HT_ObjEvent *ev = &work->events[work->i];
++        BOOL copia = ev->script == HT_COPIA;
++        void *obj = HT_FindObject(work->mgr, ev->id, copia ? ev->flag : work->mapId);
++
++        if (Field_FlagCheck(fieldSystem, copia ? ev->param[2] : ev->flag)) {
++            if (obj != NULL && (copia || Obj_IsCopy(obj)))
++                Obj_Delete(obj);
++        } else if (copia && obj != NULL && Obj_IsCopy(obj)) {
++            Obj_SetMap(obj, work->mapId);
++        } else {
++            Mgr_CreateFromEvent(work->mgr, ev, work->mapId);        // novo, ou troca de papel (as duas funcoes abaixo)
++        }
++    }
++    FN(void, 0x0201AB80, u32, void *)(HT_HEAP_FIELD, work->events);
++    FN(void, 0x0201AB80, u32, void *)(HT_HEAP_FIELD, work);
++}
++
++static void HT_ChangeRole(void *obj, struct HT_ObjEvent *ev, u32 mapId, BOOL copia)
++{
++    Obj_SetCopy(obj, copia);
++    Obj_SetMap(obj, mapId);
++    Obj_SetScript(obj, ev->script);
++    Obj_SetFlag(obj, ev->flag);
++    Obj_SetTrainerType(obj, ev->type);
++    for (u32 i = 0; i < NELEMS(ev->param); i++)
++        Obj_SetParamN(obj, ev->param[i], i);
++}
++
++void LONG_CALL HT_CopyToOriginal(void *obj, struct HT_ObjEvent *ev, u32 mapId)      // substitui 0x0205F014
++{
++    HT_ChangeRole(obj, ev, mapId, FALSE);
++}
++
++void LONG_CALL HT_OriginalToCopy(void *obj, u32 mapId, struct HT_ObjEvent *ev)      // substitui 0x0205F058
++{
++    HT_ChangeRole(obj, ev, mapId, TRUE);
++}
++
++// substitui EventSet_Script (0x0203FE74): comeca o script do objeto, da placa ou do gatilho
++void LONG_CALL HT_EventSet_Script(void *fieldSystem, u16 script, void *obj)
++{
++    void *env;
++
++    if (obj != NULL && script == HT_COPIA) {
++        if (!Obj_IsCopy(obj) || (script = Obj_GetParamN(obj, 1)) == 0)
++            return;
++        if (script >= HT_SCRIPT_GLOBAL) {       // item: some pelo id e liga a flag dele; treinador: o numero sai do script
++            Obj_SetCopy(obj, FALSE);
++            Obj_SetID(obj, HT_ID_FALADO + Obj_GetID(obj));
++            Obj_SetScript(obj, script);
++            Obj_SetFlag(obj, Obj_GetParamN(obj, 2));
++        }
++    }
++    env = FN(void *, 0x0204001C, void)();
++    FN(void, 0x0204005C, void *, void *, u16, void *, u32)(fieldSystem, env, script, obj, 0);
++    FN(void, 0x020504F0, void *, u32, void *)(fieldSystem, 0x0203FF45, env);
++}
++
++// substitui 0x0204018C: scripts e textos da zona; falando com uma copia, os da zona do original
++void LONG_CALL HT_LoadZoneScripts(u8 *fieldSystem, u8 *ctx)
++{
++    u32 map = **(u32 **)(fieldSystem + 0x20);
++    void *task = *(void **)(fieldSystem + 0x10);
++    u8 *env = task != NULL ? FN(u8 *, 0x02050650, void *)(task) : NULL;
++
++    if (env != NULL && *(u32 *)env == *(u32 *)0x02040040) {         // a marca do ambiente de script
++        void *obj = *(void **)(env + 0x2C);
++        if (obj != NULL && Obj_IsCopy(obj))
++            map = Obj_GetOriginalMap(obj);
++    }
++    *(void **)(ctx + 0x7C) = FN(void *, 0x02040358, u32)(map);
++    *(MsgData **)(ctx + 0x78) = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, 27, FN(u32, 0x0204036C, u32)(map), HT_HEAP_FIELD);
++}

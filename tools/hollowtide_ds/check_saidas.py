@@ -13,6 +13,8 @@ Uso: check_saidas.py [GRADE]   (sai com 1 se houver falha)
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import gba2grade
+import lunia_mundo
+import mapa_grade
 
 PASSO = {">": (1, 0), "<": (-1, 0), "^": (0, -1), "_": (0, 1), "u": (0, -1), "n": (0, 1)}
 NOME = {">": "leste", "<": "oeste", "^": "norte", "_": "sul", "u": "norte (porta)", "n": "sul (porta)"}
@@ -46,6 +48,8 @@ def cobre(objs, x, y, folga=0.0):
 
 
 def main(p):
+    # (25/12) a boca de caverna desenhada no terreno (mapa_grade.BOCA_CAVERNA), que nao e modelo de construcao
+    bocas = {(lunia_mundo.ORIGENS[m][0] + a, lunia_mundo.ORIGENS[m][1] + b) for m, l in mapa_grade.BOCA_CAVERNA.items() for a, b in l}
     T, A, objs = carrega(p)
     H, W = len(T), len(T[0])
     falhas, ok = [], []
@@ -67,6 +71,8 @@ def main(p):
                     falhas.append(f"seta {NOME[ch]} ({x},{y}): porta de {mod} coberta por arvore em {tapa}")
                 elif mod and nxt in "BD":
                     ok.append(f"seta {NOME[ch]} ({x},{y}): {mod}")
+                elif ch == "u" and nxt == "#" and (x, y) in bocas:
+                    ok.append(f"seta {NOME[ch]} ({x},{y}): boca de caverna do terreno")
                 elif esc:
                     ok.append(f"seta {NOME[ch]} ({x},{y}): escada")
                 else:

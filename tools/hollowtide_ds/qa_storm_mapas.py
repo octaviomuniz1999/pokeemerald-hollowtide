@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Teste dirigido da Storm Ridge, do Storm Summit e dos interiores (17/12, Cap. 12 etapa 1b), na ROM de conteudo +
 provas/visual + provas/porygon (warp pelo PC do quarto; a ligacao com a Passway e testada no qa_storm.py).
-90 = MAP_T31 (a crista, o cume e as 18 linhas de cima da trilha), 32 = MAP_R28 (o resto da trilha), 296 = MAP_R26R0101
+90 = MAP_T31 (o cume e a crista ate a linha 38), 32 = MAP_R28 (a trilha e as 7 ultimas linhas da crista), 296 = MAP_R26R0101
 (a cabana da Joy), 462 = MAP_D41R0105 (a caverna do Steven), 526 = MAP_D52R0103 (o epilogo).
 
 Casos (coordenadas do GBA): as divisas trilha <-> crista (deslocamento 0) e crista <-> cume (deslocamento 6), pela
@@ -34,18 +34,20 @@ CASOS = [
     ("divisa_alto_leste_cume", "StormRidge", (25, 1), ["UP"] * 3, None, ("StormSummit", 19, 20)),
     ("escada_do_cume", "StormSummit", (11, 16), ["UP"] * 6, None, ("StormSummit", 11, 10)),
     ("paredao_de_baixo_subindo", "StormRidge", (10, 33), ["UP"] * 3, None, ("StormRidge", 10, 33)),
-    ("paredao_de_baixo_descendo", "StormRidge", (10, 30), ["DOWN"] * 3, None, ("StormRidge", 10, 30)),
+    ("paredao_de_baixo_descendo", "StormRidge", (10, 30), ["DOWN"] * 3, None, ("StormRidge", 10, 31)),
     ("paredao_do_meio_subindo", "StormRidge", (25, 21), ["UP"] * 3, None, ("StormRidge", 25, 21)),
     ("paredao_de_cima_subindo", "StormRidge", (25, 13), ["UP"] * 3, None, ("StormRidge", 25, 13)),
-    ("paredao_de_cima_descendo", "StormRidge", (28, 10), ["DOWN"] * 3, None, ("StormRidge", 28, 10)),
-    ("mureta_oeste_da_escada", "StormRidge", (17, 5), ["LEFT"] * 3, None, ("StormRidge", 17, 5)),
-    ("mureta_leste_da_escada", "StormRidge", (18, 5), ["RIGHT"] * 3, None, ("StormRidge", 18, 5)),
-    ("alto_para_a_escada", "StormRidge", (15, 5), ["RIGHT"] * 3, None, ("StormRidge", 15, 5)),
+    ("paredao_de_cima_descendo", "StormRidge", (28, 10), ["DOWN"] * 3, None, ("StormRidge", 28, 11)),
+    ("alto_sem_mureta_oeste", "StormRidge", (17, 5), ["LEFT"] * 3, None, ("StormRidge", 14, 5)),
+    ("alto_sem_mureta_leste", "StormRidge", (18, 5), ["RIGHT"] * 3, None, ("StormRidge", 21, 5)),
+    ("alto_para_a_escada", "StormRidge", (15, 5), ["RIGHT"] * 3, None, ("StormRidge", 18, 5)),
     ("paredao_do_cume_subindo", "StormSummit", (15, 14), ["UP"] * 3, None, ("StormSummit", 15, 14)),
-    ("paredao_do_cume_descendo", "StormSummit", (15, 11), ["DOWN"] * 3, None, ("StormSummit", 15, 11)),
+    ("paredao_do_cume_descendo", "StormSummit", (15, 11), ["DOWN"] * 3, None, ("StormSummit", 15, 12)),
     ("borda_oeste_crista", "StormRidge", (1, 13), ["LEFT"] * 4, None, ("StormRidge", 0, 13)),
     ("borda_leste_crista", "StormRidge", (34, 21), ["RIGHT"] * 4, None, ("StormRidge", 35, 21)),
-    ("borda_norte_cume", "StormSummit", (12, 1), ["UP"] * 4, None, ("StormSummit", 12, 0)),
+    ("borda_norte_cume", "StormSummit", (13, 6), ["UP"] * 4, None, ("StormSummit", 13, 4)),
+    ("borda_norte_cume_lado", "StormSummit", (2, 6), ["UP"] * 5, None, ("StormSummit", 2, 3)),
+    ("morrinho_da_caverna", "StormSummit", (7, 9), ["DOWN"] * 3, None, ("StormSummit", 7, 9)),
     ("borda_oeste_cume", "StormSummit", (1, 18), ["LEFT"] * 4, None, ("StormSummit", 0, 18)),
     ("borda_leste_cume", "StormSummit", (22, 14), ["RIGHT"] * 4, None, ("StormSummit", 23, 14)),
     ("pedra_solta_crista", "StormRidge", (21, 34), ["UP"] * 2, None, ("StormRidge", 21, 34)),
@@ -95,7 +97,11 @@ def porta(v, nome, mapa, xy, entra, interior, sai, volta, pasta):
     d = v.d
     v.ir(*L.gba(mapa, *xy), espera=40)
     advance(d, 3); d.wait(20)
-    walk(d, [entra]); d.wait(250); advance(d, 6); d.wait(60)
+    for _ in range(3):                                  # a boca da caverna (0x6E) dispara com o jogador ja no tile dela
+        walk(d, [entra]); d.wait(120)
+        if d.where() and d.where()[0] == interior:
+            break
+    d.wait(130); advance(d, 6); d.wait(60)
     dentro = d.where()
     v.foto(f"{pasta}/{nome}_dentro.png")
     for _ in range(4):

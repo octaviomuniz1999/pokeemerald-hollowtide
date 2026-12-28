@@ -1,0 +1,65 @@
+--- a/hooks
++++ b/hooks
+@@ -682,3 +682,7 @@
+ 
+ # Hollowtide (mar com Surf): area por posicao e regiao montada (src/ht_mar.c)
+ arm9 HT_MapHeader_GetAreaDataBank 0203B27C 1
++
++# Hollowtide (tela "VS"): o nome e o do treinador da luta, nao o do lider do HeartGold gravado no efeito (src/ht_vs.c)
++0115 HT_VsTrainerName 0225F158 2
++0117 HT_VsTrainerName 0225F470 2
+--- a/src/field/enemy_party.c
++++ b/src/field/enemy_party.c
+@@ -57,6 +57,7 @@
+ }
+ 
+ extern u32 gLastPokemonLevelForMoneyCalc;
++extern u32 gHtVsTrainer; // Hollowtide: treinador da luta, para a tela "VS" (src/ht_vs.c)
+ 
+ /**
+  *  @brief create the trainer Party from the trainer data file and trainer party file
+@@ -72,6 +73,9 @@
+     u32 rnd_tmp, rnd, seed_tmp;
+     u8 pow;
+ 
++    if (num == 1) // BATTLER_ENEMY: o adversario principal
++        gHtVsTrainer = bp->trainer_id[num];
++
+     seed_tmp = gf_get_seed();
+ 
+     PokeParty_Init(bp->poke_party[num], 6);
+--- /dev/null
++++ b/src/ht_vs.c
+@@ -0,0 +1,32 @@
++#include "config.h"
++#include "types.h"
++#include "message.h"
++
++// Hollowtide (24/12, tela "VS"): o nome do adversario. Os efeitos de entrada do HeartGold (overlay 115: lideres, Elite e
++// campeao; 117: chefes) escrevem o nome de um treinador FIXO do banco 729, gravado na tabela do efeito (Bugsy = 21,
++// Bruno = 418...). Aqui o nome passa a ser o do treinador da luta, que MakeTrainerPokemonParty guarda ao montar o time,
++// antes do efeito: serve tambem para quem divide o mesmo retrato (Du e Pkas, Doge e Cynthia).
++// Substitui as duas copias da mesma funcao (0x0225F158 no overlay 115 e 0x0225F470 no 117).
++
++#define HT_ARC_MSG      27
++#define HT_MSG_VS       189     // "{STRVAR_1 3, 0, 0}": so o nome
++
++u32 gHtVsTrainer;
++
++void LONG_CALL StringExpandPlaceholders(MessageFormat *msgFmt, String *dest, String *src);
++
++String *LONG_CALL HT_VsTrainerName(u32 trainerId, u32 heapId)
++{
++    MsgData *msg = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, HT_ARC_MSG, HT_MSG_VS, heapId);
++    MessageFormat *fmt = ((MessageFormat *LONG_CALL (*)(u32))(0x0200BD08 | 1))(heapId);     // MessageFormat_New
++    String *name = String_New(128, heapId);
++    String *tmp = String_New(128, heapId);
++
++    ReadMsgDataIntoString(msg, 0, tmp);
++    ((void LONG_CALL (*)(MessageFormat *, u32, u32))(0x0200C37C | 1))(fmt, 0, gHtVsTrainer ? gHtVsTrainer : trainerId);   // BufferTrainerName
++    StringExpandPlaceholders(fmt, name, tmp);
++    DestroyMsgData(msg);
++    ((void LONG_CALL (*)(MessageFormat *))(0x0200BDA0 | 1))(fmt);                           // MessageFormat_Delete
++    String_Delete(tmp);
++    return name;
++}

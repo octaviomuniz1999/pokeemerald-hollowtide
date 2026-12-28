@@ -1022,6 +1022,12 @@
   ],
   "construcoes": [
    {
+    "modelo": "gate_a (casa de portao norte-sul, saida de Goldenrod para a Route 35)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "casa de portao (gate_a, R43R0101) para a Storm Trail"
+   },
+   {
     "modelo": "pc (Centro Pokemon)",
     "porta_ds": [
      227,
@@ -1504,7 +1510,7 @@
   "gba": "PalmStormTrail",
   "origem": [
    104,
-   334
+   327
   ],
   "tam": [
    40,
@@ -1512,13 +1518,20 @@
   ],
   "desconhecidos": {},
   "warps": [],
-  "construcoes": []
+  "construcoes": [
+   {
+    "modelo": "gate_a (casa de portao norte-sul, saida de Goldenrod para a Route 35)",
+    "porta_ds": null,
+    "warp": false,
+    "nota": "casa de portao (gate_a, R43R0101) para a Passway"
+   }
+  ]
  },
  "StormRidge": {
   "gba": "PalmStormRidge",
   "origem": [
    104,
-   288
+   281
   ],
   "tam": [
    36,
@@ -1530,7 +1543,7 @@
   "warps": [
    [
     117,
-    325,
+    318,
     "MAP_PALM_STORM_CABIN"
    ]
   ],
@@ -1539,7 +1552,7 @@
     "modelo": "kn_h01 (casa de Kanto)",
     "porta_ds": [
      117,
-     325
+     318
     ],
     "warp": true,
     "nota": "cabana da Joy (kn_h01)"
@@ -1550,7 +1563,7 @@
   "gba": "PalmStormSummit",
   "origem": [
    110,
-   266
+   259
   ],
   "tam": [
    24,
@@ -1563,19 +1576,16 @@
   "warps": [
    [
     117,
-    279,
+    272,
     "MAP_PALM_STORM_HOLLOW"
    ]
   ],
   "construcoes": [
    {
-    "modelo": "kn_chika (entrada do Underground de Kanto; caixa do nsbmd)",
-    "porta_ds": [
-     117,
-     279
-    ],
-    "warp": true,
-    "nota": "boca da caverna (kn_chika)"
+    "modelo": null,
+    "porta_ds": null,
+    "warp": false,
+    "nota": "boca da caverna (peca de terreno cavehole)"
    }
   ]
  },

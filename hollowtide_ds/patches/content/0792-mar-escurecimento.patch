@@ -1,0 +1,104 @@
+--- a/hooks
++++ b/hooks
+@@ -679,3 +679,6 @@
+ 
+ # Hollowtide (Ferralia nova): save das ruas da cidade antiga abre na frente do Centro novo (src/ht_ferralia.c)
+ arm9 HT_CheckFlag966 02066800 3
++
++# Hollowtide (mar com Surf): area por posicao e regiao montada (src/ht_mar.c)
++arm9 HT_MapHeader_GetAreaDataBank 0203B27C 1
+--- /dev/null
++++ b/src/ht_mar.c
+@@ -0,0 +1,65 @@
++#include "config.h"
++#include "types.h"
++#include "save.h"
++
++// Hollowtide (24/12, mar entre Breezeport, Passway e Tidemouth). GERADO por tools/hollowtide_ds/mar.py (dados e motivo la).
++// Substitui MapHeader_GetAreaDataBank (0x0203B27C), que so a montagem do campo chama (overlay 1, 0x021E63D2): warp,
++// CONTINUE, volta de luta, da mochila e o escurecimento no mar (script comum 2074). Faz o mesmo que a original, troca a
++// area na agua cuja celula tem o header de outra regiao, e guarda a regiao da lista que entrou para os gatilhos do mar.
++// A base da tabela de headers vem do literal da propria original (0x0203B28C), que o gancho nao sobrescreve.
++
++#define HT_VAR_SEA_REGION 16685   // VAR_HT_SEA_REGION
++
++void HT_MarkSaveVersion(void);
++
++struct HT_SeaWater {
++    u16 header, x0, z0, x1, z1, area;
++};
++
++static const struct HT_SeaWater sHTSeaWater[] = {
++    { 34, 137, 128, 159, 159, 18 },
++    { 77, 137, 160, 159, 175, 18 },
++    { 60, 192, 96, 223, 127, 18 },
++    { 93, 160, 176, 168, 191, 7 },
++    { 93, 169, 186, 185, 191, 7 },
++    { 55, 160, 256, 191, 267, 7 },
++    { 15, 192, 224, 209, 287, 7 },
++    { 57, 228, 188, 252, 191, 15 },
++};
++
++static u32 HT_SeaRegion(u32 area)
++{
++    switch (area) {
++    case 2:
++    case 7:
++        return 1;
++    case 3:
++    case 11:
++    case 13:
++    case 14:
++    case 15:
++        return 2;
++    case 4:
++    case 12:
++    case 18:
++        return 3;
++    default:
++        return 0;
++    }
++}
++
++u32 LONG_CALL HT_MapHeader_GetAreaDataBank(u32 mapId)
++{
++    u32 idx = ((u32 (*)(u32))0x0203B269)(mapId);                              // MapHeader: numero valido
++    u32 area = (*(u8 **)0x0203B28C)[idx * 24];
++    s32 *loc = ((s32 *(*)(void *))0x0203B9C5)(SaveBlock2_get());              // LocalFieldData: mapa, warp, x, z
++
++    for (u32 i = 0; i < NELEMS(sHTSeaWater); i++) {
++        const struct HT_SeaWater *w = &sHTSeaWater[i];
++        if (mapId == w->header && loc[2] >= w->x0 && loc[2] <= w->x1 && loc[3] >= w->z0 && loc[3] <= w->z1)
++            area = w->area;
++    }
++    SetScriptVar(HT_VAR_SEA_REGION, HT_SeaRegion(area));
++    HT_MarkSaveVersion();                                                     // src/ht_ferralia.c: o save e desta versao dos mapas
++    return area;
++}
+--- a/data/scr_seq/scr_seq_00003_commonscript.s
++++ b/data/scr_seq/scr_seq_00003_commonscript.s
+@@ -99,6 +99,7 @@
+ scrdef scr_seq_0003_071
+ scrdef scr_seq_0003_072_repels
+ scrdef scr_seq_0003_073_autobattle_testing
++scrdef scr_seq_0003_074
+ scrdef_end
+ 
+ scr_seq_0003_002:
+@@ -1761,3 +1762,16 @@
+     //WildBattleSp 785 | (1 << 11), 50, 0
+     releaseall
+     end
++
++// Hollowtide (24/12, mar entre Breezeport, Passway e Tidemouth): escurece, monta o campo de novo e clareia (tools/hollowtide_ds/mar.py)
++scr_seq_0003_074:
++    scrcmd_609
++    lockall
++    fade_screen 6, 1, 0, RGB_BLACK
++    wait_fade
++    scrcmd_436
++    restore_overworld
++    fade_screen 6, 1, 1, RGB_BLACK
++    wait_fade
++    releaseall
++    end

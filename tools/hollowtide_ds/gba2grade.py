@@ -193,7 +193,8 @@ CONSTRUCOES = {
              # o balcao das duas (x 99,3 a 107,6 no mundo, linha 31) nao tem parede no modelo oficial: fecha aqui
              ajustes=[((x, 30), "B", "1") for x in range(3, 10)] + [((x, 31), "B", "1") for x in range(2, 11)]),
         dict(rect=(12, 29, 14, 32), modelo=0x71, pos=(13.7, 31.0), porta=None, warp=False, altura=1, nota="armazem"),
-        dict(rect=(30, 6, 32, 7), modelo=0x71, pos=(31.3, 7.8), porta=None, warp=False, altura=1, nota="celeiro"),
+        dict(rect=(30, 6, 32, 7), modelo=0x71, pos=(31.3, 7.8), porta=None, warp=False, altura=1, nota="celeiro",
+             abertos=[(32, 9)]),                                 # (28/12) quina da frente, sem nada a vista
     ],
     "Route2": [
         dict(rect=(13, 33, 16, 36), modelo=0x25, porta=(14, 36), warp=False, altura=1,
@@ -335,6 +336,11 @@ CONSTRUCOES = {
              ajustes=[((49, 9), ".", "1")]),        # ao lado da porta: sem uma tira de 1 tile entre dois caminhos
     ],
     "Passway": [
+        # (24/12) a casa de portao R43R0101 por fora, no alto da escada (gate_a: 6 linhas de fundo). Planta fixa: atras dela e
+        # a costa alta, e a regra dos predios fecharia a linha 202, por onde sai quem salvou surfando
+        dict(rect=(15, 0, 20, 4), modelo=0x23, pos=(18, 2.5), porta=None, warp=False, altura=5, regra=False,
+             ajustes=[((x, 5), "B", "5") for x in (15, 16, 19, 20)],
+             nota="casa de portao (gate_a, R43R0101) para a Storm Trail"),
         # (23/12) plantas na altura do chao da vila (4), como em Ferralia: com altura=1 ficavam em buracos com paredao
         # (02/12) os modelos da lista 14 (Celadon, area 15), como em Horizon: Centro, Mart e a casa de Kanto
         dict(rect=(4, 13, 7, 16), modelo=0x28, porta=(5, 16), warp=True, altura=4, nota="Centro Pokemon"),
@@ -420,7 +426,8 @@ CONSTRUCOES = {
         dict(rect=(44, 22, 47, 25), modelo=0xD7, porta=(45, 25), warp=True, altura=1, nota="casa (SOOTOPOLIS_CITY_HOUSE4)"),
         # terminal do porto: sem warp no GBA (Palm201_PortLock em 33,37 e a placa Palm280_Terminal em 33,36): o terminal
         # do porto de Vermilion, com a porta decorativa no tile do GBA
-        dict(rect=(30, 31, 36, 36), modelo=0xDA, porta=(33, 36), warp=False, altura=1, nota="terminal do porto, sem warp"),
+        dict(rect=(30, 31, 36, 36), modelo=0xDA, porta=(33, 36), warp=False, altura=1, nota="terminal do porto, sem warp",
+             abertos=[(29, 30), (37, 30), (29, 36), (37, 36)]),  # (28/12) quinas: so 3 ou 4 pixels do beiral caem no tile
     ],
     "Route11": [
         # (09/12) o tunel da Liga (warp 9,7 -> League Island; placa Palm210_SignCave em 11,8): o HGSS nao tem modelo de
@@ -449,14 +456,23 @@ CONSTRUCOES = {
     "StormRidge": [
         dict(rect=(12, 34, 15, 37), modelo=0x29, porta=(13, 37), warp=True, altura=4, nota="cabana da Joy (kn_h01)"),
     ],
-    # Storm Summit: a boca da caverna do Steven (warp 7,13, metatile 0x0A7 no paredao de baixo do topo). O HGSS nao tem
-    # modelo de boca de caverna; entra a entrada do Underground de Kanto (kn_chika, ja na lista 9), encostada no
-    # paredao, com a porta no tile do GBA, como o tunel da Route 11 e a saida do tunel na Liga. Altura: a do chao do pe
-    # do cume (nivel 1 + 6). O fundo do modelo pega a linha 11 (x 6-9), no largo do topo (nivel 8): ela fica bloqueada
-    # na altura do topo, sem buraco atras do modelo
+    # (24/12) a mesma casa vista da trilha: porta norte (19-20,45); o predio fica na mata ao sul. As 4 linhas atras da parede do
+    # fundo ficam bloqueadas (o telhado esconde o jogador), como no parque da Ferralia nova
+    "StormTrail": [
+        # (25/12) meio tile mais ao sul: a porta fica a 6,5 tiles do modelo, como na Route 35 do HeartGold (la os portoes tem de
+        # 5 a 6,5), e quem sai aparece 78% em vez de 47% por cima do telhado
+        dict(rect=(17, 46, 22, 54), modelo=0x23, pos=(20, 52), porta=None, warp=False, altura=1,
+             nota="casa de portao (gate_a, R43R0101) para a Passway"),
+    ],
+    # Storm Summit: a boca da caverna do Steven (warp 7,13, metatile 0x0A7 no paredao de baixo do topo). (24/12, aprovado em
+    # 23/12: "Pontes de madeira e boca de caverna") no lugar da fachada do Underground de Kanto (kn_chika, com cara de estacao),
+    # a boca oficial, que no HeartGold faz parte do terreno (mapa_grade.BOCA), com o mesmo warp e o codigo de colisao dela (0x6E,
+    # 'u'). A boca tem quase 2 tiles de altura e o paredao so 1: atras dela sobe um morrinho de pedra de mais um nivel
+    # (x 5-9, linhas 10-12), como o segundo nivel das grutas originais. A entrada do modelo antigo ja bloqueava 8 desses tiles
     "StormSummit": [
-        dict(rect=(6, 12, 9, 12), modelo=0x122, porta=(7, 13), warp=True, altura=7, nota="boca da caverna (kn_chika)",
-             ajustes=[((x, 11), "B", "8") for x in range(6, 10)]),
+        dict(modelo=None, nota="boca da caverna (peca de terreno cavehole)",
+             ajustes=[((x, y), "#", "9" if y == 11 and 6 <= x <= 8 else "8") for y in (10, 11, 12) for x in range(5, 10)] +
+                     [((x, 13), "#", "7") for x in (6, 8, 9)] + [((7, 13), "u", "7")]),
     ],
     "Route4": [
         # (23/12) a casa de portao R31R0101 por fora, a oeste, com a porta leste no fim da estrada (as setas '<' de
@@ -465,6 +481,7 @@ CONSTRUCOES = {
              nota="casa de portao (gate_b, R31R0101) para Ferralia"),
         # o galpao do comerciante (Palm110_Trader: "this old shed"), porta trancada no GBA (Palm280_DoorLocked em 7,15)
         dict(rect=(3, 11, 11, 15), modelo=0xA5, pos=(7.2, 13.4), porta=None, warp=False, altura=1,
+             abertos=[(3, 15), (10, 15)],                        # (28/12) as duas quinas da frente, sem nada a vista
              nota="galpao de porta trancada (Palm280_DoorLocked)"),
     ],
     "Route1": [
@@ -482,6 +499,10 @@ MODELOS_NOVOS_NA_AREA = [0x13A, 0x2D, 0x71, 0x73]
 
 # Redesenhos pedidos pelo diretor sobre a conversao fiel (retangulo no mapa do GBA, regra)
 REDESENHO = {
+    # (24/12) cume: as tres linhas do fundo, sem nada, viram mata (atras do paredao do topo); sem isso o mar de Breezeport aparecia no alto da tela
+    "StormSummit": [((0, 0, 23, 2), "mata")],
+    # (24/12) alto da escada: as pontas da mata que a casa de portao cortava, e as duas pedras soltas, sem degrau, viram chao
+    "Passway": [((14, 0, 15, 1), "chao"), ((20, 0, 21, 1), "chao"), ((10, 0, 10, 1), "chao"), ((23, 0, 23, 1), "chao")],
     # 25/11: "Remocao desse lago no final da rota 1... substituir por outro layout, com flores, matinhos": a lagoa do
     # sudoeste e os canais da saida sul viram campo; a agua que encosta em terra vira flor, o miolo vira mato alto
     # 23/12 (pontes de madeira e estrada continua ate Harvestvale): ver PONTES e ESTRADAS
@@ -489,6 +510,9 @@ REDESENHO = {
     # (24/12) margens do rio na ultima linha do mundo: chao que bloqueava sem nada a vista vira arvore
     "Route4": [((29, 16, 34, 17), "ponte"), ((28, 31, 28, 31), "arvore"), ((35, 31, 35, 31), "arvore")],
     "Tradepost": [((28, 20, 31, 21), "ponte")],
+    # (24/12) com Surf dava para subir do mar direto no alto dos barrancos por falhas da mata de borda.
+    # A (3,0) fica: so da no planalto fechado (3-21, 0-4), vazio, e fechada prenderia quem salvou la
+    "Route11": [((23, 0, 23, 0), "arvore"), ((0, 14, 0, 14), "arvore")],
     "Pillarton": [((26, 21, 29, 22), "ponte"), ((26, 33, 29, 34), "ponte")],
     # 23/12, segunda leva (diretor: "pode"): as quatro travessias da Route 5 e a do rio da Route 12
     "Route5": [((16, 10, 17, 13), "ponte"), ((22, 26, 25, 27), "ponte"), ((8, 29, 11, 30), "ponte"),
@@ -514,6 +538,10 @@ def redesenhar(key, tiles, w, h):
             for y in range(y0, y1 + 1):
                 for x in range(x0, x1 + 1):
                     assert tiles[y * w + x] == ".", (key, x, y); tiles[y * w + x] = "T"
+        elif regra in ("mata", "chao"):
+            for y in range(y0, y1 + 1):
+                for x in range(x0, x1 + 1):
+                    tiles[y * w + x] = "T" if regra == "mata" else "."
         elif regra == "ponte":
             # tabuado do GBA sobre o rio -> ponte de tabuas do HGSS (mapa_grade.pontes): '=' vira 'p'; os cantos
             # bloqueados ('#', o guarda-corpo do GBA) viram 'P' e a cerca da margem entra 1 tile na ponte ('c')
@@ -541,6 +569,10 @@ ANDA = set(".=f")                # chao que a regra pode bloquear atras do predi
 LIVRE = set(".=fevp<>^_")        # andavel para a busca de caminho
 RECANTO = 40                     # maior recanto vazio atras de predio que pode ficar fechado (tiles)
 RECANTOS_FECHADOS = set()
+# (24/12) passagem escondida que fecha mesmo com mais de RECANTO tiles do outro lado: nao leva a lugar nenhum. Voltara: o vao
+# entre o trem e a estacao (17 a 34% do jogador a vista) so ia ao patio vazio do trem e a outra placa da mesma porta
+# trancada, que se le em (36,6)
+FECHA_MESMO = {("Voltara", 26, 7), ("Voltara", 27, 7)}
 EVENTO_MUDOU = [("Dawnmere", (23, 10), (27, 10))]      # como no eventos_gba.py
 PLANTA_MUDOU = set()             # tiles de construcao que saiu do lugar numa versao ja entregue (mudou=True): saida de save
 ABERTOS = set()                  # tiles que a regra acha tapados e no emulador o jogador aparece ("abertos")
@@ -716,7 +748,7 @@ def bloqueio_pelo_modelo(report, grid, alt, owner, pessoas, gatilhos, eventos):
                 m, dono, v = bloqueia(x, y, por_mapa[p["mapa"]])
                 if m:
                     cand[(x, y)] = (v, m, dono)
-    livres = _livres(grid) - pessoas
+    livres = _livres(grid) - pessoas; ORIG = {k: r["origem"] for k, r in report.items()}
     for (x, y), (v, m, dono) in sorted(cand.items(), key=lambda t: (t[1][0], -t[0][1], t[0][0])):
         c = grid[y][x]; por = None; partes = []
         if (x, y) in com_borda:                          # beirada com bloqueio de lado (BORDAS): precisa ficar andavel
@@ -731,7 +763,7 @@ def bloqueio_pelo_modelo(report, grid, alt, owner, pessoas, gatilhos, eventos):
                 perde = [e for e in perto if e in qs or not any(
                     n in livres and n not in qs and n != (x, y) for n in ((e[0] + dx, e[1] + dz) for dx, dz in VIZ4))]
                 if len(q) > RECANTO or perde or any(grid[b][a] not in ".=f" for a, b in q):
-                    por = "passagem"
+                    por = None if (dono["mapa"], x - ORIG[dono["mapa"]][0], y - ORIG[dono["mapa"]][1]) in FECHA_MESMO else "passagem"
             if not por and any((x + dx, y + dz) in eventos and not any(
                     (x + dx + ex, y + dz + ez) in livres and (x + dx + ex, y + dz + ez) != (x, y)
                     for ex, ez in VIZ4) for dx, dz in VIZ4):
@@ -898,16 +930,20 @@ MAPS = {"Dawnmere": ("LittlerootTown", 0, 0), "Route1": ("Route101", 34, 17), "H
         # Route 11 sai nela por warp). Fica isolada na area vazia a oeste de Horizon: colunas 44-83, linhas 300-332, nas
         # celulas (1-2, 9-10), todas so dela (header MAP_T10). O predio da Liga sobe 2 linhas acima do mapa (298-299)
         "Liga": ("EverGrandeCity", -18, 279),
+        # (24/12, aprovado em 23/12) trilha, crista e cume subiram 7 linhas, para a casa de portao caber na mata entre a trilha
+        # e a Route 6, de onde se via a trilha: trilha 327-376, crista 281-326, cume 259-280. Sete e o que serve: a porta e a placa
+        # da cabana (linha 37) e o tile da frente (38) ficam na mesma celula, e o cume nao encosta no mar de Breezeport. A
+        # trilha inteira fica com o header dela (land.json, headers_celula). As linhas dos comentarios abaixo sao as de 17/12
         # Storm Trail (17/12, Cap. 12 etapa 1; CP-DS-12_PLANO.md): acima da Passway nao ha lugar (Tidemouth ocupa as
         # linhas de cima), entao a montanha vai para o bloco livre das celulas (3-4, 8-11), so enchimento. A trilha fica
         # nas colunas 104-143, linhas 334-383 (18 linhas na linha de celulas 10, o resto na 11; acaba na 383, sem
         # entrar na linha 12 de Pillarton/Route 6). A crista e o cume entram acima dela nas proximas etapas
-        "StormTrail": ("PalmStormTrail", 42, 313),
+        "StormTrail": ("PalmStormTrail", 42, 306),
         # (17/12, Cap. 12 etapa 1b) a crista acima da trilha (ligacao "up", deslocamento 0): colunas 104-139, linhas
         # 288-333 (celulas 3-4, 9 e 14 linhas da 10); o cume acima da crista (ligacao "up", deslocamento 6): colunas
         # 110-133, linhas 266-287 (so a linha de celulas 8)
-        "StormRidge": ("PalmStormRidge", 42, 267),
-        "StormSummit": ("PalmStormSummit", 48, 245),
+        "StormRidge": ("PalmStormRidge", 42, 260),
+        "StormSummit": ("PalmStormSummit", 48, 238),
         # Route 12 River Bend (18/12, rota opcional, etapa 1): a esquerda da Route 5 (ligacao "left" da Route 5,
         # deslocamento 15): colunas 30-69, linhas 443-472 (celulas 0-1 x 13-14, so enchimento ate aqui; as 6 colunas
         # do leste, 64-69, com a placa, caem nas celulas 2,13-2,14 da Route 5). A estrada das linhas 14-15 continua o
@@ -928,16 +964,18 @@ _LAB = ([(x, 2, "S") for x in range(9, 18)] + [(9, 3, "NO")] + [(x, 3, "N") for 
 BORDAS = {"Dawnmere": _LAB}
 SETAS = {"Route4": [(0, 16, "<"), (0, 17, "<")],
          # (02/12) Passway -> portao (R07R0101) -> Route 9: a estrada leste da vila e o comeco da Route 9
-         "Passway": [(35, 18, ">"), (35, 19, ">"), (17, 0, "^"), (18, 0, "^")], "Route9": [(0, 18, "<"), (0, 19, "<")],
+         "Passway": [(35, 18, ">"), (35, 19, ">"), (17, 5, "u"), (18, 5, "u")], "Route9": [(0, 18, "<"), (0, 19, "<")],
          # (17/12) Storm Trail <-> Passway: no GBA a trilha continua a Passway para o norte (ligacao "up", trilha x =
          # Passway x + 2), mas no desenho a trilha fica longe (acima da Passway esta o mar de Tidemouth). O diretor
          # escolheu passagem direta com a tela escurecendo, sem casa de portao: seta para o sul ('_', 0x65) no caminho
          # da trilha (19-20, 49) e seta para o norte ('^', 0x64) no alto da escada da Passway (17-18, 0), o mesmo
          # caminho do GBA; cada uma leva a outra (029_R28 e 377_R16R0301 em eventos_gba.py). O gatilho da escada da
          # Passway (17-18, 9) continua barrando a subida sem FLAG_HT_POSTGAME_DATA
-         "StormTrail": [(19, 49, "_"), (20, 49, "_")]}
+         # (24/12, aprovado em 23/12) no lugar das setas, a casa de portao do HGSS (gate_a) nas duas pontas, com o portao do
+         # Lake of Rage por dentro (R43R0101): porta sul na Passway ('u'), porta norte na trilha ('n'), logo abaixo da escada
+         "StormTrail": [(19, 45, "n"), (20, 45, "n")]}
 # direcao de cada seta (o tile seguinte nessa direcao vira arvore, para o passo esbarrar e disparar o warp)
-SETA_PASSO = {">": (1, 0), "<": (-1, 0), "^": (0, -1), "_": (0, 1)}
+SETA_PASSO = {">": (1, 0), "<": (-1, 0), "^": (0, -1), "_": (0, 1), "u": (0, -1), "n": (0, 1)}
 # Bases de lampiao do GBA (auditoria de 25/11): viravam tile bloqueado sem modelo (um quadrado de grama no meio da
 # calcada e uma parede invisivel). Recebem o poste de Olivine (as_light, 0xF8, acrescentado a lista 6 no land.json).
 LAMPIOES = {"gTileset_Lilycove": {0x361, 0x364},          # 0x362 e topo de lampiao (andavel)
@@ -990,7 +1028,8 @@ CORTE = {"EverGrandeCity": (40, 33)}
 # lados sem degrau). A escada branca (0x0CF, ao lado da 0x0AF) desce para o largo do tunel
 # (23/12, terracos da Liga) a escada do arco de cima vai para a linha 14, a do paredao (como as escadas de pedra do HGSS:
 # o degrau fica na fileira do penhasco, entre as bases dos pilares); embaixo do arco (linhas 11-13) o caminho e plano
-RAMPAS = {"Liga": [(16, 14, 20, 14), (25, 26, 27, 26)]}
+RAMPAS = {"Liga": [(16, 14, 20, 14), (25, 26, 27, 26)],
+          "StormRidge": [(17, 12, 18, 12)]}      # (24/12) a 2a fileira da escada curta (ESCADA_CURTA), como nas outras
 # Deslocamento do desenho dentro da area de blocos. Cada celula de 32x32 tem UM header (zona de eventos, encontros,
 # musica): com (30, 21), quase toda celula fica com um mapa so: Dawnmere na coluna de blocos 1, a Route 1 nas colunas
 # 2-3 (linhas 1-2), Harvestvale na linha 3, a Route 2 nas linhas 4-5. Sobram as 5 primeiras linhas de Harvestvale
@@ -1215,6 +1254,9 @@ ALTURA_BASE = {"Ferralia": 3, "Passway": 3, "StormRidge": 3, "StormSummit": 6}
 # colunas 2 e 22 e pelo da linha 5-6, nao tem escada nem passagem: os patamares o deixavam no nivel 1, um buraco abaixo
 # da estrada (nivel 2). No GBA ele e o alto do paredao: nivel 3
 NIVEL_FIXO = {"Route11": [((3, 0, 21, 4), 3)],
+              # Route 7 (24/12): o morro cercado (x 22-33, linhas 5-17), com escada ao sul, saia plano: 53 pedras que
+              # bloqueavam sem nada a vista. O alto fica um nivel acima
+              "Route7": [((25, 6, 30, 7), 2), ((23, 8, 32, 15), 2)],
               # Dawnmere (20/12, V04 do diretor): a cerca do fundo da lagoa cercada (x 22-29, linha 1) tem elevacao 0 no
               # GBA e herdava o nivel 1 da grama de fora; atras da beirada do patamar (nivel 2) so apareciam as pontas
               # das estacas. Ela fecha o patamar: nivel 2, como as quinas de pedra (21,1) e (30,1)
@@ -1232,7 +1274,11 @@ NIVEL_FIXO = {"Route11": [((3, 0, 21, 4), 3)],
 # cima). Storm Ridge (17/12, etapa 1b): os paredoes que ladeiam a escada longa (x 16 e 19, linhas 0-10) ficavam no
 # nivel do alto da crista, e a escada desce so um nivel em 12 tiles: no alto eles saiam como grama bloqueada, sem face
 # (parede invisivel). Sobem um nivel acima do alto (5 + 3 = 8): uma mureta de pedra dos dois lados da escada, como no GBA
-ROCHA_FIXA = {"StormRidge": [((16, 0, 16, 10), 5), ((19, 0, 19, 10), 5)]}
+ROCHA_FIXA = {}
+# (24/12) subida longa que vira a escada curta de pedra das outras 23: no retangulo a subida fica plana no nivel do alto e as
+# muretas viram chao; so a fileira do paredao, logo abaixo dele, desce. Storm Ridge: eram quatro riscos de pedra soltos na
+# grama ao lado de uma rampa que descia um nivel em 12 linhas (ROCHA_FIXA ate 24/12)
+ESCADA_CURTA = {"StormRidge": [((16, 0, 19, 10), 4)]}
 # Montanha acima dos patamares: pedra sem nenhum tile andavel a 1 tile (o miolo da montanha, nao as muretas nem as
 # beiradas) sobe para este nivel. Liga: a montanha rosada que cerca a ilha (sem isso ficava no nivel 1, abaixo das pracas)
 ROCHA_ALTA = {"Liga": 5}
@@ -1243,13 +1289,18 @@ ROCHA_ALTA = {"Liga": 5}
 # (17/12, etapa 1b) crista e cume: as pedras encostadas nos paredoes (14,13; 16,13; 21,33 na crista; 5,5 e 18,4 no
 # topo do cume)
 # (24/12) Pillarton (9,25) e Route 6 (10-11,18; 43-44,18): a mesma pedra, encostada em outra ou numa placa
-PEDRA_SOLTA = {"Pillarton": {0x0E2}, "Route6": {0x0E2}, "StormTrail": {0x0E2}, "StormRidge": {0x0E2}, "StormSummit": {0x0E2}}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
+PEDRA_SOLTA = {"Pillarton": {0x0E2}, "Route6": {0x0E2}, "Route7": {0x0E2}, "Route8": {0x0E2}, "StormTrail": {0x0E2}, "StormRidge": {0x0E2}, "StormSummit": {0x0E2}}   # Passway (02/12): no nivel 4, o do patamar de cima da Route 8
+PEDRA_NA_QUINA = {("Route8", 8, 24)}                     # pedra na quina do paredao: fica sendo o barranco
 
 # Retangulos do desenho (x0, y0, x1, y1, inclusivo) onde o mar de um mapa nao continua alem dele (o enchimento fica
 # floresta). Storm Summit (17/12, etapa 1b): o mar de Breezeport descia ate a linha 267 e encostava no topo do cume
 # (aberto no GBA, linha 266): com Surf o jogador sairia do cume para Breezeport. As celulas do cume (3-4, 8) ficam
 # so com arvores; o mar acaba na linha 255 (o resto dele, a leste da coluna 159, fica como estava)
 # (24/12) o lugar da Ferralia antiga (hoje mata) tambem: o mar a oeste da Route 3 entrava nele ate a casa de portao
+# (24/12) mata ao lado do mar que fica na altura da agua: a do fundo do cume, no nivel 7, escondia quem surfa logo acima dela
+# (28/12) e as duas pontas da mata ao sul do mar da Passway, no nivel 4 entre matas no 1: sumia quem surfava em (214-221,215) e
+# (258-265,213-215)
+MATA_BAIXA = [(96, 256, 159, 257), (214, 216, 221, 219), (258, 216, 265, 219)]
 SEM_MAR = [(96, 256, 159, 287), ferralia_cidade.ANTIGA]
 
 
@@ -1260,9 +1311,10 @@ SEM_MAR = [(96, 256, 159, 287), ferralia_cidade.ANTIGA]
 #    proprio tile bloqueado (mapa_grade.beiras_oficiais);
 #  - faixa dupla: a fileira de baixo ja leva a pedra; a de cima, que bloqueava em chao liso, vira chao.
 BEIRAS = mapa_grade.BEIRA_OFICIAL
-PEDRA_PLANA = {"Brisa", "Pillarton"}                                  # mapas em que ela vira chao (olhado um a um)
+# Horizon e Tidemouth (24/12): os frisos 0x79/0x7C/0x89 ao lado da porta, a frente do predio
+PEDRA_PLANA = {"Brisa", "Pillarton", "Horizon", "Tidemouth"}                                  # mapas em que ela vira chao (olhado um a um)
 PRACA_ALTA = {"Pillarton"}                              # o alto e calcado: a pedra liberada vira o chao da praca
-MARGEM_MAR = {("Route3", 0)}                             # colunas de borda do mapa que encostam no mar do desenho
+MARGEM_MAR = {("Route3", 0), ("Route11", 0)}                             # colunas de borda do mapa que encostam no mar do desenho
 BEIRA_LIVRE = {}                                         # {mapa: [(x, y)]} que beiras() liberou, para conferencia
 
 
@@ -1343,7 +1395,9 @@ def beiras(key, tiles, hh, w, h, eventos):
                             for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)))
     for x, y in livres:
         # na praca de Pillarton a lagoa ja encosta em chao livre: ali nao ha desembarque novo para fechar
-        tiles[y * w + x] = "=" if key in PRACA_ALTA else "T" if agua(x, y) else "."
+        meio = any(all(dentro(x + s * dx, y + s * dy) and tiles[(y + s * dy) * w + x + s * dx] == "=" for s in (-1, 1))
+                   for dx, dy in ((0, 1), (1, 0))) and key in ("Horizon", "Tidemouth")     # entre dois tiles de caminho
+        tiles[y * w + x] = "=" if key in PRACA_ALTA or meio else "T" if agua(x, y) else "."
     BEIRA_LIVRE[key] = livres
 
 
@@ -1707,9 +1761,15 @@ def build_global():
                 for x_ in range(x0_, x1_ + 1):
                     if tiles[y_ * w + x_] == "#" and hh[y_ * w + x_] != "r":
                         hh[y_ * w + x_] = nv
+        for (x0_, y0_, x1_, y1_), nv in ESCADA_CURTA.get(key, ()):
+            for y_ in range(y0_, y1_ + 1):
+                for x_ in range(x0_, x1_ + 1):
+                    hh[y_ * w + x_] = nv
+                    if tiles[y_ * w + x_] == "#":
+                        tiles[y_ * w + x_] = "."
         rochas_soltas(tiles, hh, w, h)
         for i_, v_ in enumerate(vals):
-            if v_ & 0x3FF in PEDRA_SOLTA.get(key, ()) and tiles[i_] == "#":
+            if v_ & 0x3FF in PEDRA_SOLTA.get(key, ()) and tiles[i_] == "#" and (key, i_ % w, i_ // w) not in PEDRA_NA_QUINA:
                 x_, y_ = i_ % w, i_ // w
                 nb_ = [int(hh[(y_ + dy) * w + x_ + dx]) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
                        if 0 <= x_ + dx < w and 0 <= y_ + dy < h and tiles[(y_ + dy) * w + x_ + dx] not in "#R"
@@ -1845,14 +1905,42 @@ def build_global():
                 dist[(nx, ny)] = dist[(x, y)] + 1; fila.append((nx, ny))
                 if (nx, ny) not in PORTAO_FORA:
                     alt[ny][nx] = alt[y][x]
+    for x0_, y0_, x1_, y1_ in MATA_BAIXA:
+        for y in range(y0_, y1_ + 1):
+            for x in range(x0_, x1_ + 1):
+                assert grid[y][x] == "T" and owner[y][x] is None, (x, y)
+                alt[y][x] = "1"
+    for q_ in mapa_grade.PEDRAS_DO_MAR:
+        for x, y in mapa_grade.tiles_da_pedra(*q_):
+            assert grid[y][x] in "~R", (x, y, grid[y][x])
+            grid[y][x] = "R"
     for k_, a_, b_ in EVENTO_MUDOU:                      # pessoa do GBA que no DS fica em outro tile
         (ox_, oy_) = report[k_]["origem"]
         for s_ in (pessoas, eventos):
             s_.discard((ox_ + a_[0], oy_ + a_[1])); s_.add((ox_ + b_[0], oy_ + b_[1]))
     for key, cfg in MATA_FORA.items():
         mata_fora(cfg, grid, alt, *report[key]["origem"])
+    for key, (x0, y0, x1, y1) in mapa_grade.COSTA_ALTA.items():
+        costa_alta(grid, alt, *report[key]["origem"], x0, y0, x1, y1)
     bloqueio_pelo_modelo(report, grid, alt, owner, pessoas, gatilhos, eventos)
     return grid, alt, owner, report, objetos, pecas
+
+
+SAIDA_FIXA = []                                          # (x, y do desenho, direcao): ressaltos de saida postos a mao
+
+
+def costa_alta(grid, alt, gx, gy, x0, y0, x1, y1):
+    """mar na frente de uma costa alta: a linha encostada na terra leva o barranco (mapa_grade), as outras, que ele esconde da
+    camera, sao terra na altura da agua, com a margem oficial na ponta. Ninguem chega ali. Quem salvou surfando na faixa sai: o
+    ressalto nao pula com Surf, entao a segunda linha e chao livre (o jogador desmonta), dali o ressalto leva a margem, e
+    na margem usa Surf de novo (testado no emulador)"""
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            t = (gx + x, gy + y)
+            assert grid[t[1]][t[0]] == "~", ("costa sem mar", t)
+            grid[t[1]][t[0]] = "." if y == y1 - 2 and x0 < x < x1 - 1 else "#"
+            if y == y1 - 3:
+                SAIDA_FIXA.append((*t, "PN"))
 
 
 # (24/12, testador) mata de fora ao sul do largo do tunel da Liga, em coordenadas da Liga (linha 33 em diante = fora do
@@ -1929,6 +2017,7 @@ if __name__ == "__main__":
     out += ["[bordas]"] + [f"{report[k]['origem'][0] + x} {report[k]['origem'][1] + y} {d}"
                            for k, lst in BORDAS.items() for x, y, d in lst]
     pulos, presos = saidas_de_save(grid)
+    pulos = [p for p in pulos if p[:2] not in {t[:2] for t in SAIDA_FIXA}] + SAIDA_FIXA
     out += [f"{x} {y} {d}" for x, y, d in pulos]
     print(f"saidas de save: {len(pulos)} tile(s) com ressalto para fora; sem saida: {presos}")
     open(sys.argv[1], "w").write("\n".join(out) + "\n")

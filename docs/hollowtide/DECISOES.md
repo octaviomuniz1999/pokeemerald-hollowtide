@@ -1486,7 +1486,114 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - O tile atrás do prédio só fica livre se pelo menos 36% do boneco inteiro aparece; antes a conta usava só o boné. 438 tiles
   medidos no emulador (`visto_no_emulador.json`). Dos 43 apontados, 42 fecham; Breezeport (52,33) é um poste na calçada e fica.
 - Pillarton: a areia ao lado do prédio, (43,7) e (51,7), fica livre. Ferralia: calçada em volta do trem livre, cerca até a mata.
-- **Correção 2 (25/12, diretor):** fecham os três lugares em que o jogador ainda sumia: atrás do trem de Ferralia (71-79,31), com a
-  cerca de trás descendo até o trem; atrás do telhado da casa de portão, (78,39); e ao lado do farol de Breezeport, (63,52). O arco
+- **Correção 2 (25/12, diretor):** fecham os três lugares em que o jogador ainda sumia: atrás do trem de Ferralia (68-79,31), com a
+  cerca de trás descendo até o trem em (68,31), para o último tile livre mostrar o rosto do jogador; atrás do telhado da casa de portão, (78,39); e ao lado do farol de Breezeport, (63,52). O arco
   da entrada e os postes de Ferralia ficam como estão. Save salvo atrás do trem abre na frente do Centro (`0791`).
+- _Por quê:_ nem parede invisível, nem jogador escondido.
+
+## 24/12/2026 — Mar com Surf: escurecimento no meio do mar (diretor: "pode")
+- Entre Breezeport, Passway e Tidemouth/Route 11 a tela escurece um instante no meio do mar e volta no mesmo lugar: surfando,
+  virado para o mesmo lado, com a mesma música. É o recurso do próprio jogo na volta da mochila (`scrcmd_436`,
+  `restore_overworld`), sem warp. O caminho continua livre.
+- Os gatilhos ficam em três zonas de mar aberto com uma faixa neutra entre elas: ir e voltar em cima da linha não escurece de
+  novo. Quem corta de Breezeport a Tidemouth passando ao largo de Passway vê um só; quem chega perto de Passway vê dois.
+- Seis células de mar (e a ponta nordeste de Breezeport) têm o cabeçalho de outra região e montavam a lista de prédios errada
+  depois de mochila, luta ou CONTINUE. A lista agora sai pela posição; nome do lugar, música e selvagens não mudam.
+- `tools/hollowtide_ds/mar.py` (dados, gera o `0792-mar-escurecimento.patch`), `VAR_HT_SEA_REGION`; `check_construcoes.py` simula o
+  mar inteiro; `qa_mar.py` joga as travessias.
+- _Por quê:_ as três regiões não cabem juntas na memória do jogo, que só lê a lista de prédios quando monta o mapa.
+- A costa norte de Passway fica 4 tiles acima do mar e não tem embarque (morros, lote 3); o mar passa ao largo dela.
+
+## 24/12/2026 — Nome na tela "VS" (defeito: "Bugsy" antes da luta com o Nevard)
+- O efeito de entrada do HeartGold escreve o nome de um treinador fixo, gravado na tabela do efeito. Agora escreve o nome do
+  treinador da luta: líderes, Elite, campeão, Cynthia, Abelf, Vega e Lela. Vale também para quem divide o retrato (Du e Pkas,
+  Doge e Cynthia). O retrato continua o oficial.
+- Jay, Vessel e Tavinho não têm retrato no HeartGold: a luta começa com o efeito comum, sem nome, como antes.
+- `src/ht_vs.c` (`0793-nome-na-tela-vs.patch`). Teste: `qa_vs.py`. `audit_dialogos.py` procura agora todos os líderes, a Elite e
+  os chefes do HeartGold: só restam em NPCs escondidos e em mapas sem acesso.
+- _Por quê:_ quem luta é gente de Lunia.
+
+## 24/12/2026 — Pessoas nas divisas (defeito: "o velho aparece do nada na troca de rota")
+- O jogo só carrega gente e itens do lugar em que o jogador está; quem estava logo depois da linha surgia ou sumia à vista: 49
+  casos em 32 divisas. Como no HeartGold, cada um ganhou uma cópia no lugar vizinho (47 cópias), e ao cruzar o boneco é o
+  mesmo: não pisca nem dobra. A regra: entra quem está no alcance da câmera (9 tiles para os lados, 10 acima, 7 abaixo).
+- Nenhuma pessoa, fala ou item novo. A cópia segue a flag do original, some com ele, não luta à distância e, onde se chega a
+  ela sem cruzar, dá a mesma fala, item ou luta (no HeartGold original, falar com uma cópia trava o jogo).
+- Leon na Storm Trail já tinha uma cópia posta à mão no alto da trilha (17/12), mas como outra pessoa: ele piscava na linha.
+  Passa a ser cópia de verdade, no mesmo lugar e com a mesma fala.
+- `divisas.py --gera` escreve `0794-pessoas-nas-divisas.patch` (cópias e `src/ht_divisas.c`); rodar de novo sempre que alguém de
+  fora mudar de lugar. Testes: `divisas.py` (cálculo, todas as divisas) e `qa_npcs_divisa.py` (no jogo, com SAVE e CONTINUE).
+- _Por quê:_ a troca de lugar não pode se notar.
+
+## 24/12/2026 — Beiras de morro, lote 3: Route 7 a Route 12
+- Horizon, Tidemouth, Route 8 e Route 11 recebem o barranco oficial; o morro da Route 7, que saía plano, volta a ter altura e
+  escada, como no desenho original. Voltara, Route 9, Route 10 e Route 12 são planos e não mudam. Pillarton: barranco com a borda
+  de terra (`wall01_d`), porque o alto é de areia.
+- Costa norte de Passway: a terra fica 4 níveis acima do mar; o jogador embarcava, sumia atrás da beirada e não desembarcava.
+  O embarque fecha e o pé do barranco ganha a margem oficial, na altura da água. Quem salvou surfando ali sai (testado).
+- Voltara: o vão entre o trem e a estação (25-27,7) fecha; só levava ao pátio vazio e à placa repetida da porta trancada.
+- _Por quê:_ mesma regra do lote 1; jogador não some atrás de barranco nem de prédio.
+
+## 25/12/2026 — Montanha: relevo, casa de portão nas duas pontas e boca de caverna (aprovados em 23/12)
+- **Relevo:** Passway, Storm Trail, Storm Ridge e Storm Summit passam às beiras oficiais dos outros mapas. As fileiras que
+  bloqueavam sem pedra à vista viram chão. A subida longa da crista vira a escada baixa de pedra das outras (antes eram quatro
+  riscos de pedra soltos na grama, item T2 da varredura); a linha de 22/12 "continua rampa a subida longa de Storm Ridge" deixa
+  de valer. A escada continua a única passagem, com a Cynthia embaixo dela.
+- **Lugar:** trilha, crista e cume sobem 7 linhas no desenho (trilha 327-376, crista 281-326, cume 259-280).
+  _Por quê:_ a casa de portão precisa de mata entre a trilha e a Route 6, de onde se via a trilha. Sete é o número que deixa a
+  porta e a placa da cabana na mesma célula do tile da frente e não encosta o cume no mar de Breezeport.
+- **Cabeçalhos:** a trilha inteira fica com `MAP_R28` (as 18 linhas de cima eram do `MAP_T31`), e as 7 últimas linhas da crista
+  também. Nome, música e tempo são os mesmos. O mato do alto da trilha passa a usar os selvagens da própria trilha.
+- **Casa de portão:** `gate_a` no alto da escada da Passway e no pé da trilha, com o portão do Lake of Rage por dentro
+  (`R43R0101`). A trava da história continua no gatilho da escada da Passway, antes da porta.
+  Na trilha o prédio fica a 6,5 tiles da porta norte, como na Route 35: quem sai aparece por cima do telhado (78%).
+- **Boca de caverna:** a peça `cavehole` das Routes 31 e 42, com o código de colisão dela (0x6E) e o mesmo warp, no lugar da
+  fachada do Underground de Kanto. Ela tem quase 2 tiles de altura e o paredão só 1: atrás sobe um morrinho de pedra, como o
+  segundo nível das grutas do HeartGold.
+- **Fundo do cume:** as três linhas vazias atrás do paredão do topo viram mata.
+- **Conferência:** `check_saidas` fica com 0 falhas (eram 4, as setas da Passway e da trilha).
+
+## 25/12/2026 — Montanha: saves antigos, porteiro e vista do mar (depois do lote 4)
+- **Saves antigos:** save feito antes desta versão na trilha, na crista ou no cume abre no pé da trilha (122, 372), ao lado da casa
+  de portão. Debaixo da casa de portão nova, na Passway, abre na frente dela (239, 210). Quem salvou na cabana da Joy ou na caverna
+  abre lá dentro e sai pela porta nova. Fora da montanha nada muda.
+- **Versão dos mapas no save** (`VAR_HT_SAVE_VERSION`): um número que o jogo novo e o primeiro CONTINUE gravam. Quando outro mapa
+  mudar de lugar, soma-se 1 e entra uma linha na tabela de `src/ht_ferralia.c` (`0791`). A regra de Ferralia não muda.
+- **Porteiro da casa de portão** (`R43R0101`): falava do Lake of Rage. Agora, com a tempestade: "The summit trail is open, but the
+  storm hasn't let up. / There's a cabin on the ridge. Rest there if you need to."; depois do epílogo: "The sky over the summit is
+  clear again. Enjoy the climb!" O nome do lugar na tela de SAVE era Route 43 e passa a Storm Mountain.
+- **Mar em frente à Passway:** a casa de portão se vê da água três tiles antes do escurecimento, e faltava. A zona da Passway sobe até
+  z 188 só na frente dela (x 228 a 252) e a de Tidemouth recua ali para z 183. `check_construcoes.py` calcula a vista pelos vértices
+  do prédio, não mais pela caixa, que punha o cume do telhado no fundo da casa.
+- **Operador da estação de Tradepost:** de (14,9), atrás do Center, para (16,9), à vista e fora do caminho da porta.
+- Testes: `qa_montanha_saves.py` (saves gravados na ROM de antes; `MONTANHA_SAVES_ANTIGOS`), `qa_porteiro_storm.py`, `qa_mar.py`
+  (Passway só se vê da água; sem embarque na costa norte) e `qa_tradepost.py`.
+- _Por quê:_ o mapa mudou de lugar e 680 dos 2788 tiles antigos da montanha ficaram bloqueados.
+
+## 25/12/2026 — Nome do lugar dentro dos prédios
+- **32 interiores mostravam outro lugar na tela de SAVE** (o Center da Passway dizia Lavender Town; o ginásio de Pillarton, Tradepost).
+  Cada um leva agora o nome do lugar onde o prédio fica (`headers.json`, um `_por_que` por linha); andar de cima leva o do prédio.
+- **Casas de portão levam o nome da rota**, como no HGSS: Route 3, Route 4 e Route 9 (a da montanha já era Storm Mountain).
+- **Casas com a porta na célula do vizinho** (uma em Pillarton, duas na Passway, uma em Horizon) levam o nome da cidade delas. Do lado
+  de fora, na porta, o nome continua sendo o da célula (Route 5, 8 e 7), como já estava.
+- **Quem lê o nome** é só `MapHeader_GetMapSec`: placa de divisa, SAVE, "encontrado em", telefone, amizade e falas do seguidor. Voar,
+  encontros e mapa usam o número do mapa. Os 32 são prédios (o jogo nunca mostra a placa dentro) sem selvagens. O seguidor perde
+  ali as falas presas às casas do HGSS e fica com as gerais. Pokémon já encontrado guarda o nome antigo.
+- **Breezeport, duas pessoas com id 5:** vem de Olivine e não dá defeito (chegada, divisas, fala, SAVE e CONTINUE). Fica.
+- Teste: `check_nomes.py` acusa nome do HGSS ou de outro lugar em todo mapa alcançável (133), na regressão.
+- _Por quê:_ os interiores são mapas do HGSS reaproveitados, e cada um trazia o nome da cidade original.
+
+## 28/12/2026 — Pedras do mar atrás da casa de portão da Passway
+- Ao norte da casa de portão, quem surfava sumia atrás do telhado, em (238-241,197-199). Pedras do mar oficiais (`sea_rock`,
+  Routes 40 e 41), coladas na costa, fecham esses tiles (26 ao todo; `mapa_grade.PEDRAS_DO_MAR`). A casa não muda de lugar.
+- A textura entra nos conjuntos de chão 4 e 12, para quem vem de Tidemouth ver as pedras antes do escurecimento.
+- Casa de portão leste (28/12): a mata em volta dela, (258-265,216-219), e a da ponta oeste, (214-221,216-219), descem para a altura
+  da mata vizinha (`MATA_BAIXA`); atrás do telhado, (258-262,215), entram quatro pedras do mar.
+- Save salvo entre as pedras abre em terra, na frente da porta (`0791`, versão 2).
+- _Por quê:_ todo tile em que se surfa mostra pelo menos 35% do jogador, contando a montaria.
+
+## 28/12/2026 — Quinas de prédio que bloqueavam sem nada à vista
+- Reabrem 8 tiles: terminal de Tidemouth (29,30), (37,30), (29,36) e (37,36); torre de Harvestvale (32,9); galpão da
+  Route 4 (3,15) e (10,15); galpão de Ferralia (71,42).
+- Ficam fechados a fileira da porta (a parede está nela, como no HeartGold) e o poste ao lado das lojas (peça à vista).
 - _Por quê:_ nem parede invisível, nem jogador escondido.

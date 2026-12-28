@@ -1,0 +1,27 @@
+--- a/data/eventdata/zone_event/138_R43R0101.json
++++ b/data/eventdata/zone_event/138_R43R0101.json
+@@ -24,16 +24,18 @@
+     {
+       "x": 5,
+       "z": 12,
+-      "dest_header_id": "MAP_T28",
+-      "dest_warp_id": 0,
++      "dest_header_id": "MAP_R16R0301",
++      "dest_warp_id": 5,
+       "y": 0
+     },
+     {
+       "x": 5,
+       "z": 2,
+-      "dest_header_id": "MAP_R43",
+-      "dest_warp_id": 0,
++      "dest_header_id": "MAP_R28",
++      "dest_warp_id": 3,
+       "y": 0
+     }
+-  ]
++  ],
++  "coord_events": [],
++  "bg_events": []
+ }
+\ No newline at end of file

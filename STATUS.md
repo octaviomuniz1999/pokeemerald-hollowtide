@@ -1,6 +1,6 @@
 # STATUS — Pokémon Hollowtide DS
 
-Atualizado em 25/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
+Atualizado em 28/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
 
 ## Pronto (no DS, testado e entregue)
 - Base: HeartGold + hg-engine, terreno 3D próprio, textos em inglês, SAVE/CONTINUE validado.
@@ -43,13 +43,18 @@ Atualizado em 25/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   Dawnmere a Pillarton com o barranco oficial, guarda da Route 4 até a insígnia do Vessel e paredes invisíveis em volta dos
   prédios (519 -> cerca de 50). O diretor decidiu em 25/12 que o arco da entrada e os postes de Ferralia ficam como estão.
   Testes por partes; regressão completa ainda por fazer.
-- Pronto, espera o testador (cópia seguinte): escurecimento no mar com Surf entre Breezeport, Passway e Tidemouth; morros da
-  Route 7 à Route 12; costa norte de Passway sem embarque; nomes certos na tela "VS".
-- `programador`: NPCs que surgem do nada (47 casos, solução provada); depois o teste do mar sem o embarque de Passway.
-- `mapas`: lote 4 dos morros: Passway, Storm Trail e cume, com a montanha afastada, casa de portão e boca de caverna.
-- Perguntas ao diretor (25/12): retrato da Cynthia do Platinum na tela "VS"; barranco oficial na Liga; prainha com escada
-  para desembarcar em Passway.
-- Miudeza: NPC operador de Tradepost (14,9) fica quase todo atrás do Center.
+- Cópia 28 (SHA-1 190345e2…), aprovada pelo testador: escurecimento no mar com Surf entre Breezeport, Passway e Tidemouth; morros da
+  Route 7 à Route 12; Passway, trilha e cume com casa de portão nas duas pontas e boca de caverna; pessoas à vista antes da
+  divisa (47 casos); nomes certos na tela "VS" e na tela de SAVE (32 interiores); pedras do mar atrás das casas de portão da
+  Passway; 8 quinas de prédio reabertas; saves antigos da montanha e do mar abrem em lugar livre (versão no save).
+- Regressão: completa na j32 (75 testes); na cópia 28, que só difere na Passway, nas quinas, nos nomes e na rota de um teste, as
+  partes tocadas (21 testes), ainda rodando em 28/12. Na j32, 3 falhas de teste, não do jogo: rota velha no porto de Tidemouth
+  (corrigida), arquivos de apoio que faltavam no teste dos saves da montanha e uma fala em Horizon lida a mais (3 repetições ok).
+- Espera o diretor e o testador: 5 arbustos oficiais ao pé dos arcos da ilha da Liga (`mapas`), nos tiles fechados sem nada à vista, e a fresta de grama em x=222 na Passway.
+- Perguntas ao diretor: desenho do Teatro dos Ecos (sala única, cartaz com silhuetas, três holofotes); retrato da Cynthia do
+  Platinum na tela "VS"; barranco oficial na Liga; prainha com escada para desembarcar em Passway; mar no canto do cume.
+- Conhecido, não impede: margem de mata da Passway (z=215) mostra 32-40% de quem surfa; quatro casas cuja porta cai na área
+  vizinha mostram, na rua, o nome da rota no SAVE.
 - Varredura do `terreno`: parte 1 pronta (mapas externos). Faltam a conferência na tela da Route 4 em diante e os interiores.
 - Save da 1ª cópia de 23/12 continua na 23b (testado por CONTINUE em 6 saves). Save de 18/12: não testado.
 - Defeito da 23b já corrigido (vale a partir da 23c): cercas longas bloqueavam sem aparecer.

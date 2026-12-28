@@ -81,7 +81,7 @@ def main(rom, estado, pasta):
         print(f"{nome:24} {gw} {'caixa' if caixa else ''} {'ok' if ok else 'FALHOU'}")
     # evento da licenca, numa sessao so
     T = lambda x, y: L.gba("Tradepost", x, y)
-    npcs = [T(x, y) for x, y in ((21, 25), (14, 9), (26, 17), (19, 17), (8, 22), (36, 12), (27, 5), (14, 18), (16, 22),
+    npcs = [T(x, y) for x, y in ((21, 25), (16, 9), (26, 17), (19, 17), (8, 22), (36, 12), (27, 5), (14, 18), (16, 22),
                                  (17, 19), (11, 18))]
     vai = lambda alvo, tag: goto(d, rom, alvo, L.CELLS, (TRADEPOST,), pasta, tag, fight_ok=False, avoid=npcs)
 
@@ -95,7 +95,7 @@ def main(rom, estado, pasta):
         return c
     v.ir(*T(21, 26), espera=40); advance(d, 3)
     e1 = falar("UP", "evento_1_wen_pede")
-    vai(T(14, 10), "operador")
+    vai(T(16, 10), "operador")
     e2 = falar("UP", "evento_2_operador_entrega")
     vai(T(21, 26), "wen")
     e3 = falar("UP", "evento_3_wen_resolve", apertos=24)

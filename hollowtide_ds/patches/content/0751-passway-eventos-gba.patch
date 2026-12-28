@@ -1,16 +1,17 @@
 --- a/data/eventdata/zone_event/377_R16R0301.json
 +++ b/data/eventdata/zone_event/377_R16R0301.json
-@@ -4,43 +4,185 @@
+@@ -4,43 +4,245 @@
    "object_events": [
      {
        "id": "obj_R16R0301_tree",
 -      "graphics_id": "SPRITE_TREE",
 -      "movement_type": 0,
-+      "graphics_id": "SPRITE_GSMAN2",
-+      "movement_type": 16,
-       "trainer_type": 0,
+-      "trainer_type": 0,
 -      "hidden_flag": "FLAG_MAPTEMP_010",
 -      "script": "std_field_cut",
++      "graphics_id": "SPRITE_GSMAN2",
++      "movement_type": 16,
++      "trainer_type": 0,
 +      "hidden_flag": "FLAG_NOTHING",
 +      "script": "_EV_scr_seq_R16R0301_000 + 1",
 +      "initial_dir": 2,
@@ -99,31 +100,41 @@
 -      "x": 1158,
 -      "z": 276,
 -      "dest_header_id": "MAP_R16R0201",
-+      "x": 227,
-+      "z": 220,
-+      "dest_header_id": "MAP_T05PC0101",
-       "dest_warp_id": 0,
-       "y": 0
-     },
-     {
+-      "dest_warp_id": 0,
+-      "y": 0
+-    },
+-    {
 -      "x": 1158,
 -      "z": 277,
 -      "dest_header_id": "MAP_R16R0201",
-+      "x": 233,
-+      "z": 220,
-+      "dest_header_id": "MAP_T05FS0101",
-       "dest_warp_id": 0,
-       "y": 0
-     },
-     {
+-      "dest_warp_id": 0,
+-      "y": 0
+-    },
+-    {
 -      "x": 1153,
 -      "z": 258,
 -      "dest_header_id": "MAP_R16R0101",
+-      "dest_warp_id": 0,
+-      "y": 0
++      "x": 227,
++      "z": 220,
++      "dest_header_id": "MAP_T05PC0101",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
++      "x": 233,
++      "z": 220,
++      "dest_header_id": "MAP_T05FS0101",
++      "dest_warp_id": 0,
++      "y": 0
++    },
++    {
 +      "x": 245,
 +      "z": 219,
 +      "dest_header_id": "MAP_T05R0201",
-       "dest_warp_id": 0,
-       "y": 0
++      "dest_warp_id": 0,
++      "y": 0
 +    },
 +    {
 +      "x": 257,
@@ -141,16 +152,16 @@
 +    },
 +    {
 +      "x": 239,
-+      "z": 204,
-+      "dest_header_id": "MAP_R28",
-+      "dest_warp_id": 3,
++      "z": 209,
++      "dest_header_id": "MAP_R43R0101",
++      "dest_warp_id": 0,
 +      "y": 0
 +    },
 +    {
 +      "x": 240,
-+      "z": 204,
-+      "dest_header_id": "MAP_R28",
-+      "dest_warp_id": 4,
++      "z": 209,
++      "dest_header_id": "MAP_R43R0101",
++      "dest_warp_id": 0,
 +      "y": 0
 +    }
 +  ],
@@ -164,6 +175,66 @@
 +      "y": 0,
 +      "value": 0,
 +      "var": "VAR_TEMP_x4005"
++    },
++    {
++      "script": "2074",
++      "x": 222,
++      "z": 194,
++      "width": 65,
++      "length": 12,
++      "y": 0,
++      "value": 1,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 222,
++      "z": 194,
++      "width": 65,
++      "length": 12,
++      "y": 0,
++      "value": 3,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 210,
++      "z": 206,
++      "width": 77,
++      "length": 10,
++      "y": 0,
++      "value": 1,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 210,
++      "z": 206,
++      "width": 77,
++      "length": 10,
++      "y": 0,
++      "value": 3,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 228,
++      "z": 192,
++      "width": 25,
++      "length": 2,
++      "y": 0,
++      "value": 1,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 228,
++      "z": 192,
++      "width": 25,
++      "length": 2,
++      "y": 0,
++      "value": 3,
++      "var": "VAR_UNK_412D"
 +    }
 +  ],
 +  "bg_events": [

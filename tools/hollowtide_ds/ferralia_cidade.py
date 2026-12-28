@@ -76,6 +76,7 @@ for y in (30, 49):
     R(58, y, 79, y, "c")
 for y in [*range(30, 40), *range(43, 50)]:
     g[y][58] = "c"
+R(71, 42, 71, 42, "=")                      # (28/12) quina da frente do galpao, sem nada a vista
 R(78, 38, 78, 38, "B")                      # atras da ponta do telhado do galpao
 PECAS += [("trilho", 60, 96, 34), ("trilho", 60, 78, 45), ("trem", 56.6, 26.8)]
 for x, y in ((61, 39), (65, 39), (61, 48), (65, 48), (69, 48)):
@@ -108,10 +109,10 @@ R(60, 33, 60, 37, "="); R(61, 37, 63, 37, "=")
 R(20, 16, 20, 16, "B")
 # atras das casas 1 e 2, da casa 3, da casa 4 e da loja: menos de 35% do jogador aparecia (medido no emulador)
 R(26, 33, 27, 33, "B"); R(30, 33, 32, 33, "B"); R(35, 44, 36, 44, "B"); R(54, 44, 55, 44, "B"); R(46, 28, 50, 28, "B")
-# (25/12, diretor, medido pelo testador) o jogador sumia atras do trem, (71,31) e (73 a 79,31) com 29% a vista, e atras do
-# telhado da casa de portao, (78,39) com 26%. A cerca de tras desce ate o trem em (71,31), para nao parar em chao livre; o
-# (72,31), no vao entre os vagoes (41%), ficaria solto entre os fechados e fecha junto
-R(71, 31, 71, 31, "c"); R(72, 31, 79, 31, "B"); R(78, 39, 78, 39, "B")
+# (25/12, diretor, medido pelo testador) o jogador sumia atras do trem e atras do telhado da casa de portao, (78,39) com 26%.
+# A cerca de tras desce ate o trem em (68,31), para nao parar em chao livre. O ultimo tile livre e o (67,31), o primeiro em que
+# se ve o rosto e o corpo (69% a vista); em (68,31), (69,31) e (70,31), com 56, 50 e 42%, so aparecia o bone
+R(68, 31, 68, 31, "c"); R(69, 31, 79, 31, "B"); R(78, 39, 78, 39, "B")
 for x, y in ((38, 22), (45, 22), (38, 29), (45, 29), (38, 38), (45, 38), (38, 44), (45, 44), (62, 22), (69, 22), (76, 22),
              (52, 29), (76, 29), (24, 22), (33, 22)):
     objeto(0x5F, x, y)

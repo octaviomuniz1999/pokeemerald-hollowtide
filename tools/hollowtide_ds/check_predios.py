@@ -95,6 +95,8 @@ def distancia(P, ini, alvos, lim=10**9):
     return None
 
 
+# placa que ficou de proposito sem acesso: a do escritorio trancado de Voltara (25,6), igual a de (36,6), atras da estacao
+PLACA_FECHADA = {(249, 38)}
 DESVIO = 12                                                  # passos a mais que o caminho antigo podia ter
 
 
@@ -180,6 +182,8 @@ def main(rom, antes):
         for e in l:
             if e[1] == "porta" and A[t] & 0x8000 and A[t] & 0xFF != 0x69:
                 continue                                 # warp sem uso, guardado em tile bloqueado
+            if t in PLACA_FECHADA and e[1] == "placa":
+                continue
             if perto(ra, t) and not any(perto(rb, q) for q in ([t] if t in onde_b[e] else onde_b[e])):
                 falha += 1; print("B) evento sem acesso:", onde(t), e)
     # C

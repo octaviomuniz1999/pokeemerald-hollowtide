@@ -25,7 +25,10 @@ HGSS_NAMES = ["Elm", "Lyra", "Ethan", "Kris", "Johto", "Kanto", "Silver", "Kurt"
               "Chuck", "Jasmine", "Pryce", "Clair", "Lance", "New Bark", "Cherrygrove", "Violet", "Azalea", "Goldenrod",
               "Ecruteak", "Olivine", "Cianwood", "Mahogany", "Blackthorn", "Sprout Tower", "Bell Tower", "Ho-Oh", "Lugia",
               "Togepi", "Mr. Pokémon", "Professor Oak", "Prof. Oak", "Amphy", "Radio Tower", "Pokéathlon", "Pokégear",
-              "Union Cave", "Ilex", "Whirl Islands", "Mt. Mortar", "Team Rocket", "Rocket", "Sudowoodo", "Ruins of Alph"]
+              "Union Cave", "Ilex", "Whirl Islands", "Mt. Mortar", "Team Rocket", "Rocket", "Sudowoodo", "Ruins of Alph",
+              # 24/12 (nomes na tela VS): os outros lideres, a Elite e os chefes do HeartGold
+              "Brock", "Misty", "Surge", "Erika", "Janine", "Sabrina", "Blaine", "Koga", "Bruno", "Karen", "Giovanni",
+              "Archer", "Ariana", "Petrel", "Proton"]
 PT_WORDS = re.compile(r"\b(você|voce|não|nao|está|esta|obrigad[oa]|olá|ola|cidade|treinador|ginásio|rota|placa|"
                       r"então|também|porque|aqui|isso|agora|vamos|muito)\b", re.I)
 NAME_W = 7

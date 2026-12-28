@@ -234,7 +234,7 @@
        "script": 65535,
        "initial_dir": 1,
        "param0": 0,
-@@ -272,6 +256,78 @@
+@@ -272,6 +256,138 @@
        "movement_range_z": 0,
        "x": 1044,
        "z": 380,
@@ -302,6 +302,66 @@
 +      "y": 0,
 +      "value": 0,
 +      "var": "VAR_TEMP_x4005"
++    },
++    {
++      "script": "2074",
++      "x": 169,
++      "z": 186,
++      "width": 17,
++      "length": 6,
++      "y": 0,
++      "value": 2,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 169,
++      "z": 186,
++      "width": 17,
++      "length": 6,
++      "y": 0,
++      "value": 3,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 169,
++      "z": 174,
++      "width": 23,
++      "length": 8,
++      "y": 0,
++      "value": 1,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 169,
++      "z": 174,
++      "width": 23,
++      "length": 8,
++      "y": 0,
++      "value": 2,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 192,
++      "z": 174,
++      "width": 32,
++      "length": 14,
++      "y": 0,
++      "value": 1,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 192,
++      "z": 174,
++      "width": 32,
++      "length": 14,
++      "y": 0,
++      "value": 2,
++      "var": "VAR_UNK_412D"
 +    }
 +  ],
 +  "warp_events": [

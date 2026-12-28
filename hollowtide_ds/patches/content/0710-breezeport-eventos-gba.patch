@@ -349,7 +349,7 @@
        "width": 1,
        "length": 1,
        "y": 0,
-@@ -328,20 +361,20 @@
+@@ -328,23 +361,43 @@
      },
      {
        "script": "24",
@@ -378,6 +378,30 @@
        "y": 0,
        "value": 1,
        "var": "VAR_UNK_4078"
++    },
++    {
++      "script": "2074",
++      "x": 169,
++      "z": 192,
++      "width": 17,
++      "length": 24,
++      "y": 0,
++      "value": 2,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 169,
++      "z": 192,
++      "width": 17,
++      "length": 24,
++      "y": 0,
++      "value": 3,
++      "var": "VAR_UNK_412D"
+     }
+   ]
+ }
+\ No newline at end of file
 --- a/data/eventdata/zone_event/214_T26R0301.json
 +++ b/data/eventdata/zone_event/214_T26R0301.json
 @@ -7,8 +7,10 @@

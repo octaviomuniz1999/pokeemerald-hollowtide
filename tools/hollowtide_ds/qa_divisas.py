@@ -22,7 +22,6 @@ import lunia_mundo as L
 
 FERRALIA = 76
 FORA = {(FERRALIA, 43), (FERRALIA, 67)}                       # vira casa de portao (check_construcoes.PORTAO)
-FORA |= {(77, 93)}                                             # canto de Breezeport, pendente (check_construcoes.CANTO)
 MATO, DEGRAUS = {2, 3}, range(0x30, 0x40)
 DIRS = {(1, 0): "RIGHT", (-1, 0): "LEFT", (0, 1): "DOWN", (0, -1): "UP"}
 # viagens longas, de cidade a cidade: (nome, inicio, fim), em tiles do GBA; comecam depois dos gatilhos de trava da historia

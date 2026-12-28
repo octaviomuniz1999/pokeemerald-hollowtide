@@ -97,8 +97,9 @@ def main(rom, estado, pasta):
     # Nami em Tidemouth
     v.ir(*L.gba("Tidemouth", 31, 19), espera=40)
     s.confere("nami_tidemouth", s.ler("UP", "nami_tidemouth"))
-    # ate o porto: contorna o terminal pela direita e o marinheiro pela praia
-    w = s.andar(["RIGHT", "RIGHT"] + ["DOWN"] * 11 + ["RIGHT"] * 4 + ["DOWN"] * 9 + ["LEFT"] * 4 + ["UP"])
+    # ate o porto: contorna o terminal pela direita e o marinheiro pela praia. Pela coluna 38: as quinas do terminal
+    # cobrem a 37 nas linhas 30 e 36, bloqueadas desde 24/12 (colisao no contorno do predio); a rota de 09/12 descia pela 37
+    w = s.andar(["RIGHT", "RIGHT"] + ["DOWN"] * 8 + ["RIGHT"] * 5 + ["DOWN"] * 12 + ["LEFT"] * 5 + ["UP"])
     s.confere("frente_do_porto", w == (TIDEMOUTH, 33, 38))
     walk(d, ["UP"])
     for _ in range(20):

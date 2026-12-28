@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Teste dirigido dos eventos da Storm Mountain (17/12, Cap. 12 etapa 2a), na ROM de conteudo + provas/visual +
 provas/porygon (warp pelo PC do quarto; comandos de script escritos na RAM antes do warp, como no qa_liga3).
-32 = MAP_R28 (a trilha), 90 = MAP_T31 (a crista e o alto da trilha), 296 = MAP_R26R0101 (a cabana da Joy),
+32 = MAP_R28 (a trilha), 90 = MAP_T31 (a crista), 296 = MAP_R26R0101 (a cabana da Joy),
 462 = MAP_D41R0105 (a caverna do Steven). Coordenadas do GBA (lunia_mundo.gba) nos mapas externos.
 
 Casos:
@@ -9,7 +9,7 @@ Casos:
 - Steven: o gatilho (19-20,38) faz o jogador olhar e o Steven fala (todas as paginas); FLAG_HT_STEVEN_MET liga; o
   gatilho nao repete; falar com ele depois da a outra fala;
 - Leon: o gatilho (7-11,20), o grito do Charizard e a fala; FLAG_HT_LEON_MET liga; nao repete; a fala de depois;
-  da linha 17 (zona do T31) a copia dele aparece e fala;
+  da linha 17 (ate 24/12 na zona do T31) ele tambem aparece e fala;
 - Cynthia, SIM: o gatilho (17-18,14), o aviso, a pergunta; SIM -> o agradecimento e o jogador desce um passo
   (17,15), sem luta e sem a flag;
 - Cynthia, NAO duas vezes: o 2o aviso, a pergunta de novo, a fala de antes e a luta com o slot 503 (golpes e niveis
@@ -299,13 +299,13 @@ def leon(s, pag):
     d.press("UP", 4, 20); d.press("A", 4, 40)
     n = s.falas("leon_depois")
     s.confere("leon_fala_depois", n == pag(371, 4) and s.rel("StormTrail") == (10, 19), f"paginas={n} em {s.rel('StormTrail')}")
-    # o Leon visto da linha 17, ja na zona do T31 (a copia do objeto): aparece e fala
+    # o Leon visto da linha 17: aparece e fala (24/12: a trilha inteira e da zona do R28)
     s.passo("LEFT"); s.passo("UP"); s.passo("UP"); s.passo("RIGHT"); d.press("DOWN", 4, 40); d.wait(40)
     s.foto("leon_visto_da_linha_17")
     w = d.where()
     d.press("A", 4, 40)
     n = s.falas("leon_da_linha_17")
-    s.confere("leon_visto_do_alto_t31", w is not None and w[0] == T31 and s.rel("StormTrail") == (10, 17) and n == pag(636, 11),
+    s.confere("leon_visto_do_alto", w is not None and w[0] == R28 and s.rel("StormTrail") == (10, 17) and n == pag(371, 4),
               f"paginas={n} em {s.rel('StormTrail')}")
 
 

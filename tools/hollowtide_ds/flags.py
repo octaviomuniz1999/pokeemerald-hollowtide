@@ -73,7 +73,9 @@ INALCANCAVEIS = {
 FAIXA5 = ("FLAG_UNK_52D", "FLAG_UNK_52E", "FLAG_UNK_52F", "FLAG_UNK_531", "FLAG_UNK_533", "FLAG_UNK_535", "FLAG_UNK_537",
           "FLAG_UNK_539", "FLAG_UNK_53B", "FLAG_UNK_53D", "FLAG_UNK_53E", "FLAG_UNK_53F", "FLAG_UNK_541", "FLAG_UNK_543")
 # variaveis (VAR_HT_*), pela mesma prova: VAR_UNK_4086 so e zerada no script da Route 14 de Kanto
-VARS = {"VAR_UNK_4086": ("R14",)}
+# 24/12 (mar): VAR_UNK_412D so aparece no script da casa da Route 25 de Kanto, e o numero nao aparece no binario
+# 25/12 (versao do save, src/ht_ferralia.c): VAR_UNK_411C so aparece na usina da Route 10 de Kanto (R10R0202), nem no binario
+VARS = {"VAR_UNK_4086": ("R14",), "VAR_UNK_412D": ("R25R0101",), "VAR_UNK_411C": ("R10R0202",)}
 
 
 def alcancaveis(hg):
@@ -126,8 +128,10 @@ def pool(hg):
             continue
         for m in set(re.findall(r"\b(?:FLAG|VAR)_\w+", open(f, errors="ignore").read())):
             uses[m].add(os.path.basename(f))
+    # src/ht_*.c sao nossos (o ht_clima.c cita a VAR_UNK_4086 da VAR_HT_EPILOGUE num comentario)
     ccode = "".join(open(f, errors="ignore").read() for f in glob.glob(os.path.join(hg, "src/**/*.c"), recursive=True)
-                    + glob.glob(os.path.join(hg, "include/**/*.h"), recursive=True))
+                    if not os.path.basename(f).startswith("ht_"))
+    ccode += "".join(open(f, errors="ignore").read() for f in glob.glob(os.path.join(hg, "include/**/*.h"), recursive=True))
     out = []
     alc = alcancaveis(hg)
     def quarta(k, mapas):

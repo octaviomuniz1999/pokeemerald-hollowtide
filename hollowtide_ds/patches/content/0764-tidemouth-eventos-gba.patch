@@ -182,7 +182,7 @@
        "script": "_EV_scr_seq_T09_004 + 1",
        "initial_dir": 2,
        "param0": 0,
-@@ -74,35 +133,150 @@
+@@ -74,35 +133,210 @@
        "param2": 0,
        "movement_range_x": 0,
        "movement_range_z": 0,
@@ -345,6 +345,66 @@
 +      "y": 0,
 +      "value": 0,
 +      "var": "VAR_TEMP_x4007"
++    },
++    {
++      "script": "2074",
++      "x": 228,
++      "z": 188,
++      "width": 25,
++      "length": 4,
++      "y": 0,
++      "value": 1,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 228,
++      "z": 188,
++      "width": 25,
++      "length": 4,
++      "y": 0,
++      "value": 3,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 224,
++      "z": 178,
++      "width": 33,
++      "length": 6,
++      "y": 0,
++      "value": 1,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 224,
++      "z": 178,
++      "width": 33,
++      "length": 6,
++      "y": 0,
++      "value": 2,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 257,
++      "z": 178,
++      "width": 30,
++      "length": 10,
++      "y": 0,
++      "value": 1,
++      "var": "VAR_UNK_412D"
++    },
++    {
++      "script": "2074",
++      "x": 257,
++      "z": 178,
++      "width": 30,
++      "length": 10,
++      "y": 0,
++      "value": 2,
++      "var": "VAR_UNK_412D"
      }
    ]
  }

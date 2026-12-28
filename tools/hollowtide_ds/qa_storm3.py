@@ -265,7 +265,9 @@ def fim(s, pag):
     # pela caverna e de volta (o mapa recarrega): a cena do fim nao repete e o Doge continua em (12,7)
     for t in ["DOWN"] * 7 + ["LEFT"] * 4:
         s.passo(t)
-    walk(d, ["UP"])
+    walk(d, ["UP"]); d.wait(30)                          # (24/12) a boca de caverna (0x6E) dispara com o jogador ja no tile
+    if s.mapa() != CAVERNA:
+        walk(d, ["UP"])
     for _ in range(40):
         if s.mapa() == CAVERNA:
             break
@@ -301,7 +303,9 @@ def vento_depois(s, pag):
     d.wait(40)
     caixa = d.box_visible()
     w = s.rel("StormSummit")
-    walk(d, ["UP"])
+    walk(d, ["UP"]); d.wait(30)                          # (24/12) a boca de caverna (0x6E) dispara com o jogador ja no tile
+    if s.mapa() != CAVERNA:
+        walk(d, ["UP"])
     for _ in range(40):
         if s.mapa() == CAVERNA:
             break

@@ -319,17 +319,17 @@ _HT_Perdeu:
 	releaseall
 	end
 
-// no header (tipo 3, a cada carga dos objetos): vencida, a Cynthia fica de lado (19,13 da crista = 123,301), olhando
-// para a esquerda (Palm230_CynthiaAside); (etapa 2b) depois do epilogo, o Doge fica em (12,7) do cume (122,273),
+// no header (tipo 3, a cada carga dos objetos): vencida, a Cynthia fica de lado (19,13 da crista = 123,294), olhando
+// para a esquerda (Palm230_CynthiaAside); (etapa 2b) depois do epilogo, o Doge fica em (12,7) do cume (122,266),
 // olhando para baixo (Palm240_DogeHere)
 scr_seq_T31_006:
 	goto_if_unset FLAG_HT_CYNTHIA_DONE, _HT_DogeLugar
-	move_person_facing 5, 123, 0, 301, DIR_WEST
+	move_person_facing 5, 123, 0, 294, DIR_WEST
 	set_object_movement_type 5, 16
 _HT_DogeLugar:
 	compare VAR_HT_EPILOGUE, 2
 	goto_if_lt _HT_Fim
-	move_person_facing 8, 122, 0, 273, DIR_SOUTH
+	move_person_facing 8, 122, 0, 266, DIR_SOUTH
 	set_object_movement_type 8, 15
 _HT_Fim:
 	end

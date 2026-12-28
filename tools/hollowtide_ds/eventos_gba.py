@@ -30,6 +30,7 @@ estes patches: reverta-os com patch -R antes de regenerar):
   0723-portao-ferralia-route4.patch (zone_event/094_R31R0101.json, event_R31R0101.inc e scr_seq_0231_R31R0101.s: a casa de
                                     portao entre Ferralia e a Route 4 e o guarda, que so deixa passar com a insignia)
   0781-portao-ferralia-route3.patch (zone_event/098_R35R0101.json: a casa de portao entre a Route 3 e Ferralia)
+  0782-portao-passway-storm.patch (zone_event/138_R43R0101.json: a casa de portao entre a Passway e a Storm Trail)
   0724-tradepost-eventos-gba.patch  (zone_event/051_T06.json: Tradepost original, header de Vermilion)
   0725-tradepost-scripts.patch      (event_T06.inc: scripts 014-017 do overlay; scr_seq_0141.s: a Great Ball)
   0726-tradepost-interiores-portas.patch (saidas da estacao de Saffron e da casa do relembrador de Blackthorn; NPCs
@@ -122,6 +123,7 @@ import difflib, json, os, sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 import ferralia_cidade as FC
+import mar
 from lunia_mundo import X0, Z0, ORIGENS, gba   # canto do desenho na matriz 0 e de cada mapa do GBA no desenho
 HG = None
 _FLAGS = json.load(open(os.path.join(os.path.dirname(__file__), "..", "..", "hollowtide_ds/data/flags.json")))
@@ -400,7 +402,8 @@ ZONAS = {
         # (os objetos de Vermilion ficam com o script do NPC do GBA no script novo: 000 Wen, 001 operador, 002
         # fruteira, 003 mensageira, 004 carregador, 010 marinheiro, 012 operario, 014-017 trocas)
         objetos={"_EV_scr_seq_T06_003 + 1": ((21, 25), "baixo", {"script": "_EV_scr_seq_T06_000 + 1"}),          # Wen
-                 "_EV_scr_seq_T06_000 + 1": ((14, 9), "baixo", {"script": "_EV_scr_seq_T06_001 + 1",            # operador
+                 # operador (25/12: era (14,9), atras do telhado do Center; 2 tiles a direita fica a vista, fora do caminho da estacao)
+                 "_EV_scr_seq_T06_000 + 1": ((16, 9), "baixo", {"script": "_EV_scr_seq_T06_001 + 1",
                                                                 "graphics_id": "SPRITE_MAN2"}),
                  "_EV_scr_seq_T06_001 + 1": ((19, 17), "direita", {"script": "_EV_scr_seq_T06_002 + 1"}),       # fruteira
                  "_EV_scr_seq_T06_002 + 1": ((8, 22), "baixo", {"script": "_EV_scr_seq_T06_004 + 1"}),          # carregador
@@ -1014,7 +1017,14 @@ ZONAS = {
         # (warps 3 e 4 do MAP_R28): passagem direta, como a ligacao "up" do GBA (trilha x = Passway x + 2)
         novos_warp=[((5, 16), "MAP_T05PC0101", 0), ((11, 16), "MAP_T05FS0101", 0), ((23, 15), "MAP_T05R0201", 0),
                     ((35, 18), "MAP_R07R0101", 1), ((35, 19), "MAP_R07R0101", 1),
-                    ((17, 0), "MAP_R28", 3), ((18, 0), "MAP_R28", 4)]),
+                    # (24/12, aprovado em 23/12) a passagem direta virou casa de portao: a porta sul do R43R0101, no alto da escada
+                    ((17, 5), "MAP_R43R0101", 0), ((18, 5), "MAP_R43R0101", 0)]),
+    # Casa de portao entre a Passway e a Storm Trail (24/12): a do HGSS na saida norte de Mahogany (Lake of Rage), sem uso em
+    # Lunia. Porta sul: Passway (warp 5 do R16R0301); porta norte: Storm Trail (warp 3 do R28). A trava da subida segue no
+    # gatilho da escada da Passway (17-18, 9), antes da porta
+    "138_R43R0101": dict(
+        origem=(0, 0), objetos={}, placas={}, tirar_placas=set(), warps={}, coord={},
+        destinos={0: ("MAP_R16R0301", 5), 1: ("MAP_R28", 3)}),
     # interiores de Passway: as saidas (etapa 1) e os NPCs do GBA (etapa 2, 02/12). Os NPCs ficam nos lugares dos do
     # HGSS (as salas sao outras) olhando para o lado do GBA; os que andam no GBA ficam parados
     # Centro (o de Lavender) = FallarborTown_PokemonCenter_1F: a menina, a mulher e o alpinista
@@ -1540,12 +1550,20 @@ ZONAS = {
                                                                "hidden_flag": "FLAG_NOTHING"}},
                                {"de": "029_R28", "script": "std_itemball_r28_tm35", "mapa": "StormTrail", "gba": (10, 18),
                                 "lado": "baixo", "campos": {"script": "_EV_scr_seq_R28_005 + 1", "graphics_id": "SPRITE_GSMAN3",
-                                                            "hidden_flag": "FLAG_NOTHING"}}],
+                                                            "hidden_flag": "FLAG_NOTHING"}},
+                               # (24/12) com a montanha 7 linhas acima, a trilha inteira e as 7 ultimas linhas da crista ficam nesta
+                               # zona: as duas bolas dali tambem aqui, com o mesmo item e a mesma flag da copia do 087_T31 (o
+                               # HGSS so mostra os objetos da zona do header onde o jogador esta)
+                               {"de": "417_D41R0106", "script": "std_itemball_d41r0106_max_revive", "mapa": "StormTrail",
+                                "gba": (14, 3), "campos": {"hidden_flag": _FLAGS["FLAG_HT_STORM_TRAIL_ITEM_3"]}},
+                               {"de": "103_D01R0101", "script": "std_itemball_d01r0101_pp_max", "mapa": "StormRidge",
+                                "gba": (26, 42), "campos": {"hidden_flag": _FLAGS["FLAG_HT_STORM_RIDGE_ITEM_1"]}}],
                     novos_coord=[{"script": "_EV_scr_seq_R28_002 + 1", "gba": (19, 38), "width": 2, "length": 1, "value": 0,
                                   "var": "VAR_TEMP_x4005"},                                              # cena do Steven
                                  {"script": "_EV_scr_seq_R28_003 + 1", "gba": (7, 20), "width": 5, "length": 1, "value": 0,
                                   "var": "VAR_TEMP_x4005"}],                                             # cena do Leon
-                    novos_warp=[((19, 49), "MAP_R16R0301", 5), ((20, 49), "MAP_R16R0301", 6)]),
+                    # (24/12) porta norte da casa de portao R43R0101, abaixo da escada (eram as setas de (19-20,49))
+                    novos_warp=[((19, 45), "MAP_R43R0101", 1), ((20, 45), "MAP_R43R0101", 1)]),
     # as 18 linhas de cima da trilha (celulas 3-4,10) ficam com MAP_T31 (Mt. Silver por fora), o header da crista (etapa
     # 2 dos mapas): o Max Revive (14,3) do GBA, com a bola do Max Revive do Mt. Silver de dentro. O resto da zona fica na
     # celula antiga (25,8), sem acesso
@@ -1678,6 +1696,11 @@ ZONAS = {
     "274_T10R0401": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
                          objetos={"_EV_scr_seq_T10R0401_001 + 1": ((6, 10), None, {"graphics_id": "SPRITE_GSFIGHTER"})}),
 }
+
+
+# (24/12) mar com Surf: gatilhos do escurecimento no meio do mar, nas zonas de Breezeport, Passway, Route 11 e Tidemouth (mar.py)
+for _z, _ev in mar.gatilhos(ORIGENS).items():
+    ZONAS[_z]["novos_coord"] = ZONAS[_z].get("novos_coord", []) + _ev
 
 
 def mover(j, z):
@@ -2313,6 +2336,7 @@ def main(hg, out):
     # de textos e musica) e o 0750, feito a mao (armips)
     parts = []
     zona(hg, out, "377_R16R0301", "0751-passway-eventos-gba.patch")
+    zona(hg, out, "138_R43R0101", "0782-portao-passway-storm.patch")
     rel = "data/scr_seq/include/event_R16R0301.inc"
     old = open(os.path.join(hg, rel)).read()
     k_ = old.index("\n.endif")

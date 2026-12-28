@@ -45,7 +45,7 @@ FLOOR = {"R": "wall01_g", ".": "grass01", "=": "road01", "e": "grass01", "f": "g
          "T": "grass01", "#": "grass01", "S": "grass01", "~": None, "B": "grass01", "D": "road01", "v": "grass01"}
 PERM = {"k": 0x8000, "n": 0x006F, "u": 0x006E, ">": 0x0062, "<": 0x0063, "^": 0x0064, "_": 0x0065, "R": 0x8000, "T": 0x8000, "#": 0x8000, "S": 0x8000, "c": 0x8000, "B": 0x8000, "D": 0x8069, "e": 0x0002, "~": 0x0015, "v": 0x803B,
         "p": 0x0000, "P": 0x8000}
-ORDER = ["grass01", "road01", "road01_r", "egrass", "egrass_u", "egrass_v", "egrass_ro", "egrass_ri", "wall01_g", "allpeak_p", "allpeak", "slope", "sea_un",
+ORDER = ["grass01", "road01", "road01_r", "egrass", "egrass_u", "egrass_v", "egrass_ro", "egrass_ri", "wall01_g", "cavehole", "wall01_d", "allpeak_p", "allpeak", "slope", "sea_un",
          "sea_on", "pond_line", "sea_line02", "bridge_c", "bridge_b", "flower01", "flower02", "flower03",
          # pecas de Goldenrod, do trem e das caixas (pecas_goldenrod.py)
          "ko_road_a", "ko_road_r1", "ko_roadline_", "ko_land_b", "h_kage_lm1", "ko_foot_ko_foot", "lambert74", "bb_ko_opass",
@@ -512,6 +512,19 @@ def mato_alto(m, tiles, H, top, ramp_cells):
             m.quad(mat, q)
 
 
+# (25/12, testador e diretor) Pedras do mar postas a mao no arranjo (x, z, tamanho; tamanho 2 = pedra de 2x2 tiles), coladas na
+# costa: quem surfava ao norte da casa de portao da Passway sumia atras do telhado, em (238-241,197-199), e em (239-241,196) so se
+# via a cabeca. O gba2grade.py poe 'R' nos tiles que elas ocupam. As de (238-241,197-199) ficam quase todas atras do telhado
+PEDRAS_DO_MAR = [(240, 195, 2), (238, 196, 2), (237, 197, 1), (236, 198, 2), (238, 198, 2), (240, 197, 2), (240, 199, 1), (241, 199, 1),
+                 (242, 198, 1), (242, 199, 1), (243, 199, 1),
+                 # (28/12) e atras do telhado da casa de portao leste (0xF7), em (258-262,215)
+                 (258, 215, 1), (259, 214, 2), (261, 215, 1), (262, 214, 2)]
+
+
+def tiles_da_pedra(x, z, tam):
+    return {(x + i, z + j) for i in range(tam) for j in range(tam)}
+
+
 def pedras(tiles):
     """(23/12, diretor: "morrinhos antinaturais") Pedra solta 'R' com a pedra redonda do HGSS: grupos de R ligados;
     o grupo cercado de agua e pedra do mar (sea_rock, o chao vira agua), o resto e pedra de terra (rock01, o chao e o
@@ -533,6 +546,13 @@ def pedras(tiles):
                 if n in R and n not in grupo:
                     grupo.add(n); pilha.append(n)
         vistos |= grupo
+        postas = [(x + _DESLOC, z + _DESLOC, t) for x, z, t in PEDRAS_DO_MAR if (x + _DESLOC, z + _DESLOC) in grupo]
+        if postas:
+            assert set().union(*(tiles_da_pedra(*q) for q in postas)) == grupo, ("PEDRAS_DO_MAR", sorted(grupo))
+            lista += [(*q, "sea_rock") for q in postas]
+            for x, z in grupo:
+                t2[z][x] = "~"
+            continue
         viz = [tiles[z + dz][x + dx] for x, z in grupo for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1))
                if 0 <= z + dz < len(tiles) and 0 <= x + dx < len(tiles[0]) and (x + dx, z + dz) not in grupo]
         mar = bool(viz) and all(c == "~" for c in viz)
@@ -562,7 +582,7 @@ GRAMA_ESTREITA = []              # o que grama_estreita mudou no ultimo desenho 
 _DESLOC = 0                      # build_mesh_com_saia desenha numa moldura: as coordenadas da grade andam SAIA_P
 # (25/12) chao de caminho sob bloqueados sem vizinho andavel: a fileira fechada entre a cerca e o trem de Ferralia virava uma
 # faixa de grama no meio da calcada. (x0, z0, x1, z1) no desenho
-PISO_CAMINHO = [(232, 479, 239, 479)]
+PISO_CAMINHO = [(229, 479, 239, 479)]
 ALARGAR = [
     (269, 174, 277, 174),        # Tidemouth: a faixa (269-277,173) desce para 173-174; o caminho de baixo fica com 3
 ]
@@ -802,9 +822,68 @@ BEIRA_DENTRO = [
     ((0, 1, 0, 768, 7), (0.33, 1, 1, 512, 51), (0.33, 1, 0.33, 655, 51)), ((1, 1, 0, 512, 7), (0, 1, 0, 256, 7), (0.33,
     1, 0.33, 386, 51)), ((1, 1, 0, 512, 7), (0.33, 1, 0.33, 386, 51), (1, 1, 0.33, 512, 51)), ((1, 1, 0.33, 224, 48),
     (0.33, 1, 0.33, 146, 48), (1, 0.1, 0.79, 224, 200))]
+# Boca de caverna (24/12, aprovada em 23/12): a peca "cavehole" do HeartGold, copiada do bloco 82 (Route 42, a gruta de g(436,171)),
+# com a mesma medida em todas as grutas da matriz. Triangulos (x a partir do centro do tile do warp, y do chao, z da borda
+# norte do tile, u, v). Como no original, a face do barranco abre VAO_BOCA para cada lado do centro, e atras da boca sobe um
+# segundo nivel de pedra (la o modelo passa 0,8 tile da primeira beira): ver o morrinho em gba2grade.CONSTRUCOES
+BOCA = [
+    ((-1.25, 1.125, -0.5, 84, 166), (-0.875, 1.125, 0.322, 191, 251), (-0.625, 1.562, -0.193, 208, 141)), ((-1.25,
+    1.125, -0.5, 84, 166), (-0.625, 1.562, -0.193, 208, 141), (-0.875, 1.562, -0.75, 177, 48)), ((-0.875, 1.562,
+    -0.75, 177, 48), (-0.625, 1.562, -0.193, 208, 141), (-0.375, 1.812, -0.068, 293, 114)), ((-0.875, 1.562, -0.75,
+    177, 48), (-0.375, 1.812, -0.068, 293, 114), (-0.375, 1.812, -0.75, 289, 16)), ((-0.375, 1.812, -0.75, 289, 16),
+    (-0.375, 1.812, -0.068, 293, 114), (0, 1.812, -0.068, 369, 114)), ((-0.375, 1.812, -0.75, 289, 16), (0, 1.812,
+    -0.068, 369, 114), (0, 1.812, -0.75, 369, 7)), ((0, 1.812, -0.75, 369, 7), (0, 1.812, -0.068, 369, 114), (0.375,
+    1.812, -0.068, 293, 114)), ((0, 1.812, -0.75, 369, 7), (0.375, 1.812, -0.068, 293, 114), (0.375, 1.812, -0.75,
+    289, 16)), ((0.375, 1.812, -0.75, 289, 16), (0.375, 1.812, -0.068, 293, 114), (0.625, 1.562, -0.193, 208, 141)),
+    ((0.375, 1.812, -0.75, 289, 16), (0.625, 1.562, -0.193, 208, 141), (0.875, 1.562, -0.75, 177, 48)), ((0.875,
+    1.562, -0.75, 177, 48), (0.625, 1.562, -0.193, 208, 141), (0.875, 1.125, 0.322, 191, 251)), ((0.875, 1.562, -0.75,
+    177, 48), (0.875, 1.125, 0.322, 191, 251), (1.25, 1.125, -0.5, 84, 166)), ((0.375, 1.125, 0.047, 352, 304),
+    (0.562, 0.062, 0.588, 352, 496), (0.875, 0.062, 1.237, 240, 496)), ((0.375, 1.125, 0.047, 352, 304), (0.875,
+    0.062, 1.237, 240, 496), (0.5, 1.125, 0.447, 272, 304)), ((0.5, 1.125, 0.447, 272, 304), (0.875, 0.062, 1.237,
+    240, 496), (1.25, 0.062, 1.112, 155, 473)), ((0.5, 1.125, 0.447, 272, 304), (1.25, 0.062, 1.112, 155, 473),
+    (0.875, 1.125, 0.322, 191, 251)), ((0.875, 1.125, 0.322, 191, 251), (1.25, 0.062, 1.112, 155, 473), (1.75, 0.062,
+    0, 14, 416)), ((0.875, 1.125, 0.322, 191, 251), (1.75, 0.062, 0, 14, 416), (1.25, 1.125, -0.5, 84, 166)),
+    ((-0.562, 0.062, 0.588, 352, 496), (-0.375, 1.125, 0.047, 352, 304), (-0.625, 1.125, 0.447, 272, 304)), ((-0.562,
+    0.062, 0.588, 352, 496), (-0.625, 1.125, 0.447, 272, 304), (-0.875, 0.062, 1.237, 240, 496)), ((-0.875, 0.062,
+    1.237, 240, 496), (-0.625, 1.125, 0.447, 272, 304), (-0.875, 1.125, 0.322, 191, 251)), ((-0.875, 0.062, 1.237,
+    240, 496), (-0.875, 1.125, 0.322, 191, 251), (-1.25, 0.062, 1.112, 155, 473)), ((-1.25, 0.062, 1.112, 155, 473),
+    (-0.875, 1.125, 0.322, 191, 251), (-1.25, 1.125, -0.5, 84, 166)), ((-1.25, 0.062, 1.112, 155, 473), (-1.25, 1.125,
+    -0.5, 84, 166), (-1.75, 0.062, 0, 14, 416)), ((0.375, 1.125, 0.047, 352, 304), (0.25, 1.5, 0.197, 320, 224), (0,
+    1.5, 0.197, 368, 224)), ((0.375, 1.125, 0.047, 352, 304), (0, 1.5, 0.197, 368, 224), (0, 1.125, 0.047, 368, 304)),
+    ((0, 1.125, 0.047, 368, 304), (0, 1.5, 0.197, 368, 224), (-0.25, 1.5, 0.197, 320, 224)), ((0, 1.125, 0.047, 368,
+    304), (-0.25, 1.5, 0.197, 320, 224), (-0.375, 1.125, 0.047, 352, 304)), ((0.25, 1.5, 0.197, 320, 224), (0.375,
+    1.812, -0.068, 293, 114), (0, 1.812, -0.068, 369, 114)), ((0.25, 1.5, 0.197, 320, 224), (0, 1.812, -0.068, 369,
+    114), (0, 1.5, 0.197, 368, 224)), ((0, 1.5, 0.197, 368, 224), (0, 1.812, -0.068, 369, 114), (-0.375, 1.812,
+    -0.068, 293, 114)), ((0, 1.5, 0.197, 368, 224), (-0.375, 1.812, -0.068, 293, 114), (-0.25, 1.5, 0.197, 320, 224)),
+    ((0, 0.062, 1.237, 504, 503), (0.875, 0.062, 1.237, 395, 503), (0.562, 0.062, 0.588, 450, 375)), ((0, 0.062,
+    1.237, 504, 503), (0.562, 0.062, 0.588, 450, 375), (0, 0.062, 0.588, 504, 375)), ((0, 0.062, 0.588, 504, 375),
+    (0.562, 0.062, 0.588, 450, 375), (0.375, 1.125, 0.047, 450, 183)), ((0, 0.062, 0.588, 504, 375), (0.375, 1.125,
+    0.047, 450, 183), (0, 1.125, 0.047, 504, 183)), ((0, 1.125, 0.047, 504, 183), (-0.375, 1.125, 0.047, 450, 183),
+    (-0.562, 0.062, 0.588, 450, 375)), ((0, 1.125, 0.047, 504, 183), (-0.562, 0.062, 0.588, 450, 375), (0, 0.062,
+    0.588, 504, 375)), ((0, 0.062, 0.588, 504, 375), (-0.562, 0.062, 0.588, 450, 375), (-0.875, 0.062, 1.237, 395,
+    503)), ((0, 0.062, 0.588, 504, 375), (-0.875, 0.062, 1.237, 395, 503), (0, 0.062, 1.237, 504, 503)), ((0.625,
+    1.562, -0.193, 208, 141), (0.375, 1.812, -0.068, 293, 114), (0.875, 1.125, 0.322, 191, 251)), ((0.375, 1.812,
+    -0.068, 293, 114), (0.25, 1.5, 0.197, 320, 224), (0.875, 1.125, 0.322, 191, 251)), ((0.875, 1.125, 0.322, 191,
+    251), (0.25, 1.5, 0.197, 320, 224), (0.5, 1.125, 0.447, 272, 304)), ((0.25, 1.5, 0.197, 320, 224), (0.375, 1.125,
+    0.047, 352, 304), (0.5, 1.125, 0.447, 272, 304)), ((-0.375, 1.125, 0.047, 352, 304), (-0.25, 1.5, 0.197, 320,
+    224), (-0.625, 1.125, 0.447, 272, 304)), ((-0.25, 1.5, 0.197, 320, 224), (-0.875, 1.125, 0.322, 191, 251),
+    (-0.625, 1.125, 0.447, 272, 304)), ((-0.625, 1.562, -0.193, 208, 141), (-0.875, 1.125, 0.322, 191, 251), (-0.375,
+    1.812, -0.068, 293, 114)), ((-0.875, 1.125, 0.322, 191, 251), (-0.25, 1.5, 0.197, 320, 224), (-0.375, 1.812,
+    -0.068, 293, 114))]
+VAO_BOCA = 0.88
+BOCA_CAVERNA = {"StormSummit": [(7, 13)]}                # tile do warp, no mapa do GBA
 # mapas ja passados para a peca oficial, por lote (o conversor usa a mesma lista: gba2grade.beiras)
 BEIRA_OFICIAL = {"Dawnmere", "Route1", "Harvestvale", "Route2", "Brisa", "Route3",                 # lote 1
-                 "Route4", "Tradepost", "Route5", "Pillarton", "Route6", "Serenia"}               # lote 2 (24/12)
+                 "Route4", "Tradepost", "Route5", "Pillarton", "Route6", "Serenia",               # lote 2 (24/12)
+                 "Route7", "Horizon", "Route8", "Voltara", "Route9", "Route10", "Tidemouth", "Route11", "Route12",   # lote 3
+                 "Passway", "StormTrail", "StormRidge", "StormSummit"}                            # lote 4
+# costa alta: faixa de mar encostada no lado norte do mapa que vira terra na altura da agua, com a margem oficial e o barranco
+# encostado no alto (x0, y0, x1, y1 no mapa, fim exclusivo). Passway (24/12): a terra fica 4 niveis acima do mar; o jogador
+# embarcava, sumia atras da beirada e nao desembarcava
+COSTA_ALTA = {"Passway": (0, -4, 36, 0)}
+# mapas com o alto de areia ou calcado: o mesmo barranco com a borda de terra (wall01_d), como o HeartGold faz onde a
+# areia encosta na beirada (g(1162,117), com a mesma escada); com wall01_g ficava um filete de grama sobre a areia
+BEIRA_AREIA = {"Pillarton"}
 
 
 def giro(tri, k):
@@ -1062,12 +1141,17 @@ def build_mesh(g):
     def top(x, z):
         return H[z][x] - (0.5 if tiles[z][x] == "~" else 0)
     ret = [r for k, r in g.get("mapas", {}).items() if k in BEIRA_OFICIAL]
+    ret += [(g["mapas"][k][0] + a, g["mapas"][k][1] + b, g["mapas"][k][0] + c, g["mapas"][k][1] + d)
+            for k, (a, b, c, d) in COSTA_ALTA.items() if k in g.get("mapas", {})]
     oficial = lambda x, z: any(a <= x - _DESLOC < c and b <= z - _DESLOC < d for a, b, c, d in ret)
     peca = {(x, z) for z in range(GH) for x in range(GW) if tiles[z][x] in "#T" and (x, z) not in ramp_cells and oficial(x, z)}
     # dentro da mata (arvore com arvore no alto e em volta) a beirada so aparecia em retalhos entre as copas: la fica a face reta
     mata = lambda x, z: all(tiles[b][a] == "T" for a in range(max(0, x - 1), min(GW, x + 2)) for b in range(max(0, z - 1), min(GH, z + 2))
                             if (a, b) == (x, z) or (a, b) not in ramp_cells and H[b][a] > H[z][x])
     peca = {t for t in peca if not mata(*t)}
+
+    areia = [r for k, r in g.get("mapas", {}).items() if k in BEIRA_AREIA]
+    parede = lambda x, z: "wall01_d" if any(a <= x - _DESLOC < c and b <= z - _DESLOC < d for a, b, c, d in areia) else "wall01_g"
 
     def alto(x, z, dx, dz):
         """desnivel do vizinho seco e sem rampa acima do tile (0 = nao sobe)"""
@@ -1101,6 +1185,16 @@ def build_mesh(g):
                         canto(giro(tri, k), x, y, z, alto(x, z, dx, dz))
         # lado reto: tiles seguidos viram uma peca so (ate MAXQ, sem cruzar divisa de bloco)
         falta = set(retas)
+        bocas = [(r[0] + bx + _DESLOC, r[1] + bz + _DESLOC) for k_, r in g.get("mapas", {}).items() for bx, bz in BOCA_CAVERNA.get(k_, ())]
+        for bx, bz in bocas:
+            assert (bx - 1, bz) in peca and (bx + 1, bz) in peca, ("boca fora do barranco", bx, bz)
+            for tri in BOCA:
+                p = [(bx + 0.5 + q[0], H[bz][bx] + q[1], bz + q[2]) for q in tri]
+                e, f = [p[1][i] - p[0][i] for i in range(3)], [p[2][i] - p[0][i] for i in range(3)]
+                n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]
+                s = math.sqrt(sum(c * c for c in n)) or 1
+                n = [c / s for c in n]
+                m.quad("cavehole", [(*p[i], tri[i][3], tri[i][4]) for i in (0, 1, 2, 2)], nrm(*(max(-0.998, min(c, 0.998)) for c in n)))
         for t in sorted(retas):
             if t not in falta:
                 continue
@@ -1110,6 +1204,9 @@ def build_mesh(g):
                 n += 1
             for i in range(n):
                 falta.discard(seg(i))
+            # o vao da boca de caverna corta a face dos tiles vizinhos
+            c0 = max([bx + 0.5 + VAO_BOCA - x for bx, bz in bocas if k == 0 and bz == z and bx < x < bx + 0.5 + VAO_BOCA] + [0])
+            c1 = min([bx + 0.5 - VAO_BOCA - x for bx, bz in bocas if k == 0 and bz == z and x <= bx - 1 < x + n] + [n])
             for (d0, y0, v0), (d1, y1, v1) in zip(BEIRA_RETA, BEIRA_RETA[1:]):
                 def P(c, d, yy):                         # c ao longo da beira; d a partir da borda de fora do tile
                     return {0: (x + c, y + yy * a, z + 1 - d), 2: (x + c, y + yy * a, z + d),
@@ -1117,15 +1214,16 @@ def build_mesh(g):
                 fx, fz = {0: (0, 1), 1: (-1, 0), 2: (0, -1), 3: (1, 0)}[k]      # para onde a face olha
                 m_ = math.hypot(d1 - d0, (y1 - y0) * a); ny, nh = (d1 - d0) / m_, (y1 - y0) * a / m_
                 u = lambda c: 256 * ((x if k % 2 == 0 else z) + c)
-                face("wall01_g", [P(0, d0, y0), P(n, d0, y0), P(n, d1, y1), P(0, d1, y1)],
-                     [(u(0), v0), (u(n), v0), (u(n), v1), (u(0), v1)], (fx * nh, ny, fz * nh), nrm(fx * nh, ny, fz * nh))
+                face(parede(x, z), [P(c0, d0, y0), P(c1, d0, y0), P(c1, d1, y1), P(c0, d1, y1)],
+                     [(u(c0), v0), (u(c1), v0), (u(c1), v1), (u(c0), v1)], (fx * nh, ny, fz * nh), nrm(fx * nh, ny, fz * nh))
 
     def canto(tri, x, y, z, a):
         p = [(x + q[0], y + q[1] * a, z + q[2]) for q in tri]
         e, f = [p[1][i] - p[0][i] for i in range(3)], [p[2][i] - p[0][i] for i in range(3)]
         n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]
         s = math.sqrt(sum(c * c for c in n)) * (1 if n[1] >= 0 else -1); n = [c / s for c in n]
-        face("wall01_g", p + p[2:], [(q[3], q[4]) for q in tri] + [tri[2][3:]], n, nrm(*(min(c, 0.998) for c in n)))
+        face(parede(x, z), p + p[2:], [(q[3], q[4]) for q in tri] + [tri[2][3:]], n, nrm(*(min(c, 0.998) for c in n)))
+    portas_boca = {(r[0] + bx + _DESLOC, r[1] + bz + _DESLOC) for k_, r in g.get("mapas", {}).items() for bx, bz in BOCA_CAVERNA.get(k_, ())}
     beiras_oficiais()
     for z in range(GH):
         for x in range(GW):
@@ -1136,6 +1234,8 @@ def build_mesh(g):
                 a, b = top(x, z), top(x2, z2)
                 if a == b:
                     continue
+                if (x2, z2) in portas_boca or (x, z) in portas_boca:
+                    continue                             # o tile da boca de caverna: a peca dela fecha o fundo
                 if ((x, z) if a < b else (x2, z2)) in peca and "~" not in (tiles[z][x], tiles[z2][x2]):
                     continue                             # beiras_oficiais
                 wa, wb = tiles[z][x] == "~", tiles[z2][x2] == "~"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regressao completa do Hollowtide DS (67 testes desde 24/12; 53 na regressao 75). Retomavel: cada teste aprovado deixa
+# Regressao completa do Hollowtide DS (76 testes desde 25/12; 53 na regressao 75). Retomavel: cada teste aprovado deixa
 # PASTA_SAIDA/NOME.ok e e pulado na proxima execucao; ROMs e estados ja montados na pasta sao reaproveitados.
 #
 # Uso: [PY=.../dsqa/bin/python] [SO="qa_x qa_y"] [TEMPO=5400] [FORCAR=1] \
@@ -34,6 +34,8 @@ export SDL_VIDEODRIVER=dummy HG ROM_BASE="$BASE"      # ROM_BASE: qa_creditos co
 # FERRALIA_SAVES_ANTIGOS (opcional): pasta com os .dsv da Ferralia antiga (qa_ferralia_saves.py --gera ROM_ANTIGA SAVE PASTA);
 # sem ela o qa_ferralia_saves e o qa_route4_guarda_saves saem da lista, com aviso (os do portao da Route 4, na mesma pasta, sao
 # do qa_route4_guarda.py --gera; sem eles esse teste usa so o rua.dsv)
+# MONTANHA_SAVES_ANTIGOS (opcional): o mesmo para o qa_montanha_saves (qa_montanha_saves.py --gera, na ROM de antes de 25/12)
+[ -n "${MONTANHA_SAVES_ANTIGOS:-}" ] && export MONTANHA_SAVES_ANTIGOS="$(realpath "$MONTANHA_SAVES_ANTIGOS")"
 [ -n "${FERRALIA_SAVES_ANTIGOS:-}" ] && export FERRALIA_SAVES_ANTIGOS="$(realpath "$FERRALIA_SAVES_ANTIGOS")"
 # O DeSmuME guarda o save pelo NOME da ROM em ~/.config/desmume e o reaproveita: um forte.dsv velho fez o "jogo novo" abrir em
 # CONTINUE dentro do ginasio (23/12). Os testes rodam com uma pasta de saves propria desta regressao.
@@ -103,10 +105,19 @@ TESTES=(
   "qa_ferralia_vida visual qa_ferralia_vida.py @R @E @P"
   "qa_ferralia_saves conteudo qa_ferralia_saves.py @R @P"
   "qa_route4_guarda_saves conteudo qa_route4_guarda.py --saves @R @P"
+  "qa_montanha_saves conteudo qa_montanha_saves.py @R @P"
+  "qa_porteiro_storm visual qa_porteiro_storm.py @R @E @P"
   "check_treinadores conteudo check_treinadores.py @R"
   "check_construcoes conteudo check_construcoes.py @R"
+  "check_nomes conteudo check_nomes.py @R"
   "qa_divisas visual qa_divisas.py @R @E @P"
   "qa_divisas_vida visual qa_divisas.py @R @E @P --vida"
+  "qa_vs visual qa_vs.py @R @E @P"
+  "divisas conteudo divisas.py @R"
+  "qa_npcs_divisa visual qa_npcs_divisa.py @R @E @P cruza flag item salva"
+  "qa_npcs_divisa_falas visual qa_npcs_divisa.py @R @E @P fala copia treinador"
+  "qa_mar visual qa_mar.py @R @E @P"
+  "qa_mar_saves visual qa_mar.py @R @E @P --saves"
   "qa_creditos porygon qa_creditos.py @R @E @P"
 )
 declare -A PASTAS=(
@@ -124,6 +135,8 @@ for t in "${TESTES[@]}"; do
   read -r nome rom _ <<< "$t"
   if [[ "$nome" == qa_ferralia_saves || "$nome" == qa_route4_guarda_saves ]] && [ -z "${FERRALIA_SAVES_ANTIGOS:-}" ]; then
     echo "aviso: $nome nao testado (defina FERRALIA_SAVES_ANTIGOS)"; continue
+  elif [[ "$nome" == qa_montanha_saves ]] && [ -z "${MONTANHA_SAVES_ANTIGOS:-}" ]; then
+    echo "aviso: $nome nao testado (defina MONTANHA_SAVES_ANTIGOS)"; continue
   fi
   [ -n "$SO" ] && [[ "$SO_LISTA" != *" $nome "* ]] && continue
   SEL+=("$t"); PRECISA_ROM[$rom]=1
