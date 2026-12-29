@@ -1315,7 +1315,7 @@ PRAINHA = (214, 202, """
         T1T1T1T1
         T1T1T1T1
         T1T1T1T1
-        T1T1T1T1
+      #1T1T1T1T1
       #1.4=4=4=4=4=4=4=4
       #1.4=4=4=4=4=4=4=4
       #1T3=r=r#3    =4=4
@@ -1329,6 +1329,10 @@ PRAINHA = (214, 202, """
 =1=1=1=1=1=1=1#1
 =1=1=1=1=1=1=1#1
 """.strip("\n").split("\n"))
+
+# (29/12) ao pe do paredao oeste do tunel da Liga, que recuou no desenho (mapa_grade.RECUO_DO_BARRANCO): pedra baixa, que nao cobre a
+# porta, e a fileira de arbustos do sul continua ate ele. Os tiles ja eram bloqueados
+PE_DO_PAREDAO = {(61, 328): "R", (61, 329): "R", (61, 330): "T", (61, 331): "T", (61, 332): "T"}
 
 
 # (24/12, diretor: "block invisivel", "parede inv + terreno mal acabado") Beiras de morro. No GBA a pedra do barranco e o
@@ -1943,6 +1947,9 @@ def build_global():
                 x, y = PRAINHA[0] + dx_, PRAINHA[1] + dz_
                 assert grid[y][x] in "~T.", (x, y, grid[y][x])
                 grid[y][x], alt[y][x] = l_[2 * dx_:2 * dx_ + 2]
+    for (x, y), c_ in PE_DO_PAREDAO.items():
+        assert grid[y][x] + alt[y][x] == "#1", (x, y)
+        grid[y][x] = c_
     for q_ in mapa_grade.PEDRAS_DO_MAR:
         for x, y in mapa_grade.tiles_da_pedra(*q_):
             assert grid[y][x] in "~R", (x, y, grid[y][x])

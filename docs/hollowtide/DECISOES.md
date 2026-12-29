@@ -1629,7 +1629,7 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - **Saves:** quem salvou surfando onde agora há terra abre na areia, (219,214).
 - **Beira de arbustos (testador, 28/12):** na prainha, ao lado dela e na mata do cume, as duas primeiras linhas de mata são arbustos
   de 1 tile e a árvore grande começa atrás (`BEIRA_DE_ARBUSTO` do `mapa_grade.py`). _Por quê:_ a árvore encostada na beira deixava só o
-  boné à vista. Pedra do mar em (217,205), na junta com o paredão; os saves dali já caem na regra da prainha.
+  boné à vista. Em (217,205), a quina do paredão ocupa o tile (29/12: a pedra do mar ficava escondida); os saves dali já caem na regra da prainha.
 - _Por quê:_ de Surf se via a vila e não se chegava a ela.
 
 ## 28/12/2026 — Teatro dos Ecos: o desafio das três sombras (ginásio do Jay)
@@ -1645,3 +1645,11 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - Save antigo gravado dentro do ginásio abre na entrada do teatro (`0791`, versão 4; a 3 é do lote dos mapas).
 - `FLAG_HT_THEATRE_1` passa para a flag 1335: a 394 troca a fala do vendedor das lojas especiais.
 - _Por quê:_ pedido do diretor, no lugar do LEFT/RIGHT/LEFT dos holofotes.
+
+## 29/12/2026 — Barranco oficial na ilha da Liga (diretor: "sim")
+- **O que muda:** as paredes da ilha usam a peça de barranco do HeartGold, a mesma das rotas, inclusive ao lado das escadas e nas
+  paredes que descem ao sul da saída do túnel (`BARRANCO_LIGA` do `mapa_grade.py`). Só o desenho: colisão, alturas e saves iguais.
+- **Fora de `BEIRA_OFICIAL`:** aquela lista também mexe em tiles, e os patamares da Liga param o gerador.
+- **Casa do túnel:** ao lado dela a parede recua uma coluna até o fim, só no desenho (`RECUO_DO_BARRANCO`), para não
+  tapar a porta; ao pé dela, pedra baixa e arbustos (`PE_DO_PAREDAO`).
+- **Ponta oeste, (57-58,320):** a parede alta ganhou a peça de quina; antes acabava em espinhos.

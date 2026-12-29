@@ -517,11 +517,19 @@ def mato_alto(m, tiles, H, top, ramp_cells):
 # via a cabeca. O gba2grade.py poe 'R' nos tiles que elas ocupam. As de (238-241,197-199) ficam quase todas atras do telhado
 PEDRAS_DO_MAR = [(240, 195, 2), (238, 196, 2), (237, 197, 1), (236, 198, 2), (238, 198, 2), (240, 197, 2), (240, 199, 1), (241, 199, 1),
                  (242, 198, 1), (242, 199, 1), (243, 199, 1),
-                 # (28/12) e atras do telhado da casa de portao leste (0xF7), em (258-262,215), e nas juntas da prainha, (221,201) e (217,205)
-                 (217, 205, 1), (221, 201, 1), (258, 215, 1), (259, 214, 2), (261, 215, 1), (262, 214, 2)]
+                 # (28/12) e atras do telhado da casa de portao leste (0xF7), em (258-262,215), e na junta do cabo da prainha, (221,201)
+                 (221, 201, 1), (258, 215, 1), (259, 214, 2), (261, 215, 1), (262, 214, 2)]
 
 
 BARRANCO_FORA = [(214, 202, 222, 218)]     # (x0, z0, x1, z1) fora dos mapas com o barranco oficial: a prainha da Passway (gba2grade.PRAINHA)
+
+# (29/12, diretor: "sim") o barranco oficial em toda a ilha da Liga, com as paredes que descem ao sul da saida do tunel. So o desenho: a
+# Liga fica fora de BEIRA_OFICIAL, que tambem mexe em tiles. Vale ainda no pe dos pilares ('B') e na grama lacrada ('.')
+BARRANCO_LIGA = [(46, 298, 76, 341)]
+# (29/12, testador) a peca ocupa o tile inteiro e tapava o batente da casa do tunel (kn_chika, fachada em x 61,12-64,88): ao lado dela
+# a parede recua uma coluna ate o fim, so no desenho (colisao e alturas nao mudam). O tile que sobra ao pe dela, ao sul da casa, leva pedra
+# e arbustos (gba2grade.PE_DO_PAREDAO), para o bloqueio ter causa a vista. (x0, z0, x1, z1), nivel
+RECUO_DO_BARRANCO = [((60, 326, 61, 341), 1)]
 
 # (28/12) onde a mata rebaixada da Passway encosta na do nivel de cima: a arvore de 2x2 nao atravessa o degrau (ficava toda no
 # nivel de baixo, com uma fresta de grama nua em x = 222 e em x = 214)
@@ -533,6 +541,7 @@ BEIRA_DE_ARBUSTO = [(214, 218, 221), (193, 216, 213), (218, 202, 221), (108, 244
                     (96, 252, 97), (152, 252, 153),
                     (212, 218, 213), (222, 208, 223)]      # ao lado da areia (214,217) e ao sul do corredor de cima (222-223,207)
 QUEBRA_DE_MATA |= {(x, z) for x0, z, x1 in BEIRA_DE_ARBUSTO for x in range(x0, x1 + 1)}
+QUEBRA_DE_MATA |= {(61, z) for z in range(330, 333)}      # arbustos de PE_DO_PAREDAO: os vizinhos continuam como estavam
 
 
 def tiles_da_pedra(x, z, tam):
@@ -913,6 +922,12 @@ def build_mesh(g):
     g = dict(g, tiles=rocha_tiles)
     tiles = g["tiles"]
     H, ramps = heights(g)
+    H_real, H = H, [list(r) for r in H]
+    for (x0, z0, x1, z1), nivel in RECUO_DO_BARRANCO:
+        for z in range(z0 + _DESLOC, z1 + _DESLOC):
+            for x in range(x0 + _DESLOC, x1 + _DESLOC):
+                assert tiles[z][x] in "#T" and H[z][x] > nivel, ("RECUO_DO_BARRANCO", x, z)
+                H[z][x] = nivel
     ramp_cells = {(x, z) for x, z0, z1, _, _ in ramps for z in range(z0, z1)}
     m = Mesh()
     guarda = {(x, z) for z in range(GH) for x in range(GW) if tiles[z][x] == "P"}      # guarda-corpo (cerca) na ponte
@@ -1154,11 +1169,13 @@ def build_mesh(g):
     # faces de penhasco: toda aresta entre tiles nao-rampa com alturas diferentes
     def top(x, z):
         return H[z][x] - (0.5 if tiles[z][x] == "~" else 0)
-    ret = [r for k, r in g.get("mapas", {}).items() if k in BEIRA_OFICIAL] + BARRANCO_FORA
+    ret = [r for k, r in g.get("mapas", {}).items() if k in BEIRA_OFICIAL] + BARRANCO_FORA + BARRANCO_LIGA
     ret += [(g["mapas"][k][0] + a, g["mapas"][k][1] + b, g["mapas"][k][0] + c, g["mapas"][k][1] + d)
             for k, (a, b, c, d) in COSTA_ALTA.items() if k in g.get("mapas", {})]
     oficial = lambda x, z: any(a <= x - _DESLOC < c and b <= z - _DESLOC < d for a, b, c, d in ret)
     peca = {(x, z) for z in range(GH) for x in range(GW) if tiles[z][x] in "#T" and (x, z) not in ramp_cells and oficial(x, z)}
+    peca |= {(x, z) for a, b, c, d in BARRANCO_LIGA for z in range(b + _DESLOC, d + _DESLOC) for x in range(a + _DESLOC, c + _DESLOC)
+             if tiles[z][x] in "B." and (x, z) not in ramp_cells}
     # dentro da mata (arvore com arvore no alto e em volta) a beirada so aparecia em retalhos entre as copas: la fica a face reta
     mata = lambda x, z: all(tiles[b][a] == "T" for a in range(max(0, x - 1), min(GW, x + 2)) for b in range(max(0, z - 1), min(GH, z + 2))
                             if (a, b) == (x, z) or (a, b) not in ramp_cells and H[b][a] > H[z][x])
@@ -1173,6 +1190,8 @@ def build_mesh(g):
         if not (0 <= xx < GW and 0 <= zz < GH) or (xx, zz) in ramp_cells or tiles[zz][xx] == "~":
             return 0
         return max(0, H[zz][xx] - H[z][x])
+
+    liga = lambda x, z: any(a <= x - _DESLOC < c and b <= z - _DESLOC < d for a, b, c, d in BARRANCO_LIGA)
 
     def beiras_oficiais():
         """barranco dentro do tile bloqueado do lado baixo, com a peca do HeartGold (BEIRA_RETA, _FORA, _DENTRO)"""
@@ -1194,7 +1213,11 @@ def build_mesh(g):
                     retas.append((k, x, z, y, a))
             # quina para fora: o alto so na diagonal (noroeste, nordeste, sudeste, sudoeste)
             for k, ((dx, dz), a, b) in enumerate((((-1, -1), N, O), ((1, -1), N, L), ((1, 1), S, L), ((-1, 1), S, O))):
-                if not a and not b and alto(x, z, dx, dz):
+                d = alto(x, z, dx, dz)
+                if dz == 1 and d > b > 0 == a and liga(x, z):   # a parede alta do sul acaba ao lado da mais baixa: a ponta dela ganha a quina
+                    for tri in BEIRA_FORA:
+                        canto(giro(tri, k), x, y, z, d)
+                if not a and not b and d:
                     for tri in BEIRA_FORA:
                         canto(giro(tri, k), x, y, z, alto(x, z, dx, dz))
         # lado reto: tiles seguidos viram uma peca so (ate MAXQ, sem cruzar divisa de bloco)
@@ -1233,7 +1256,7 @@ def build_mesh(g):
 
         # (28/12, prainha) lances de um nivel ao lado de um barranco que tambem desce: o barranco lateral muda de altura de uma
         # linha para a outra (tampa virada para o sul) e a ponta do degrau fica aberta do lado (tampa para fora). So em BARRANCO_FORA
-        fora = lambda x, z: any(a <= x - _DESLOC < c and b <= z - _DESLOC < d for a, b, c, d in BARRANCO_FORA)
+        fora = lambda x, z: any(a <= x - _DESLOC < c and b <= z - _DESLOC < d for a, b, c, d in BARRANCO_FORA + BARRANCO_LIGA)
         lados = {(k, x, z): (y, a) for k, x, z, y, a in retas if fora(x, z)}
         pares = list(zip(BEIRA_RETA, BEIRA_RETA[1:]))
         for (k, x, z), (y, a) in sorted(lados.items()):
@@ -1241,10 +1264,11 @@ def build_mesh(g):
             if k in (1, 3) and ((k, x, z + 1) in lados or mata_s):
                 ys, as_ = lados.get((k, x, z + 1), (y, 0))
                 X = lambda d: x + d if k == 1 else x + 1 - d
+                pe = 200 if liga(x, z) else 248          # no pe da tampa segue rocha: a ultima linha da textura e grama (pontinhos)
                 for (d0, y0, v0), (d1, y1, v1) in pares:
                     if y + y0 * a >= ys + y0 * as_ and y + y1 * a >= ys + y1 * as_ and (y, a) != (ys, as_):
                         face(parede(x, z), [(X(d0), ys + y0 * as_, z + 1), (X(d1), ys + y1 * as_, z + 1), (X(d1), y + y1 * a, z + 1),
-                             (X(d0), y + y0 * a, z + 1)], [(256 * X(d0), 248), (256 * X(d1), 248), (256 * X(d1), v1), (256 * X(d0), v0)],
+                             (X(d0), y + y0 * a, z + 1)], [(256 * X(d0), pe), (256 * X(d1), pe), (256 * X(d1), v1), (256 * X(d0), v0)],
                              (0, 0, 1), nrm(0, 0.55, 0.83))
             if k == 0:
                 for s in (-1, 1):
@@ -1682,7 +1706,7 @@ def build_mesh(g):
                 tree_quad("tree01", x0 - 1, x0 + 3, 0, 1024, z, h, x0, dz=0.02)
                 tree_quad("tree01", xl - 1, xl + 3, 0, 1024, z, h, xl, dz=0.04)
             i = k + 1
-    return m, H, ramps
+    return m, H_real, ramps
 
 
 def build_bdhc(g, H, ramps):
