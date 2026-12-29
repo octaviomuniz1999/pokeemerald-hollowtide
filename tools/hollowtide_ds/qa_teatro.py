@@ -75,18 +75,18 @@ def menu(d, ponto, tag):
 
 
 class Bolsa:
-    """Quantas TM65 ha na mochila: o BAG_DATA vem do r0 das funcoes da bolsa (zera se nenhuma rodou ainda)."""
-    def __init__(self, d):
+    """Quantas TM (a do item dado) ha na mochila: o BAG_DATA vem do r0 das funcoes da bolsa (zera se nenhuma rodou ainda)."""
+    def __init__(self, d, item="ITEM_TM065"):
         self.d, self.p = d, 0
         txt = open(os.path.join(os.environ["HG"], "include/constants/item.h")).read()
-        self.tm = int(re.search(r"#define ITEM_TM065\s+(\w+)", txt)[1], 0)
+        self.tm = int(re.search(rf"#define {item}\s+(\w+)", txt)[1], 0)
         for a in (0x02078240, 0x02078340, 0x02078398):     # Bag_GetItemPocket, Bag_GetItemSlotForAdd, Bag_AddItem
             d.emu.memory.register_exec(a, self._hook)
 
     def _hook(self, addr, size):
         self.p = self.d.emu.memory.register_arm9.r0
 
-    def tm65(self):
+    def quantas(self):
         if not self.p:
             return 0
         return sum(q for i, q in struct.iter_unpack("<HH", bytes(self.d.emu.memory.unsigned[self.p:self.p + 0x988])) if i == self.tm)
@@ -112,6 +112,24 @@ def time_por_especie(slot):
     return list(zip((num[x] for x in re.findall(r"\.species = (SPECIES_\w+)", b)), map(int, re.findall(r"\.level = (\d+)", b))))
 
 
+def luta_do_slot(s, slot):
+    """Vence a luta em curso; confere o time do slot (especie e nivel do 0100) e a marca de treinador vencido."""
+    time = time_por_especie(slot); pad = {}
+
+    def alvo(r):
+        for sp, lv in time:
+            i = r.find(struct.pack("<H", sp))
+            while i >= 0:
+                if i % 4 == 0 and r[i + 0x34] == lv:
+                    hp, mx = struct.unpack_from("<iI", r, i + 0x4C)
+                    mv = struct.unpack_from("<4H", r, i + 0x0C)
+                    if 0 < mx < 1000 and 0 <= hp <= mx and mv[0] and all(m < 1000 for m in mv):
+                        yield i, (sp, lv)
+                i = r.find(struct.pack("<H", sp), i + 1)
+    houve, achados = s.luta(alvo)
+    return houve and time and achados == set(time) and s.fl(1360 + slot), f"achados={sorted(achados)} time={time}"
+
+
 def jogo(rom, estado, pasta, *partes):
     from qa_storm2 import Teste, Visita, placa_visivel
     from qa_ferralia_vida import perde
@@ -131,22 +149,7 @@ def jogo(rom, estado, pasta, *partes):
         s.confere(nome, ok and n == paginas and marcas() == quer and w[1:] == MESA[k] and not d.box_visible(),
                   f"paginas={n}/{paginas} marcas={marcas()}")
 
-    def luta(slot):
-        """Vence a luta em curso; confere o time do slot (especie e nivel do 0100) e a marca de treinador vencido."""
-        time = time_por_especie(slot); pad = {}
-
-        def alvo(r):
-            for sp, lv in time:
-                i = r.find(struct.pack("<H", sp))
-                while i >= 0:
-                    if i % 4 == 0 and r[i + 0x34] == lv:
-                        hp, mx = struct.unpack_from("<iI", r, i + 0x4C)
-                        mv = struct.unpack_from("<4H", r, i + 0x0C)
-                        if 0 < mx < 1000 and 0 <= hp <= mx and mv[0] and all(m < 1000 for m in mv):
-                            yield i, (sp, lv)
-                    i = r.find(struct.pack("<H", sp), i + 1)
-        houve, achados = s.luta(alvo)
-        return houve and time and achados == set(time) and s.fl(1360 + slot), f"achados={sorted(achados)} time={time}"
+    luta = lambda slot: luta_do_slot(s, slot)
 
     def entra(nome):
         walk(d, ["UP"]); d.wait(240); s.foto(nome)
@@ -237,10 +240,10 @@ def jogo(rom, estado, pasta, *partes):
         # 8. vitoria
         n = s.ate_fim("24_vitoria", lambda: s.flag("FLAG_HT_DEFEATED_JAY"), calmo_min=20); o = objetos(d); w = d.where()
         s.foto("25_jay_na_plateia")
-        s.confere("vence: Jay desce, insignia e TM", n >= 4 and w == (TEATRO, 6, 11) and o.get(JAY) == PLATEIA and bolsa.tm65() == 1,
-                  f"paginas={n} {w} jay={o.get(JAY)} TM65={bolsa.tm65()}")
+        s.confere("vence: Jay desce, insignia e TM", n >= 4 and w == (TEATRO, 6, 11) and o.get(JAY) == PLATEIA and bolsa.quantas() == 1,
+                  f"paginas={n} {w} jay={o.get(JAY)} TM65={bolsa.quantas()}")
         n = s.falar("LEFT", "26_jay_depois")
-        s.confere("fala com o Jay", n == 1 and bolsa.tm65() == 1, f"paginas={n}")
+        s.confere("fala com o Jay", n == 1 and bolsa.quantas() == 1, f"paginas={n}")
         mesa("A", "27_mesa_depois_da_vitoria", "111", 1, False)
         w = sai(); s.confere("sai de novo", w == (BREEZEPORT, *PORTA), w)
         w = entra("28_volta_vencido"); andar_ate(d, (5, 13)); o = objetos(d); s.foto("29_jay_continua")

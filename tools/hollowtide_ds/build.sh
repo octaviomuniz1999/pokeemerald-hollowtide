@@ -85,6 +85,9 @@ for d in "${PATCH_DIRS[@]}"; do [ -e "$d/comportas.json" ] && COMPORTAS+=("$d/co
 # Teatro dos Ecos (ginasio do Jay): os 4 estados da sala, depois das comportas (mesma tabela do gancho); pecas do
 # Platinum (HT_PLATINUM_ROM ou ../platinum/platinum_us.nds); sem ele, as do HeartGold, com aviso
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/teatro.json" ] && python3 "$HERE/teatro.py" test.nds "$ROM" "$HG" "$d/teatro.json"; done
+# Auditorio de Aco (ginasio do Vessel): os 3 estados da sala, DEPOIS do teatro (mesma tabela do gancho; o check_agua.py
+# conta os blocos do fim da lista); pecas do Platinum como no teatro, com as do HeartGold se ele faltar
+for d in "${PATCH_DIRS[@]}"; do [ -e "$d/auditorio.json" ] && python3 "$HERE/auditorio.py" test.nds "$ROM" "$HG" "$d/auditorio.json"; done
 # trocas com NPC (NARC a/1/1/2): trades.json de cada pasta
 TRADES=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/trades.json" ] && TRADES+=("$d/trades.json"); done

@@ -24,8 +24,12 @@ def main(rom_path):
     m = Matrix(ndspy.narc.NARC(rom.getFileByName("a/0/4/1")).files[258])
     lands = ndspy.narc.NARC(rom.getFileByName("a/0/6/5")).files
     n = 0
-    teatro = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../hollowtide_ds/patches/content/teatro.json")
-    n_l = len(lands) - (len(json.load(open(teatro))["estados"]) if os.path.exists(teatro) else 0)     # o teatro.py poe os dele depois
+    # o teatro.py e o auditorio.py poem os blocos deles depois dos da estufa
+    cont = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../hollowtide_ds/patches/content")
+    n_l = len(lands)
+    for nome, chave in (("teatro.json", "estados"), ("auditorio.json", "flags")):
+        arq = os.path.join(cont, nome)
+        n_l -= len(json.load(open(arq))[chave]) if os.path.exists(arq) else 0
     for b in sorted(set(m.land) | {n_l - 3, n_l - 2, n_l - 1}):     # os 3 anteriores ao teatro sao os blocos com comporta aberta (comportas.py)
         try: ld = Land(bytes(lands[b]))
         except AssertionError:

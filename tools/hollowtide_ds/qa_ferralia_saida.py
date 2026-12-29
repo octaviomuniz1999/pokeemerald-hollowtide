@@ -71,7 +71,7 @@ def main(rom, estado, pasta):
     antes = le(v, pasta, "1_placa_sem_insignia")
     ok["placa_sem_insignia"] = len(antes) >= 1
     # 2. Vessel
-    v.ir(13, 5, espera=40, mapa=GINASIO); advance(d, 3)
+    v.ir(6, 17, espera=40, mapa=GINASIO); advance(d, 3)
     d.press("UP", 4, 20); d.press("A", 4, 30)
     luta = False
     for _ in range(3000):

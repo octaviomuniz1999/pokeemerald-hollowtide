@@ -704,11 +704,15 @@
   },
   "5": {
    "gba": "MauvilleCity_Gym_Text_GymGuideAdvice",
-   "_por_que": "Ferralia (25/11): patio de cargas e ginasio do GBA. Sem a frase das chaves e portoes: o quebra-cabeca do GBA nao foi portado para o ginasio de Goldenrod",
+   "_por_que": "Ferralia (25/11): patio de cargas e ginasio do GBA. Sem a frase das chaves e portoes: o quebra-cabeca do GBA nao foi portado para o ginasio de Goldenrod. 29/12 (Auditorio de Aco): a regra da sala e a frase aprovadas entram antes do fim, porque a sala nao tem placa",
    "replace": [
     [
      "He wired the whole Gym with\\nswitches that move the steel gates.\\fListen for the hum!\\r",
      ""
+    ],
+    [
+     "Go for it!",
+     "The amps only have power for\\none track at a time!\\rGreen is VERSE, blue is CHORUS,\\nred is SOLO.\\rThose walkways answer to the music!\\rPick a track on a console and\\nwatch which color rolls out.\\rGo for it!"
     ]
    ]
   },
@@ -723,7 +727,17 @@
   "8": {
    "gba": "MauvilleCity_Gym_Text_GymStatueCertified",
    "_por_que": "Ferralia (25/11): patio de cargas e ginasio do GBA"
-  }
+  },
+  "_9_por_que": "Auditorio de Aco (29/12, diretor): texto aprovado na proposta: a pergunta do console, as quatro opcoes do menu e as respostas (9 a 17)",
+  "9": "The mixing board hums.\\nWhich track should play?",
+  "10": "VERSE",
+  "11": "CHORUS",
+  "12": "SOLO",
+  "13": "QUIT",
+  "14": "VERSE!\\nThe green walkways slide out.",
+  "15": "CHORUS!\\nThe blue walkways slide out.",
+  "16": "SOLO!\\nThe red walkways slide out.",
+  "17": "That track is already playing."
  },
  "583": {
   "_": "Centro Pokemon de Ferralia (T25PC0101)",

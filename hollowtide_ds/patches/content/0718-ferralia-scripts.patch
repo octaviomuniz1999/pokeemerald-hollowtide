@@ -8,7 +8,16 @@
  
  
  // text archive to grab from: 581.txt
-@@ -104,19 +105,8 @@
+@@ -63,6 +64,8 @@
+ scrdef_end
+ 
+ scr_seq_T25_018:
++	clearflag FLAG_HT_AUDITORIUM_CHORUS   // Ferralia: o ginasio volta para a faixa VERSE
++	clearflag FLAG_HT_AUDITORIUM_SOLO
+ 	setflag FLAG_HIDE_ROCKET_TAKEOVER_3
+ 	setflag FLAG_HIDE_ROCKET_TAKEOVER_4
+ 	setflag FLAG_HIDE_ROCKET_TAKEOVER_1
+@@ -104,19 +107,8 @@
  _011A:
  	end
  
@@ -30,7 +39,7 @@
  	end
  
  _0149:
-@@ -126,14 +116,9 @@
+@@ -126,14 +118,9 @@
  	releaseall
  	end
  
@@ -48,7 +57,7 @@
  
  _0172:
  	npc_msg 5
-@@ -143,12 +128,18 @@
+@@ -143,12 +130,18 @@
  	releaseall
  	end
  
@@ -70,7 +79,7 @@
  	wait_button
  	closemsg
  	releaseall
-@@ -161,18 +152,22 @@
+@@ -161,18 +154,22 @@
  	releaseall
  	end
  
@@ -101,7 +110,7 @@
  	wait_button
  	closemsg
  	releaseall
-@@ -185,19 +180,8 @@
+@@ -185,19 +182,8 @@
  	releaseall
  	end
  
@@ -123,7 +132,7 @@
  	end
  
  _0215:
-@@ -207,19 +191,8 @@
+@@ -207,19 +193,8 @@
  	releaseall
  	end
  
@@ -145,7 +154,7 @@
  	end
  
  _024D:
-@@ -229,17 +202,9 @@
+@@ -229,17 +204,9 @@
  	releaseall
  	end
  
@@ -166,7 +175,7 @@
  
  _0284:
  	compare VAR_SPECIAL_RESULT, 2
-@@ -292,14 +257,30 @@
+@@ -292,14 +259,30 @@
  
  	step 35, 1
  	step_end
@@ -201,7 +210,7 @@
  
  _032E:
  	npc_msg 16
-@@ -441,16 +422,15 @@
+@@ -441,16 +424,15 @@
  	releaseall
  	end
  
@@ -226,7 +235,7 @@
  
  _04B9:
  	compare VAR_TEMP_x4000, 355
-@@ -716,76 +696,95 @@
+@@ -716,76 +698,95 @@
  	step 14, 4
  	step 32, 1
  	step_end
@@ -392,7 +401,7 @@
  	end
  
  scr_seq_T25_028:
-@@ -804,3 +803,11 @@
+@@ -804,3 +805,11 @@
  	callstd std_signpost
  	end
  	.balign 4

@@ -9,7 +9,7 @@
 +arm9 HT_CheckFlag966 02066800 3
 --- /dev/null
 +++ b/src/ht_ferralia.c
-@@ -0,0 +1,134 @@
+@@ -0,0 +1,137 @@
 +#include "config.h"
 +#include "types.h"
 +#include "save.h"
@@ -39,7 +39,7 @@
 +#define HT_DYNAMIC_WARP   3
 +
 +#define HT_VAR_SAVE_VERSION 0x411C  // VAR_HT_SAVE_VERSION (VAR_UNK_411C, hollowtide_flags.inc)
-+#define HT_SAVE_VERSION     4
++#define HT_SAVE_VERSION     5
 +
 +struct HT_MapMove {
 +    u16 version;                    // a versao que mudou o mapa
@@ -53,6 +53,7 @@
 +#define HT_MAP_PASSWAY     422
 +#define HT_MAP_BREEZEPORT  77
 +#define HT_MAP_THEATRE     138
++#define HT_MAP_AUDITORIUM  137
 +#define HT_STORM_BORDER_Z  320      // dali para baixo o header e o da trilha
 +
 +static const struct HT_MapMove sMoves[] = {
@@ -80,6 +81,8 @@
 +    { 3, HT_MAP_PASSWAY, 215, 215, 215, 215, 0, HT_MAP_PASSWAY, 219, 214 },
 +    // (28/12) dentro do ginasio do Jay antigo: a entrada do teatro novo (a versao 3 e do lote dos mapas de 28/12)
 +    { 4, HT_MAP_THEATRE, 0, 0, 0xFFFF, 0xFFFF, 0, HT_MAP_THEATRE, 7, 16 },
++    // (29/12) dentro do ginasio do Vessel antigo (o de Goldenrod): a entrada do Auditorio de Aco
++    { 5, HT_MAP_AUDITORIUM, 0, 0, 0xFFFF, 0xFFFF, 0, HT_MAP_AUDITORIUM, 6, 24 },
 +};
 +
 +void HT_MarkSaveVersion(void)

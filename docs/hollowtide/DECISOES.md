@@ -1653,3 +1653,12 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - **Casa do túnel:** ao lado dela a parede recua uma coluna até o fim, só no desenho (`RECUO_DO_BARRANCO`), para não
   tapar a porta; ao pé dela, pedra baixa e arbustos (`PE_DO_PAREDAO`).
 - **Ponta oeste, (57-58,320):** a parede alta ganhou a peça de quina; antes acabava em espinhos.
+## 29/12/2026 — Auditório de Aço: o desafio das faixas (ginásio do Vessel)
+- Cada console abre o menu VERSE / CHORUS / SOLO / QUIT; a faixa escolhida estica as passarelas da cor dela. Errou: escolhe outra ali mesmo.
+- Entrar em Ferralia (a pé, de Voar ou saindo do Centro) volta o ginásio para VERSE. Salvar dentro guarda a faixa.
+- O Vessel espera no palco em (6,16) e luta-se cara a cara. **Perdeu:** ele passa a esperar na plateia, ao lado da porta, e ninguém
+  refaz as passarelas. **Venceu no palco:** depois da insígnia e da TM91, a tela escurece e os dois descem para a plateia.
+- O guia diz a regra (a sala não tem placa). A última fala do Vessel antes da luta espera o botão: sumia sem dar tempo de ler.
+- Save antigo gravado dentro do ginásio abre na entrada, em (6,24) (`0791`, versão 5).
+- Flags novas: 1337 (CHORUS), 1339 (SOLO) e 1341 (Vessel na plateia).
+- _Por quê:_ pedido do diretor; o ginásio de Goldenrod não tinha desafio.

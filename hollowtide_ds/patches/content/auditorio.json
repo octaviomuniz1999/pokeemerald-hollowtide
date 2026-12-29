@@ -1,0 +1,7 @@
+{
+ "_por_que": "Auditorio de Aco (diretor, 29/12): ginasio do Vessel em 3 faixas (verso = bloco base, refrao, solo), trocadas por flag como as comportas do Nevard. tools/hollowtide_ds/auditorio.py.",
+ "matriz": 89,
+ "bloco": 250,
+ "area": 30,
+ "flags": ["FLAG_HT_AUDITORIUM_CHORUS", "FLAG_HT_AUDITORIUM_SOLO"]
+}

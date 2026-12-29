@@ -1,6 +1,8 @@
 [
  {"header": 138, "camera": 15,
   "_por_que": "28/12: Teatro dos Ecos (ginasio do Jay) usa a camera 15, a do teatro de danca de Ecruteak (mostra o palco quando o jogador esta nas mesas de luz)"},
+ {"header": 137, "camera": 15,
+  "_por_que": "29/12: Auditorio de Aco (ginasio do Vessel) usa a camera 15, a do Teatro dos Ecos (o jogador ve o palco da porta)"},
  {"header": 142, "mapsec": "MAPSEC_MT_SILVER",
   "_por_que": "25/12: MAP_R43R0101 (a casa de portao da Route 43 de Johto) = a casa de portao entre a Passway e a Storm Trail; sem isto a tela de SAVE dizia Route 43. Leva o nome da montanha, como no HGSS a casa de portao leva o da rota"},
  {"header": 247, "mapsec": "MAPSEC_CELADON_CITY",

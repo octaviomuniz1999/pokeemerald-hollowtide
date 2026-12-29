@@ -2099,6 +2099,11 @@ def main(hg, out):
     for n, corpo in corpos.items():
         a = new.index(f"scr_seq_T25_{n}:\n"); b = new.index("\n\n", a) + 1
         new = new[:a] + corpo + new[b:]
+    # 29/12 (Auditorio de Aco): entrar em Ferralia, por porta, Voar ou Centro, volta o ginasio para a faixa VERSE
+    a = "scr_seq_T25_018:\n"
+    assert new.count(a) == 1
+    new = new.replace(a, a + "\tclearflag FLAG_HT_AUDITORIUM_CHORUS   // Ferralia: o ginasio volta para a faixa VERSE\n"
+                      "\tclearflag FLAG_HT_AUDITORIUM_SOLO\n")
     if "hollowtide_flags.inc" not in new:
         a = new.index('.include "data/scr_seq/include/event_T25.inc"\n') + len('.include "data/scr_seq/include/event_T25.inc"\n')
         new = new[:a] + '.include "data/scr_seq/include/hollowtide_flags.inc"\n' + new[a:]

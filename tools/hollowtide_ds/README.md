@@ -55,6 +55,9 @@
 - `qa_teatro.py ROM ESTADO_QUARTO PASTA [desafio] [jay]` (ROM porygon): Teatro dos Ecos pelas mesas de verdade (cartaz, erros,
   acertos, sair e voltar, Linh e Yumi; cortina, derrota, luta de novo, vitória, TM65); `--saves ROM PASTA` (ROM de entrega):
   SAVE/CONTINUE no meio e saves antigos de `TEATRO_SAVES_ANTIGOS`, feitos com `--gera ROM_ANTIGA SAVE_BASE PASTA`.
+- `qa_auditorio.py ROM ESTADO_QUARTO PASTA [sala] [treinadores] [vessel]` (ROM visual): Auditório de Aço pelos consoles (todas as
+  opções, passarelas de cada faixa, vitória, derrota); `--saves ROM PASTA` (ROM de entrega) e `--gera ROM_ANTIGA SAVE_BASE PASTA`
+  para os saves antigos de `AUDITORIO_SAVES_ANTIGOS`.
 - `qa_cp01.py ROM ESTADO_BASE PASTA`: prova de edição de mapa do CP-DS-01 (placa nova em Dawnmere: modelo, colisão
   dos dois lados, leitura, divisa com a Route 1 nos dois sentidos, salvar pelo menu, reiniciar, CONTINUE).
 - `audit_dialogos.py HG_ENGINE ROM SAIDA.md`: auditoria das mensagens chamadas pelos scripts dos mapas jogáveis

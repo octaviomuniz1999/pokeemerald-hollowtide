@@ -1,0 +1,181 @@
+--- a/data/eventdata/zone_event/133_T25GYM0101.json
++++ b/data/eventdata/zone_event/133_T25GYM0101.json
+@@ -5,7 +5,7 @@
+     {
+       "script": "_EV_scr_seq_T25GYM0101_003 + 1",
+       "type": 0,
+-      "x": 2,
++      "x": 3,
+       "z": 24,
+       "y": 0,
+       "player_facing_dir": 0
+@@ -13,10 +13,58 @@
+     {
+       "script": "_EV_scr_seq_T25GYM0101_003 + 1",
+       "type": 0,
+-      "x": 8,
++      "x": 9,
+       "z": 24,
+       "y": 0,
+       "player_facing_dir": 0
++    },
++    {
++      "script": "6",
++      "type": 0,
++      "x": 1,
++      "z": 20,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "6",
++      "type": 0,
++      "x": 2,
++      "z": 20,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "6",
++      "type": 0,
++      "x": 5,
++      "z": 20,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "6",
++      "type": 0,
++      "x": 6,
++      "z": 20,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "6",
++      "type": 0,
++      "x": 10,
++      "z": 20,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "6",
++      "type": 0,
++      "x": 11,
++      "z": 20,
++      "y": 0,
++      "player_facing_dir": 4
+     }
+   ],
+   "object_events": [
+@@ -33,76 +81,76 @@
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 13,
+-      "z": 4,
++      "x": 6,
++      "z": 16,
+       "y": 0
+     },
+     {
+       "id": "obj_T25GYM0101_gsgirl1",
+       "graphics_id": "SPRITE_MAN3",
+-      "movement_type": 16,
++      "movement_type": 17,
+       "trainer_type": 1,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "467 - 1 + _std_npc_trainer",
+-      "initial_dir": 2,
+-      "param0": 2,
++      "initial_dir": 3,
++      "param0": 1,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 14,
+-      "z": 15,
++      "x": 0,
++      "z": 24,
+       "y": 0
+     },
+     {
+       "id": "obj_T25GYM0101_gsgirl1_2",
+       "graphics_id": "SPRITE_MAN3",
+-      "movement_type": 17,
++      "movement_type": 16,
+       "trainer_type": 1,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "499 - 1 + _std_npc_trainer",
+-      "initial_dir": 3,
++      "initial_dir": 2,
+       "param0": 1,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 9,
+-      "z": 18,
++      "x": 12,
++      "z": 24,
+       "y": 0
+     },
+     {
+       "id": "obj_T25GYM0101_gswoman2",
+       "graphics_id": "SPRITE_GSBOY1",
+-      "movement_type": 17,
++      "movement_type": 15,
+       "trainer_type": 1,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "410 - 1 + _std_npc_trainer",
+-      "initial_dir": 3,
+-      "param0": 2,
++      "initial_dir": 1,
++      "param0": 1,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 6,
+-      "z": 11,
+-      "y": 196608
++      "x": 0,
++      "z": 16,
++      "y": 0
+     },
+     {
+       "id": "obj_T25GYM0101_gswoman2_2",
+       "graphics_id": "SPRITE_GIRL3",
+-      "movement_type": 16,
++      "movement_type": 15,
+       "trainer_type": 1,
+       "hidden_flag": "FLAG_NOTHING",
+       "script": "510 - 1 + _std_npc_trainer",
+-      "initial_dir": 2,
+-      "param0": 2,
++      "initial_dir": 1,
++      "param0": 1,
+       "param1": 0,
+       "param2": 0,
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+-      "x": 24,
+-      "z": 18,
++      "x": 12,
++      "z": 16,
+       "y": 0
+     },
+     {
+@@ -119,8 +167,8 @@
+       "movement_range_x": 0,
+       "movement_range_z": 0,
+       "x": 7,
+-      "z": 23,
+-      "y": 196608
++      "z": 24,
++      "y": 0
+     }
+   ],
+   "warp_events": [
