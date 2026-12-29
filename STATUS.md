@@ -55,8 +55,11 @@ Atualizado em 29/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   retrato da Cynthia do Platinum na tela "VS". Saves antigos na versão 4 dos mapas.
 - Regressão da cópia 29, por partes tocadas: 26 testes na versão anterior ao último acabamento do Teatro (que só mexe no ginásio do
   Jay) e 9 repetidos na final, todos ok. A completa (79 testes) ainda não rodou nela.
-- Em conferência: barranco oficial na ilha da Liga inteira (aprovado pelo diretor em 29/12), para a cópia seguinte.
-- Pergunta ao diretor: desenho do Auditório de Aço, ginásio do Vessel (três faixas de som que esticam passarelas).
+- Cópia 29b (SHA-1 6d8e66c3…, commit 6c629406), aprovada pelo testador e entregue em 29/12: Auditório de Aço (ginásio de Vessel),
+  barranco oficial na ilha da Liga inteira, casa do túnel livre e quina da prainha da Passway à vista. Saves antigos na versão 5.
+- Regressão da 29b: 78 testes na versão sem o Auditório (commit e369944b), 78/78 ok, e os 25 que o ginásio pode afetar na final,
+  25/25 ok. Não testado: voltar a Ferralia de Voar e perder para um treinador dentro do auditório.
+- Trocas de bloco por flag: 8 vagas, todas usadas (Nevard 3, Jay 3, Vessel 2). Outra sala assim pede aumentar o limite.
 - Conhecido, não impede: margem de mata da Passway (z=215) mostra 32-40% de quem surfa; quatro casas cuja porta cai na área
   vizinha mostram, na rua, o nome da rota no SAVE.
 - Varredura do `terreno`: parte 1 pronta (mapas externos). Faltam a conferência na tela da Route 4 em diante e os interiores.
