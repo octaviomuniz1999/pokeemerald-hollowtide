@@ -9,7 +9,7 @@
 +arm9 HT_CheckFlag966 02066800 3
 --- /dev/null
 +++ b/src/ht_ferralia.c
-@@ -0,0 +1,120 @@
+@@ -0,0 +1,134 @@
 +#include "config.h"
 +#include "types.h"
 +#include "save.h"
@@ -39,7 +39,7 @@
 +#define HT_DYNAMIC_WARP   3
 +
 +#define HT_VAR_SAVE_VERSION 0x411C  // VAR_HT_SAVE_VERSION (VAR_UNK_411C, hollowtide_flags.inc)
-+#define HT_SAVE_VERSION     2
++#define HT_SAVE_VERSION     4
 +
 +struct HT_MapMove {
 +    u16 version;                    // a versao que mudou o mapa
@@ -51,6 +51,8 @@
 +#define HT_MAP_STORM_TRAIL 32
 +#define HT_MAP_STORM_RIDGE 90       // crista e cume
 +#define HT_MAP_PASSWAY     422
++#define HT_MAP_BREEZEPORT  77
++#define HT_MAP_THEATRE     138
 +#define HT_STORM_BORDER_Z  320      // dali para baixo o header e o da trilha
 +
 +static const struct HT_MapMove sMoves[] = {
@@ -66,6 +68,18 @@
 +    // (28/12) o mesmo atras do telhado da casa de portao leste: em terra, na frente dela
 +    { 2, HT_MAP_PASSWAY, 259, 215, 260, 215, 0, HT_MAP_PASSWAY, 255, 222 },
 +    { 2, HT_MAP_PASSWAY, 262, 215, 262, 215, 0, HT_MAP_PASSWAY, 255, 222 },
++    // (28/12) surfando no mar ao norte do cume, que virou mata: em terra, na praia sul de Breezeport
++    { 3, HT_MAP_BREEZEPORT, 108, 244, 135, 245, 0, HT_MAP_BREEZEPORT, 118, 226 },
++    { 3, HT_MAP_BREEZEPORT, 98, 246, 147, 247, 0, HT_MAP_BREEZEPORT, 118, 226 },
++    { 3, HT_MAP_BREEZEPORT, 98, 248, 151, 251, 0, HT_MAP_BREEZEPORT, 118, 226 },
++    { 3, HT_MAP_BREEZEPORT, 96, 252, 153, 255, 0, HT_MAP_BREEZEPORT, 118, 226 },
++    // e surfando onde agora fica a prainha da Passway: na areia dela
++    { 3, HT_MAP_PASSWAY, 217, 202, 221, 215, 0, HT_MAP_PASSWAY, 219, 214 },
++    { 3, HT_MAP_PASSWAY, 221, 201, 221, 201, 0, HT_MAP_PASSWAY, 219, 214 },
++    { 3, HT_MAP_PASSWAY, 216, 214, 216, 215, 0, HT_MAP_PASSWAY, 219, 214 },
++    { 3, HT_MAP_PASSWAY, 215, 215, 215, 215, 0, HT_MAP_PASSWAY, 219, 214 },
++    // (28/12) dentro do ginasio do Jay antigo: a entrada do teatro novo (a versao 3 e do lote dos mapas de 28/12)
++    { 4, HT_MAP_THEATRE, 0, 0, 0xFFFF, 0xFFFF, 0, HT_MAP_THEATRE, 7, 16 },
 +};
 +
 +void HT_MarkSaveVersion(void)

@@ -3,7 +3,7 @@
 passos e entra de novo, registrando mapa e posicao em cada passo (capturas em PASTA, log na saida).
 
 Portas: Centro (e a escada para o 2o andar), Mart, casas R0301 / R0501 / R0601, Teatro (fechado ate os lampioes; com
---festival: artista, 3 lampioes, Teatro aberto antes da Jay, refletores, Jay e as portas de novo depois da insignia) e
+--festival: artista, 3 lampioes, Teatro aberto antes da Jay, as tres mesas de luz, Jay e as portas de novo depois da insignia) e
 a porta decorativa da loja (warp 4, tile bloqueado: nao pode levar a lugar nenhum).
 Modos de inicio (sem teleporte nem edicao de memoria):
   ESTADO.dst                 estado carregado (diagnostico; com --de-nevard: o depois_do_nevard.dst do qa_cp03d.py
@@ -31,7 +31,7 @@ PORTAS = [((120, 192), "centro", 226, 73, (8, 19), {(8, 11), (2, 4), (6, 4), (11
           ((101, 200), "casa_R0301", 228, 97, (4, 8), set()),
           ((112, 200), "casa_R0501", 229, 97, (4, 8), {(5, 5)}),
           ((101, 207), "casa_R0601", 230, 97, (4, 8), {(5, 5)})]
-TEATRO = ((144, 203), "teatro", 138, 91, (6, 27), {(6, 5), (4, 15), (8, 15)})
+TEATRO = ((144, 203), "teatro", 138, 91, (7, 17), {(3, 13), (11, 13), (9, 15), (5, 11)})   # Linh, Yumi, cartaz, Jay vencido
 PC2, PC2_MATRIZ = 367, 77
 
 
@@ -197,14 +197,15 @@ class QA:
         if not (w and w[0] == mapa):
             self.check("Teatro aberto para a Jay", False); return
         te = lambda goal, tag: self.dentro(mapa, matriz, goal, npcs, tag)
-        for goal, lado, tag in (((5, 20), "LEFT", "jay_2_esquerda"), ((7, 20), "RIGHT", "jay_3_direita"),
-                                ((5, 20), "LEFT", "jay_4_esquerda")):
-            te(goal, "te"); face(d, lado); d.press("A", 4, 60); self.step(tag); advance(d, 10)
-        te((6, 6), "te"); face(d, "UP"); d.press("A", 4, 60)
-        for _ in range(10):
+        for goal, tag in (((10, 11), "jay_2_mesa_C"), ((4, 11), "jay_3_mesa_A")):
+            te(goal, "te"); face(d, "UP"); d.press("A", 4, 240); self.step(tag); advance(d, 5); d.wait(60)
+        te((7, 11), "te"); face(d, "UP"); d.press("A", 4, 60); self.step("jay_4_mesa_B")   # a cortina abre e a luta comeca
+        for _ in range(30):                                # a cortina escurece a tela antes: luta e a tela fora do campo que dura
             d.press("A", 4, 45)
             if not d.top_is_field():
-                break
+                d.wait(240)
+                if not d.top_is_field():
+                    break
         d.wait(200); self.step("jay_5_batalha")
         if not d.top_is_field():
             fight(d, 40)
@@ -212,6 +213,9 @@ class QA:
             d.press("B", 4, 45)
             if i in (4, 10):
                 self.step(f"jay_6_insignia_{i}")
+        from qa_ferralia_saves import objetos
+        advance(d, 6); o = objetos(d)
+        self.check("Jay vencido, na plateia", (5, 11) in o.values() and (8, 7) not in o.values())
         te(tapete, "te"); self.step("jay_7_tapete")
         self.sair(mapa)
         w = self.step("jay_8_saiu", f"esperado {(BREEZEPORT, x, z + 1)}")

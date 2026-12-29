@@ -260,10 +260,13 @@ def tabela(rom, entradas):
     b = bytearray(rom.arm9 if kind == "arm9" else rom.files[i])
     nmax = 8
     assert len(entradas) <= nmax
-    assert struct.unpack_from("<I", b, k + 8)[0] == 0, "tabela ja preenchida"
-    struct.pack_into("<I", b, k + 8, len(entradas))
+    n0 = struct.unpack_from("<I", b, k + 8)[0]             # comportas.py e depois teatro.py somam na mesma tabela
+    assert n0 + len(entradas) <= nmax, "tabela do gancho cheia"
+    ja = {struct.unpack_from("<H", b, k + 12 + 12 * j)[0] for j in range(n0)}
+    assert not ja & {e[0] for e in entradas}, "tabela ja preenchida para esta matriz"
+    struct.pack_into("<I", b, k + 8, n0 + len(entradas))
     for j, e in enumerate(entradas):
-        struct.pack_into("<6H", b, k + 12 + 12 * j, *e, 0)
+        struct.pack_into("<6H", b, k + 12 + 12 * (n0 + j), *e, 0)
     if kind == "arm9": rom.arm9 = bytes(b)
     else: rom.files[i] = bytes(b)
     return f"{kind} {i if i is not None else ''} +0x{k:x}"

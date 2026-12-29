@@ -1,0 +1,14 @@
+{
+ "_por_que": "Teatro dos Ecos (diretor, 28/12): ginasio do Jay em 4 estados (0, 1, 2 e 3 holofotes com a cortina aberta), trocados por flag como as comportas do Nevard. tools/hollowtide_ds/teatro.py.",
+ "matriz": 91,
+ "bloco": 253,
+ "area": 32,
+ "_por_que_bloqueios": "[x, 9]: atras das mesas so se via o bone do jogador (28/12); os vaos 5, 8, 11 e 12 ficam livres.",
+ "bloqueios": [[3, 10], [4, 10], [9, 10], [10, 10], [9, 15], [3, 9], [4, 9], [6, 9], [7, 9], [9, 9], [10, 9]],
+ "areas_bloqueadas": [[1, 3, 13, 8], [1, 9, 2, 17]],
+ "estados": [
+  {"flag": "FLAG_HT_THEATRE_1"},
+  {"flag": "FLAG_HT_THEATRE_2"},
+  {"flag": "FLAG_HT_THEATRE_3", "flag_ou": "FLAG_HT_DEFEATED_JAY"}
+ ]
+}

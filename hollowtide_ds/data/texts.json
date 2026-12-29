@@ -346,10 +346,9 @@
   }
  },
  "606": {
+  "_por_que": "28/12 (diretor): o Teatro dos Ecos troca os holofotes LEFT/RIGHT/LEFT pelo cartaz e pelas tres mesas de luz; textos aprovados na proposta (0, 6 a 11 e 14). 12 e 13 (Linh e Yumi vencidos) estavam em portugues no GBA (Que ritmo! / Fim da apresentacao!): traduzidos",
   "_": "Teatro, ginásio da Jay (interior do ginásio de Olivine; script em overlay/data/scr_seq/scr_seq_0913_T26GYM0101.s)",
-  "0": {
-   "gba": "Palm090_TextBlocked"
-  },
+  "0": "TONIGHT’S CAST,\\nin order of entrance:\\r1. The light one: a round body\\nhanging on two thin strings.\\r2. The wild one: hair standing\\non end, and no feet at all.\\r3. The heavy one: wide as a hill,\\nwith one little curl on top.",
   "1": {
    "gba": "Palm090_TextJayIntro"
   },
@@ -365,30 +364,15 @@
   "5": {
    "gba": "Palm090_TextYumi"
   },
-  "6": {
-   "gba": "Palm090_TextStageLamp"
-  },
-  "7": {
-   "gba": "Palm090_TextStageLampTwo"
-  },
-  "8": {
-   "gba": "Palm090_TextReset"
-  },
-  "9": {
-   "gba": "Palm090_TextPuzzleDone"
-  },
-  "10": {
-   "gba": "Palm090_TextCenterPanel"
-  },
-  "11": {
-   "gba": "Palm090_TextHint"
-  },
-  "12": {
-   "gba": "Palm090_TextLinhLoss"
-  },
-  "13": {
-   "gba": "Palm090_TextYumiLoss"
-  }
+  "6": "A spotlight snaps on!\\rThe show has begun.\\nWho enters next?",
+  "7": "Another light!\\nOne more to complete the cast.",
+  "8": "Lights out. Read the poster:\\nwho comes next?",
+  "9": "The cast is complete!\\nRaise the curtain!",
+  "10": "A spiky shadow shivers... but\\nthe wild one does not enter yet!",
+  "11": "A shadow as wide as a hill stirs... but\\nthe heavy one does not enter yet!",
+  "12": "What a rhythm!",
+  "13": "The show is over!",
+  "14": "This light is already on."
  },
  "546": {
   "2": {

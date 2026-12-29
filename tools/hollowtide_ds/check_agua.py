@@ -8,7 +8,7 @@ O HGSS desliza o material pela POSICAO na lista de materiais (area00_ani, a/1/4/
      desenhado nos blocos com agua e se chama pond_on, com a flag 0x1fcf (usa matriz de textura) e tamanho original 32x32;
   3. os blocos secos (sem agua) nao desenham nada nas posicoes 0 a 7 (canal seco nao anima).
 Uso: check_agua.py ROM  (codigo 1 se algo falhar)"""
-import os, struct, sys
+import json, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ndspy.rom, ndspy.narc
 import nsbmd
@@ -24,8 +24,9 @@ def main(rom_path):
     m = Matrix(ndspy.narc.NARC(rom.getFileByName("a/0/4/1")).files[258])
     lands = ndspy.narc.NARC(rom.getFileByName("a/0/6/5")).files
     n = 0
-    n_l = len(lands)
-    for b in sorted(set(m.land) | {n_l - 3, n_l - 2, n_l - 1}):     # os 3 ultimos sao os blocos com comporta aberta (comportas.py)
+    teatro = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../hollowtide_ds/patches/content/teatro.json")
+    n_l = len(lands) - (len(json.load(open(teatro))["estados"]) if os.path.exists(teatro) else 0)     # o teatro.py poe os dele depois
+    for b in sorted(set(m.land) | {n_l - 3, n_l - 2, n_l - 1}):     # os 3 anteriores ao teatro sao os blocos com comporta aberta (comportas.py)
         try: ld = Land(bytes(lands[b]))
         except AssertionError:
             continue                                  # bloco de prova com enchimento

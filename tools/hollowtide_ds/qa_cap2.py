@@ -3,7 +3,8 @@
 
 1. Teatro fechado antes do festival (porta do ginasio de Olivine, 269,238);
 2. a artista (270,240) comeca o festival; os 3 lampioes: casas do oeste (266,250), praca (277,262), beira do cais (276,271);
-3. Teatro aberto; refletores ESQUERDA (4,20), DIREITA (8,20), ESQUERDA; Jay (6,5) -> Echo Badge;
+3. Teatro aberto (28/12, Teatro dos Ecos); mesa C (10,11), mesa A (4,11), mesa B (7,11): a cortina abre e a luta com o Jay
+   comeca sozinha -> Echo Badge, com o Jay na plateia (5,11);
 4. saida norte (Route 3 = Route 39) liberada.
 Uso: qa_cap2.py ROM ESTADO_BREEZEPORT PASTA   (ROM do build com provas/qa_forte, a mesma do estado)
 """
@@ -17,7 +18,7 @@ BZ_CELLS = [(8, 7), (9, 7), (8, 8), (9, 8)]
 BZ_NPCS = {(270, 240), (266, 259), (280, 262), (279, 237), (262, 266), (279, 275), (273, 242), (299, 265), (289, 243),
            (286, 259), (284, 264)}
 TE_CELLS, TE_MATRIX = [(0, 0)], 91
-TE_NPCS = {(6, 5), (4, 15), (8, 15)}
+TE_NPCS = {(3, 13), (11, 13), (9, 15), (5, 11)}            # Linh, Yumi, o cartaz e o Jay depois de vencido
 
 
 def bz(d, rom, out, goal, tag):
@@ -51,15 +52,15 @@ def main(rom, state, out):
     bz(d, rom, out, (269, 239), "bz"); d.press("UP", 16, 24); d.wait(200)
     ok["teatro"] = d.where(); d.shot(f"{out}/6_teatro.png")
     if ok["teatro"] and ok["teatro"][0] == TEATRO:
-        te(d, rom, out, (5, 20), "te"); use(d, "LEFT", out, "7_esquerda")
-        te(d, rom, out, (7, 20), "te"); use(d, "RIGHT", out, "8_direita")
-        te(d, rom, out, (5, 20), "te"); use(d, "LEFT", out, "9_esquerda")
-        b, w = te(d, rom, out, (6, 6), "te")
-        face(d, "UP"); d.press("A", 4, 60)
-        for _ in range(10):
+        for alvo, nome in (((10, 11), "7_mesa_C"), ((4, 11), "8_mesa_A")):
+            te(d, rom, out, alvo, "te"); face(d, "UP"); d.press("A", 4, 240); d.shot(f"{out}/{nome}.png"); advance(d, 5); d.wait(60)
+        te(d, rom, out, (7, 11), "te"); face(d, "UP"); d.press("A", 4, 60); d.shot(f"{out}/9_mesa_B.png")
+        for _ in range(30):                                # a cortina escurece a tela antes: luta e a tela fora do campo que dura
             d.press("A", 4, 45)
             if not d.top_is_field():
-                break
+                d.wait(240)
+                if not d.top_is_field():
+                    break
         d.wait(200); d.shot(f"{out}/10_jay.png")
         if not d.top_is_field():
             fight(d, 40)
@@ -68,7 +69,7 @@ def main(rom, state, out):
             if i in (4, 9):
                 d.shot(f"{out}/11_insignia_{i}.png")
         ok["jay"] = d.where()
-        te(d, rom, out, (6, 27), "te"); d.press("DOWN", 16, 24); d.wait(200)
+        te(d, rom, out, (7, 17), "te"); d.press("DOWN", 16, 24); d.wait(200)
         ok["saiu_teatro"] = d.where()
         # 4. saida norte
         bz(d, rom, out, (279, 235), "bz")

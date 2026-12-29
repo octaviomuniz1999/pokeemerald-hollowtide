@@ -7,13 +7,15 @@ trocas de musica. Nas travessias o contador do Repel fica cheio, para uma luta n
 1. TRAVESSIAS: Breezeport <-> Tidemouth, nos dois sentidos, ao largo (um escurecimento) e passando perto de Passway (dois).
    A cada linha: um unico escurecimento, no meio do mar; mesmo tile, mesma direcao, ainda surfando, sem trocar a musica; ida
    e volta em cima da linha nao escurecem de novo; desembarque a pe; construcoes iguais as de um warp; entrar e sair da porta
-   mais perto. Passway (morro na costa norte desde o lote 3) so se ve da agua: as construcoes sao comparadas dali.
+   mais perto. Passway por perto: as construcoes sao comparadas da agua. E a prainha da Passway (28/12) para as duas cidades, ida e volta.
    CASA DE PORTAO da Passway, vindo de Tidemouth em linha reta: escurece em z 188, antes de ela entrar na tela, e ela aparece.
-   SEM SURF: na costa de Passway, (244,204) virado para cima, o A nao oferece o Surf (na margem de Breezeport oferece).
+   SO NA PRAINHA: da vila so se alcanca o mar nos tiles PRAINHA (pela colisao da ROM); em (244,204), virado para cima, o A nao oferece
+   o Surf; na prainha oferece. A PE: da areia a frente do Center pela escada e de volta, com o seguidor atras.
 2. MAR: mochila e luta (fugindo) dos dois lados da linha, e mochila em cada celula de mar com o header de outra regiao: a area
    montada e a do lugar, segue surfando.
 3. VOAR: do mar, antes e depois da linha, para Dawnmere: chega a pe, com as construcoes certas.
-4. --saves (sem faketime): SAVE e CONTINUE num processo novo, antes, em cima e depois da linha; dali termina a travessia.
+4. --saves (sem faketime): SAVE e CONTINUE num processo novo, antes, em cima e depois da linha; dali termina a travessia. Na prainha: na
+   areia, na agua ao lado e em cima da linha.
 Uso: qa_mar.py ROM ESTADO_DO_QUARTO PASTA [--so NOME] [--saves]
 """
 import collections, os, struct, subprocess, sys
@@ -36,9 +38,12 @@ OPOSTO = {"UP": "DOWN", "DOWN": "UP", "LEFT": "RIGHT", "RIGHT": "LEFT"}
 FACE = {"UP": 0, "DOWN": 1, "LEFT": 2, "RIGHT": 3}
 REGIAO = {a: r for r, ars in mar.REGIOES.items() for a in ars}
 # margens: (tile de terra, lado da agua)
-COSTAS = {"breezeport": ((168, 210), "RIGHT"), "tidemouth": ((257, 177), "DOWN")}
+COSTAS = {"breezeport": ((168, 210), "RIGHT"), "tidemouth": ((257, 177), "DOWN"), "passway": ((217, 213), "LEFT")}
 PASSWAY_AGUA, PASSWAY_TERRA = (244, 199), (244, 204)           # a agua em frente ao morro; o antigo embarque
+PRAINHA, VILA = {(217, 213), (216, 214), (215, 215), (214, 216)}, (239, 222)   # onde se embarca na Passway (gba2grade.PRAINHA); a praca da vila
+PES = [(219, 213), (219, 206), (224, 206), (224, 214)]              # da areia, pela escada, ate a rua do Center
 TRAVESSIAS = [(a, b, por) for a, b in (("breezeport", "tidemouth"), ("tidemouth", "breezeport")) for por in (None, "passway")]
+TRAVESSIAS += [("passway", "breezeport", None), ("breezeport", "passway", None), ("passway", "tidemouth", None), ("tidemouth", "passway", None)]
 AO_LARGO = [(195, 200), (215, 187)]                 # Breezeport-Tidemouth ao norte das zonas de Passway: um escurecimento so
 COSTAS |= {"route10": ((239, 106), "LEFT"), "brisa_sul": ((146, 224), "DOWN")}
 AGUAS_VIZINHAS = [("tidemouth", [(150, 175)]), ("route10", [(210, 120), (150, 150), (150, 165)]), ("brisa_sul", [(165, 260), (200, 240)])]
@@ -53,6 +58,8 @@ class Mar(Prova):
         self.s = Sessao(self.v, self.pasta)
         m = self.t.m
         self.agua = {t for t, b in m.perm.items() if b in AGUA}
+        # a zona 2 do mar cobre tambem a prainha e o caminho ate o Center: em terra o gatilho dela nunca dispara (a regiao ja e a 2)
+        self.t.evita -= {(x, z) for x in range(214, 225) for z in range(206, 216)}
         self.montou, self.musica, self.repel = [], [], True
         self.t.construcoes = self.construcoes
         mem = self.d.emu.memory
@@ -250,7 +257,7 @@ class Mar(Prova):
         depois = f"{self.pasta}/_{nome}.dst"; d.save(depois)
         self.warp_em(w); b = quadros(d)
         ruins, k, geral = self.compara(f"{nome}_3_compara", w, a, b)
-        self.linha(f"{nome}_costa", not ruins and k > 0, f"{k} construcoes, tela {geral:.1%} diferente {ruins}")
+        self.linha(f"{nome}_costa", not ruins and (k > 0 or ate == "passway" and geral < 0.05), f"{k} construcoes, tela {geral:.1%} diferente {ruins}")
         d.load(depois); d.wait(4)
         self.porta(nome)
 
@@ -286,6 +293,40 @@ class Mar(Prova):
         e = self.oferece(*PASSWAY_TERRA, "UP")
         self.v.foto(f"{self.pasta}/sem_surf_passway.png")
         self.linha("sem_surf_passway", e == (PASSWAY_TERRA, FACE["UP"], False, False), f"{e}: sem caixa e a pe")
+        fila, terra, mar_ = [VILA], {VILA}, set(self.dist(PASSWAY_AGUA))
+        for u in fila:
+            for dx, dz in DIRS:
+                v = (u[0] + dx, u[1] + dz)
+                if v in self.t.terra and v not in terra and 192 <= v[0] < 288 and 192 <= v[1] < 234:
+                    terra.add(v); fila.append(v)
+        beira = {u for u in terra if any((u[0] + dx, u[1] + dz) in mar_ for dx, dz in DIRS)}
+        self.linha("so_na_prainha", beira == PRAINHA, f"{len(terra)} tiles a pe; encostam no mar: {sorted(beira)}")
+        (x, z), lado = COSTAS["passway"]
+        c = self.oferece(x, z, lado)
+        self.linha("com_surf_prainha", c == ((x, z), FACE[lado], True, False), f"{c}: a caixa do Surf abre na areia")
+
+    def vai(self, pontos):
+        d = self.d
+        for x, z in pontos:
+            for _ in range(60):
+                t = self.estado()[0]
+                if t == (x, z):
+                    break
+                k = "LEFT" if t[0] > x else "RIGHT" if t[0] < x else "UP" if t[1] > z else "DOWN"
+                d.press(k, 8, 24)
+            else:
+                return False
+        return True
+
+    def a_pe(self):
+        """Desembarca na prainha, sobe a escada ate a rua do Center, desce, embarca de novo e volta a areia; fotos com o seguidor."""
+        if not (self.embarca("passway") and self.surfa((210, 212))):
+            self.linha("prainha_a_pe", False, "nao embarcou"); return
+        n = len(self.montou)
+        ok = self.desembarca("passway"); self.d.wait(120); self.v.foto(f"{self.pasta}/prainha_desembarcou.png")
+        sobe = self.vai(PES); self.d.wait(60); self.v.foto(f"{self.pasta}/prainha_em_cima.png")
+        desce = self.vai(PES[::-1] + [COSTAS["passway"][0]]); self.d.wait(60); self.v.foto(f"{self.pasta}/prainha_em_baixo.png")
+        self.linha("prainha_a_pe", ok and sobe and desce and len(self.montou) == n, f"desembarca {ok}, sobe {sobe}, desce {desce}, em {self.estado()}")
 
     def porta(self, nome):
         """A porta mais perto, a pe, desde a praia; dentro e de volta."""
@@ -307,6 +348,10 @@ class Mar(Prova):
         fora = d.where()
         ok = w and dentro and fora and dentro[0] != h and fora[0] == h
         self.warp_em((w[1], w[2])); b = quadros(d)
+        for im in b:                                             # o jogador saindo da porta e o seguidor ao lado nao contam (depois do warp nao ha seguidor)
+            im.paste(a[-1].crop((96, 68, 160, 112)), (96, 68))
+        for im in a[:-1]:
+            im.paste(a[-1].crop((96, 68, 160, 112)), (96, 68))
         ruins, k, geral = self.compara(f"{nome}_5_porta", (w[1], w[2]), a, b)
         self.linha(f"{nome}_porta", ok and not ruins and k > 0, f"porta {u}: dentro {dentro}, fora {fora}; {k} construcoes {ruins}")
 
@@ -404,7 +449,15 @@ class Mar(Prova):
             else:
                 self.linha_do_mar("breezeport", "passway")
                 if nome == "depois":
-                    t = self.estado()[0]; self.surfa((t[0] + 8, t[1]))
+                    t = self.estado()[0]; self.surfa((t[0] + 5, t[1]))
+            self.salva_no_mar(nome)
+        for nome in ("prainha_agua", "prainha_linha", "prainha_areia"):
+            if not self.embarca("passway"):
+                self.linha(nome, False, "nao embarcou"); continue
+            if nome == "prainha_linha":
+                self.linha_do_mar("passway", "breezeport", nome)
+            elif nome == "prainha_areia":
+                self.linha(f"{nome}_desembarque", self.desembarca("passway"), f"{self.estado()}")
             self.salva_no_mar(nome)
 
     def salva_no_mar(self, nome):
@@ -444,16 +497,23 @@ def continua(rom, pc, pasta, nome, x, z, face):
         p.linha(f"{nome}_continue", False, "nao entrou no jogo"); return
     t, f, surf = p.estado()
     d0 = abs(t[0] - int(x)) + abs(t[1] - int(z))
+    if nome == "prainha_areia":                                 # a pe, na areia: sobe a escada e desce
+        ok = d0 <= 2 and not surf
+        foi = p.vai(PES) and p.vai(PES[::-1])
+        for k in range(4):
+            p.linha(f"{nome}_{('continue', 'escada', 'area', 'uma_montagem')[k]}", (ok, foi, p.area_certa(), len(p.montou) == 1)[k],
+                    f"salvou em {(int(x), int(z))}, CONTINUE em {t}, surf {surf}, agora em {p.estado()}, montou {p.montou}")
+        return
     certa = p.montou and p.montou[-1][0] == p.t.m.area_em((int(x), int(z)))
     p.linha(f"{nome}_continue", d0 <= 2 and surf and certa and len(p.montou) == 1,
             f"salvou em {(int(x), int(z))}, CONTINUE em {t}, surf {surf}, montou {p.montou}")
-    de, alvo = ("breezeport", "tidemouth") if nome == "antes" else ("passway", "breezeport")   # cruza a linha e desembarca
+    de, alvo = {"antes": ("breezeport", "tidemouth"), "prainha_linha": ("breezeport", "passway")}.get(nome, ("passway", "breezeport"))   # cruza a linha e desembarca
     p.linha_do_mar(de, alvo, f"{nome}_continue")
     p.linha(f"{nome}_desembarque", p.desembarca(alvo), f"em {p.estado()}")
     d.wait(120); a, w = quadros(d), d.where()
     p.warp_em((w[1], w[2])); b = quadros(d)
     ruins, k, _ = p.compara(f"{nome}_continue_costa", (w[1], w[2]), a, b)
-    p.linha(f"{nome}_costa", not ruins and k > 0, f"{k} construcoes {ruins}")
+    p.linha(f"{nome}_costa", not ruins and (k > 0 or alvo == "passway"), f"{k} construcoes {ruins}")
 
 
 def main(argv):
@@ -467,7 +527,7 @@ def main(argv):
         p.saves()
         print("RESULTADO mar_saves:", "ok" if p.ok else "FALHOU"); return p.ok
     casos = [(f"{a}_{b}_por_{por}" if por else f"{a}_{b}", lambda c=(a, b, por): p.travessia(*c)) for a, b, por in TRAVESSIAS]
-    casos = [c for c in casos + [("casa_de_portao", p.casa_de_portao), ("sem_surf", p.sem_surf), ("no_mar", p.no_mar)] if so in c[0]]
+    casos = [c for c in casos + [("casa_de_portao", p.casa_de_portao), ("sem_surf", p.sem_surf), ("prainha_a_pe", p.a_pe), ("no_mar", p.no_mar)] if so in c[0]]
     p.ok &= bool(casos)                                         # --so com nome errado nao pode sair ok
     for _, roda in casos:
         roda()

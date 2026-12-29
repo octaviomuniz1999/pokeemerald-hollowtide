@@ -82,6 +82,9 @@ COMPORTAS=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/comportas.json" ] && COMPORTAS+=("$d/comportas.json"); done
 [ ${#COMPORTAS[@]} -gt 1 ] && { echo "comportas.json em mais de uma pasta"; exit 1; }
 [ ${#COMPORTAS[@]} -gt 0 ] && python3 "$HERE/comportas.py" test.nds "$ROM" "$HG" "${COMPORTAS[0]}"
+# Teatro dos Ecos (ginasio do Jay): os 4 estados da sala, depois das comportas (mesma tabela do gancho); pecas do
+# Platinum (HT_PLATINUM_ROM ou ../platinum/platinum_us.nds); sem ele, as do HeartGold, com aviso
+for d in "${PATCH_DIRS[@]}"; do [ -e "$d/teatro.json" ] && python3 "$HERE/teatro.py" test.nds "$ROM" "$HG" "$d/teatro.json"; done
 # trocas com NPC (NARC a/1/1/2): trades.json de cada pasta
 TRADES=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/trades.json" ] && TRADES+=("$d/trades.json"); done
@@ -91,6 +94,12 @@ for d in "${PATCH_DIRS[@]}"; do [ -e "$d/trades.json" ] && TRADES+=("$d/trades.j
 MUSICA=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/musica.json" ] && MUSICA+=("$d/musica.json"); done
 [ ${#MUSICA[@]} -gt 0 ] && python3 "$HERE/sdat_musica.py" test.nds "$HG" "${MUSICA[@]}" --rom-hg "$ROM"
+# retratos novos da tela "VS" (retrato_vs.py): retrato_vs.json (uma pasta so). O da Cynthia vem da ROM do Platinum, achada
+# do mesmo jeito que a das musicas; sem ela, entra o de antes (o do campeao) e sai um aviso
+RETRATO=()
+for d in "${PATCH_DIRS[@]}"; do [ -e "$d/retrato_vs.json" ] && RETRATO+=("$d/retrato_vs.json"); done
+[ ${#RETRATO[@]} -gt 1 ] && { echo "retrato_vs.json em mais de uma pasta"; exit 1; }
+[ ${#RETRATO[@]} -gt 0 ] && python3 "$HERE/retrato_vs.py" test.nds "${RETRATO[0]}" --rom-hg "$ROM"
 # paginas novas nos creditos (o staff roll, overlay 76): creditos.json (uma pasta so; o apply recusa repetir)
 CREDITOS=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/creditos.json" ] && CREDITOS+=("$d/creditos.json"); done

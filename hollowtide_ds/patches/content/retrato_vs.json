@@ -1,0 +1,18 @@
+{
+ "narc_hgss": "a/1/0/9",
+ "retratos": [
+  {
+   "nome": "Cynthia",
+   "indice": 242,
+   "platinum": {"narc": "graphic/field_encounteffect.narc", "arquivos": [103, 104, 105, 106]},
+   "sha1": [
+    "d5972b3a3b178ecc426c170891e56525c8e1c0e1",
+    "b1f800f794169aa908af221ae1b519b44ffe3603",
+    "6877df29e17db17712b79e147318501a19242e28",
+    "41941e73a6729ccfb9e66a8b1f9b961a11c4654b"
+   ],
+   "reserva_hgss": [147, 148, 149, 150],
+   "_por_que": "28/12 (diretor): na tela VS da Cynthia (treinador 503) entra o retrato oficial dela no Platinum: paleta, tiles, celula e animacao, nessa ordem, copiados sem retoque (o formato e o mesmo do HGSS; celula e animacao sao identicas as do Lance). Quem escolhe e HT_VsCampeao (src/ht_vs.c, 0795). Sem a ROM do Platinum as vagas recebem o retrato de antes (o do campeao, Lance). Doge continua com o do campeao."
+  }
+ ]
+}

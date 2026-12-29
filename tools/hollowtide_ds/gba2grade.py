@@ -445,10 +445,12 @@ CONSTRUCOES = {
         dict(rect=(13, 0, 23, 5), modelo=0x92, porta=(18, 5), warp=True, altura=3, nota="Liga Pokemon (pke_league)"),
         dict(rect=(17, 25, 20, 26), modelo=0x122, porta=(18, 27), warp=True, altura=1, nota="saida do tunel (kn_chika)"),
         dict(rect=(14, 11, 15, 14), modelo=0x93, pos=(18.0, 12.0), porta=None, warp=False, altura=2, regra=False,   # pilares como no HeartGold
-             ajustes=[((x, y), "B", "3" if y < 14 else "2") for x in (14, 15, 21, 22) for y in range(11, 15)],
+             ajustes=[((x, y), "B", "3" if y < 14 else "2") for x in (14, 15, 21, 22) for y in range(11, 15)]
+             + [((15, 13), "T", "3"), ((21, 13), "T", "3")],     # (28/12) ao pe dos pilares: arbusto onde nao havia nada a vista
              nota="portal de cima (pke_gate; pilares no nivel do lado de cada linha)"),
         dict(rect=(22, 19, 23, 22), modelo=0x93, pos=(26.0, 20.0), porta=None, warp=False, altura=2, regra=False,   # pilares como no HeartGold
-             ajustes=[((x, y), "B", "2") for x in (29, 30) for y in range(19, 23)], nota="portal de baixo (pke_gate)"),
+             ajustes=[((x, y), "B", "2") for x in (29, 30) for y in range(19, 23)]
+             + [((22, 19), "T", "2"), ((23, 21), "T", "2"), ((29, 21), "T", "2")], nota="portal de baixo (pke_gate)"),
     ],
     # (17/12, Cap. 12 etapa 1b) Storm Ridge: a cabana da Joy (PALM_STORM_CABIN, o posto medico da Liga, porta 13,37) e
     # a casa de telhado vermelho do tileset General no GBA: a casa de Kanto (kn_h01, a das casas da Passway e de
@@ -1300,8 +1302,33 @@ PEDRA_NA_QUINA = {("Route8", 8, 24)}                     # pedra na quina do par
 # (24/12) mata ao lado do mar que fica na altura da agua: a do fundo do cume, no nivel 7, escondia quem surfa logo acima dela
 # (28/12) e as duas pontas da mata ao sul do mar da Passway, no nivel 4 entre matas no 1: sumia quem surfava em (214-221,215) e
 # (258-265,213-215)
-MATA_BAIXA = [(96, 256, 159, 257), (214, 216, 221, 219), (258, 216, 265, 219)]
-SEM_MAR = [(96, 256, 159, 287), ferralia_cidade.ANTIGA]
+# (28/12, diretor: do cume ainda se via o mar) a mata do norte do cume avanca sobre o mar de Breezeport ate a linha que a camera
+# alcanca la de cima (z 246). Fica na altura da agua, com a beira em degraus: atras da mata alta quem surfava ali sumia
+MATA_DO_CUME = [(108, 244, 135, 245), (98, 246, 147, 247), (98, 248, 151, 251), (96, 252, 153, 255)]
+MATA_BAIXA = [(96, 256, 159, 257), (214, 216, 221, 223), (258, 216, 265, 219)] + MATA_DO_CUME
+SEM_MAR = [(96, 256, 159, 287), ferralia_cidade.ANTIGA] + MATA_DO_CUME
+# (28/12, diretor: "sim para tudo") Prainha da Passway, na ponta oeste da costa: o unico lugar da vila em que se embarca e se
+# desembarca. A vila fica 3 niveis acima do mar: tres lances da escada de pedra (como em Storm Ridge), virados para a camera, e a
+# areia embaixo, com arbustos do lado do mar; a mata ao sul desce (MATA_BAIXA, ate z 223) para nao a esconder. Ao norte, mata na altura da agua (sem ela o alto esconderia quem surfa). (x, z) do canto e as linhas, letra e nivel
+# de cada tile; "  " = fica como esta. Os lados sao fechados com pedra ou mata: so da areia se chega a agua
+PRAINHA = (214, 202, """
+        T1T1T1T1
+        T1T1T1T1
+        T1T1T1T1
+        T1T1T1T1
+      #1.4=4=4=4=4=4=4=4
+      #1.4=4=4=4=4=4=4=4
+      #1T3=r=r#3    =4=4
+      #1T3=3=3#3    =4=4
+      #1T2=r=r#2    =4=4
+      #1T2=2=2#2    =4=4
+      #1T1=r=r#1    =4=4
+      =1=1=1=1#1
+    =1=1=1=1=1#1
+  =1=1=1=1=1=1#1
+=1=1=1=1=1=1=1#1
+=1=1=1=1=1=1=1#1
+""".strip("\n").split("\n"))
 
 
 # (24/12, diretor: "block invisivel", "parede inv + terreno mal acabado") Beiras de morro. No GBA a pedra do barranco e o
@@ -1910,6 +1937,12 @@ def build_global():
             for x in range(x0_, x1_ + 1):
                 assert grid[y][x] == "T" and owner[y][x] is None, (x, y)
                 alt[y][x] = "1"
+    for dz_, l_ in enumerate(PRAINHA[2]):
+        for dx_ in range(len(l_) // 2):
+            if l_[2 * dx_] != " ":
+                x, y = PRAINHA[0] + dx_, PRAINHA[1] + dz_
+                assert grid[y][x] in "~T.", (x, y, grid[y][x])
+                grid[y][x], alt[y][x] = l_[2 * dx_:2 * dx_ + 2]
     for q_ in mapa_grade.PEDRAS_DO_MAR:
         for x, y in mapa_grade.tiles_da_pedra(*q_):
             assert grid[y][x] in "~R", (x, y, grid[y][x])

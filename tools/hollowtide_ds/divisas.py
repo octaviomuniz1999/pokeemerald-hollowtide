@@ -368,6 +368,9 @@ def gera(w, pas, hg):
         os.makedirs(os.path.dirname(os.path.join(sem, rel)), exist_ok=True); shutil.copy(os.path.join(hg, rel), os.path.join(sem, rel))
     if os.path.exists(os.path.join(hg, "src/ht_divisas.c")):
         os.makedirs(os.path.join(sem, "src")); shutil.copy(os.path.join(hg, "src/ht_divisas.c"), os.path.join(sem, "src"))
+        ganchos = open(os.path.join(sem, "hooks")).read().split(GANCHOS)         # os ganchos dos patches seguintes (0795) vem depois
+        assert len(ganchos) == 2, "hooks sem o bloco do 0794"
+        open(os.path.join(sem, "hooks"), "w").write(ganchos[0] + GANCHOS)
         subprocess.run(["patch", "-s", "-R", "-p1", "--binary", "-d", sem, "-i", os.path.abspath(PATCH)], check=True)
     texto = {z: open(os.path.join(sem, rel)).read() for z, rel in arqs.items()}
     lista = {z: json.loads(t)["object_events"] for z, t in texto.items()}

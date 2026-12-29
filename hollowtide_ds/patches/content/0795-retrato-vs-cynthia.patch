@@ -1,0 +1,40 @@
+--- a/hooks
++++ b/hooks
+@@ -693,3 +693,6 @@
+ arm9 HT_OriginalToCopy 0205F058 3
+ arm9 HT_EventSet_Script 0203FE74 3
+ arm9 HT_LoadZoneScripts 0204018C 2
++
++# Hollowtide (tela "VS"): o efeito do campeao com o retrato da Cynthia na luta dela (src/ht_vs.c)
++0115 HT_VsCampeao 02260350 2
+--- a/src/ht_vs.c
++++ b/src/ht_vs.c
+@@ -30,3 +30,28 @@
+     String_Delete(tmp);
+     return name;
+ }
++
++// Hollowtide (28/12): o efeito do campeao (0x21, funcao 0x02260350 do overlay 115) serve ao Doge e a Cynthia. Na luta
++// dela entra o retrato oficial do Platinum, posto pelo build nas vagas 242-245 de a/1/0/9 (retrato_vs.json); fundo,
++// faixa, tempos e som sao os mesmos do campeao. Substitui a funcao original, que so difere na tabela passada.
++
++#define HT_VS_TREINADOR_CYNTHIA 503     // data/Trainers.c (0100-trainers)
++#define HT_VS_RETRATO_CYNTHIA   242
++
++typedef struct {
++    u16 retrato;        // a/1/0/9: paleta; os tiles, a celula e a animacao vem logo depois
++    u8 fundo;           // a/1/0/9: paleta do fundo
++    u8 tempo;           // quadros da saida dos retratos
++    u16 classe;
++    u16 treinador;
++} HtVsTabela;
++
++static const HtVsTabela sHtVsCynthia = { HT_VS_RETRATO_CYNTHIA, 0x36, 9, 0x56, 244 };   // o resto = o do campeao
++
++void LONG_CALL HT_VsCampeao(void *task, void *work)
++{
++    const HtVsTabela *t = gHtVsTrainer == HT_VS_TREINADOR_CYNTHIA ? &sHtVsCynthia : (const HtVsTabela *)0x022603A8;
++
++    if (((BOOL LONG_CALL (*)(void *, u32, const HtVsTabela *))(0x0225F978 | 1))(work, 4, t) == TRUE)
++        ((void LONG_CALL (*)(void *, void *))(0x021EFCDC | 1))(work, task);
++}

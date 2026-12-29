@@ -517,8 +517,22 @@ def mato_alto(m, tiles, H, top, ramp_cells):
 # via a cabeca. O gba2grade.py poe 'R' nos tiles que elas ocupam. As de (238-241,197-199) ficam quase todas atras do telhado
 PEDRAS_DO_MAR = [(240, 195, 2), (238, 196, 2), (237, 197, 1), (236, 198, 2), (238, 198, 2), (240, 197, 2), (240, 199, 1), (241, 199, 1),
                  (242, 198, 1), (242, 199, 1), (243, 199, 1),
-                 # (28/12) e atras do telhado da casa de portao leste (0xF7), em (258-262,215)
-                 (258, 215, 1), (259, 214, 2), (261, 215, 1), (262, 214, 2)]
+                 # (28/12) e atras do telhado da casa de portao leste (0xF7), em (258-262,215), e nas juntas da prainha, (221,201) e (217,205)
+                 (217, 205, 1), (221, 201, 1), (258, 215, 1), (259, 214, 2), (261, 215, 1), (262, 214, 2)]
+
+
+BARRANCO_FORA = [(214, 202, 222, 218)]     # (x0, z0, x1, z1) fora dos mapas com o barranco oficial: a prainha da Passway (gba2grade.PRAINHA)
+
+# (28/12) onde a mata rebaixada da Passway encosta na do nivel de cima: a arvore de 2x2 nao atravessa o degrau (ficava toda no
+# nivel de baixo, com uma fresta de grama nua em x = 222 e em x = 214)
+QUEBRA_DE_MATA = {(221, z) for z in range(216, 222)} | {(213, z) for z in range(224, 235)}
+# (28/12, testador) beira norte das matas na altura da agua: a arvore de 2x2 encostada na beira cobria quem anda (areia da prainha,
+# z 217) ou surfa logo ao norte (so o bone a vista). (x0, z, x1): as linhas z e z+1 saem em arbustos de 1 tile e a mata grande comeca
+# duas linhas atras. So o desenho muda: os tiles continuam mata, bloqueados
+BEIRA_DE_ARBUSTO = [(214, 218, 221), (193, 216, 213), (218, 202, 221), (108, 244, 135), (98, 246, 107), (136, 246, 147), (148, 248, 151),
+                    (96, 252, 97), (152, 252, 153),
+                    (212, 218, 213), (222, 208, 223)]      # ao lado da areia (214,217) e ao sul do corredor de cima (222-223,207)
+QUEBRA_DE_MATA |= {(x, z) for x0, z, x1 in BEIRA_DE_ARBUSTO for x in range(x0, x1 + 1)}
 
 
 def tiles_da_pedra(x, z, tam):
@@ -1140,7 +1154,7 @@ def build_mesh(g):
     # faces de penhasco: toda aresta entre tiles nao-rampa com alturas diferentes
     def top(x, z):
         return H[z][x] - (0.5 if tiles[z][x] == "~" else 0)
-    ret = [r for k, r in g.get("mapas", {}).items() if k in BEIRA_OFICIAL]
+    ret = [r for k, r in g.get("mapas", {}).items() if k in BEIRA_OFICIAL] + BARRANCO_FORA
     ret += [(g["mapas"][k][0] + a, g["mapas"][k][1] + b, g["mapas"][k][0] + c, g["mapas"][k][1] + d)
             for k, (a, b, c, d) in COSTA_ALTA.items() if k in g.get("mapas", {})]
     oficial = lambda x, z: any(a <= x - _DESLOC < c and b <= z - _DESLOC < d for a, b, c, d in ret)
@@ -1216,6 +1230,30 @@ def build_mesh(g):
                 u = lambda c: 256 * ((x if k % 2 == 0 else z) + c)
                 face(parede(x, z), [P(c0, d0, y0), P(c1, d0, y0), P(c1, d1, y1), P(c0, d1, y1)],
                      [(u(c0), v0), (u(c1), v0), (u(c1), v1), (u(c0), v1)], (fx * nh, ny, fz * nh), nrm(fx * nh, ny, fz * nh))
+
+        # (28/12, prainha) lances de um nivel ao lado de um barranco que tambem desce: o barranco lateral muda de altura de uma
+        # linha para a outra (tampa virada para o sul) e a ponta do degrau fica aberta do lado (tampa para fora). So em BARRANCO_FORA
+        fora = lambda x, z: any(a <= x - _DESLOC < c and b <= z - _DESLOC < d for a, b, c, d in BARRANCO_FORA)
+        lados = {(k, x, z): (y, a) for k, x, z, y, a in retas if fora(x, z)}
+        pares = list(zip(BEIRA_RETA, BEIRA_RETA[1:]))
+        for (k, x, z), (y, a) in sorted(lados.items()):
+            mata_s = tiles[z + 1][x] == "T" and (x, z + 1) not in peca                 # o barranco entra na mata (face reta)
+            if k in (1, 3) and ((k, x, z + 1) in lados or mata_s):
+                ys, as_ = lados.get((k, x, z + 1), (y, 0))
+                X = lambda d: x + d if k == 1 else x + 1 - d
+                for (d0, y0, v0), (d1, y1, v1) in pares:
+                    if y + y0 * a >= ys + y0 * as_ and y + y1 * a >= ys + y1 * as_ and (y, a) != (ys, as_):
+                        face(parede(x, z), [(X(d0), ys + y0 * as_, z + 1), (X(d1), ys + y1 * as_, z + 1), (X(d1), y + y1 * a, z + 1),
+                             (X(d0), y + y0 * a, z + 1)], [(256 * X(d0), 248), (256 * X(d1), 248), (256 * X(d1), v1), (256 * X(d0), v0)],
+                             (0, 0, 1), nrm(0, 0.55, 0.83))
+            if k == 0:
+                for s in (-1, 1):
+                    if H[z][x + s] < y and (x + s, z) not in ramp_cells:
+                        X = x + (s > 0)
+                        for (d0, y0, v0), (d1, y1, v1) in pares:
+                            face(parede(x, z), [(X, y, z + 1 - d0), (X, y, z + 1 - d1), (X, y + y1 * a, z + 1 - d1), (X, y + y0 * a, z + 1 - d0)],
+                                 [(256 * (z + 1 - d0), 248), (256 * (z + 1 - d1), 248), (256 * (z + 1 - d1), v1), (256 * (z + 1 - d0), v0)],
+                                 (s, 0, 0), nrm(0.83 * s, 0.55, 0))
 
     def canto(tri, x, y, z, a):
         p = [(x + q[0], y + q[1] * a, z + q[2]) for q in tri]
@@ -1583,7 +1621,7 @@ def build_mesh(g):
     for z in range(GH):
         for x in range(GW):
             if (x, z) in trees and (x, z) not in done:
-                w = 2 if (x + 1, z) in trees and (x + 1, z) not in done else 1
+                w = 2 if (x + 1, z) in trees and (x + 1, z) not in done and (x - _DESLOC, z - _DESLOC) not in QUEBRA_DE_MATA else 1
                 h = 2 if all((x + i, z + 1) in trees and (x + i, z + 1) not in done for i in range(w)) else 1
                 for i in range(w):
                     for j in range(h):

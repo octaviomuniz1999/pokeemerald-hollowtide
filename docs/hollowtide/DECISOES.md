@@ -1597,3 +1597,51 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   Route 4 (3,15) e (10,15); galpão de Ferralia (71,42).
 - Ficam fechados a fileira da porta (a parede está nela, como no HeartGold) e o poste ao lado das lojas (peça à vista).
 - _Por quê:_ nem parede invisível, nem jogador escondido.
+
+## 28/12/2026 — Pé dos arcos da Liga e fresta na mata da Passway
+- **Liga:** 5 arbustos oficiais ao pé dos arcos, (15,13), (21,13), (22,19), (23,21) e (29,21), onde o jogador esbarrava sem ver nada.
+  Não abrem: atrás deles ficam os jardins sem acesso (22/12). O alcance do jogador é o mesmo.
+- **Passway:** a árvore de 2x2 não atravessa mais o degrau da mata rebaixada em x = 222 (`mapa_grade.QUEBRA_DE_MATA`); some a
+  fresta de grama nua ao lado do Center.
+
+## 28/12/2026 — Mata do cume sobre o mar e a segunda fresta da Passway (diretor: "sim para tudo")
+- **Cume:** a mata do norte avança sobre o mar de Breezeport até onde a câmera alcança lá de cima (z 244 a 255, `MATA_DO_CUME`),
+  na altura da água e com a beira em degraus. _Por quê:_ do alto se via o mar; e quem surfava ali sumia atrás do morro.
+- **Saves:** quem salvou surfando nesse trecho abre a pé na praia sul de Breezeport, mundo (118,226) (`HT_SAVE_VERSION` 3).
+- **Passway:** a regra de `QUEBRA_DE_MATA` vale também em x = 214, z 220-234.
+
+## 28/12/2026 — Retrato da Cynthia na tela "VS"
+- Na luta da Cynthia (e só nela) entra o retrato oficial dela no Platinum: `graphic/field_encounteffect.narc`, arquivos 103 a 106.
+  O formato é o mesmo da tela do HeartGold; nada foi recortado, retocado nem recolorido. Fundo, faixa, tempos e som são os do campeão.
+- O Doge fica com o retrato do campeão, como estava. A escolha é pelo treinador da luta (`HT_VsCampeao`, `0795`).
+- O gráfico não entra no repositório: o build copia da ROM do Platinum (`retrato_vs.py`, `retrato_vs.json`). Sem ela, usa o retrato
+  de antes e avisa.
+- _Por quê:_ pedido do diretor; o nome já era o dela, mas o rosto era o do Lance.
+
+## 28/12/2026 — Prainha da Passway (diretor: "sim para tudo")
+- **Lugar:** ponta oeste da costa, atrás do Center, longe da casa de portão: areia em mundo x 214-220, z 213-217, três lances da escada
+  de pedra oficial (um por nível, como em Storm Ridge), barranco oficial e a margem com espuma das outras praias. O caminho sai da rua
+  do Center (224-225,206-212). Tabela `PRAINHA` do `gba2grade.py`; a mata ao sul desce (z 216-223) para não a esconder.
+- **Embarque:** é o único ponto da vila em que se entra na água e se sai dela. O resto da costa continua fechado.
+- **Travas:** não contorna nenhuma. O Surf vem da Nami, em Tidemouth, e até lá o caminho por terra já passou por aqui; a prainha fica no
+  nível da rua, e a trilha da montanha continua atrás do gatilho da escada (17-18,8), do outro lado do paredão.
+- **Mar:** as zonas do escurecimento não mudam: a prainha já cai na região 2, a da Passway.
+- **Saves:** quem salvou surfando onde agora há terra abre na areia, (219,214).
+- **Beira de arbustos (testador, 28/12):** na prainha, ao lado dela e na mata do cume, as duas primeiras linhas de mata são arbustos
+  de 1 tile e a árvore grande começa atrás (`BEIRA_DE_ARBUSTO` do `mapa_grade.py`). _Por quê:_ a árvore encostada na beira deixava só o
+  boné à vista. Pedra do mar em (217,205), na junta com o paredão; os saves dali já caem na regra da prainha.
+- _Por quê:_ de Surf se via a vila e não se chegava a ela.
+
+## 28/12/2026 — Teatro dos Ecos: o desafio das três sombras (ginásio do Jay)
+- O cartaz dá a ordem do elenco; cada mesa de luz acende uma figura: direita, esquerda, meio. Errou: a fala da sombra tocada, tudo
+  apaga e dá para tentar na hora. A mesa da direita não tem erro possível (é a primeira), então a fala de erro dela não entrou.
+- Na terceira a cortina abre e a luta começa. **Perdeu:** a cortina continua aberta e o Jay espera no palco; é só falar com ele do
+  vão entre as mesas, ou da frente de qualquer mesa, sem refazer as mesas. **Venceu:** ele desce para a plateia, ao lado do jogador, e fica lá.
+- Atrás das mesas (fileira 9) não se entra mais: só o boné aparecia. Os vãos continuam livres.
+- O progresso fica no save: sair, voltar, salvar e CONTINUE não apagam as luzes.
+- Linh agora aparece (uma marca do HeartGold a escondia desde o começo do jogo). Ela e a Yumi só lutam se o jogador falar.
+- As falas antes da luta (Jay, Linh, Yumi) esperam o botão: a última página sumia sem dar tempo de ler.
+- As falas da Linh e da Yumi vencidas estavam em português: agora "What a rhythm!" e "The show is over!".
+- Save antigo gravado dentro do ginásio abre na entrada do teatro (`0791`, versão 4; a 3 é do lote dos mapas).
+- `FLAG_HT_THEATRE_1` passa para a flag 1335: a 394 troca a fala do vendedor das lojas especiais.
+- _Por quê:_ pedido do diretor, no lugar do LEFT/RIGHT/LEFT dos holofotes.

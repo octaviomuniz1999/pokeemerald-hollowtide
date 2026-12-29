@@ -1648,7 +1648,7 @@
 +A Great Ball is better than a Poké Ball\nat catching Pokémon.\rWith this, I should be able to get that\nelusive Pokémon…
 --- a/data/text/custom/606.txt
 +++ b/data/text/custom/606.txt
-@@ -1,17 +1,17 @@
+@@ -1,18 +1,18 @@
 -Jasmine: Thank you for your help\nat the Lighthouse...\rBut this is different. Please allow me to\nintroduce myself.\rI am Jasmine, a Gym Leader.\nI use the...clang!\fSteel type!\r...Do you know about the Steel type?\rThey are very hard, cold, sharp,\nand really strong!\fUm... I’m not lying.\r
 -Jasmine: ...You are a better Trainer\nthan me, in both skill and kindness.\rIn accordance with League rules,\nI confer upon you this Badge.\r
 -{STRVAR_1 3, 0, 0} received\nthe Mineral Badge from Jasmine!
@@ -1663,23 +1663,25 @@
 -Jasmine: Thank you so much.\nI’ll take good care of it.
 -Jasmine: Don’t you sometimes feel like\nscrubbing Steel-type Pokémon?\fDon’t you?
 -Will you trade {STRVAR_1 1, 1, 0}? {YESNO 0}
-+Jay: My stage is still dark!\rLight the spotlights on the panels\nbelow: LEFT, then RIGHT, then LEFT.
+-Jasmine: I like Eggs, too, but\nI’d like a Pokémon, {STRVAR_1 3, 0, 0}.\fOne that might have a little training...
++TONIGHT’S CAST,\nin order of entrance:\r1. The light one: a round body\nhanging on two thin strings.\r2. The wild one: hair standing\non end, and no feet at all.\r3. The heavy one: wide as a hill,\nwith one little curl on top.
 +Jay: Now that the lights are back,\neven the shadows want to dance!\rLet’s give this crowd a show\nthey’ll remember!
 +Jay: The Echo Badge is yours.\rThe west beach trail is open.\nRoute 3 leads up to Ferralia.
 +Jay: Head out along the west\nbeach. Mind the cliffs up the coast!
 +Linh: Mic check! Let’s test the\nsound with a battle!
 +Yumi: Meet my partner!\nIsn’t it a star?
-+The LEFT spotlight flickers on!\nNext: the RIGHT spotlight.
-+The RIGHT spotlight flickers on!\nNow the LEFT one again.
-+The lights went out...\rLight them in order: LEFT, then\nRIGHT, then LEFT again.
-+The stage is lit!\nJay is ready for you.
-+A note is taped to the panel:\n“LEFT, RIGHT, LEFT.”
-+Spotlights\nLeft, right, left.
-+Que ritmo!
-+Fim da apresentacao!
- Jasmine: I like Eggs, too, but\nI’d like a Pokémon, {STRVAR_1 3, 0, 0}.\fOne that might have a little training...
++A spotlight snaps on!\rThe show has begun.\nWho enters next?
++Another light!\nOne more to complete the cast.
++Lights out. Read the poster:\nwho comes next?
++The cast is complete!\nRaise the curtain!
++A spiky shadow shivers... but\nthe wild one does not enter yet!
++A shadow as wide as a hill stirs... but\nthe heavy one does not enter yet!
++What a rhythm!
++The show is over!
++This light is already on.
  Jasmine: I’d appreciate it so much...\nExcept that I cannot accept such\fa precious Pokémon.
  Jasmine, the Gym Leader?\nShe’s at the Lighthouse.\rShe’s been tending to a sick Pokémon.\rA strong Trainer is compassionate\nat the same time...
+ Jasmine uses Steel-type Pokémon.\rShe’s trying to hide her tenderness\nbehind her steely coldness.
 --- a/data/text/custom/607.txt
 +++ b/data/text/custom/607.txt
 @@ -1,5 +1,5 @@

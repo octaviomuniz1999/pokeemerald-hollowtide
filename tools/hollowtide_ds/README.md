@@ -16,6 +16,10 @@
   (0x020F9E80, 30 entradas na ordem de `SPAWN_*`); o `build.sh` aplica o `voo.json` de cada pasta de patches.
   `qa_voo.py ROM ESTADO PASTA [--todas]`: confere os dados do Voar de todas as cidades e voa de verdade para
   Dawnmere, Ferralia e Tidemouth (ROM de conteudo + provas/visual + provas/porygon).
+- `retrato_vs.py ROM retrato_vs.json`: retratos novos da tela "VS" (a/1/0/9), copiados da ROM do Platinum; o `build.sh`
+  aplica o `retrato_vs.json`. **ROM do Platinum EUA no build** (opcional; retrato e temas da Cynthia): `HT_PLATINUM_ROM=ARQ`,
+  ou `platinum/platinum_us.nds` ao lado da pasta da ROM do HeartGold. Sem ela o build termina, avisa e usa o retrato do
+  campeao do HGSS e as musicas provisorias. Os graficos nunca entram no repositorio
 - `creditos.py apply ROM creditos.json` / `creditos.py show ROM`: paginas novas nos creditos (overlay 76: tabelas de
   tempos e de linhas do banco 440, lidas da ROM e postas no fim do overlay); o `build.sh` aplica o `creditos.json` da
   pasta de patches. `qa_creditos.py ROM ESTADO PASTA`: textos, tabelas, as 45 paginas na hora e o CONTINUE depois
@@ -48,6 +52,9 @@
 - `qa_breezeport_portas.py ROM (ESTADO|--continue) PASTA [--de-nevard] [--festival] [--salvar]`: todas as portas de
   Breezeport (exterior → interior → exterior, passos, entra de novo), antes e depois da Jay; `--salvar` grava pelo menu
   e fecha o emulador; `--continue` reabre pelo CONTINUE (20/12, saída das casas para o vazio).
+- `qa_teatro.py ROM ESTADO_QUARTO PASTA [desafio] [jay]` (ROM porygon): Teatro dos Ecos pelas mesas de verdade (cartaz, erros,
+  acertos, sair e voltar, Linh e Yumi; cortina, derrota, luta de novo, vitória, TM65); `--saves ROM PASTA` (ROM de entrega):
+  SAVE/CONTINUE no meio e saves antigos de `TEATRO_SAVES_ANTIGOS`, feitos com `--gera ROM_ANTIGA SAVE_BASE PASTA`.
 - `qa_cp01.py ROM ESTADO_BASE PASTA`: prova de edição de mapa do CP-DS-01 (placa nova em Dawnmere: modelo, colisão
   dos dois lados, leitura, divisa com a Route 1 nos dois sentidos, salvar pelo menu, reiniciar, CONTINUE).
 - `audit_dialogos.py HG_ENGINE ROM SAIDA.md`: auditoria das mensagens chamadas pelos scripts dos mapas jogáveis

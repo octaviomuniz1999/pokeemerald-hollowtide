@@ -95,8 +95,8 @@ def fecha_fala(d):
     d.wait(60)
 
 
-def perde(s):
-    """A luta que comecou, com o Tyranitar da prova (Nv. 100) enfraquecido na memoria ate desmaiar; espera o campo voltar."""
+def perde(s, mapa=FERRALIA):
+    """A luta que comecou no mapa dado, com o Tyranitar da prova (Nv. 100) enfraquecido na memoria ate desmaiar; espera o campo voltar."""
     d, mem, houve = s.d, s.d.emu.memory, False
     for it in range(1500):
         if not d.top_is_field():
@@ -110,7 +110,7 @@ def perde(s):
                         for o in (2, 4, 6, 10):            # ataque, defesa, velocidade, defesa especial
                             mem.write_short(0x02000000 + b + o, 1)
                         mem.write_long(0x02000000 + b + 0x4C, 1)
-        elif houve and d.where() and d.where()[0] != FERRALIA:
+        elif houve and d.where() and d.where()[0] != mapa:
             break
         d.press("A", 4, 20)
     d.wait(200); fecha_fala(d)

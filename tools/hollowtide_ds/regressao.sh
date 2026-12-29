@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regressao completa do Hollowtide DS (76 testes desde 25/12; 53 na regressao 75). Retomavel: cada teste aprovado deixa
+# Regressao completa do Hollowtide DS (79 testes desde 28/12; 53 na regressao 75). Retomavel: cada teste aprovado deixa
 # PASTA_SAIDA/NOME.ok e e pulado na proxima execucao; ROMs e estados ja montados na pasta sao reaproveitados.
 #
 # Uso: [PY=.../dsqa/bin/python] [SO="qa_x qa_y"] [TEMPO=5400] [FORCAR=1] \
@@ -36,6 +36,9 @@ export SDL_VIDEODRIVER=dummy HG ROM_BASE="$BASE"      # ROM_BASE: qa_creditos co
 # do qa_route4_guarda.py --gera; sem eles esse teste usa so o rua.dsv)
 # MONTANHA_SAVES_ANTIGOS (opcional): o mesmo para o qa_montanha_saves (qa_montanha_saves.py --gera, na ROM de antes de 25/12)
 [ -n "${MONTANHA_SAVES_ANTIGOS:-}" ] && export MONTANHA_SAVES_ANTIGOS="$(realpath "$MONTANHA_SAVES_ANTIGOS")"
+# TEATRO_SAVES_ANTIGOS (opcional): o mesmo para o qa_teatro_saves (qa_teatro.py --gera, na ROM de antes de 28/12); sem ela o teste
+# roda so com os saves feitos na propria ROM, com aviso
+[ -n "${TEATRO_SAVES_ANTIGOS:-}" ] && export TEATRO_SAVES_ANTIGOS="$(realpath "$TEATRO_SAVES_ANTIGOS")"
 [ -n "${FERRALIA_SAVES_ANTIGOS:-}" ] && export FERRALIA_SAVES_ANTIGOS="$(realpath "$FERRALIA_SAVES_ANTIGOS")"
 # O DeSmuME guarda o save pelo NOME da ROM em ~/.config/desmume e o reaproveita: um forte.dsv velho fez o "jogo novo" abrir em
 # CONTINUE dentro do ginasio (23/12). Os testes rodam com uma pasta de saves propria desta regressao.
@@ -112,6 +115,9 @@ TESTES=(
   "check_nomes conteudo check_nomes.py @R"
   "qa_divisas visual qa_divisas.py @R @E @P"
   "qa_divisas_vida visual qa_divisas.py @R @E @P --vida"
+  "qa_teatro porygon qa_teatro.py @R @E @P desafio"
+  "qa_teatro_jay porygon qa_teatro.py @R @E @P jay"
+  "qa_teatro_saves conteudo qa_teatro.py --saves @R @P"
   "qa_vs visual qa_vs.py @R @E @P"
   "divisas conteudo divisas.py @R"
   "qa_npcs_divisa visual qa_npcs_divisa.py @R @E @P cruza flag item salva"
