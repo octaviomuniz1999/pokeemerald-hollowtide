@@ -1,6 +1,6 @@
 # STATUS — Pokémon Hollowtide DS
 
-Atualizado em 28/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
+Atualizado em 29/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
 
 ## Pronto (no DS, testado e entregue)
 - Base: HeartGold + hg-engine, terreno 3D próprio, textos em inglês, SAVE/CONTINUE validado.
@@ -50,9 +50,13 @@ Atualizado em 28/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
 - Regressão: completa na j32 (75 testes); na cópia 28, que só difere na Passway, nas quinas, nos nomes e na rota de um teste, as
   partes tocadas (21 testes), 21/21 ok em 28/12, e as falas nas divisas de novo, ok. Na j32, 3 falhas de teste, não do jogo: rota velha no porto de Tidemouth
   (corrigida), arquivos de apoio que faltavam no teste dos saves da montanha e uma fala em Horizon lida a mais (3 repetições ok).
-- Espera o diretor e o testador: 5 arbustos oficiais ao pé dos arcos da ilha da Liga (`mapas`), nos tiles fechados sem nada à vista, e a fresta de grama em x=222 na Passway.
-- Perguntas ao diretor: desenho do Teatro dos Ecos (sala única, cartaz com silhuetas, três holofotes); retrato da Cynthia do
-  Platinum na tela "VS"; barranco oficial na Liga; prainha com escada para desembarcar em Passway; mar no canto do cume.
+- Cópia 29 (SHA-1 ef780dda…, commit 04f5bb8e), aprovada pelo testador e entregue em 29/12: Teatro dos Ecos (ginásio do Jay, com Linh
+  de volta), prainha com escada na Passway, cume sem mar à vista, 5 arbustos ao pé dos arcos da Liga, frestas da mata da Passway e
+  retrato da Cynthia do Platinum na tela "VS". Saves antigos na versão 4 dos mapas.
+- Regressão da cópia 29, por partes tocadas: 26 testes na versão anterior ao último acabamento do Teatro (que só mexe no ginásio do
+  Jay) e 9 repetidos na final, todos ok. A completa (79 testes) ainda não rodou nela.
+- Em conferência: barranco oficial na ilha da Liga inteira (aprovado pelo diretor em 29/12), para a cópia seguinte.
+- Pergunta ao diretor: desenho do Auditório de Aço, ginásio do Vessel (três faixas de som que esticam passarelas).
 - Conhecido, não impede: margem de mata da Passway (z=215) mostra 32-40% de quem surfa; quatro casas cuja porta cai na área
   vizinha mostram, na rua, o nome da rota no SAVE.
 - Varredura do `terreno`: parte 1 pronta (mapas externos). Faltam a conferência na tela da Route 4 em diante e os interiores.
