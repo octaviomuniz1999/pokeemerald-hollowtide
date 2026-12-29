@@ -470,7 +470,8 @@ ZONAS = {
                                                   "_EV_scr_seq_T06FS0101_002 + 1": ((9, 4), "esquerda")},
                           placas={}, tirar_placas=set(), warps={}, coord={}),
     "318_T06R0101": dict(origem=(0, 0), objetos={"_EV_scr_seq_T06R0101_000 + 1": ((5, 5), "baixo", {"graphics_id": "SPRITE_WOMAN3"}),
-                                                 "_EV_scr_seq_T06R0101_001 + 1": ((7, 5), "baixo", {"graphics_id": "SPRITE_WOMAN2"})},
+                                                 # (29/12) a moca saiu de cima da mesa (7,5): cadeira amarela (8,5), virada para a mesa
+                                                 "_EV_scr_seq_T06R0101_001 + 1": ((8, 5), "esquerda", {"graphics_id": "SPRITE_WOMAN2"})},
                          placas={}, tirar_placas=set(), warps={}, coord={}),
     # Route 5 (PalmRoute05), header da Route 6 (area 11, a de Vermilion). Os dois treinadores e as gemeas da Route 6
     # viram Tiago, Odair, Lia e Dudu (ids ja convertidos no 0100); o guarda da estrada fechada sai e o script dele vira a
@@ -850,7 +851,15 @@ ZONAS = {
                  "_EV_scr_seq_D35R0102_002 + 1": ((22, 22), "direita", {                                      # recruta 3
                      "script": "443 - 1 + _std_npc_trainer", "graphics_id": "SPRITE_ROCKETM", "param0": 3,
                      "trainer_type": 1, "hidden_flag": "FLAG_NOTHING"})},
-        esconder={"_EV_scr_seq_D35R0102_011 + 1", "_EV_scr_seq_D35R0102_012 + 1", "std_itemball_d35r0102_hyper_potion",
+        # (29/12) as cinco estatuas oficiais de volta: os tiles delas sempre foram bloqueados e a sombra esta desenhada no
+        # chao. Duas (011 e 012, em (44,28) e (18,28)) estavam em esconder; as outras tres emprestaram o objeto a Chelsia,
+        # ao MARILL e ao PSYDUCK e voltam como objetos novos. Sem alarme, luta nem fala: os scripts sao so "end" no overlay
+        novos_obj=[{"de": "233_D35R0102", "script": "_EV_scr_seq_D35R0102_011 + 1", "pos": p_}
+                   for p_ in ((44, 3), (18, 3), (44, 10))],
+        # a escada (10,29) nao tem destino em Lunia: aviso ao pisar no tapete e um passo de volta
+        novos_coord=[{"script": "_EV_scr_seq_D35R0102_007 + 1", "gba": (10, 29), "width": 1, "length": 1, "value": 0,
+                      "var": "VAR_TEMP_x4003"}],
+        esconder={"std_itemball_d35r0102_hyper_potion",
                   "std_itemball_d35r0102_guard_spec_", "std_itemball_d35r0102_nugget"},
         placas={}, tirar_placas={"std_hiddenitem_d35r0102_revive"},
         novos_bg=[{"script": "_EV_scr_seq_D35R0102_003 + 1", "type": 0, "gba": (19, 9), "player_facing_dir": 4},   # amp 1
@@ -887,7 +896,8 @@ ZONAS = {
                           placas={}, tirar_placas=set(), warps={}, coord={},
                           destinos={0: ("MAP_T07", 0)}),
     "436_T08R0601": dict(origem=(0, 0),                                   # casa 4 (MOSSDEEP_CITY_HOUSE4)
-                         objetos={"_EV_scr_seq_T08R0601_000 + 1": ((5, 5), "esquerda", {"graphics_id": "SPRITE_WOMAN2"}),
+                         # (29/12) sentada na cadeira (5,5), virada para a mesa, que fica a direita
+                         objetos={"_EV_scr_seq_T08R0601_000 + 1": ((5, 5), "direita", {"graphics_id": "SPRITE_WOMAN2"}),
                                   "_EV_scr_seq_T08R0601_001 + 1": ((2, 5), "baixo", {"graphics_id": "SPRITE_GSBOY1"})},
                          esconder={"_EV_scr_seq_T08R0601_002 + 1", "_EV_scr_seq_T08R0601_003 + 1"},
                          placas={}, tirar_placas=set(), warps={}, coord={},
@@ -926,7 +936,9 @@ ZONAS = {
                     "campos": {"script": "_EV_scr_seq_T07R0201_004 + 1", "graphics_id": "SPRITE_GSWOMAN2"}}],  # visitante
         novos_bg=[{"script": f"_EV_scr_seq_T07R0201_{n:03d} + 1", "type": 0, "gba": pos, "player_facing_dir": 4}
                   for n, pos in ((6, (2, 2)), (7, (4, 2)), (8, (6, 2)), (9, (8, 2)), (10, (12, 2)), (11, (14, 2)),
-                                 (12, (9, 7)), (13, (9, 8)), (14, (9, 9)))],
+                                 (12, (9, 7)), (13, (9, 8)), (14, (9, 9)))]
+                 # (29/12) elevador sem destino: tipo 1, como as portas trancadas de Ferralia (andando contra ou com A)
+                 + [{"script": "_EV_scr_seq_T07R0201_015 + 1", "type": 1, "gba": (3, 2), "player_facing_dir": 4}],
         # lanterna, coroa, PIPLUP, gemeas, espelho do lago, andarilho; luneta, tabua, Moon Stone
         warps={}, coord={}, tirar_warps={"MAP_T07R0202", "MAP_T07R0206"}),
     # Route 13 (PalmRoute13, 02/12), header da Route 24 (R24, area 13). Os tres NPCs da Route 24 (os dois do Rocket da
@@ -1052,7 +1064,8 @@ ZONAS = {
                          destinos={0: ("MAP_R16R0301", 2)}),
     # casa 2 = a casa da anciã (SootopolisCity_House7): a anciã no lugar da senhora; a neta entra (script novo 001)
     "391_T05R0301": dict(origem=(0, 0),
-                         objetos={"_EV_scr_seq_T05R0301_000 + 1": ((5, 5), "esquerda", {"graphics_id": "SPRITE_GSOLDWOMAN1"})},
+                         # (29/12) sentada na cadeira (5,5), virada para a mesa, que fica a direita
+                         objetos={"_EV_scr_seq_T05R0301_000 + 1": ((5, 5), "direita", {"graphics_id": "SPRITE_GSOLDWOMAN1"})},
                          novos_obj=[{"de": "391_T05R0301", "script": "_EV_scr_seq_T05R0301_000 + 1", "pos": (2, 5),
                                      "lado": "direita", "campos": {"script": "_EV_scr_seq_T05R0301_001 + 1",
                                                                    "graphics_id": "SPRITE_GSWOMAN1",
@@ -1245,7 +1258,11 @@ ZONAS = {
     "361_T11R0801": dict(origem=(0, 0), placas={}, tirar_placas=set(), warps={}, coord={},
                          objetos={"_EV_scr_seq_T11R0801_001 + 1": ((2, 8), "baixo", {"graphics_id": "SPRITE_WOMAN3"})},
                          esconder={"_EV_scr_seq_T11R0801_000 + 1", "_EV_scr_seq_T11R0801_002 + 1"},
-                         tirar_warps={"MAP_T11R0802"}, destinos={0: ("MAP_T11", 0)}),
+                         tirar_warps={"MAP_T11R0802"}, destinos={0: ("MAP_T11", 0)},
+                         # (29/12) a escada (8,3) nao tem andar de cima em Lunia: aviso ao pisar no tapete e um passo
+                         # de volta (script 003 do overlay scr_seq_0840_T11R0801.s)
+                         novos_coord=[{"script": "_EV_scr_seq_T11R0801_003 + 1", "gba": (8, 3), "width": 1, "length": 1,
+                                       "value": 0, "var": "VAR_TEMP_x4003"}]),
     # (03/12, etapa 4) estacao de Voltara (PalmStationVoltara) = terminal do porto de Olivine (P01R0101), livre desde
     # que o porto de Breezeport perdeu a porta para ele. O atendente (Palm250_VoltClerk, overlay 0152) fica na frente da
     # porta de embarque, que sai; o funcionario (Palm250_Staff, no lugar do Oak) fica na frente da porta lateral, que
@@ -2294,7 +2311,7 @@ def main(hg, out):
     for z_ in ("333_T07R0201", "350_T07PC0101", "339_T07R0501"):
         zona(hg, out, z_, "0745.tmp"); parts.append(open(os.path.join(out, "0745.tmp")).read())
     os.remove(os.path.join(out, "0745.tmp"))
-    for mapa_, novos_n in (("T07R0201", range(6, 15)), ("T08FS0101", range(4, 5))):
+    for mapa_, novos_n in (("T07R0201", range(6, 16)), ("T08FS0101", range(4, 5))):
         rel = f"data/scr_seq/include/event_{mapa_}.inc"
         old = open(os.path.join(hg, rel)).read()
         k_ = old.index("\n.endif")
@@ -2401,6 +2418,10 @@ def main(hg, out):
     for z_ in ("056_T11", "453_T02PC0101", "452_T02FS0101", "356_T11R0501", "361_T11R0801"):
         zona(hg, out, z_, "0757.tmp"); parts.append(open(os.path.join(out, "0757.tmp")).read())
     os.remove(os.path.join(out, "0757.tmp"))
+    rel = "data/scr_seq/include/event_T11R0801.inc"        # (29/12) o aviso da escada da casa 2
+    old = open(os.path.join(hg, rel)).read()
+    k_ = old.index("\n.endif")
+    parts.append(diff(rel, old, old[:k_] + "\n.equ _EV_scr_seq_T11R0801_003, 3" + old[k_:]))
     open(os.path.join(out, "0757-voltara-eventos-gba.patch"), "w").write("".join(parts))
     # Route 10 (03/12): eventos da Route 19 de Kanto nas posicoes do GBA (0762) e os itens trocados no scr_seq_0141 (0763)
     zona(hg, out, "088_W19", "0762-route10-eventos-gba.patch")

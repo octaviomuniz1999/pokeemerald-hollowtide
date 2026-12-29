@@ -1307,6 +1307,37 @@ PEDRA_NA_QUINA = {("Route8", 8, 24)}                     # pedra na quina do par
 MATA_DO_CUME = [(108, 244, 135, 245), (98, 246, 147, 247), (98, 248, 151, 251), (96, 252, 153, 255)]
 MATA_BAIXA = [(96, 256, 159, 257), (214, 216, 221, 223), (258, 216, 265, 219)] + MATA_DO_CUME
 SEM_MAR = [(96, 256, 159, 287), ferralia_cidade.ANTIGA] + MATA_DO_CUME
+# (29/12, varredura de terreno) Acertos no desenho pronto: (x0, z0, x1, z1), letras de hoje, letra nova (None = a mesma), nivel novo
+# (None = o mesmo). Quem salvou num tile que passou a bloquear: patch 0791, versao 6
+ACERTOS = [
+    # o mar seguia na tela e parava sozinho na borda do mundo: a mata das duas pontas fecha a coluna da borda, que ja bloqueava
+    ((287, 136, 287, 215), "~", "T", None), ((0, 180, 0, 215), "~", "T", None),
+    # Tradepost: nicho entre o Centro e a estacao, em que o jogador sumia
+    ((78, 489, 78, 489), "=", "B", None),
+    # costa norte da Route 11: a mata estava em cima dos dois patamares e escondia quem surfa logo ao norte. Desce para a altura da agua, em
+    # arbustos (mapa_grade.BEIRA_DE_ARBUSTO), com o barranco atras. Fecha a falha por onde se subia do mar direto no patamar vazio
+    ((176, 144, 216, 145), "T#.", "T", "1"),
+    # mata ao sul do braco de mar a leste de Breezeport: no nivel 3 e 2, escondia quem surfa em (144-150,174-175)
+    ((140, 177, 142, 178), "T", None, "1"), ((143, 177, 151, 179), "T", None, "1"),
+    # Route 9: a casa do tunel ocupa a coluna 210 em toda a altura dela; so duas das quatro linhas bloqueavam
+    ((210, 53, 210, 53), ".", "B", None), ((210, 55, 210, 55), ".", "B", None),
+    # Horizon: o tijolo virava areia num corte reto na divisa das celulas; uma faixa de grama entre os dois, como o HeartGold faz
+    # (2 tiles, um em cada celula: a franja do caminho cai no tile de grama e tem de sair com a textura do proprio lado)
+    ((210, 319, 211, 320), "=", ".", None), ((191, 322, 192, 323), "=", ".", None), ((236, 287, 237, 288), "=", ".", None),
+    # Voltara: pontas das cercas do trilho que sobravam a leste da estacao
+    ((253, 40, 253, 40), "c", "B", None), ((253, 42, 253, 42), "c", "B", None),
+    ((254, 40, 254, 40), "c", "=", None), ((254, 42, 254, 42), "c", "=", None),
+    # e o tile atras do arco da estacao, em que so o bone do jogador aparecia
+    ((252, 39, 252, 39), "=", "B", None),
+    # Route 12: o rio de 4 tiles afinava para 1 nas curvas dos dois lados da ponte
+    ((46, 455, 47, 455), ".", "~", None), ((49, 460, 49, 460), ".", "~", None), ((47, 461, 47, 461), ".", "~", None),
+    # pontas de agua de 1 tile (lagoas da Route 5, margem da Route 10) e o toco de caminho ao norte da lagoa de Serenia
+    ((99, 459, 99, 459), "~", ".", None), ((103, 459, 103, 459), "~", ".", None),
+    ((104, 469, 104, 469), "~", ".", None), ((107, 469, 107, 469), "~", ".", None),
+    ((245, 97, 245, 97), "~", "=", None), ((241, 101, 241, 101), "~", "=", None),
+    ((241, 105, 241, 105), "~", "=", None), ((246, 111, 246, 111), "~", "=", None),
+    ((198, 386, 198, 386), "=", ".", None),
+]
 # (28/12, diretor: "sim para tudo") Prainha da Passway, na ponta oeste da costa: o unico lugar da vila em que se embarca e se
 # desembarca. A vila fica 3 niveis acima do mar: tres lances da escada de pedra (como em Storm Ridge), virados para a camera, e a
 # areia embaixo, com arbustos do lado do mar; a mata ao sul desce (MATA_BAIXA, ate z 223) para nao a esconder. Ao norte, mata na altura da agua (sem ela o alto esconderia quem surfa). (x, z) do canto e as linhas, letra e nivel
@@ -1952,6 +1983,8 @@ def build_global():
         grid[y][x] = c_
     for q_ in mapa_grade.PEDRAS_DO_MAR:
         for x, y in mapa_grade.tiles_da_pedra(*q_):
+            if y >= H:                                   # metade na moldura da borda do mundo
+                continue
             assert grid[y][x] in "~R", (x, y, grid[y][x])
             grid[y][x] = "R"
     for k_, a_, b_ in EVENTO_MUDOU:                      # pessoa do GBA que no DS fica em outro tile
@@ -1963,6 +1996,11 @@ def build_global():
     for key, (x0, y0, x1, y1) in mapa_grade.COSTA_ALTA.items():
         costa_alta(grid, alt, *report[key]["origem"], x0, y0, x1, y1)
     bloqueio_pelo_modelo(report, grid, alt, owner, pessoas, gatilhos, eventos)
+    for (x0_, y0_, x1_, y1_), de_, para_, nivel_ in ACERTOS:
+        for y in range(y0_, y1_ + 1):
+            for x in range(x0_, x1_ + 1):
+                assert grid[y][x] in de_, ("ACERTOS", x, y, grid[y][x])
+                grid[y][x], alt[y][x] = para_ or grid[y][x], nivel_ or alt[y][x]
     return grid, alt, owner, report, objetos, pecas
 
 

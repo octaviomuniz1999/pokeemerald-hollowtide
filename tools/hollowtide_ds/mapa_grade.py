@@ -267,6 +267,9 @@ def setas(g):
 
 
 SAIA_P = 32                       # moldura virtual em volta do desenho (multiplo de 32: as divisas de bloco nao mudam)
+# (29/12) a leste do mar de Tidemouth o bloco original do HGSS fica mais alto que a moldura: as copas dela furavam o chao dele.
+# (x0, z0, z1): dali para leste a moldura nao leva arvore
+SAIA_SEM_ARVORE = [(288, 136, 215)]
 SAIA_X, SAIA_N, SAIA_S = 9, 10, 7    # quanto a camera do HGSS alcanca do tile do jogador (medido nas capturas da borda
                                       # preta, 23/12): 8,9 tiles para os lados na linha de cima da tela (14,4 px por tile;
                                       # 7 na de baixo), 6,6 para o sul; o norte (sem borda alcancavel hoje) com folga
@@ -388,6 +391,7 @@ def build_mesh_com_saia(g):
     cl = lambda a, n: min(max(a, 0), n - 1)
     def letra(c):
         return c if c in "T~" else "."
+    pedra = set().union(*(tiles_da_pedra(*q) for q in PEDRAS_DO_MAR))
     tp, ap = [], []
     for z in range(-P, Hh + P):
         lt, la = [], []
@@ -396,7 +400,7 @@ def build_mesh_com_saia(g):
             c = g["tiles"][cl(z, Hh)][cl(x, W)]
             a = g["alturas"][cl(z, Hh)][cl(x, W)]
             if not dentro:
-                c = letra(c)
+                c = ("R" if (x, z) in pedra else "~") if c == "R" else letra(c)
                 assert a != "r", f"rampa na borda do desenho ({cl(x, W)}, {cl(z, Hh)})"
             lt.append(c); la.append(a)
         tp.append("".join(lt)); ap.append("".join(la))
@@ -420,6 +424,8 @@ def build_mesh_com_saia(g):
                     margem.append((vs, n))
                 else:
                     m.quad(mat, vs, n)
+                continue
+            if mat.startswith("tree01") and any(cx >= x0 and z0 <= cz < z1 + 1 for x0, z0, z1 in SAIA_SEM_ARVORE):
                 continue
             x0, x1 = int(math.floor(min(a[0] for a in vs))), int(math.ceil(max(a[0] for a in vs)))
             z0, z1 = int(math.floor(min(a[2] for a in vs))), int(math.ceil(max(a[2] for a in vs)))
@@ -518,7 +524,10 @@ def mato_alto(m, tiles, H, top, ramp_cells):
 PEDRAS_DO_MAR = [(240, 195, 2), (238, 196, 2), (237, 197, 1), (236, 198, 2), (238, 198, 2), (240, 197, 2), (240, 199, 1), (241, 199, 1),
                  (242, 198, 1), (242, 199, 1), (243, 199, 1),
                  # (28/12) e atras do telhado da casa de portao leste (0xF7), em (258-262,215), e na junta do cabo da prainha, (221,201)
-                 (221, 201, 1), (258, 215, 1), (259, 214, 2), (261, 215, 1), (262, 214, 2)]
+                 (221, 201, 1), (258, 215, 1), (259, 214, 2), (261, 215, 1), (262, 214, 2),
+                 # (29/12) os rios da Route 4 e de Tradepost paravam sozinhos na ultima linha do mundo: fileira de pedras grandes,
+                 # como o HeartGold fecha os dele. Metade delas cai na moldura
+                 (41, 511, 2), (43, 511, 2), (45, 511, 2), (92, 511, 2), (94, 511, 2)]
 
 
 BARRANCO_FORA = [(214, 202, 222, 218)]     # (x0, z0, x1, z1) fora dos mapas com o barranco oficial: a prainha da Passway (gba2grade.PRAINHA)
@@ -526,6 +535,12 @@ BARRANCO_FORA = [(214, 202, 222, 218)]     # (x0, z0, x1, z1) fora dos mapas com
 # (29/12, diretor: "sim") o barranco oficial em toda a ilha da Liga, com as paredes que descem ao sul da saida do tunel. So o desenho: a
 # Liga fica fora de BEIRA_OFICIAL, que tambem mexe em tiles. Vale ainda no pe dos pilares ('B') e na grama lacrada ('.')
 BARRANCO_LIGA = [(46, 298, 76, 341)]
+# (29/12) fora dessas duas, onde o barranco acaba no alto de outro mais baixo e a ponta ficava aberta (furo preto na Route 2, visto de
+# (100,170)): leva as mesmas tampas
+BARRANCO_TAMPA = [(92, 174, 98, 178)]
+# (29/12) agua (x, z) sem espuma na beira do lado: na Route 11 so as duas linhas da mata rebaixada ficam na altura da agua, e a risca comecava
+# e acabava no meio da costa. O resto dela, mais alto, nao tem espuma
+SEM_MARGEM = {(175, 144), (175, 145)}
 # (29/12, testador) a peca ocupa o tile inteiro e tapava o batente da casa do tunel (kn_chika, fachada em x 61,12-64,88): ao lado dela
 # a parede recua uma coluna ate o fim, so no desenho (colisao e alturas nao mudam). O tile que sobra ao pe dela, ao sul da casa, leva pedra
 # e arbustos (gba2grade.PE_DO_PAREDAO), para o bloqueio ter causa a vista. (x0, z0, x1, z1), nivel
@@ -539,8 +554,13 @@ QUEBRA_DE_MATA = {(221, z) for z in range(216, 222)} | {(213, z) for z in range(
 # duas linhas atras. So o desenho muda: os tiles continuam mata, bloqueados
 BEIRA_DE_ARBUSTO = [(214, 218, 221), (193, 216, 213), (218, 202, 221), (108, 244, 135), (98, 246, 107), (136, 246, 147), (148, 248, 151),
                     (96, 252, 97), (152, 252, 153),
-                    (212, 218, 213), (222, 208, 223)]      # ao lado da areia (214,217) e ao sul do corredor de cima (222-223,207)
+                    (212, 218, 213), (222, 208, 223),      # ao lado da areia (214,217) e ao sul do corredor de cima (222-223,207)
+                    # (29/12) costa norte da Route 11, mata ao sul do braco de mar de Breezeport e o degrau de (96-97,172), na Route 2
+                    (176, 144, 216), (144, 176, 151), (96, 172, 97)]
 QUEBRA_DE_MATA |= {(x, z) for x0, z, x1 in BEIRA_DE_ARBUSTO for x in range(x0, x1 + 1)}
+QUEBRA_DE_MATA |= {(-32, z) for z in range(180, 216)}    # (29/12) mata da borda oeste: o par (-1, 0) fecha a beira com arvore grande
+# e a da borda leste, em arbustos: logo depois dela ja esta o bloco original do HGSS, mais alto (SAIA_SEM_ARVORE)
+QUEBRA_DE_MATA |= {(287, z) for z in range(136, 216)}
 QUEBRA_DE_MATA |= {(61, z) for z in range(330, 333)}      # arbustos de PE_DO_PAREDAO: os vizinhos continuam como estavam
 
 
@@ -1144,7 +1164,7 @@ def build_mesh(g):
             if is_w(x, z):
                 continue
             for sx, sz in ((1, -1), (1, 1), (-1, -1), (-1, 1)):
-                if not (is_w(x + sx, z) and is_w(x, z + sz) and is_w(x + sx, z + sz)):
+                if not (is_w(x + sx, z) and is_w(x, z + sz) and is_w(x + sx, z + sz)) or (x + sx - _DESLOC, z - _DESLOC) in SEM_MARGEM:
                     continue
                 px, pz = x + (1 if sx > 0 else 0), z + (1 if sz > 0 else 0)
                 h = H[z][x]
@@ -1256,7 +1276,7 @@ def build_mesh(g):
 
         # (28/12, prainha) lances de um nivel ao lado de um barranco que tambem desce: o barranco lateral muda de altura de uma
         # linha para a outra (tampa virada para o sul) e a ponta do degrau fica aberta do lado (tampa para fora). So em BARRANCO_FORA
-        fora = lambda x, z: any(a <= x - _DESLOC < c and b <= z - _DESLOC < d for a, b, c, d in BARRANCO_FORA + BARRANCO_LIGA)
+        fora = lambda x, z: any(a <= x - _DESLOC < c and b <= z - _DESLOC < d for a, b, c, d in BARRANCO_FORA + BARRANCO_LIGA + BARRANCO_TAMPA)
         lados = {(k, x, z): (y, a) for k, x, z, y, a in retas if fora(x, z)}
         pares = list(zip(BEIRA_RETA, BEIRA_RETA[1:]))
         for (k, x, z), (y, a) in sorted(lados.items()):
@@ -1303,7 +1323,8 @@ def build_mesh(g):
                 wa, wb = tiles[z][x] == "~", tiles[z2][x2] == "~"
                 if wa != wb and ((x, z) if wa else (x2, z2)) in ponte:
                     continue
-                if wa != wb and abs(H[z][x] - H[z2][x2]) < 1e-6:
+                sem = dx and (((x, z) if wa else (x2, z2))[0] - _DESLOC, z - _DESLOC) in SEM_MARGEM
+                if wa != wb and abs(H[z][x] - H[z2][x2]) < 1e-6 and not sem:
                     bank(x, z, dx, dz, water_first=wa, h=H[z][x])
                     continue
                 hi, lo = max(a, b), min(a, b)

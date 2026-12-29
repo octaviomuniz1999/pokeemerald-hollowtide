@@ -1,6 +1,6 @@
 --- a/data/eventdata/zone_event/333_T07R0201.json
 +++ b/data/eventdata/zone_event/333_T07R0201.json
-@@ -3,10 +3,74 @@
+@@ -3,9 +3,81 @@
    "eventId": "333",
    "bg_events": [
      {
@@ -9,7 +9,7 @@
        "type": 0,
 -      "x": 5,
 +      "x": 2,
-       "z": 2,
++      "z": 2,
 +      "y": 0,
 +      "player_facing_dir": 4
 +    },
@@ -74,10 +74,17 @@
 +      "type": 0,
 +      "x": 9,
 +      "z": 9,
++      "y": 0,
++      "player_facing_dir": 4
++    },
++    {
++      "script": "_EV_scr_seq_T07R0201_015 + 1",
++      "type": 1,
++      "x": 3,
+       "z": 2,
        "y": 0,
        "player_facing_dir": 4
-     }
-@@ -14,8 +78,8 @@
+@@ -14,8 +86,8 @@
    "object_events": [
      {
        "id": "obj_T07R0201_gsoldwoman1",
@@ -88,7 +95,7 @@
        "trainer_type": 0,
        "hidden_flag": "FLAG_NOTHING",
        "script": "_EV_scr_seq_T07R0201_000 + 1",
-@@ -25,14 +89,14 @@
+@@ -25,14 +97,14 @@
        "param2": 0,
        "movement_range_x": 0,
        "movement_range_z": 0,
@@ -107,7 +114,7 @@
        "trainer_type": 0,
        "hidden_flag": "FLAG_NOTHING",
        "script": "_EV_scr_seq_T07R0201_001 + 1",
-@@ -42,42 +106,59 @@
+@@ -42,42 +114,59 @@
        "param2": 0,
        "movement_range_x": 0,
        "movement_range_z": 0,
@@ -182,7 +189,7 @@
        "y": 0
      }
    ],
-@@ -88,20 +169,7 @@
+@@ -88,20 +177,7 @@
        "dest_header_id": "MAP_T07",
        "dest_warp_id": 1,
        "y": 0
@@ -324,7 +331,7 @@
 \ No newline at end of file
 --- a/data/scr_seq/include/event_T07R0201.inc
 +++ b/data/scr_seq/include/event_T07R0201.inc
-@@ -13,4 +13,13 @@
+@@ -13,4 +13,14 @@
  .equ obj_T07R0201_follower_mon_static_clefairy, 2
  .equ obj_T07R0201_follower_mon_static_nidoran_f, 3
  
@@ -337,6 +344,7 @@
 +.equ _EV_scr_seq_T07R0201_012, 12
 +.equ _EV_scr_seq_T07R0201_013, 13
 +.equ _EV_scr_seq_T07R0201_014, 14
++.equ _EV_scr_seq_T07R0201_015, 15
  .endif //SCR_SEQ_T07R0201_H_
 --- a/data/scr_seq/include/event_T08FS0101.inc
 +++ b/data/scr_seq/include/event_T08FS0101.inc

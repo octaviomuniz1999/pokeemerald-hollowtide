@@ -5,7 +5,8 @@
   B) passagem fechada: chao que o jogador alcancava antes e continua livre tem de continuar alcancavel (os recantos vazios
      atras de predio que a regra fecha sao listados); placa, porta, personagem, item e gatilho que ele alcancava tambem;
   C) nenhum evento guardado em tile bloqueado (portas sem uso, por ex.) ficou em tile liberado;
-  D) save: de cada tile que era andavel e passou a bloquear, da para sair andando (ou pelo ressalto de mao unica).
+  D) save: de cada tile que era andavel e passou a bloquear, da para sair andando (ou pelo ressalto de mao unica),
+     ou a linha da versao atual do 0791 leva o save para chao alcancado.
   E) desembarque: ponto novo em que o Surf encosta em terra, so aceito se ja dava para chegar ali por um caminho parecido
      (24/12: dois tiles de pedra liberados na margem da Route 3 davam entrada pelo mar no alto do morro).
 Uso: check_predios.py ROM --antes ROM_ANTERIOR   (sai com 1 se houver falha)
@@ -150,6 +151,25 @@ def onde(t):
 from qa_visual import TAM as L_TAM
 
 
+def movidos():
+    """(29/12) linhas do patch 0791 da versao atual do save: [(mapa, x0, z0, x1, z1, mapa do destino, destino)]. O CONTINUE tira dali quem
+    salvou antes"""
+    import re
+    t = open(os.path.join(L.REPO, "hollowtide_ds/patches/content/0791-ferralia-saves-antigos.patch")).read()
+    v = re.search(r"#define HT_SAVE_VERSION +(\d+)", t).group(1)
+    nome = {k: int(n) for k, n in re.findall(r"^\+#define (HT_MAP_\w+) +(\d+)", t, re.M)}
+    n = r"(\d+), "
+    return [(nome[m[0]], *map(int, m[1:5]), nome[m[5]], (int(m[6]), int(m[7]))) for m in
+            re.findall(r"^\+ +\{ " + v + r", (\w+), " + n * 4 + r"-?\d+, (\w+), (\d+), (\d+) \}", t, re.M)]
+
+
+def cabecalhos(path):
+    """tile -> header da celula na matriz de Lunia"""
+    r = ndspy.rom.NintendoDSRom.fromFile(path)
+    m = Matrix(ndspy.narc.NARC(r.getFileByName("a/0/4/1")).files[0])
+    return lambda t: m.headers[t[1] // 32 * m.w + t[0] // 32]
+
+
 def main(rom, antes):
     (A, EA), (B, EB) = le(antes), le(rom); falha = 0
     solto = [t for t in B if A[t] & 0x8000 and not B[t] & 0x8000]
@@ -193,6 +213,16 @@ def main(rom, antes):
                 falha += 1; print("C) evento guardado em tile liberado:", onde(t), e)
     # D
     sem = [t for t in preso + perdeu if t in ra and t not in rb and not alcance(B, [t]) & rb]
+    mv, ha, hb = movidos(), cabecalhos(antes), cabecalhos(rom)
+    fora = [l for l in mv if l[5] != hb(l[6]) or B.get(l[6], 0x8000) & 0x8000 or
+            any(ha((x, z)) != l[0] for x in range(l[1], l[3] + 1) for z in range(l[2], l[4] + 1))]
+    if fora:                                             # o mapa da linha tem de ser o da celula, nas duas pontas, e o destino, livre
+        falha += len(fora); print("D) linha do 0791 com mapa ou destino errado:", fora)
+    leva = [t for t in sem if any(h == ha(t) and x0 <= t[0] <= x1 and z0 <= t[1] <= z1 and hd == hb(d) and d in rb
+                                  for h, x0, z0, x1, z1, hd, d in mv)]
+    if leva:
+        print(f"D) sem saida andando, mas o 0791 leva o save para chao alcancado: {len(leva)}", sorted(map(onde, leva))[:5], "...")
+        sem = [t for t in sem if t not in set(leva)]
     andam = sum(any(passo(B, t, d) in rb for d in V4) for t in preso)
     print(f"D) saves: {len(preso)} tiles bloqueados; {andam} saem no 1o passo, os outros em mais passos/pulos; sem saida: {len(sem)}", sorted(map(onde, sem))[:20])
     entra = [t for t in preso if t in rb]

@@ -221,7 +221,24 @@ _HT_TerminalDone:
 	releaseall
 	end
 
+// escada (10,29), sem destino em Lunia: aviso ao pisar no tapete e um passo de volta para a sala
 scr_seq_D35R0102_007:
+	lockall
+	npc_msg 13
+	wait_button
+	closemsg
+	toggle_following_pokemon_movement 0   // o seguidor recua junto, como nas barreiras do HGSS
+	wait_following_pokemon_movement
+	following_pokemon_movement 55
+	apply_movement obj_player, _HT_StepRight
+	wait_movement
+	wait_following_pokemon_movement
+	toggle_following_pokemon_movement 1
+	following_pokemon_movement 48
+	releaseall
+	end
+
+// as cinco estatuas (011 e 012) nao dizem nada: sem o alarme e a luta do HeartGold
 scr_seq_D35R0102_008:
 scr_seq_D35R0102_009:
 scr_seq_D35R0102_010:
@@ -248,4 +265,8 @@ scr_seq_D35R0102_030:
 scr_seq_D35R0102_031:
 scr_seq_D35R0102_032:
 	end
+	.balign 4
+_HT_StepRight:
+	step MOVEMENT_STEP_RIGHT, 1
+	step_end
 	.balign 4

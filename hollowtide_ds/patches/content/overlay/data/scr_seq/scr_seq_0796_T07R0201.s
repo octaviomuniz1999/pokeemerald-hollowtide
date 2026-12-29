@@ -45,6 +45,7 @@ scrdef scr_seq_T07R0201_011
 scrdef scr_seq_T07R0201_012
 scrdef scr_seq_T07R0201_013
 scrdef scr_seq_T07R0201_014
+scrdef scr_seq_T07R0201_015
 scrdef_end
 
 // NPCs (Palm261_Attendant, _Guide, _Stargazer, _Kid, _Visitor)
@@ -148,6 +149,16 @@ scr_seq_T07R0201_014:
 	play_se SEQ_SE_DP_SELECT
 	lockall
 	npc_msg 13
+	wait_button
+	closemsg
+	releaseall
+	end
+
+// elevador (3,2), sem destino em Lunia: aviso ao andar contra a porta ou com A
+scr_seq_T07R0201_015:
+	play_se SEQ_SE_DP_SELECT
+	lockall
+	npc_msg 14
 	wait_button
 	closemsg
 	releaseall

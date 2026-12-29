@@ -89,13 +89,13 @@
 +      "trainer_type": 0,
 +      "hidden_flag": "FLAG_NOTHING",
 +      "script": "_EV_scr_seq_T25R0501_010 + 1",
-+      "initial_dir": 2,
++      "initial_dir": 3,
 +      "param0": 0,
 +      "param1": 0,
 +      "param2": 0,
 +      "movement_range_x": 0,
 +      "movement_range_z": 0,
-+      "x": 9,
++      "x": 11,
 +      "z": 15,
        "y": 0
      }
@@ -190,3 +190,76 @@
        "x": 2,
        "z": 5,
        "y": 0
+--- a/data/scr_seq/scr_seq_0905_T25R1007.s
++++ b/data/scr_seq/scr_seq_0905_T25R1007.s
+@@ -84,7 +84,6 @@
+ 	menu_item_add 118, 255, 2
+ 	menu_item_add 117, 255, 3
+ 	menu_item_add 116, 255, 4
+-	menu_item_add 122, 255, 5
+ 	menu_item_add 126, 255, 7
+ 	menu_exec
+ 	touchscreen_menu_show
+@@ -95,7 +94,6 @@
+ 	case 2, _033A
+ 	case 3, _025B
+ 	case 4, _017C
+-	case 5, _06B6
+ 	goto _0898
+ 
+ _017C:
+@@ -384,54 +382,6 @@
+ _06A4:
+ 	call _07AB
+ 	setvar VAR_ELEVATOR_LAST_FLOOR, 6
+-	goto _07C9
+-
+-_06B6:
+-	wait 1, VAR_SPECIAL_RESULT
+-	get_dynamic_warp_floor_no VAR_ELEVATOR_LAST_FLOOR
+-	set_dynamic_warp MAP_D37R0103, 1, 19, 3, 1
+-	compare VAR_ELEVATOR_LAST_FLOOR, 0
+-	goto_if_eq _0881
+-	compare VAR_ELEVATOR_LAST_FLOOR, 0
+-	call_if_gt _07A0
+-	compare VAR_ELEVATOR_LAST_FLOOR, 0
+-	call_if_lt _0795
+-	compare VAR_ELEVATOR_LAST_FLOOR, 1
+-	goto_if_ne _070C
+-	setvar VAR_SPECIAL_x8005, 1
+-	goto _0783
+-
+-_070C:
+-	compare VAR_ELEVATOR_LAST_FLOOR, 2
+-	goto_if_ne _0725
+-	setvar VAR_SPECIAL_x8005, 2
+-	goto _0783
+-
+-_0725:
+-	compare VAR_ELEVATOR_LAST_FLOOR, 3
+-	goto_if_ne _073E
+-	setvar VAR_SPECIAL_x8005, 3
+-	goto _0783
+-
+-_073E:
+-	compare VAR_ELEVATOR_LAST_FLOOR, 4
+-	goto_if_ne _0757
+-	setvar VAR_SPECIAL_x8005, 4
+-	goto _0783
+-
+-_0757:
+-	compare VAR_ELEVATOR_LAST_FLOOR, 5
+-	goto_if_ne _0770
+-	setvar VAR_SPECIAL_x8005, 5
+-	goto _0783
+-
+-_0770:
+-	compare VAR_ELEVATOR_LAST_FLOOR, 6
+-	goto_if_ne _0783
+-	setvar VAR_SPECIAL_x8005, 6
+-_0783:
+-	call _07AB
+-	setvar VAR_ELEVATOR_LAST_FLOOR, 0
+ 	goto _07C9
+ 
+ _0795:

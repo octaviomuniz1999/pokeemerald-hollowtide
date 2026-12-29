@@ -1,6 +1,6 @@
 --- a/data/text/custom/112.txt
 +++ b/data/text/custom/112.txt
-@@ -1,11 +1,13 @@
+@@ -1,11 +1,14 @@
 -Hey!\nIntruder alert!\r
 -It’s my turn!\nThere’s no escape!\r
 -It’s a PERSIAN statue...\nIts eyes are glowing red...\rYou feel that somebody may be\nwatching...
@@ -25,6 +25,7 @@
 +Unidentified Record Source: External\nDirection: North Signal: Irregular\rThere is nothing else in the file.
 +Chelsia: “External… north…”\nWhat does that mean?\rWhatever Team Palm was measuring,\nthe lake was only an echo of it.\rLook, the water is already going\ndown! Thank you, {STRVAR_1 3, 0, 0}!\rI’ll open my Gym right away.\nCome and challenge me there!
 +The terminal shows three wave graphs\nand three warning lights.\rSomething here is still running, and\nPokémon are still trapped.
++It’s pitch-black down there.\nBetter stay on this floor.
 \ No newline at end of file
 --- a/data/text/custom/113.txt
 +++ b/data/text/custom/113.txt
@@ -860,7 +861,7 @@
  The Game Corner in this city used\nto be run by Team Rocket...\rBut when Team Rocket was removed,\nthis rich, game-loving man renovated\fthe Game Corner for the fun of it.
 --- a/data/text/custom/501.txt
 +++ b/data/text/custom/501.txt
-@@ -1,5 +1,14 @@
+@@ -1,5 +1,15 @@
 -Do you need anything?\nI am the manager of the condominiums.\rIt’s pretty safe around here, so I\ndon’t have much to do.\rI like to take my Pokémon out to\noccupy myself.\r...By the way, we have two\nelevators here.\fDon’t get confused.
 -MEOWTH: Meow!
 -CLEFAIRY: Clef cleff!
@@ -880,6 +881,7 @@
 +A model of the pavilion’s old\ntelescope, made of brass and glass.
 +A stone tablet carved by\nHorizon’s first settlers: a map of\rthe sky as they saw it, long ago.
 +A replica of a Moon Stone.\r“Found at the Moon Circle on Route 7,\nwhere the stars seem closest.”
++The elevator is not running.\nThe exhibits are all on this floor.
 \ No newline at end of file
 --- a/data/text/custom/509.txt
 +++ b/data/text/custom/509.txt
@@ -1219,13 +1221,15 @@
  RECALL
 --- a/data/text/custom/540.txt
 +++ b/data/text/custom/540.txt
-@@ -1,4 +1,4 @@
+@@ -1,4 +1,5 @@
  My daughter likes to mimic people.\nHer mimicry has earned her the\fnickname Copycat around here.
 -My daughter is unique...\rShe would make friends, then her mimicry\nwould scare them away...\fShe only has a few friends.
 -She recently lost the Poké Doll that\na boy gave her three years ago.\rEver since then, she’s gotten even\nbetter at mimicry...
 +My fridge has been off for two days.\nI hope this ends soon…
 +My fridge has been off for two days.\nI hope this ends soon…
  BLISSEY: Bliisii!
++This is someone else’s home.\nBetter not go upstairs uninvited.
+\ No newline at end of file
 --- a/data/text/custom/542.txt
 +++ b/data/text/custom/542.txt
 @@ -1,12 +1,12 @@

@@ -1662,3 +1662,29 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - Save antigo gravado dentro do ginásio abre na entrada, em (6,24) (`0791`, versão 5).
 - Flags novas: 1337 (CHORUS), 1339 (SOLO) e 1341 (Vessel na plateia).
 - _Por quê:_ pedido do diretor; o ginásio de Goldenrod não tinha desafio.
+## 29/12/2026 — Varredura de terreno, parte 2A (correções no gerador)
+- **Fim do mundo na água:** o mar de Tidemouth (leste) e o do extremo oeste acabam em mata na própria coluna da borda; os rios da Route 4
+  e de Tradepost, numa fileira de pedras grandes do mar. Eram tiles já bloqueados: não muda onde se surfa.
+- **Costa norte da Route 11:** a mata desceu dos dois patamares para a beira da água, em arbustos, com o barranco atrás. Fechou a falha por
+  onde se subia do mar ao patamar vazio acima do túnel. O desembarque em (217,144) continua.
+- **Horizon:** entre o tijolo e a areia há 2 tiles de grama, um em cada célula (a franja do caminho sai com a textura do próprio lado).
+- **Fechados:** o nicho atrás do Center de Tradepost e os dois tiles encostados na casa do túnel da Route 9. **Abertos:** as pontas de cerca
+  que sobravam a leste da estação de Voltara.
+- Save antigo num tile que fechou abre ao lado (`0791`, versão 6). Regras em `ACERTOS` (`gba2grade.py`), `PEDRAS_DO_MAR` e `BEIRA_DE_ARBUSTO`.
+- **Retoques:** o rio da Route 12 tem 3 tiles nas curvas dos dois lados da ponte (afinava para 1). As pontas de água de 1 tile da Route 5
+  viraram grama e as da Route 10, areia; saiu o toco de caminho de Serenia. O tile atrás do arco da estação de Voltara fechou.
+  Barranco da Route 2 com a ponta tampada (`BARRANCO_TAMPA`); costa oeste da Route 11 sem a risca solta de espuma (`SEM_MARGEM`).
+- `check_predios.py`: aceita tile sem saída se a linha da versão atual do `0791` leva o save a chão alcançável, com mapa e destino conferidos.
+- _Por quê:_ a água seguia na tela e parava sozinha, e a mata alta escondia o jogador.
+
+## 29/12/2026 — Interiores: pessoas, estátuas, avisos e o elevador da loja
+- **Estação do lago (Horizon):** as cinco estátuas oficiais voltaram a (18,3), (44,3), (44,10), (18,28) e (44,28), sem alarme, luta nem
+  fala. _Por quê:_ os tiles já eram bloqueados e a sombra já estava no chão. A flag 284 continua ligada para o resto do jogo.
+- **Pessoas:** a moça de Tradepost sai de cima da mesa para a cadeira (8,5); a viajante da estação de Ferralia sai da coluna para (11,15);
+  as sentadas da casa da anciã (Passway) e da casa 4 de Horizon ficam viradas para a mesa.
+- **Saídas sem destino:** aviso curto na escada da estação do lago (10,29) e na da casa 2 de Voltara (8,3), ao pisar no tapete, com um
+  passo de volta; e no elevador do Star Pavilion (3,2), andando contra a porta ou com A.
+- **Elevador da loja de Ferralia (diretor: "pode sim"):** sai o "B1F", que levava ao depósito de Goldenrod. Fica 6F a 1F e EXIT. Quem
+  salvou no depósito sai pelo próprio elevador para a loja; é o único elevador que o jogador alcança em Lunia.
+- **2º andar dos Centros:** nada mudou. A apresentação da primeira visita repete a explicação enquanto se responde "sim", como no
+  HeartGold; com "não" ou B ela acaba e a escada desce.

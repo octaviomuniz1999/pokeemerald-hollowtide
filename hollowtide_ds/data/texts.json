@@ -1730,7 +1730,9 @@
   "12": {
    "gba": "Palm172_TextTerminalBusy",
    "_por_que": "Horizon etapa 2 (01/12): fala do GBA (PalmLakeStation) no script do Rocket Hideout B1F (overlay 0089)"
-  }
+  },
+  "13": "It’s pitch-black down there.\\nBetter stay on this floor.",
+  "_13_por_que": "29/12 (interiores): aviso da escada (10,29), que nao tem destino em Lunia; texto novo, curto, sem personagem nem historia. Mensagem nova no fim do banco"
  },
  "462": {
   "_": "ginasio de Horizon (interior do ginasio de Pewter, scripts 752 no overlay)",
@@ -1839,7 +1841,9 @@
   "13": {
    "gba": "Palm261_TextExMoonStone",
    "_por_que": "Horizon etapa 3 (02/12): fala do GBA no Star Pavilion (overlay 0796)"
-  }
+  },
+  "14": "The elevator is not running.\\nThe exhibits are all on this floor.",
+  "_14_por_que": "29/12 (interiores): aviso do elevador (3,2), que nao tem destino em Lunia; texto novo, curto, sem personagem nem historia. Mensagem nova no fim do banco"
  },
  "493": {
   "_": "Centro Pokemon de Horizon (T07PC0101, o de Celadon) = MossdeepCity_PokemonCenter_1F no GBA",
@@ -2380,7 +2384,9 @@
   "2": {
    "gba": "Palm192_House2Woman_Text",
    "_por_que": "interiores de Voltara (03/12, etapa 4b): fala do HGSS troca pela do interior que o GBA liga a esta porta (a moradora da geladeira; as duas falas dela, com e sem a flag do HGSS)"
-  }
+  },
+  "4": "This is someone else’s home.\\nBetter not go upstairs uninvited.",
+  "_4_por_que": "29/12 (interiores): aviso da escada (8,3), que nao tem andar de cima em Lunia; texto novo, curto, sem personagem nem historia. Mensagem nova no fim do banco"
  },
  "740": {
   "_": "Route 10 (header da Route 19 de Kanto, MAP_W19; scripts 958 no overlay)",

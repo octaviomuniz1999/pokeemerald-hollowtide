@@ -9,7 +9,8 @@ o que muda nas zonas:
     terraco da loja, a menina do Abra do Game Corner (2o andar) — hidden_flag FLAG_GOT_TRAINER_CARD, ligada desde a
     cena da mae (como em interiores.py); o trocador do 5o andar sai porque a troca dele e a do Machoke de Tradepost;
   - a estacao ganha os tres NPCs do GBA que faltam: o funcionario do PORYGON e os dois viajantes;
-  - os NPCs que andam pela sala no HGSS e ficam parados no GBA ficam parados (02/12).
+  - os NPCs que andam pela sala no HGSS e ficam parados no GBA ficam parados (02/12);
+  - o elevador da loja perde o "B1F" (29/12, diretor), que levava ao deposito subterraneo de Goldenrod.
 Gera 0720-ferralia-interiores.patch sobre o hg-engine montado com a pasta de conteudo (sem este patch).
 Uso: ferralia_interiores.py HG_ENGINE PASTA_SAIDA
 """
@@ -38,9 +39,26 @@ NOVOS = {
     "190_T25R0501": [
         ("obj_T25R0501_ht_porygon", "SPRITE_ASSISTANTM", "_EV_scr_seq_T25R0501_008 + 1", 10, 9, 1),
         ("obj_T25R0501_ht_viajante", "SPRITE_MAN1", "_EV_scr_seq_T25R0501_009 + 1", 2, 12, 3),
-        ("obj_T25R0501_ht_viajante2", "SPRITE_WOMAN2", "_EV_scr_seq_T25R0501_010 + 1", 9, 15, 2),
+        ("obj_T25R0501_ht_viajante2", "SPRITE_WOMAN2", "_EV_scr_seq_T25R0501_010 + 1", 11, 15, 3),   # (29/12) estava dentro da coluna (9,15)
     ],
 }
+
+
+
+def elevador(hg):
+    """Elevador da loja (0905_T25R1007) sem o B1F (29/12, diretor: "pode sim"): sai a opcao do menu, o caso dela e o bloco que
+    levava ao deposito de Goldenrod (D37R0103), que nao existe em Lunia. Sobram 6F a 1F e EXIT, como no elevador da loja de
+    Celadon. Quem salvou dentro do deposito sai pela porta do elevador (18,6): por isso o andar 0 continua valendo como
+    andar de partida nos outros blocos."""
+    rel = "data/scr_seq/scr_seq_0905_T25R1007.s"
+    old = open(os.path.join(hg, rel)).read()
+    new = old
+    for tira in ("\tmenu_item_add 122, 255, 5\n", "\tcase 5, _06B6\n"):
+        assert new.count(tira) == 1, tira
+        new = new.replace(tira, "")
+    i, f = new.index("_06B6:\n"), new.index("_0795:\n")
+    assert "MAP_D37R0103" in new[i:f] and new.count("MAP_D37R0103") == 1
+    return diff(rel, old, new[:i] + new[f:])
 
 
 def main(hg, out):
@@ -78,6 +96,7 @@ def main(hg, out):
                 add += f".equ {sym}, {int(sym.rsplit('_', 1)[1])}\n" if sym not in old else ""
             add += "".join(f".equ {oid}, {nobj + i}\n" for i, (oid, *_r) in enumerate(NOVOS[zona]))
             parts.append(diff(rel, old, old[:k] + "\n" + add.rstrip("\n") + old[k:]))
+    parts.append(elevador(hg))
     open(os.path.join(out, "0720-ferralia-interiores.patch"), "w").write("".join(parts))
     print("0720-ferralia-interiores.patch gerado")
 

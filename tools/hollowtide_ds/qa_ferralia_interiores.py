@@ -26,7 +26,7 @@ CASOS = [
     ("estacao_atendente", 197, 6, 9, "UP"),
     ("estacao_porygon_antes", 197, 10, 10, "UP"),
     ("estacao_viajante", 197, 3, 12, "LEFT"),
-    ("estacao_viajante2", 197, 8, 15, "RIGHT"),
+    ("estacao_viajante2", 197, 10, 15, "RIGHT"),
     ("casa3_senhor", 205, 8, 7, "UP"),
     ("casa3_senhora", 205, 2, 6, "UP"),
     ("casa1_andarilho", 204, 2, 7, "UP"),

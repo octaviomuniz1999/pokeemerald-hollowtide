@@ -20,7 +20,7 @@ CASOS = [
     ("mart_artesa", 360, 9, 5, "UP"),
     ("mart_garoto", 360, 6, 10, "UP"),
     ("casa_dona_do_salao_antes", 361, 5, 6, "UP"),
-    ("casa_moradora", 361, 7, 6, "UP"),
+    ("casa_moradora", 361, 8, 6, "UP"),
     ("estacao_atendente", 400, 14, 10, "UP"),
     ("estacao_viajante", 400, 16, 16, "UP"),
     ("estacao_viajante2", 400, 8, 19, "UP"),

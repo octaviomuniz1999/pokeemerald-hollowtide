@@ -190,22 +190,15 @@
 \ No newline at end of file
 --- a/data/eventdata/zone_event/391_T05R0301.json
 +++ b/data/eventdata/zone_event/391_T05R0301.json
-@@ -4,12 +4,12 @@
+@@ -4,7 +4,7 @@
    "object_events": [
      {
        "id": "obj_T05R0301_middlewoman1_2",
 -      "graphics_id": "SPRITE_MIDDLEWOMAN1_2",
--      "movement_type": 17,
 +      "graphics_id": "SPRITE_GSOLDWOMAN1",
-+      "movement_type": 16,
+       "movement_type": 17,
        "trainer_type": 0,
        "hidden_flag": "FLAG_NOTHING",
-       "script": "_EV_scr_seq_T05R0301_000 + 1",
--      "initial_dir": 3,
-+      "initial_dir": 2,
-       "param0": 0,
-       "param1": 0,
-       "param2": 0,
 @@ -18,15 +18,34 @@
        "x": 5,
        "z": 5,

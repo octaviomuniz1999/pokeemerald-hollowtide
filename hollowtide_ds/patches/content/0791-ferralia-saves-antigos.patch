@@ -9,7 +9,7 @@
 +arm9 HT_CheckFlag966 02066800 3
 --- /dev/null
 +++ b/src/ht_ferralia.c
-@@ -0,0 +1,137 @@
+@@ -0,0 +1,168 @@
 +#include "config.h"
 +#include "types.h"
 +#include "save.h"
@@ -39,7 +39,7 @@
 +#define HT_DYNAMIC_WARP   3
 +
 +#define HT_VAR_SAVE_VERSION 0x411C  // VAR_HT_SAVE_VERSION (VAR_UNK_411C, hollowtide_flags.inc)
-+#define HT_SAVE_VERSION     5
++#define HT_SAVE_VERSION     6
 +
 +struct HT_MapMove {
 +    u16 version;                    // a versao que mudou o mapa
@@ -54,6 +54,13 @@
 +#define HT_MAP_BREEZEPORT  77
 +#define HT_MAP_THEATRE     138
 +#define HT_MAP_AUDITORIUM  137
++#define HT_MAP_ROUTE11     93
++#define HT_MAP_TRADEPOST   54
++#define HT_MAP_ROUTE9      18
++#define HT_MAP_VOLTARA     59
++#define HT_MAP_ROUTE12     20
++#define HT_MAP_ROUTE5      14
++#define HT_MAP_ROUTE10     91
 +#define HT_STORM_BORDER_Z  320      // dali para baixo o header e o da trilha
 +
 +static const struct HT_MapMove sMoves[] = {
@@ -83,6 +90,30 @@
 +    { 4, HT_MAP_THEATRE, 0, 0, 0xFFFF, 0xFFFF, 0, HT_MAP_THEATRE, 7, 16 },
 +    // (29/12) dentro do ginasio do Vessel antigo (o de Goldenrod): a entrada do Auditorio de Aco
 +    { 5, HT_MAP_AUDITORIUM, 0, 0, 0xFFFF, 0xFFFF, 0, HT_MAP_AUDITORIUM, 6, 24 },
++    // (29/12) surfou ou subiu no patamar vazio ao norte do tunel da Route 11, que fechou: na frente do tunel
++    { 6, HT_MAP_ROUTE11, 179, 144, 197, 149, 0, HT_MAP_ROUTE11, 185, 152 },
++    // o recanto da costa ao lado dele: o campo logo ao sul
++    { 6, HT_MAP_ROUTE11, 199, 145, 199, 145, 0, HT_MAP_ROUTE11, 199, 147 },
++    // nicho atras do Centro de Tradepost: na frente da estacao
++    { 6, HT_MAP_TRADEPOST, 78, 489, 78, 489, 0, HT_MAP_TRADEPOST, 81, 489 },
++    // encostado na casa do tunel da Route 9: um tile ao lado
++    { 6, HT_MAP_ROUTE9, 210, 53, 210, 53, 0, HT_MAP_ROUTE9, 209, 53 },
++    { 6, HT_MAP_ROUTE9, 210, 55, 210, 55, 0, HT_MAP_ROUTE9, 209, 55 },
++    // atras do arco da estacao de Voltara: dois tiles ao lado
++    { 6, HT_MAP_VOLTARA, 252, 39, 252, 39, 0, HT_MAP_VOLTARA, 254, 39 },
++    // nas curvas do rio da Route 12, que alargaram: a margem ao lado
++    { 6, HT_MAP_ROUTE12, 46, 455, 47, 455, 0, HT_MAP_ROUTE12, 47, 454 },
++    { 6, HT_MAP_ROUTE12, 49, 460, 49, 460, 0, HT_MAP_ROUTE12, 50, 460 },
++    { 6, HT_MAP_ROUTE12, 47, 461, 47, 461, 0, HT_MAP_ROUTE12, 46, 461 },
++    // surfando nas pontas de agua que viraram chao: no mesmo tile, a pe
++    { 6, HT_MAP_ROUTE5, 99, 459, 99, 459, 0, HT_MAP_ROUTE5, 99, 459 },
++    { 6, HT_MAP_ROUTE5, 103, 459, 103, 459, 0, HT_MAP_ROUTE5, 103, 459 },
++    { 6, HT_MAP_ROUTE5, 104, 469, 104, 469, 0, HT_MAP_ROUTE5, 104, 469 },
++    { 6, HT_MAP_ROUTE5, 107, 469, 107, 469, 0, HT_MAP_ROUTE5, 107, 469 },
++    { 6, HT_MAP_ROUTE10, 245, 97, 245, 97, 0, HT_MAP_ROUTE10, 245, 97 },
++    { 6, HT_MAP_ROUTE10, 241, 101, 241, 101, 0, HT_MAP_ROUTE10, 241, 101 },
++    { 6, HT_MAP_ROUTE10, 241, 105, 241, 105, 0, HT_MAP_ROUTE10, 241, 105 },
++    { 6, HT_MAP_ROUTE10, 246, 111, 246, 111, 0, HT_MAP_ROUTE10, 246, 111 },
 +};
 +
 +void HT_MarkSaveVersion(void)

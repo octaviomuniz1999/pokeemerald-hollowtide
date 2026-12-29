@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regressao completa do Hollowtide DS (83 testes desde 29/12; 53 na regressao 75). Retomavel: cada teste aprovado deixa
+# Regressao completa do Hollowtide DS (86 testes desde 29/12; 53 na regressao 75). Retomavel: cada teste aprovado deixa
 # PASTA_SAIDA/NOME.ok e e pulado na proxima execucao; ROMs e estados ja montados na pasta sao reaproveitados.
 #
 # Uso: [PY=.../dsqa/bin/python] [SO="qa_x qa_y"] [TEMPO=5400] [FORCAR=1] \
@@ -38,6 +38,8 @@ export SDL_VIDEODRIVER=dummy HG ROM_BASE="$BASE"      # ROM_BASE: qa_creditos co
 [ -n "${MONTANHA_SAVES_ANTIGOS:-}" ] && export MONTANHA_SAVES_ANTIGOS="$(realpath "$MONTANHA_SAVES_ANTIGOS")"
 # AUDITORIO_SAVES_ANTIGOS (opcional): o mesmo para o qa_auditorio_saves (qa_auditorio.py --gera, na ROM de antes de 29/12)
 [ -n "${AUDITORIO_SAVES_ANTIGOS:-}" ] && export AUDITORIO_SAVES_ANTIGOS="$(realpath "$AUDITORIO_SAVES_ANTIGOS")"
+# INTERIORES_SAVES_ANTIGOS (opcional): o mesmo para o qa_interiores_saves (qa_interiores_ajustes.py --gera, na ROM da 29b)
+[ -n "${INTERIORES_SAVES_ANTIGOS:-}" ] && export INTERIORES_SAVES_ANTIGOS="$(realpath "$INTERIORES_SAVES_ANTIGOS")"
 # TEATRO_SAVES_ANTIGOS (opcional): o mesmo para o qa_teatro_saves (qa_teatro.py --gera, na ROM de antes de 28/12); sem ela o teste
 # roda so com os saves feitos na propria ROM, com aviso
 [ -n "${TEATRO_SAVES_ANTIGOS:-}" ] && export TEATRO_SAVES_ANTIGOS="$(realpath "$TEATRO_SAVES_ANTIGOS")"
@@ -124,6 +126,9 @@ TESTES=(
   "qa_auditorio_treinadores visual qa_auditorio.py @R @E @P treinadores"
   "qa_auditorio_vessel visual qa_auditorio.py @R @E @P vessel"
   "qa_auditorio_saves conteudo qa_auditorio.py --saves @R @P"
+  "qa_interiores_ajustes visual qa_interiores_ajustes.py @R @E @P pessoas estatuas avisos elevador"
+  "qa_interiores_centros visual qa_interiores_ajustes.py @R @E @P centros"
+  "qa_interiores_saves conteudo qa_interiores_ajustes.py --saves @R @P"
   "qa_vs visual qa_vs.py @R @E @P"
   "divisas conteudo divisas.py @R"
   "qa_npcs_divisa visual qa_npcs_divisa.py @R @E @P cruza flag item salva"
