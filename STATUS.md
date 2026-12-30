@@ -2,6 +2,12 @@
 
 Atualizado em 30/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
 
+## PROJETO EM PAUSA desde 30/12/2026 (pedido do diretor: "pause o projeto por enquanto")
+- Última cópia entregue: 30 (SHA-1 00df720e…, commit 7bc8c997). Nada em andamento; nenhum agente nem lembrete ligado.
+- Ao retomar: (1) ouvir o diretor sobre a cópia 30, em especial as cores e a luta do Auditório de Aço e a dificuldade;
+  (2) acertar `le()` do `qa_npcs_divisa.py`, que às vezes fotografa a fala antes de o texto acabar e conta uma página a mais;
+  (3) seguir a lista "Falta".
+
 ## Pronto (no DS, testado e entregue)
 - Base: HeartGold + hg-engine, terreno 3D próprio, textos em inglês, SAVE/CONTINUE validado.
 - Mapas originais do GBA com eventos, NPCs, placas e interiores, na ordem da história: Dawnmere, Route 1,
@@ -59,11 +65,14 @@ Atualizado em 30/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
   barranco oficial na ilha da Liga inteira, casa do túnel livre e quina da prainha da Passway à vista. Saves antigos na versão 5.
 - Regressão da 29b: 78 testes na versão sem o Auditório (commit e369944b), 78/78 ok, e os 25 que o ginásio pode afetar na final,
   25/25 ok. Conferidos depois pelo testador: voltar a Ferralia de Voar, perder para treinadores do auditório e falar com o Vessel de lado.
-- Varredura de terreno, parte 2, corrigida (29/12), aprovada pelo testador e pelo `terreno`; vai na cópia 30, regressão pendente:
+- Varredura de terreno, parte 2, corrigida (29/12), aprovada pelo testador e pelo `terreno`; entregue na cópia 30:
   fins de rio e de mar, costa da Route 11, rio da Route 12, emendas de Horizon, pontos escondidos; estátuas da estação do lago,
   pessoas mal posicionadas, avisos em escadas e elevador sem destino, e o elevador da loja de Ferralia sem o subsolo.
 - Retoques aprovados pelo diretor em 30/12 e pelo testador: areia até a porta na entrada norte de Horizon e estação do lago sem a
-  argola amarela.
+  argola amarela. Também na cópia 30. Saves antigos na versão 6.
+- Regressão da cópia 30: 85 de 86 ok na versão antes desses retoques (commit 6c4c21ca) e 16 de 16 na final (Horizon, estação, rotas
+  vizinhas). O outro, `qa_npcs_divisa_falas`, acusou em cada versão uma fala diferente (Chelsia fechada; morador de Pillarton):
+  vistas página por página, as falas estão completas e a falha é da leitura do teste.
 - Trocas de bloco por flag: 8 vagas, todas usadas (Nevard 3, Jay 3, Vessel 2). Outra sala assim pede aumentar o limite.
 - Conhecido, não impede: margem de mata da Passway (z=215) mostra 32-40% de quem surfa; quatro casas cuja porta cai na área
   vizinha mostram, na rua, o nome da rota no SAVE.
@@ -73,7 +82,7 @@ Atualizado em 30/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
 - Dificuldade: o diretor testa jogando e traz os ajustes.
 
 ## Falta (ordem da história)
-1. Ginásio do Jay (Teatro dos Ecos) e da Vessel (Auditório de Aço), depois ferrovia e estalagem.
+1. Ferrovia e estalagem (os ginásios de Jay e Vessel estão prontos).
 2. Laboratório do Prof. Alex (deixado de lado por ordem do diretor).
 
 ## Problemas conhecidos
