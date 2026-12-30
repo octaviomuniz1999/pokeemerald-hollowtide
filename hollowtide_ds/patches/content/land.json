@@ -444,6 +444,14 @@
   "barreira": true,
   "_route3_por_que": "25/11: Route 3 original (PalmRoute03) a oeste de Breezeport, header da Route 39 (a Route 3 do prototipo, area de Olivine: lista 6 e doadores de Breezeport); as celulas (0,7) e (1,7), que o mar levava para o header de Breezeport, agora sao da Route 3",
   "substituir_por_header": {
+   "55": {
+    "flower02": "flower01",
+    "flower03": "flower01",
+    "fence_b": null,
+    "areia": "t_road01",
+    "areia_r": "t_road01_r",
+    "meio_fio": "bridge_a"
+   },
    "76": {
     "road01": "ko_land_a",
     "road01_r": "ko_land_r1",
@@ -472,6 +480,9 @@
   "_route7_por_que": "01/12: Route 7 original (PalmRoute07) acima de Serenia, header da Route 9 (area 13, a mesma de Serenia e da Route 6), doadores dos blocos da Route 9 (137-139) e o 148 da Route 25 (a borda da lagoa, pond_line, que a Route 9 nao tem). A agua da lagoa vem do bloco 149 da Route 25 (o unico da area 13 que desenha o mar; sem ele a agua saia branca)",
   "_horizon_por_que": "01/12: Horizon original (PalmHorizon) acima da Route 7, header de Celadon (T07, area 15: uma cidade com ginasio e a Celadon Mansion, que vira o Star Pavilion; o ginasio de estufa da Erika para a lider de Fada), doadores dos blocos de Celadon (170-173). A linha de baixo de Horizon (y 36-43 do GBA) cai nas celulas da Route 7 (linha 10): as celulas (6,10) e (7,10) ficam com o header da Route 7, e os eventos de Horizon nessa faixa vao para a zona da Route 7. O lago de Horizon (sea_on/sea_un) vem do bloco 174 (da area 15, ao lado de Celadon), o unico da area que desenha o mar: os de Celadon desenham so a lagoa (pond_*)",
   "doadores_renomeados": {
+   "55": [
+    {"bloco": 137, "materiais": ["road01", "road01_r"], "_por_que": "30/12: a areia das rotas nas celulas de Horizon, em que o material road01 e o tijolo de Celadon (mapa_grade.CAMINHO_DE_AREIA). As texturas ja estao no conjunto 15"}
+   ],
    "76": [
     {"bloco": 264, "materiais": ["linear_body07", "lambert3", "lambert4", "lambert5", "lambert6", "lambert7", "lambert8", "lambert9", "lambert10", "lambert11", "lambert12", "lambert13", "lambert14"]},
     {"bloco": 499, "materiais": ["aji_box01"]}
@@ -479,6 +490,10 @@
   },
   "_ferralia_nova_por_que": "24/12 (planta e amostras aprovadas pelo diretor): Ferralia com desenho proprio (ferralia_cidade.py) nas celulas (5-7, 14-15), mesmos header, lista e conjunto de Goldenrod. A ordem dos doadores mudou para que cada material venha de um bloco que o desenha (rua, meio-fio, arco, trilho elevado: 38, 39, 41). O trem parado (bloco 264, a plataforma do Magnet Train) e as caixas (bloco 499, o esconderijo da Rocket) do patio de cargas entram como doadores so com esses materiais, renomeados t_NOME, com as texturas deles no conjunto 5 (texturas_area). O lugar da cidade antiga (x 25-96, z 92-155) virou mata",
   "texturas_area": [
+   {"conjunto": 5, "de": 15, "nomes": ["tama_br", "tama_br_pl"], "_por_que": "30/12: o meio-fio de Celadon na entrada norte de Horizon (mapa_grade.MEIO_FIO), visto por quem chega andando com o chao desta area"},
+   {"conjunto": 11, "de": 15, "nomes": ["tama_br", "tama_br_pl"], "_por_que": "30/12: o meio-fio de Celadon na entrada norte de Horizon (mapa_grade.MEIO_FIO), visto por quem chega andando com o chao desta area"},
+   {"conjunto": 13, "de": 15, "nomes": ["tama_br", "tama_br_pl"], "_por_que": "30/12: o meio-fio de Celadon na entrada norte de Horizon (mapa_grade.MEIO_FIO), visto por quem chega andando com o chao desta area"},
+   {"conjunto": 14, "de": 15, "nomes": ["tama_br", "tama_br_pl"], "_por_que": "30/12: o meio-fio de Celadon na entrada norte de Horizon (mapa_grade.MEIO_FIO), visto por quem chega andando com o chao desta area"},
    {"conjunto": 5, "de": 48, "nomes": ["lb_body_a", "lb_body_a_pl", "lb_body_b", "lb_body_b_pl", "lb_body_c", "lb_body_c_pl", "lb_body_d", "lb_body_d_pl", "lb_body_e", "lb_body_e_pl", "lb_body_f", "lb_body_f_pl", "lb_body_g", "lb_body_g_pl", "lb_door_a", "lb_door_a_pl", "lb_ent_a.1", "lb_ent_a.1_pl", "lb_light_a.1", "lb_light_a.1_pl", "lb_win_a.1", "lb_win_a.1_pl", "lb_win_b", "lb_win_b_pl", "lb_win_c.1", "lb_win_c.1_pl"], "_por_que": "24/12: o Magnet Train parado no patio de cargas de Ferralia"},
    {"conjunto": 5, "de": 63, "nomes": ["aj_box01", "aj_box01_pl"], "_por_que": "24/12: as caixas de carga do patio de Ferralia"},
    {
@@ -929,6 +944,13 @@
   "remover": [
    3,
    4
+  ]
+ },
+ {
+  "land": 498,
+  "nota": "30/12 (diretor): estacao do lago de Horizon (D35R0102, header 247, o unico que usa a matriz 53): sai a argola amarela do chao em (16,28), o modelo warp01 (157), o teleporte do esconderijo Rocket; nada em Lunia a explica. O piso do bloco e continuo por baixo",
+  "remover": [
+   6
   ]
  }
 ]

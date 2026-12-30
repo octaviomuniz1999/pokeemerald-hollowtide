@@ -1688,3 +1688,11 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   salvou no depósito sai pelo próprio elevador para a loja; é o único elevador que o jogador alcança em Lunia.
 - **2º andar dos Centros:** nada mudou. A apresentação da primeira visita repete a explicação enquanto se responde "sim", como no
   HeartGold; com "não" ou B ela acaba e a escada desce.
+
+## 30/12/2026 — Retoques: entrada norte de Horizon e estação do lago (diretor: "pode sim, as duas")
+- **Entrada norte de Horizon:** a areia da rota segue sem interrupção até a porta do Star Pavilion, no lugar da grama de (236-237,287-288)
+  e do tijolo dali até a rua da porta (linha 296). As duas subidas continuam de tijolo até a avenida; na emenda (linha 297) vai o meio-fio
+  oficial de Celadon (`tama_br`). _Por quê:_ no HeartGold o tijolo nunca encosta na areia; acaba em grama ou nesse meio-fio. Colisão igual.
+  Regras em `CAMINHO_DE_AREIA` e `MEIO_FIO` (`mapa_grade.py`). Os dois pontos do sul, de 29/12, ficam com os 2 tiles de grama.
+- **Estação do lago:** saiu a argola amarela do chão em (16,28), o teleporte do esconderijo Rocket (modelo `warp01`), que nada em Lunia
+  explica. O tile já era livre. Regra no `land.json` (bloco 498, só desta sala).

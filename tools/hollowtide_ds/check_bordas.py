@@ -24,8 +24,8 @@ from land_data import Land
 from matrix import Matrix
 
 T = 1024
-CAMINHO = {"road01", "ko_land_a"}
-BORDA_CAMINHO = {"road01_r", "ko_land_r1"}
+CAMINHO = {"road01", "ko_land_a", "t_road01"}
+BORDA_CAMINHO = {"road01_r", "ko_land_r1", "t_road01_r"}
 MARGEM = {"pond_line", "sea_line02"}
 MARGEM_D = 0.6                        # a margem do gerador fica junto da aresta agua/terra
 

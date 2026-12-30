@@ -45,7 +45,7 @@ FLOOR = {"R": "wall01_g", ".": "grass01", "=": "road01", "e": "grass01", "f": "g
          "T": "grass01", "#": "grass01", "S": "grass01", "~": None, "B": "grass01", "D": "road01", "v": "grass01"}
 PERM = {"k": 0x8000, "n": 0x006F, "u": 0x006E, ">": 0x0062, "<": 0x0063, "^": 0x0064, "_": 0x0065, "R": 0x8000, "T": 0x8000, "#": 0x8000, "S": 0x8000, "c": 0x8000, "B": 0x8000, "D": 0x8069, "e": 0x0002, "~": 0x0015, "v": 0x803B,
         "p": 0x0000, "P": 0x8000}
-ORDER = ["grass01", "road01", "road01_r", "egrass", "egrass_u", "egrass_v", "egrass_ro", "egrass_ri", "wall01_g", "cavehole", "wall01_d", "allpeak_p", "allpeak", "slope", "sea_un",
+ORDER = ["grass01", "road01", "road01_r", "areia", "areia_r", "meio_fio", "egrass", "egrass_u", "egrass_v", "egrass_ro", "egrass_ri", "wall01_g", "cavehole", "wall01_d", "allpeak_p", "allpeak", "slope", "sea_un",
          "sea_on", "pond_line", "sea_line02", "bridge_c", "bridge_b", "flower01", "flower02", "flower03",
          # pecas de Goldenrod, do trem e das caixas (pecas_goldenrod.py)
          "ko_road_a", "ko_road_r1", "ko_roadline_", "ko_land_b", "h_kage_lm1", "ko_foot_ko_foot", "lambert74", "bb_ko_opass",
@@ -535,6 +535,11 @@ BARRANCO_FORA = [(214, 202, 222, 218)]     # (x0, z0, x1, z1) fora dos mapas com
 # (29/12, diretor: "sim") o barranco oficial em toda a ilha da Liga, com as paredes que descem ao sul da saida do tunel. So o desenho: a
 # Liga fica fora de BEIRA_OFICIAL, que tambem mexe em tiles. Vale ainda no pe dos pilares ('B') e na grama lacrada ('.')
 BARRANCO_LIGA = [(46, 298, 76, 341)]
+# (30/12, diretor: "pode sim") Horizon: nas celulas de Celadon o caminho (road01) sai de tijolo. Nestes tiles (x0, z0, x1, z1) sai de
+# areia, a mesma da rota ("areia" e "areia_r" no land.json): da entrada norte ate a porta do Star Pavilion
+CAMINHO_DE_AREIA = [(227, 288, 237, 296)]
+# onde o tijolo continua, o meio-fio oficial de Celadon (tama_br, blocos 170 a 172) na emenda: (x0, x1, z), sobre o tijolo
+MEIO_FIO = [(230, 231, 297), (236, 237, 297)]
 # (29/12) fora dessas duas, onde o barranco acaba no alto de outro mais baixo e a ponta ficava aberta (furo preto na Route 2, visto de
 # (100,170)): leva as mesmas tampas
 BARRANCO_TAMPA = [(92, 174, 98, 178)]
@@ -1000,12 +1005,17 @@ def build_mesh(g):
 
     def piso(x, z):
         return piso_bloq.get((x, z)) or FLOOR[tiles[z][x]]
+
+    def de_areia(x, z):
+        return any(a <= x - _DESLOC <= c and b <= z - _DESLOC <= d for a, b, c, d in CAMINHO_DE_AREIA)
     for z in range(GH):
         for x in range(GW):
             if (x, z) in ramp_cells:
                 continue
             c = tiles[z][x]
             mat = piso(x, z)
+            if mat == "road01" and de_areia(x, z):
+                mat = "areia"
             if mat:
                 groups.setdefault((mat, H[z][x]), set()).add((x, z))
     for (mat, h), cells in sorted(groups.items()):
@@ -1017,7 +1027,7 @@ def build_mesh(g):
                 m.quad(mat, [(x, h, z + 1, u0, 224), (x + 1, h, z + 1, u0 + 256, 224), (x + 1, h, z, u0 + 256, 64), (x, h, z, u0, 64)])
             continue
         for r in rects(cells):
-            m.flat(mat, r, h + (0.01 if mat == "road01" else 0))
+            m.flat(mat, r, h + (0.01 if mat in ("road01", "areia") else 0))
     # forro de grama 0,03 tile abaixo do chao, em retangulos grandes: onde dois quads do chao se encontram com
     # vertices em posicoes diferentes (junta em T), o DS deixa escapar pixels do fundo preto; com o forro, o que
     # aparece na fresta e grama (os "pontinhos/linhas pretas" entre tiles da auditoria de 25/11)
@@ -1025,10 +1035,14 @@ def build_mesh(g):
     # uma junta em T no meio do caminho aparecia como um risquinho verde na areia (Route 3, abaixo de (76,161))
     under = {}
     for (mat, h), cells in groups.items():
-        under.setdefault(("road01" if mat == "road01" else "grass01", h), set()).update(cells)
+        under.setdefault((mat if mat in ("road01", "areia") else "grass01", h), set()).update(cells)
     for (mat, h), cells in sorted(under.items()):
         for r in rects(cells, 8):
             m.flat(mat, r, h - 0.03)
+    for x0, x1, z in MEIO_FIO:
+        a, b, z = x0 + _DESLOC, x1 + 1 + _DESLOC, z + _DESLOC
+        y = H[z][a] + 0.02
+        m.quad("meio_fio", [(a, y, z + 0.75, 298, 0), (b, y, z + 0.75, 298, -150 * (b - a)), (b, y, z, 113, -150 * (b - a)), (a, y, z, 113, 0)])
     # agua: duas camadas meio tile abaixo do chao, como no HGSS
     water = {(x, z) for z in range(GH) for x in range(GW) if tiles[z][x] == "~"}
     for hz in sorted({H[z][x] for x, z in water}):
@@ -1528,7 +1542,7 @@ def build_mesh(g):
                 nx, nz = x + (1 if sx > 0 else 0), z + (1 if sz > 0 else 0)
                 mx, mz = nx - 0.5 * sx, nz - 0.5 * sz
                 q = [(nx, h, nz, 259, 259), (mx, h, nz, 259, 383.5), (mx, h, mz, 382, 383.5), (nx, h, mz, 382, 259)]
-                m.quad("road01_r", ccw(q))
+                m.quad("areia_r" if de_areia(x + sx, z + sz) else "road01_r", ccw(q))
             if diag and (dirs or len(diag) > 1):
                 for sx, sz in diag:
                     quina(sx, sz)
@@ -1536,10 +1550,10 @@ def build_mesh(g):
                 dx, dz = dirs[0]
                 if dz:
                     zi, zo = (z, z + 1) if dz < 0 else (z + 1, z)
-                    road_strips.append(("h", zi, zo, x, 256 if dz < 0 else -256, h))
+                    road_strips.append(("h", zi, zo, x, 256 if dz < 0 else -256, h, de_areia(x, z + dz)))
                 else:
                     xi, xo = (x, x + 1) if dx < 0 else (x + 1, x)
-                    road_strips.append(("v", xi, xo, z, 256 if dx > 0 else -256, h))
+                    road_strips.append(("v", xi, xo, z, 256 if dx > 0 else -256, h, de_areia(x + dx, z)))
                 continue
             if dirs:
                 # canto concavo (caminho em dois lados vizinhos) e grama entre dois caminhos: cada borda vira um
@@ -1572,7 +1586,7 @@ def build_mesh(g):
                         if abs(area) < 1e-6:
                             continue
                         for k in range(1, len(pts) - 1):     # leque de triangulos (quad com o ultimo vertice repetido)
-                            m.quad("road01_r", ccw([pts[0], pts[k], pts[k + 1], pts[k + 1]]))
+                            m.quad("areia_r" if de_areia(x + d[0], z + d[1]) else "road01_r", ccw([pts[0], pts[k], pts[k + 1], pts[k + 1]]))
                 continue
             if len(diag) > 1:                            # caminho em duas ou mais diagonais: um quarto de tile cada
                 continue
@@ -1581,22 +1595,22 @@ def build_mesh(g):
                     nx, nz = x + (1 if sx > 0 else 0), z + (1 if sz > 0 else 0)
                     fx, fz = x + (0 if sx > 0 else 1), z + (0 if sz > 0 else 1)
                     q = [(nx, h, nz, 259, 259), (fx, h, nz, 259, 508), (fx, h, fz, 505, 508), (nx, h, fz, 505, 259)]
-                    m.quad("road01_r", ccw(q))
+                    m.quad("areia_r" if de_areia(x + sx, z + sz) else "road01_r", ccw(q))
                     break
     # faixas retas seguidas da borda do caminho viram uma so (ate MAXQ tiles, sem cruzar divisa de bloco)
     runs = []
-    for o, inner, outer, a, sv, h in sorted(road_strips):
-        if runs and runs[-1][:3] == [o, inner, outer] and runs[-1][4:] == [sv, h] and runs[-1][3][1] == a \
+    for o, inner, outer, a, sv, h, ar in sorted(road_strips):
+        if runs and runs[-1][:3] == [o, inner, outer] and runs[-1][4:] == [sv, h, ar] and runs[-1][3][1] == a \
                 and runs[-1][3][1] - runs[-1][3][0] < MAXQ and a % 32:
             runs[-1][3][1] = a + 1
         else:
-            runs.append([o, inner, outer, [a, a + 1], sv, h])
-    for o, inner, outer, (a0, a1), sv, h in runs:
+            runs.append([o, inner, outer, [a, a + 1], sv, h, ar])
+    for o, inner, outer, (a0, a1), sv, h, ar in runs:
         if o == "h":
             q = [(a1, h, outer, 6, sv * a1), (a1, h, inner, 250, sv * a1), (a0, h, inner, 250, sv * a0), (a0, h, outer, 6, sv * a0)]
         else:
             q = [(outer, h, a1, 6, sv * a1), (inner, h, a1, 250, sv * a1), (inner, h, a0, 250, sv * a0), (outer, h, a0, 6, sv * a0)]
-        m.quad("road01_r", ccw(q))
+        m.quad("areia_r" if ar else "road01_r", ccw(q))
     # mato alto e flores por cima da grama
     # cercas como as de New Bark (fence_b): trecho horizontal = quad inclinado na linha (y +0,02 -> +0,73, recua 0,71),
     # u 128 + 256 por tile; trecho vertical = faixa plana de 0,5 a +0,38, ligando as linhas, u 256 por tile, v 448 -> 320

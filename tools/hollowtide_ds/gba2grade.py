@@ -1322,8 +1322,9 @@ ACERTOS = [
     # Route 9: a casa do tunel ocupa a coluna 210 em toda a altura dela; so duas das quatro linhas bloqueavam
     ((210, 53, 210, 53), ".", "B", None), ((210, 55, 210, 55), ".", "B", None),
     # Horizon: o tijolo virava areia num corte reto na divisa das celulas; uma faixa de grama entre os dois, como o HeartGold faz
+    # (30/12, diretor) menos na entrada norte: la a areia vai ate a porta do predio (mapa_grade.CAMINHO_DE_AREIA)
     # (2 tiles, um em cada celula: a franja do caminho cai no tile de grama e tem de sair com a textura do proprio lado)
-    ((210, 319, 211, 320), "=", ".", None), ((191, 322, 192, 323), "=", ".", None), ((236, 287, 237, 288), "=", ".", None),
+    ((210, 319, 211, 320), "=", ".", None), ((191, 322, 192, 323), "=", ".", None),
     # Voltara: pontas das cercas do trilho que sobravam a leste da estacao
     ((253, 40, 253, 40), "c", "B", None), ((253, 42, 253, 42), "c", "B", None),
     ((254, 40, 254, 40), "c", "=", None), ((254, 42, 254, 42), "c", "=", None),

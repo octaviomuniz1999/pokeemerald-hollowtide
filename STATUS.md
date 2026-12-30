@@ -1,6 +1,6 @@
 # STATUS — Pokémon Hollowtide DS
 
-Atualizado em 29/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
+Atualizado em 30/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
 
 ## Pronto (no DS, testado e entregue)
 - Base: HeartGold + hg-engine, terreno 3D próprio, textos em inglês, SAVE/CONTINUE validado.
@@ -62,7 +62,8 @@ Atualizado em 29/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
 - Varredura de terreno, parte 2, corrigida (29/12), aprovada pelo testador e pelo `terreno`; vai na cópia 30, regressão pendente:
   fins de rio e de mar, costa da Route 11, rio da Route 12, emendas de Horizon, pontos escondidos; estátuas da estação do lago,
   pessoas mal posicionadas, avisos em escadas e elevador sem destino, e o elevador da loja de Ferralia sem o subsolo.
-- Perguntas ao diretor: caminho de areia até a porta na entrada norte de Horizon; tirar a argola amarela da estação do lago.
+- Retoques aprovados pelo diretor em 30/12 e pelo testador: areia até a porta na entrada norte de Horizon e estação do lago sem a
+  argola amarela.
 - Trocas de bloco por flag: 8 vagas, todas usadas (Nevard 3, Jay 3, Vessel 2). Outra sala assim pede aumentar o limite.
 - Conhecido, não impede: margem de mata da Passway (z=215) mostra 32-40% de quem surfa; quatro casas cuja porta cai na área
   vizinha mostram, na rua, o nome da rota no SAVE.
