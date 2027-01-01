@@ -1,12 +1,11 @@
 # STATUS — Pokémon Hollowtide DS
 
-Atualizado em 30/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
+Atualizado em 01/01/2027. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
 
-## PROJETO EM PAUSA desde 30/12/2026 (pedido do diretor: "pause o projeto por enquanto")
-- Última cópia entregue: 30 (SHA-1 00df720e…, commit 7bc8c997). Nada em andamento; nenhum agente nem lembrete ligado.
-- Ao retomar: (1) ouvir o diretor sobre a cópia 30, em especial as cores e a luta do Auditório de Aço e a dificuldade;
-  (2) acertar `le()` do `qa_npcs_divisa.py`, que às vezes fotografa a fala antes de o texto acabar e conta uma página a mais;
-  (3) seguir a lista "Falta".
+## Retomado em 01/01/2027 (pausa de 30/12 a 01/01)
+- Última cópia entregue: 30 (SHA-1 00df720e…, commit 7bc8c997).
+- Em andamento: acertar `le()` do `qa_npcs_divisa.py`, que às vezes fotografa a fala antes de o texto acabar.
+- Esperando o diretor: impressões da cópia 30 (cores e luta do Auditório de Aço, dificuldade) e a próxima frente.
 
 ## Pronto (no DS, testado e entregue)
 - Base: HeartGold + hg-engine, terreno 3D próprio, textos em inglês, SAVE/CONTINUE validado.
@@ -82,8 +81,8 @@ Atualizado em 30/12/2026. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
 - Dificuldade: o diretor testa jogando e traz os ajustes.
 
 ## Falta (ordem da história)
-1. Ferrovia e estalagem (os ginásios de Jay e Vessel estão prontos).
-2. Laboratório do Prof. Alex (deixado de lado por ordem do diretor).
+A história inteira está no DS, com os ginásios de Jay e Vessel, a ferrovia e a estalagem (estas desde 18/12).
+1. Laboratório do Prof. Alex (deixado de lado por ordem do diretor).
 
 ## Problemas conhecidos
 - Decisão do diretor: Pillarton e Passway não têm destino de Voar (o jogo original não tem um para elas); o mapa do
