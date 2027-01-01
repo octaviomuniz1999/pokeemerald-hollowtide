@@ -95,6 +95,8 @@ TESTES=(
   "qa_liga2 porygon qa_liga2.py @R @E @P"
   "qa_liga3 porygon qa_liga3.py @R @E @P"
   "qa_voo porygon qa_voo.py @R @E @P"
+  "qa_mapa_voo porygon qa_mapa_voo.py @R @E @P"
+  "qa_emendas conteudo qa_emendas.py @R"
   "qa_poscreditos porygon qa_poscreditos.py @R @E @P"
   "qa_storm porygon qa_storm.py @R @E @P"
   "qa_storm_mapas porygon qa_storm_mapas.py @R @E @P"

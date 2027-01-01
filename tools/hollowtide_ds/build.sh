@@ -108,4 +108,10 @@ CREDITOS=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/creditos.json" ] && CREDITOS+=("$d/creditos.json"); done
 [ ${#CREDITOS[@]} -gt 1 ] && { echo "creditos.json em mais de uma pasta"; exit 1; }
 [ ${#CREDITOS[@]} -gt 0 ] && python3 "$HERE/creditos.py" apply test.nds "${CREDITOS[0]}"
+# mapa de Lunia na tela de Voar e no Pokegear (overlay 101, desenho em a/1/4/4): mapa_voo.json (uma pasta so). Depois de
+# tudo: le os eventos ja montados para achar os interiores
+MAPA_VOO=()
+for d in "${PATCH_DIRS[@]}"; do [ -e "$d/mapa_voo.json" ] && MAPA_VOO+=("$d/mapa_voo.json"); done
+[ ${#MAPA_VOO[@]} -gt 1 ] && { echo "mapa_voo.json em mais de uma pasta"; exit 1; }
+[ ${#MAPA_VOO[@]} -gt 0 ] && python3 "$HERE/mapa_voo.py" apply test.nds "$HG" "${MAPA_VOO[0]}"
 echo "ok: $HG/test.nds"

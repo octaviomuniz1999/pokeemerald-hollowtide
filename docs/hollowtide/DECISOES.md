@@ -1708,3 +1708,17 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - **Vessel** espera no palco em (6,4). Depois da primeira luta fica na plateia, em (3,23); quem vence no palco desce para (4,23). Substitui
   as posições de 29/12.
 - **Save antigo** gravado dentro do ginásio, em qualquer lugar e faixa, abre em (6,24) com a VERSE (`0791`, versão 7, no lugar da linha da 5).
+
+## 01/01/2027 — Mapa de Lunia na tela de Voar (diretor: opção B)
+- A tela de Voar (e o mapa do Pokégear) mostra Lunia com 2 casas do desenho por célula na horizontal, no lugar de Johto. Só peças da
+  própria tela do HeartGold, rearranjadas. Gerador `tools/hollowtide_ds/mapa_voo.py`, dados em `patches/content/mapa_voo.json`.
+- Pillarton e Passway não têm destino de Voar: aparecem no verde que o HeartGold dá a lugares sem voo (parques e ruínas), sem cinza.
+- Estradas: onde a passagem é por portão ou túnel entre pontos distantes, a estrada termina onde o mapa dela termina, sem traço
+  inventado (Route 9 para Passway; Route 3 e Route 4 para Ferralia). A Route 11 liga Breezeport direto, pelo mar (Surf).
+- Blocos de cidade como no HeartGold: o vermelho enche as casas da cidade, a borda de 2 px dá a volta inteira e a estrada para nela;
+  a Poké Ball de cidade visitada soma-se ao bloco, como no oficial. Passway encosta em Tidemouth e leva a mesma borda entre as duas.
+- A enseada da Liga abre para a borda oeste do quadro.
+- Terreno limpo (revisão pedida pelo testador): grama de um tom, mar só com peças que se encaixam como no desenho oficial, serras como
+  montanha sobre a grama. Casas montadas (montanha sobre grama, blocos verdes, contorno sobre o terreno) usam só pedaços oficiais.
+  `qa_emendas.py` mede as bordas contra o desenho de Johto.
+- Nomes e descrições são os das placas do jogo. Route 1, Route 2 e Storm Mountain não têm lema em placa e ficam sem descrição.
