@@ -1696,3 +1696,15 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   Regras em `CAMINHO_DE_AREIA` e `MEIO_FIO` (`mapa_grade.py`). Os dois pontos do sul, de 29/12, ficam com os 2 tiles de grama.
 - **Estação do lago:** saiu a argola amarela do chão em (16,28), o teleporte do esconderijo Rocket (modelo `warp01`), que nada em Lunia
   explica. O tile já era livre. Regra no `land.json` (bloco 498, só desta sala).
+
+## 01/01/2027 — Auditório de Aço comprido (diretor: "acho que é na vertical mesmo; você já entra no ginásio estando apertado")
+- **Sala de 13 x 23 casas** (era 13 x 10), na mesma largura, com as mesmas peças e cores. A porta continua em (6,25). A opção larga (17 x 13) foi
+  deixada de lado.
+- **Entrada:** cinco fileiras livres entre o tapete e o primeiro obstáculo (havia uma). Guia em (9,23), ao lado do caminho; treinadores e
+  caixas de som nas laterais; estátuas na beira do fosso. _Por quê:_ nos ginásios do HeartGold são de três a sete.
+- **Ilhas em degraus**, no mesmo nível do chão: a esquerda perto da plateia, a do meio adiante, a direita junto do palco. Três fileiras
+  livres na frente de cada console. Passarelas de 2 casas de largura.
+- **O desafio é o mesmo:** três faixas, três consoles, uma solução mínima de três trocas, sem ficar preso, e as mesmas 2 vagas de troca de bloco.
+- **Vessel** espera no palco em (6,4). Depois da primeira luta fica na plateia, em (3,23); quem vence no palco desce para (4,23). Substitui
+  as posições de 29/12.
+- **Save antigo** gravado dentro do ginásio, em qualquer lugar e faixa, abre em (6,24) com a VERSE (`0791`, versão 7, no lugar da linha da 5).

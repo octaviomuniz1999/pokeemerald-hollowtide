@@ -87,7 +87,7 @@ def dados(rom_path):
     return ok_total
 
 
-def voar(v, nome, pasta):
+def voar(v, nome, pasta, antes=b""):                     # antes: comandos de script a mais, antes do warp para a partida
     from qa_visual import PADRAO
     d = v.d
     alvo = CIDADES[nome][0]
@@ -98,7 +98,7 @@ def voar(v, nome, pasta):
     ram = bytes(d.emu.memory.unsigned[0x02000000:0x02400000])
     i = ram.find(PADRAO)
     assert i >= 0, "comando warp da prova nao achado na RAM"
-    cod = struct.pack("<16H", 139, 0x8004, 1, 19,          # set_mon_move VAR_SPECIAL_x8004, 1, MOVE_FLY
+    cod = antes + struct.pack("<16H", 139, 0x8004, 1, 19,          # set_mon_move VAR_SPECIAL_x8004, 1, MOVE_FLY
                       295, 4,                             # give_badge BADGE_STORM
                       30, 106, 30, 283, 30, 285, 30, 286,  # setflag FLAG_GOT_STARTER, _BAG, _SAVE_BUTTON, _OPTIONS_BUTTON
                       176, v.hdr(x0, z0)) + struct.pack("<5H", 0, x0, z0, 1, 97) + struct.pack("<H", 2)

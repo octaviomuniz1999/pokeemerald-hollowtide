@@ -170,7 +170,7 @@ def visual(rom, estado, pasta):
     ok, c = segue(d, "LEFT", lambda w: w[0] == FERRALIA); d.wait(200)
     s.confere("Route 4 -> Ferralia", d.where()[0] == FERRALIA and not c)
     # 3. Vessel e a passagem
-    s.ir(GINASIO, 6, 17, cod=struct.pack("<2H", 30, s.num["FLAG_HT_FERRALIA_CARGO_DONE"]), lado=0)
+    s.ir(GINASIO, 6, 5, cod=struct.pack("<2H", 30, s.num["FLAG_HT_FERRALIA_CARGO_DONE"]), lado=0)
     d.press("UP", 4, 20); d.press("A", 4, 30)
     luta = False
     for _ in range(3000):

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Auditorio de Aco (ginasio do Vessel, MAP_T25GYM0101, matriz 89): a sala em 3 estados, gerada das ROMs no build.
 
-Sala unica de 13 x 11 casas (x 0..12, z 15..25 do bloco): palco ao fundo, tres ilhas com um console cada, plateia na
-porta e um fosso entre elas. Ninguem fica atras de movel: treinadores, estatuas e guia ficam na fileira do
-fundo de cada plataforma (posicoes em 0796-auditorio-posicoes.patch). Cada faixa estica duas passarelas:
+Sala unica de 13 x 23 casas (x 0..12, z 3..25 do bloco; ate 01/01/2027, 13 x 10): plateia na porta, com cinco fileiras livres
+a frente do tapete; tres ilhas em degraus (a oeste perto da plateia, a do meio adiante, a leste junto do palco), com um console
+e tres fileiras livres a frente dele; palco ao fundo; fosso entre elas. Ninguem fica atras de movel: consoles, estatuas e caixas de
+som ficam na beira do fosso (pessoas e placas: 0796-auditorio-posicoes.patch). Cada faixa estica duas passarelas de 2 casas de largura:
  - 250 = VERSE (verde): plateia - ilha oeste, ilha leste - palco
  - N = CHORUS (azul): plateia - ilha do meio, ilha oeste - ilha do meio
  - N+1 = SOLO (vermelho): plateia - ilha leste, ilha do meio - ilha leste
@@ -23,29 +24,31 @@ import comportas
 import teatro
 from teatro import narc, Tex, achar, recolorir
 
-Z0 = 13                                   # linha do desenho -> linha do bloco (a porta continua em (6, 25))
+Z0 = 1                                    # linha do desenho -> linha do bloco (a porta continua em (6, 25))
 LARG = 13
-ILHAS = ((1, 4), (5, 8), (9, 12))         # x0, x1 (linhas 7 e 8 do desenho)
-CONSOLES = (2.0, 6.0, 11.0)               # centro de cada console (ocupa os 2 tiles a volta, na linha 7)
-ESTATUAS = (3, 9)                          # linha 11
+PALCO, PLATEIA = (2, 7), (19, 25)          # linhas do desenho; a parede do fundo fica uma antes do palco
+ILHAS = ((0, 4, 13, 17), (5, 8, 11, 15), (9, 13, 9, 13))     # x0, x1, linha inicial, linha final
+CONSOLES = (1.0, 6.0, 12.0)               # centro de cada console (ocupa os 2 tiles a volta, na 1a linha da ilha)
+ESTATUAS = (4, 8)                          # na 1a linha da plateia, como as caixas de som
+CAIXAS = (0, 11)                           # x inicial de cada pilha da plateia (2 tiles)
 CORES = {"verde": (50, 225, 90), "azul": (70, 150, 255), "vermelho": (245, 60, 95)}
-# nome: (sentido, linha ou coluna fixa, de, ate) em tiles do desenho; cor
-PASS = {"FW": ("v", 2, 9, 11, "verde"), "ES": ("v", 9, 5, 7, "verde"),
-        "FM": ("v", 6, 9, 11, "azul"), "WM": ("h", 8, 4, 5, "azul"),
-        "FE": ("v", 10, 9, 11, "vermelho"), "ME": ("h", 8, 8, 9, "vermelho")}
+# nome: (sentido, primeira linha ou coluna, largura, de, ate) em tiles do desenho; cor
+PASS = {"FW": ("v", 2, 2, 17, 19, "verde"), "ES": ("v", 9, 2, 7, 9, "verde"),
+        "FM": ("v", 5, 2, 15, 19, "azul"), "WM": ("h", 13, 2, 4, 5, "azul"),
+        "FE": ("v", 9, 2, 13, 19, "vermelho"), "ME": ("h", 11, 2, 8, 9, "vermelho")}
 ESTADOS = (("FW", "ES"), ("FM", "WM"), ("FE", "ME"))
 PONTA = .3                                 # o que fica a vista de uma passarela recolhida
 
 
 def andaveis(ligadas):
     """Tiles andaveis do bloco (x, z) com as passarelas dadas esticadas."""
-    t = {(x, z) for x in range(LARG) for z in (3, 4, 11, 12)}
-    t |= {(x, z) for a, b in ILHAS for x in range(a, b) for z in (7, 8)}
-    t -= {(int(c) + d, 7) for c in CONSOLES for d in (-1, 0)}
-    t -= {(x, 11) for x in ESTATUAS}
+    t = {(x, z) for x in range(LARG) for z in (*range(*PALCO), *range(*PLATEIA))}
+    t |= {(x, z) for a, b, p, q in ILHAS for x in range(a, b) for z in range(p, q)}
+    t -= {(int(c) + d, i[2]) for c, i in zip(CONSOLES, ILHAS) for d in (-1, 0)}
+    t -= {(x, PLATEIA[0]) for x in (*ESTATUAS, *(c + d for c in CAIXAS for d in (0, 1)))}
     for n in ligadas:
-        o, c, a, b, _ = PASS[n]
-        t |= {(c, z) if o == "v" else (z, c) for z in range(a, b)}
+        o, c, larg, a, b, _ = PASS[n]
+        t |= {(c + k, z) if o == "v" else (z, c + k) for z in range(a, b) for k in range(larg)}
     return {(x, z + Z0) for x, z in t}
 
 
@@ -189,44 +192,50 @@ class Sala(teatro.Cena):
 
 def sala(ligadas, molde, t, m):
     c = Sala(molde)
-    c.chao(t["fosso"], 0, 3, LARG, 12, -2.0, (.62, .62, .72))
+    fundo = PALCO[0] - 1.0                                           # a parede atras do palco
+    c.chao(t["fosso"], 0, PALCO[0], LARG, PLATEIA[1] - 1, -2.0, (.62, .62, .72))
 
     def plataforma(x0, z0, x1, z1, luz):
         c.chao(t["piso"], x0, z0, x1, z1, 0, luz)
         c.muro(t["muro"], x0, x1, z1, -2.0, 0.0, (.36, .36, .42))
         c.muro(t["risco"], x0, x1, z1 + .002, -.25, 0, .8, u=(x1 - x0) * 16, v=8)
-    plataforma(0, 2, LARG, 5, (.80, .76, .90))                       # palco
-    for x0, x1 in ILHAS:
-        plataforma(x0, 7, x1, 9, (.82, .84, .90))
-    plataforma(0, 11, LARG, 13, (.70, .72, .80))                     # plateia
-    for nome, (o, fixo, a, b, cor) in PASS.items():
+    plataforma(0, fundo, LARG, PALCO[1], (.80, .76, .90))                       # palco
+    for x0, x1, z0, z1 in ILHAS:
+        plataforma(x0, z0, x1, z1, (.82, .84, .90))
+    plataforma(0, PLATEIA[0], LARG, PLATEIA[1], (.70, .72, .80))                     # plateia
+    for nome, (o, fixo, larg, a, b, cor) in PASS.items():
         deck, trilho = t["deck_" + cor], t["trilho_" + cor]
         for s0, s1 in [(a, b)] if nome in ligadas else [(a, a + PONTA), (b - PONTA, b)]:
             if o == "v":
-                c.chao(deck, fixo, s0, fixo + 1, s1, .02, 1.0, u0=0, v0=s0 * 16 % deck.h)
-                for x in (fixo - .02, fixo + .86):
+                for k in range(larg):
+                    c.chao(deck, fixo + k, s0, fixo + k + 1, s1, .02, 1.0, u0=0, v0=s0 * 16 % deck.h)
+                for x in (fixo - .02, fixo + larg - .14):
                     c.chao(trilho, x, s0, x + .16, s1, .22, 1.0)
                     c.muro(trilho, x, x + .16, s1, -.25, .22, .7)
-                c.muro(t["muro"], fixo, fixo + 1, s1, -.3, 0, .45)
+                c.muro(t["muro"], fixo, fixo + larg, s1, -.3, 0, .45)
             else:
-                c.chao(deck, s0, fixo, s1, fixo + 1, .02, 1.0)
-                for z in (fixo - .02, fixo + .9):
+                for k in range(larg):
+                    c.chao(deck, s0, fixo + k, s1, fixo + k + 1, .02, 1.0)
+                for z in (fixo - .02, fixo + larg - .1):
                     c.chao(trilho, s0, z, s1, z + .18, .22, 1.0)
-                c.muro(t["muro"], s0, s1, fixo + 1, -.3, 0, .45)
-    for x in CONSOLES:
-        c.peca(m["console"], x, 0, 7.55)
+                c.muro(t["muro"], s0, s1, fixo + larg, -.3, 0, .45)
+    for x, ilha in zip(CONSOLES, ILHAS):
+        c.peca(m["console"], x, 0, ilha[2] + .55)
     # fundo do palco: parede, amplificadores empilhados, aparelho e postes
-    c.muro(t["muro"], 0, LARG, 2.0, 0, 4.6, (.30, .29, .38))
-    c.muro(t["risco"], 0, LARG, 2.01, 0, .3, .7, u=LARG * 16, v=8)
-    for x0 in (.3, 2.35, 8.75, 10.8):
+    c.muro(t["muro"], 0, LARG, fundo, 0, 4.6, (.30, .29, .38))
+    c.muro(t["risco"], 0, LARG, fundo + .01, 0, .3, .7, u=LARG * 16, v=8)
+    pilhas = [(x, fundo + .02, fundo + .7) for x in (.3, 2.35, 8.75, 10.8)]
+    pilhas += [(x + .05, PLATEIA[0] + .1, PLATEIA[0] + .8) for x in CAIXAS]
+    for x0, z0, z1 in pilhas:
         for y0 in (0, 1.25):
-            c.caixote(t["caixa"], t["tampa"], x0, x0 + 1.9, 2.02, 2.7, y0, y0 + 1.2, .62)
-        c.caixote(t["cabecote"], t["tampa"], x0 + .1, x0 + 1.8, 2.02, 2.6, 2.45, 3.1, .95)
+            c.caixote(t["caixa"], t["tampa"], x0, x0 + 1.9, z0, z1, y0, y0 + 1.2, .62)
+    for x0, z0, _ in pilhas[:4]:                                     # cabecote so nas do palco
+        c.caixote(t["cabecote"], t["tampa"], x0 + .1, x0 + 1.8, z0, z0 + .58, 2.45, 3.1, .95)
     for x in (4.9, 8.1):
-        c.peca(m["poste"], x, 0, 2.7)
-    c.peca(m["som"], 6.5, 1.9, 2.15, .9)
+        c.peca(m["poste"], x, 0, fundo + .7)
+    c.peca(m["som"], 6.5, 1.9, fundo + .15, .9)
     for x in ESTATUAS:
-        c.peca(m["estatua"], x + .5, 0, 11.4, .85)
+        c.peca(m["estatua"], x + .5, 0, PLATEIA[0] + .4, .85)
     return c
 
 

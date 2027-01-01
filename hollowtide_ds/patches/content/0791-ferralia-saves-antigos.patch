@@ -9,7 +9,7 @@
 +arm9 HT_CheckFlag966 02066800 3
 --- /dev/null
 +++ b/src/ht_ferralia.c
-@@ -0,0 +1,168 @@
+@@ -0,0 +1,175 @@
 +#include "config.h"
 +#include "types.h"
 +#include "save.h"
@@ -39,7 +39,7 @@
 +#define HT_DYNAMIC_WARP   3
 +
 +#define HT_VAR_SAVE_VERSION 0x411C  // VAR_HT_SAVE_VERSION (VAR_UNK_411C, hollowtide_flags.inc)
-+#define HT_SAVE_VERSION     6
++#define HT_SAVE_VERSION     7
 +
 +struct HT_MapMove {
 +    u16 version;                    // a versao que mudou o mapa
@@ -61,6 +61,8 @@
 +#define HT_MAP_ROUTE12     20
 +#define HT_MAP_ROUTE5      14
 +#define HT_MAP_ROUTE10     91
++#define HT_FLAG_CHORUS     1337     // FLAG_HT_AUDITORIUM_CHORUS e _SOLO (hollowtide_flags.inc): a faixa do Auditorio de Aco
++#define HT_FLAG_SOLO       1339
 +#define HT_STORM_BORDER_Z  320      // dali para baixo o header e o da trilha
 +
 +static const struct HT_MapMove sMoves[] = {
@@ -88,8 +90,8 @@
 +    { 3, HT_MAP_PASSWAY, 215, 215, 215, 215, 0, HT_MAP_PASSWAY, 219, 214 },
 +    // (28/12) dentro do ginasio do Jay antigo: a entrada do teatro novo (a versao 3 e do lote dos mapas de 28/12)
 +    { 4, HT_MAP_THEATRE, 0, 0, 0xFFFF, 0xFFFF, 0, HT_MAP_THEATRE, 7, 16 },
-+    // (29/12) dentro do ginasio do Vessel antigo (o de Goldenrod): a entrada do Auditorio de Aco
-+    { 5, HT_MAP_AUDITORIUM, 0, 0, 0xFFFF, 0xFFFF, 0, HT_MAP_AUDITORIUM, 6, 24 },
++    // (01/01/2027) dentro do ginasio do Vessel, o de Goldenrod ou o Auditorio de Aco curto: a entrada do comprido, em VERSE
++    { 7, HT_MAP_AUDITORIUM, 0, 0, 0xFFFF, 0xFFFF, 0, HT_MAP_AUDITORIUM, 6, 24 },
 +    // (29/12) surfou ou subiu no patamar vazio ao norte do tunel da Route 11, que fechou: na frente do tunel
 +    { 6, HT_MAP_ROUTE11, 179, 144, 197, 149, 0, HT_MAP_ROUTE11, 185, 152 },
 +    // o recanto da costa ao lado dele: o campo logo ao sul
@@ -173,8 +175,13 @@
 +        if (HT_IsOldFerralia(&loc[i]))
 +            loc[i] = center;
 +    }
-+    if (HT_MoveOldSave(loc, !ret))
++    if (HT_MoveOldSave(loc, !ret)) {
 +        ret = TRUE;
++        if (loc[0].mapId == HT_MAP_AUDITORIUM) {    // a entrada e da faixa VERSE
++            ClearScriptFlagPassSave(flags, HT_FLAG_CHORUS);
++            ClearScriptFlagPassSave(flags, HT_FLAG_SOLO);
++        }
++    }
 +    HT_MarkSaveVersion();
 +    return ret;
 +}

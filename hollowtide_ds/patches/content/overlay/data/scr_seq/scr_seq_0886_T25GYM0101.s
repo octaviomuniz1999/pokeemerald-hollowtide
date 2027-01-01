@@ -33,7 +33,7 @@
 // Desde 29/12, Auditorio de Aco (auditorio.json): cada console escolhe a faixa que toca, e cada faixa estica as passarelas
 // de uma cor. As marcas FLAG_HT_AUDITORIUM_CHORUS e _SOLO (no maximo uma; nenhuma = VERSE) trocam a sala, que so muda ao
 // recarregar o mapa com a tela escura. Entrar em Ferralia apaga as duas (scr_seq_T25_018).
-// Vessel espera no palco; depois da 1a luta (FLAG_HT_VESSEL_DOWN) ele fica na plateia, ao lado da porta: quem perdeu
+// Vessel espera no palco; depois da 1a luta (FLAG_HT_VESSEL_DOWN) ele fica na plateia, em (3,23), perto da porta: quem perdeu
 // nao refaz o caminho.
 
 .data
@@ -81,8 +81,8 @@ scr_seq_T25GYM0101_000:
 	goto_if_ge _HT_WonDown
 	clearflag FLAG_HT_AUDITORIUM_CHORUS
 	clearflag FLAG_HT_AUDITORIUM_SOLO
-	setvar VAR_SPECIAL_x8004, 6
-	setvar VAR_SPECIAL_x8005, 24
+	setvar VAR_SPECIAL_x8004, 4
+	setvar VAR_SPECIAL_x8005, 23
 	setvar VAR_SPECIAL_x8006, DIR_WEST
 	call _HT_Reload
 _HT_WonDown:
@@ -149,7 +149,7 @@ scr_seq_T25GYM0101_004:
 	goto_if_set FLAG_HT_DEFEATED_VESSEL, _HT_EntryDown   // vencido no ginasio antigo (save de antes de 29/12)
 	goto_if_unset FLAG_HT_VESSEL_DOWN, _HT_EntryEnd
 _HT_EntryDown:
-	move_person obj_T25GYM0101_gsleader3, 5, 24
+	move_person obj_T25GYM0101_gsleader3, 3, 23
 _HT_EntryEnd:
 	end
 
