@@ -29,6 +29,7 @@ SEGUIDOR, JOGADOR = 253, 255
 FLAG_TREINADOR = 1360                                         # TRAINER_FLAG_BASE; o script do treinador N e 2999 + N
 REPELENTE = 0x0202DB04                                        # quantos passos faltam (r0 = ponteiro), como no qa_mar
 OLHA = {14: "UP", 15: "DOWN", 16: "LEFT", 17: "RIGHT"}        # movimentos parados dos treinadores de Lunia
+PARADO = 5                                                    # fotos iguais seguidas (40 quadros) = a fala acabou
 SALVAR = (124, 115)                                           # botao SAVE no menu da prova (sem a Pokedex)
 
 # a guarda no comeco da Route 7 (gatilho em z 285) so deixa subir a Passway com a Mineral Badge: a prova da a insignia
@@ -229,6 +230,22 @@ class Teste(Sessao):
                 return erro
         return "o objeto andou"
 
+    def parada(self, nome, im, fotos=150):
+        """Espera a pagina acabar de ser escrita; devolve a ultima foto com a caixa aberta. Acabou = PARADO fotos seguidas
+        iguais, de 8 em 8 quadros: a letra sai de 4 em 4 quadros e o espaco nao muda a caixa, entao uma igualdade so pode cair
+        no meio da frase. A seta nao serve de sinal: a ultima pagina nao tem. Se nunca parar, falha em vez de aceitar."""
+        d, iguais = self.d, 0
+        for _ in range(fotos):
+            d.wait(8); im2 = d.emu.screenshot()
+            if not d.box_visible(im2):                         # fechou sozinha: vale o que estava escrito
+                return im
+            iguais = iguais + 1 if im2.crop(d.BOX).tobytes() == im.crop(d.BOX).tobytes() else 0
+            im = im2
+            if iguais >= PARADO:
+                return im
+        self.linha(nome + "_texto", False, f"a caixa nao parou de mudar em {8 * fotos} quadros")
+        return im
+
     def le(self, nome, limite=40):
         """A e as paginas da fala (o recorte da caixa), ate voltar ao campo ou comecar uma luta."""
         d = self.d
@@ -242,11 +259,7 @@ class Teste(Sessao):
             im = d.emu.screenshot()
             if d.box_visible(im):
                 calmo = 0
-                for _ in range(40):
-                    d.wait(8); im2 = d.emu.screenshot()
-                    if im2.crop(d.BOX).tobytes() == im.crop(d.BOX).tobytes():
-                        break
-                    im = im2
+                im = self.parada(nome, im)
                 c = im.crop(d.BOX).convert("RGB").tobytes()
                 if not pag or pag[-1] != c:
                     pag.append(c)
