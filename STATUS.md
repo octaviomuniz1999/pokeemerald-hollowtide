@@ -5,7 +5,9 @@ Atualizado em 01/01/2027. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.
 ## Retomado em 01/01/2027 (pausa de 30/12 a 01/01)
 - Última cópia entregue: 30 (SHA-1 00df720e…, commit 7bc8c997).
 - Em andamento: acertar `le()` do `qa_npcs_divisa.py`, que às vezes fotografa a fala antes de o texto acabar.
-- Esperando o diretor: impressões da cópia 30 (cores e luta do Auditório de Aço, dificuldade) e a próxima frente.
+- Diretor sobre a cópia 30 (01/01): Auditório de Aço "bem legal, só um pouco apertado", cores boas; Ferralia boa. Níveis das lutas:
+  conversar só depois de tudo pronto. Inconsistências que sobrarem: retoques finais.
+- Em andamento, só proposta (o diretor aprova a imagem antes): mapa de Lunia na tela de Voar e Auditório mais espaçoso.
 
 ## Pronto (no DS, testado e entregue)
 - Base: HeartGold + hg-engine, terreno 3D próprio, textos em inglês, SAVE/CONTINUE validado.
