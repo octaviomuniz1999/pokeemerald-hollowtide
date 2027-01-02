@@ -1,14 +1,19 @@
 # STATUS — Pokémon Hollowtide DS
 
-Atualizado em 01/01/2027. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
+Atualizado em 02/01/2027. Detalhes: `docs/hollowtide/ds/CP-DS-03B_PLANO_SETORES.md` e `docs/hollowtide/DECISOES.md`.
 
-## Retomado em 01/01/2027 (pausa de 30/12 a 01/01)
-- Última cópia entregue: 30 (SHA-1 00df720e…, commit 7bc8c997).
-- `le()` do `qa_npcs_divisa.py` acertado (espera o texto acabar) e aprovado pelo testador; o teste das falas passou inteiro. Mesma
-  fraqueza, sem falha vista, em `qa_liga2`, `qa_liga3`, `qa_poscreditos`, `qa_ferralia_saida` e `ds_driver.capture_fala`.
-- Diretor sobre a cópia 30 (01/01): Auditório de Aço "bem legal, só um pouco apertado", cores boas; Ferralia boa. Níveis das lutas:
-  conversar só depois de tudo pronto. Inconsistências que sobrarem: retoques finais.
-- Em andamento, só proposta (o diretor aprova a imagem antes): mapa de Lunia na tela de Voar e Auditório mais espaçoso.
+## Situação em 02/01/2027
+- Última cópia entregue: 31 (SHA-1 919e7a7a…, commit 6e642e82). Novidades: Auditório de Aço comprido (13x23), mapa de Lunia no Voar e
+  no Pokégear, área da Pokédex com Lunia, pesca à noite sem luta vazia.
+- Testes: regressão dos 89 em 42fa786b (Auditório + Voar): os dois que falharam foram a pesca à noite (defeito do jogo, corrigido) e a
+  estação de Voltara (erro do teste, corrigido); qa_liga e qa_mar, com o toque do mapa antigo, corrigidos e ok na versão com a Pokédex.
+  Na versão final, 19/19 dos afetados.
+- Diretor sobre a cópia 30 (01/01): ginásio de Ferralia bom, só apertado (feito); cidade boa. Níveis das lutas: conversar só depois
+  de tudo pronto. Inconsistências que sobrarem: retoques finais.
+- Retoques anotados: no mapa, a beira leste e um trecho ao sul de Horizon deixam o rosto fora da cidade e sem nome; capa da Pokédex diz
+  "JOHTO"; quatro casas salvam com o nome da rota vizinha; árvores cobrem o jogador em trechos do mar.
+- Testes ainda no relógio real: loja, npcs_divisa, nevard_ginasio, breezeport_portas, cp03d e farol. Leitura de fala sem esperar o
+  texto acabar, sem falha vista: qa_liga2, qa_liga3, qa_poscreditos, qa_ferralia_saida e ds_driver.capture_fala.
 
 ## Pronto (no DS, testado e entregue)
 - Base: HeartGold + hg-engine, terreno 3D próprio, textos em inglês, SAVE/CONTINUE validado.
@@ -88,8 +93,8 @@ A história inteira está no DS, com os ginásios de Jay e Vessel, a ferrovia e 
 1. Laboratório do Prof. Alex (deixado de lado por ordem do diretor).
 
 ## Problemas conhecidos
-- Decisão do diretor: Pillarton e Passway não têm destino de Voar (o jogo original não tem um para elas); o mapa do
-  Voar ainda é o desenho de Johto.
+- Decisão do diretor: Pillarton e Passway não têm destino de Voar (o jogo original não tem um para elas);
+  no mapa aparecem em verde, como os lugares sem voo do HeartGold.
 - A ROM do Platinum do diretor precisa estar no scratchpad para o build ter os temas oficiais da Cynthia; sem ela
   entram os provisórios.
 - Laboratório: falta saber qual "equipamento" o diretor marcou como quebrado.
