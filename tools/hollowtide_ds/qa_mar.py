@@ -25,6 +25,7 @@ from qa_cap1 import advance
 from qa_encontros import SURF
 from qa_liga2 import Sessao, ram
 from qa_divisas import Prova, DIRS, quadros, BOLSA, Trilha
+from qa_mapa_voo import escolhe
 from listas_construcoes import AGUA
 import mar
 import lunia_mundo as L
@@ -402,7 +403,7 @@ class Mar(Prova):
         self.v.foto(f"{self.pasta}/{nome}_voar_menu.png")
         d.touch(40, 30, 8, 300)
         d.emu.screenshot().save(f"{self.pasta}/{nome}_voar_mapa.png")
-        d.touch(197, 113, 8, 60); d.press("A", 6, 30)
+        escolhe(d, "MAP_T20", *self.estado()[0]); d.press("A", 6, 30)
         for _ in range(100):
             d.wait(15); w = d.where()
             if w and w[1:] == (x, z):

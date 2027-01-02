@@ -114,15 +114,7 @@ def voar(v, nome, pasta, antes=b""):                     # antes: comandos de sc
     d.press("A", 6, 60)                        # o Tyranitar
     d.touch(40, 30, 8, 300)                    # Fly (1o botao do submenu)
     d.emu.screenshot().save(f"{pasta}/{nome}_mapa.png")       # as duas telas: o mapa de voo fica na de baixo
-    # Dawnmere no mapa de voo (mapa_voo.json): o cursor abre na casa do jogador e vai ate o bloco da cidade
-    dawn = next(c for c in Q.CFG["cidades"] if c["mapa"] == "MAP_T20")
-    de = Q.casa(x0, z0)
-    para = (min(max(de[0], dawn["x"]), dawn["x"] + dawn["l"] - 1), min(max(de[1], dawn["y"]), dawn["y"] + dawn["a"] - 1))
-    for tecla, n in (("RIGHT", para[0] - de[0]), ("LEFT", de[0] - para[0]), ("DOWN", para[1] - de[1]), ("UP", de[1] - para[1])):
-        for _ in range(n):
-            d.press(tecla, 4, 12)
-    d.wait(30)
-    d.press("A", 6, 60)                        # escolhe: o jogo pergunta se e para voar
+    Q.escolhe(d, "MAP_T20", x0, z0)            # Dawnmere no mapa de voo; o jogo pergunta se e para voar
     mem = d.emu.memory
     trocas = []
 

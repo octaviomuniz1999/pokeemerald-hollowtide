@@ -28,6 +28,18 @@ def casa(x, z):
     return (2 * (x // 32) + 4, z // 32 + 2)
 
 
+def escolhe(d, mapa, x, z):
+    """No mapa de Voar aberto em (x,z), leva o cursor da casa do jogador ao bloco da cidade (mapa_voo.json) e aperta A."""
+    c = next(c for c in CFG["cidades"] if c["mapa"] == mapa)
+    de = casa(x, z)
+    para = (min(max(de[0], c["x"]), c["x"] + c["l"] - 1), min(max(de[1], c["y"]), c["y"] + c["a"] - 1))
+    for tecla, n in (("RIGHT", para[0] - de[0]), ("LEFT", de[0] - para[0]), ("DOWN", para[1] - de[1]), ("UP", de[1] - para[1])):
+        for _ in range(n):
+            d.press(tecla, 4, 12)
+    d.wait(30)
+    d.press("A", 6, 60)                                      # escolhe: o jogo pergunta se e para voar
+
+
 # fim do trecho de mapa_voo.codigo_inicio (antes do "b"): r3 aponta para a casa do jogador no mapa aberto
 ABRIU = tuple(a + 38 for a in (0x021E7A08, 0x021EDA18))
 

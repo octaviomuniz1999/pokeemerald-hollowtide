@@ -207,7 +207,7 @@ def main(rom_path, hg, estado=None, pasta=None):
         erros += na_tela(rom_path, estado, pasta, hg)
     for e in erros[:30]:
         print("ERRO", e)
-    print("FALHOU" if erros else "OK", len(erros), "erros")
+    print(f"RESULTADO qa_mapa_dex ({len(erros)} erros):", "FALHOU" if erros else "ok")
     return 1 if erros else 0
 
 

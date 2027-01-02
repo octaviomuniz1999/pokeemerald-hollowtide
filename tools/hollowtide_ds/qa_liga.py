@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from qa_visual import Visita, PADRAO
 from qa_cap1 import walk, advance
 from qa_route7 import andar
+from qa_mapa_voo import escolhe
 import lunia_mundo as L
 
 LIGA, SAGUAO, ROUTE11 = 58, 300, 93
@@ -135,7 +136,7 @@ def voo_para_a_liga(v, pasta):
     d.press("A", 6, 60)                        # o Tyranitar
     d.touch(40, 30, 8, 300)                    # Fly (1o botao do submenu)
     v.foto(f"{pasta}/voo_mapa.png")
-    d.touch(197, 113, 8, 60)                   # Dawnmere no mapa de voo
+    escolhe(d, "MAP_T20", x, z)                # Dawnmere no mapa de voo
     mem = d.emu.memory
     trocas = []
     def troca(addr, size):

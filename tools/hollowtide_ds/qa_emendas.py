@@ -69,7 +69,7 @@ def main(rom, original):
             fora.append((x, y, lado, d))
     for x, y, lado, d in fora:
         print(f"ERRO casa ({x},{y}) com a de {lado}: {d} px sem continuidade, par que nao existe no desenho oficial")
-    print("FALHOU" if fora else "OK", len(fora), "emendas erradas")
+    print(f"RESULTADO qa_emendas ({len(fora)} erradas):", "FALHOU" if fora else "ok")
     return 1 if fora else 0
 
 
