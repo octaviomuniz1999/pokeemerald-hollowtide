@@ -10,7 +10,7 @@ provas/visual (sem a porygon: ela marca o Vessel como vencido): warp pelo PC do 
 Os textos sao conferidos tambem na ROM (msg_dump): 581/12, 581/48 e o fim de 582/2.
 Uso: qa_ferralia_saida.py ROM ESTADO_DO_QUARTO PASTA
 """
-import os, struct, subprocess, sys, tempfile
+import os, shutil, struct, subprocess, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
 from qa_visual import Visita
 from qa_cap1 import advance
@@ -107,4 +107,6 @@ def main(rom, estado, pasta):
 
 
 if __name__ == "__main__":
+    if "FAKETIME" not in os.environ and shutil.which("faketime"):
+        os.execvp("faketime", ["faketime", "-f", "@2026-11-25 13:00:00", sys.executable] + sys.argv)
     sys.exit(0 if main(*sys.argv[1:4]) else 1)

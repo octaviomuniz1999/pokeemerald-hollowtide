@@ -84,8 +84,9 @@ def responde_pergunta(d):
             return
 
 
-def fight(d, max_turns=25):
-    """Luta alternando os 4 golpes (um deles pode nao causar dano) ate voltar ao campo."""
+def fight(d, max_turns=25, golpe=None):
+    """Luta alternando os 4 golpes (um deles pode nao causar dano) ate voltar ao campo. golpe (0 a 3): sempre esse, para o
+    Pokemon das provas com Choice Band, que fica preso no primeiro golpe usado (os outros tres so dao aviso)."""
     def b(n, after):
         for _ in range(n):
             if pergunta(d):
@@ -99,7 +100,7 @@ def fight(d, max_turns=25):
         if pergunta(d):
             responde_pergunta(d)
             continue
-        d.touch(128, 90, 6, 60); d.touch(*MOVES[t % 4], 6, 60)
+        d.touch(128, 90, 6, 60); d.touch(*MOVES[t % 4 if golpe is None else golpe], 6, 60)
         b(10, 40)
         if d.top_is_field():
             return True
@@ -110,8 +111,8 @@ GYM = 395                                                # MAP_T07GYM0101 (inter
 HARVESTVALE = 67                                         # MAP_T21 (Cherrygrove), asm/include/maps.inc
 
 
-def goto(d, rom, goal, cells, map_id, out, tag, fight_ok=True, max_steps=400, avoid=(), matrix=0):
-    """Anda ate goal pelo caminho mais curto (colisao dos blocos), lutando se uma batalha comecar.
+def goto(d, rom, goal, cells, map_id, out, tag, fight_ok=True, max_steps=400, avoid=(), matrix=0, golpe=None):
+    """Anda ate goal pelo caminho mais curto (colisao dos blocos), lutando se uma batalha comecar (golpe: ver fight).
     Devolve (batalhas, posicao final)."""
     battles = 0
     w = d.where()
@@ -124,7 +125,7 @@ def goto(d, rom, goal, cells, map_id, out, tag, fight_ok=True, max_steps=400, av
             if not fight_ok:
                 break
             d.shot(f"{out}/{tag}_batalha_{battles}.png"); battles += 1
-            fight(d); advance(d, 6); continue
+            fight(d, golpe=golpe); advance(d, 6); continue
         if not w or w[0] not in (map_id if isinstance(map_id, (set, tuple, list)) else {map_id}):
             break
         cur = (w[1], w[2])

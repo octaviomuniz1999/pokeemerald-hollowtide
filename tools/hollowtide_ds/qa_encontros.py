@@ -12,9 +12,14 @@ Pesca de verdade com a Super Rod pelo Y (pesca()): Pillarton da Pokemon da pesca
 "Not even a nibble" e o jogo segue. confere_headers(): todo header alcancavel em Lunia com selvagens usa uma tabela de
 map_bindings.json (nenhuma tabela do HGSS vazando). Antes dos casos, o narc a/0/3/7 da ROM e conferido contra o
 GBA em todas as tabelas de map_bindings.json (taxas, niveis, especies de manha/dia/noite, surf e as tres varas).
-Uso: qa_encontros.py ROM ESTADO_DO_QUARTO PASTA   (HG_ENGINE: variavel HG)
+confere_vazios(): nenhuma vaga com taxa ligada pode dar Pokemon vazio, nem pelas trocas do HeartGold (peixe da noite,
+radio, enxames), lidas do codigo da ROM (overlay 2).
+Hora fixa por faketime: 13h; com --noite, 21h, com os mesmos casos e mais a pesca de NOITE (Super e Good Rod em tres mapas,
+varias fisgadas; nas primeiras a vaga que o HeartGold troca a noite e forcada). Em toda fisgada as cinco vagas da memoria
+tem de ser as do GBA.
+Uso: qa_encontros.py ROM ESTADO_DO_QUARTO PASTA [--noite [--so-pesca]] | --confere ROM   (HG_ENGINE: variavel HG)
 """
-import json, os, re, struct, sys
+import json, os, re, shutil, struct, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from qa_visual import Visita
 from qa_storm2 import Teste, tabela_gba
@@ -234,6 +239,62 @@ GBA_FORA = {"MAP_EVER_GRANDE_CITY": "a agua de Ever Grande fica na parte baixa, 
             "MAP_PALM_ROUTE15": "a Route 15 ainda nao esta no desenho do DS"}
 
 
+# trocas de vaga do HeartGold: (nome, funcao no overlay 2, taxa, campo copiado, vagas trocadas). Campo e vagas em bytes do registro
+# de 196 (include/encounter.h). O jogo troca mesmo com o campo vazio
+CAPIM = [20, 44, 68]
+TROCAS = [("noite_good_rod", 0x02246AD4, 4, 192, [148 + 4 * 3 + 2]), ("noite_super_rod", 0x02246AD4, 5, 192, [168 + 4 + 2])]
+for _nome, _c in (("hoenn", 92), ("sinnoh", 96)):
+    TROCAS += [(f"radio_{_nome}_{_k}", 0x02246B00, 0, _c + 2 * _k, [_p + 2 * (2 + 2 * _k + _v) for _p in CAPIM for _v in (0, 1)])
+               for _k in (0, 1)]
+TROCAS += [("enxame_capim", 0x02246B58, 0, 188, [_p + 2 * _v for _p in CAPIM for _v in (0, 1)]),
+           ("enxame_surf", 0x02246B9C, 1, 190, [102]),
+           ("enxame_old_rod", 0x02246BD8, 3, 194, [128 + 4 * 2 + 2]),
+           ("enxame_good_rod", 0x02246BD8, 4, 194, [148 + 4 * _v + 2 for _v in (0, 2, 3)]),
+           ("enxame_super_rod", 0x02246BD8, 5, 194, [168 + 4 * _v + 2 for _v in range(5)])]
+BX_LR = 0x4770
+
+
+def confere_vazios(rom):
+    """Nenhum campo que o jogo possa usar numa tabela de Lunia da Pokemon vazio: as vagas normais de toda taxa ligada e, para
+    cada troca ainda ativa no codigo (a funcao nao comeca com bx lr), o campo que ela copia. Troca ativa tambem nao pode mudar
+    a especie da vaga (selvagens iguais a qualquer hora); troca desligada tem de ter o campo zerado (a Area da Pokedex o le)."""
+    import ndspy.rom, ndspy.narc
+    r = ndspy.rom.NintendoDSRom.fromFile(rom)
+    files = ndspy.narc.NARC(r.getFileByName("a/0/3/7")).files
+    ov = r.loadArm9Overlays([2])[2]
+    ativa = {f: struct.unpack_from("<H", ov.data, f - ov.ramAddress)[0] != BX_LR for _, f, *_ in TROCAS}
+    vistos, tabela = headers_de_lunia(rom)
+    usadas = {}
+    for h in sorted(vistos):
+        t = tabela(h)
+        if t != 255 and t < len(files) and any(files[t][:6]):
+            usadas.setdefault(t, []).append(h)
+    u16 = lambda b, o: struct.unpack_from("<H", b, o)[0]
+    erros = 0
+    for t, hs in sorted(usadas.items()):
+        b, falhas = files[t], []
+        vagas = [(0, f"capim_{p}_{v}", o + 2 * v, 8 + v) for p, o in zip(("manha", "dia", "noite"), CAPIM) for v in range(12)]
+        for taxa, nome, o, n in ((1, "surf", 100, 5), (2, "pedra", 120, 2), (3, "old_rod", 128, 5), (4, "good_rod", 148, 5), (5, "super_rod", 168, 5)):
+            vagas += [(taxa, f"{nome}_{v}", o + 4 * v + 2, o + 4 * v) for v in range(n)]
+        falhas += [nome for taxa, nome, o, nv in vagas if b[taxa] and not (u16(b, o) and b[nv])]
+        for nome, f, taxa, campo, onde in TROCAS:
+            if not b[taxa]:
+                continue
+            e = u16(b, campo)
+            if ativa[f] and not e:
+                falhas.append(f"{nome} (vazio)")
+            elif ativa[f] and any(u16(b, o) != e for o in onde):
+                falhas.append(f"{nome} (especie diferente)")
+            elif not ativa[f] and e:
+                falhas.append(f"{nome} (campo sem uso preenchido)")
+        erros += bool(falhas)
+        if falhas:
+            print(f"{'vazio_tabela_' + str(t):40} headers {hs} {falhas} FALHOU")
+    print(f"{'vazios':40} {len(usadas)} tabelas, trocas ativas: {sorted(hex(f) for f, a in ativa.items() if a) or 'nenhuma'} "
+          f"{'ok' if not erros else 'FALHOU'}")
+    return not erros
+
+
 def confere_headers(rom):
     """Todo header alcancavel em Lunia com alguma taxa > 0 tem de usar uma tabela de map_bindings.json (as do GBA, ou
     zeradas / com grama emprestada); senao e Pokemon do HGSS vazando."""
@@ -291,32 +352,46 @@ def confere_uma(b, e, sp, mapa, enc):
         return not falhas
 
 
-def pesca_gba(mapa):
+def vagas_gba(mapa, vagas):
+    """As cinco especies da vara, na ordem das vagas do DS."""
+    sp = especies()
+    j = json.load(open(os.path.join(REPO, "src/data/wild_encounters.json")))
+    e = next(e for g in j["wild_encounter_groups"] for e in g["encounters"] if e.get("map") == mapa)
+    return [sp[e["fishing_mons"]["mons"][i]["species"]] for i in vagas]
+
+
+def pesca_gba(mapa, vagas=SUPER_MAP):
     sp = especies()
     j = json.load(open(os.path.join(REPO, "src/data/wild_encounters.json")))
     for g in j["wild_encounter_groups"]:
         for e in g["encounters"]:
             if e.get("map") == mapa:
-                ms = [e["fishing_mons"]["mons"][i] for i in SUPER_MAP]          # a Super Rod usa as vagas 5-9
+                ms = [e["fishing_mons"]["mons"][i] for i in vagas]          # a Super Rod usa as vagas 5-9
                 return {sp[m["species"]] for m in ms}, min(m["min_level"] for m in ms), max(m["max_level"] for m in ms)
 
 
-SUPER_ROD, FLAG_GOT_BAG, GET_REG1 = 447, 283, 0x020781C4    # GET_REG1: Bag_GetRegisteredItemSlot1 (gancho do hg-engine)
+GOOD_ROD, SUPER_ROD, FLAG_GOT_BAG, GET_REG1 = 446, 447, 283, 0x020781C4    # GET_REG1: Bag_GetRegisteredItemSlot1 (gancho do hg-engine)
 OFS_REG = 0x988                                             # BAG_DATA.registeredItems (bag.o do hg-engine montado)
-# giveitem ITEM_SUPER_ROD, 1, VAR_SPECIAL_RESULT; setflag FLAG_GOT_BAG (o Y so funciona com a bolsa)
-VARA = struct.pack("<4H", 125, SUPER_ROD, 1, 0x800C) + struct.pack("<2H", 30, FLAG_GOT_BAG)
+# no sorteio da pesca (overlay 2), logo depois de EncounterSlot_WildMonSlotRoll_Fishing: r0 = vaga, r4 = as 5 vagas {u32 especie; u16 max, min}
+SORTEIO_PESCA = 0x02247CD0
 
 
-def pesca(s, nome, xz, lado, mapa_gba, lances=15):
+def cod_vara(item):
+    """giveitem ITEM_*_ROD, 1, VAR_SPECIAL_RESULT; setflag FLAG_GOT_BAG (o Y so funciona com a bolsa)"""
+    return struct.pack("<4H", 125, item, 1, 0x800C) + struct.pack("<2H", 30, FLAG_GOT_BAG)
+
+
+def pesca(s, nome, xz, lado, mapa_gba, lances=15, vara=SUPER_ROD, vagas=SUPER_MAP, fisgadas=1, forca=None, forcadas=1):
     """Pesca de verdade: a prova da a Super Rod e a bolsa (comandos de script antes do warp); a vara vai para o Y como
     pelo REGISTER da bolsa (registeredItems[0] do BAG_DATA, cujo endereco sai do gancho em
     Bag_GetRegisteredItemSlot1 ao apertar o Y uma vez sem nada registrado). Cada lance: Y, espera o "!" sobre o
     jogador (mudanca na regiao da cabeca depois da animacao de lancar) e aperta A. mapa_gba None = taxa 0: todos os
-    lances tem de acabar em "Not even a nibble" (caixa de texto, sem "!", sem luta) e o jogo segue (anda depois)."""
+    lances tem de acabar em "Not even a nibble" (caixa de texto, sem "!", sem luta) e o jogo segue (anda depois).
+    fisgadas: quantas lutas seguidas (lances e o limite de cada uma); nas primeiras `forcadas`, a vaga sorteada e `forca`."""
     d, mem = s.d, s.d.emu.memory
     wx, wz = xz
     h = s.v.hdr(wx, wz)
-    s.ir(h, wx, wz, cod=VARA, lado=lado)
+    s.ir(h, wx, wz, cod=cod_vara(vara), lado=lado)
     chegou = d.where()
     bags = []
     mem.register_exec(GET_REG1, lambda a, n: bags.append(mem.register_arm9.r0))
@@ -328,42 +403,59 @@ def pesca(s, nome, xz, lado, mapa_gba, lances=15):
     mem.register_exec(GET_REG1, None)
     if not bags:
         s.confere(f"{nome}", False, "o Y nao leu a bolsa"); return
-    mem.write_short(bags[-1] + OFS_REG, SUPER_ROD)
+    mem.write_short(bags[-1] + OFS_REG, vara)
     d.wait(30)
-    mordidas = luta = 0
-    caixas, achado = 0, set()
-    alvo = alvo_de(*pesca_gba(mapa_gba)) if mapa_gba else None
-    for lance in range(lances):
-        d.press("Y", 10, 2)
-        ant, mordeu = None, False
-        for k in range(150):
-            d.wait(3)
-            im = d.emu.screenshot()
-            if not d.top_is_field():
-                luta = 1; break
-            if d.box_visible(im):
-                caixas += 1
-                if lance == 0:
-                    d.wait(60)                               # a frase inteira na foto
-                    s.foto(f"{nome}_nada")
+    mordidas = caixas = luta = total = 0
+    lutas, sorteios = [], []                                 # [(lances, achado)], [(vaga, especies das 5 vagas)]
+    alvo = alvo_de(*pesca_gba(mapa_gba, vagas)) if mapa_gba else None
+
+    def sorteio(a, n):
+        r4 = mem.register_arm9.r4
+        if not 0x027E0000 <= r4 < 0x027E4000:                # as vagas ficam na pilha (DTCM)
+            return
+        if forca is not None and len(lutas) < forcadas:
+            mem.register_arm9.r0 = forca
+        sorteios.append((mem.register_arm9.r0, [mem.unsigned.read_long(r4 + 8 * k) for k in range(5)]))
+    for n in range(fisgadas):
+        luta, achado = 0, set()
+        sufixo = f"_{n + 1}" if fisgadas > 1 else ""
+        mem.register_exec(SORTEIO_PESCA, sorteio)
+        for lance in range(lances):
+            total += 1
+            d.press("Y", 10, 2)
+            ant, mordeu = None, False
+            for k in range(150):
+                d.wait(3)
+                im = d.emu.screenshot()
+                if not d.top_is_field():
+                    luta = 1; break
+                if d.box_visible(im):
+                    caixas += 1
+                    if total == 1:
+                        d.wait(60)                           # a frase inteira na foto
+                        s.foto(f"{nome}_nada")
+                    break
+                cab = im.crop((112, 56, 144, 84)).tobytes()
+                if ant is not None and k > 12 and not mordeu and sum(a != b for a, b in zip(cab, ant)) > 150:
+                    mordeu = True; mordidas += 1
+                    s.foto(f"{nome}_mordida")
+                    d.press("A", 4, 2)
+                ant = cab
+            if luta:
                 break
-            cab = im.crop((112, 56, 144, 84)).tobytes()
-            if ant is not None and k > 12 and not mordeu and sum(a != b for a, b in zip(cab, ant)) > 150:
-                mordeu = True; mordidas += 1
-                s.foto(f"{nome}_mordida")
-                d.press("A", 4, 2)
-            ant = cab
-        if luta:
-            d.wait(420)
-            s.foto(f"selvagem_{nome}")
-            if alvo:
-                _, achado = s.luta(alvo)
-            advance(d, 6); d.wait(60)
+            for _ in range(4):                               # fecha a caixa
+                if d.box_visible():
+                    d.press("A", 4, 30)
+                d.wait(15)
+        mem.register_exec(SORTEIO_PESCA, None)               # na batalha outro overlay usa este endereco
+        if not luta:
             break
-        for _ in range(4):                                   # fecha a caixa
-            if d.box_visible():
-                d.press("A", 4, 30)
-            d.wait(15)
+        d.wait(420)
+        s.foto(f"selvagem_{nome}{sufixo}")
+        if alvo:
+            _, achado = s.luta(alvo)
+        advance(d, 6); d.wait(60)
+        lutas.append((lance + 1, sorted(achado)))
     anda = False                                             # o jogo segue: o jogador anda depois de pescar
     for lado_livre in ("LEFT", "DOWN", "UP"):
         antes = d.where()
@@ -372,28 +464,54 @@ def pesca(s, nome, xz, lado, mapa_gba, lances=15):
         if depois and antes and depois[1:] != antes[1:]:
             anda = True; break
     if mapa_gba:
-        ok = luta and len(achado) >= 1 and anda
-        extra = f"luta no lance {lance + 1}, {sorted(achado)} (Super Rod do GBA, vagas 5-9)"
+        certo = vagas_gba(mapa_gba, vagas)
+        ok = len(lutas) == fisgadas and all(a for _, a in lutas) and anda
+        ok &= len(sorteios) == fisgadas and all(v == certo for _, v in sorteios)
+        ok &= all(certo[v] in {a[0] for a in ach} for (v, _), (_, ach) in zip(sorteios, lutas))
+        extra = (f"{len(lutas)}/{fisgadas} lutas (lances, adversario) {lutas}, vagas sorteadas {[v for v, _ in sorteios]}, "
+                 f"na memoria {sorted({tuple(v) for _, v in sorteios})}, no GBA {certo}")
     else:
         ok = not luta and mordidas == 0 and caixas == lances and anda
         extra = f"{lances} lances, {caixas} \"Not even a nibble\", {mordidas} mordidas, luta={bool(luta)}"
     s.confere(nome, ok, f"header {h}, chegada {chegou}, {extra}, anda depois: {anda}")
 
 
-def main(rom, estado, pasta):
+# pesca de noite: (nome, (x, z) de mundo de frente para a agua a leste, mapa do GBA)
+NOITE = [("pillarton", (71, 388), "MAP_PALM_PILLARTON"), ("tidemouth", (279, 138), "MAP_PALM_TIDEMOUTH"),
+         ("route7", (199, 337), "MAP_PALM_ROUTE07")]
+
+
+def main(rom, estado, pasta, noite=False, so_pesca=False):
     os.makedirs(pasta, exist_ok=True)
     v = Visita(rom, estado, pasta)
     s = Teste(v, pasta, rom)
     s.ok &= confere_narc(rom)
     s.ok &= confere_headers(rom)
-    for c in CASOS:
-        caso(s, *c)
-    surf_pillarton(s)
-    pesca(s, "pesca_pillarton", (71, 388), 3, "MAP_PALM_PILLARTON")
-    pesca(s, "pesca_dawnmere", (84, 26), 3, None)
-    print(f"RESULTADO qa_encontros: {'ok' if s.ok else 'FALHOU'}")
+    s.ok &= confere_vazios(rom)
+    if not so_pesca:
+        for c in CASOS:
+            caso(s, *c)
+        surf_pillarton(s)
+        pesca(s, "pesca_pillarton", (71, 388), 3, "MAP_PALM_PILLARTON")
+        pesca(s, "pesca_pillarton_good", (71, 388), 3, "MAP_PALM_PILLARTON", vara=GOOD_ROD, vagas=GOOD_MAP)
+        pesca(s, "pesca_dawnmere", (84, 26), 3, None)
+    if noite:                                                # a vaga que o HeartGold troca a noite: 1 na Super Rod, 3 na Good Rod
+        for nome, xz, mapa in NOITE:
+            pesca(s, f"noite_{nome}_super", xz, 3, mapa, fisgadas=5, forca=1, forcadas=2)
+            pesca(s, f"noite_{nome}_good", xz, 3, mapa, vara=GOOD_ROD, vagas=GOOD_MAP, fisgadas=3, forca=3)
+    print(f"RESULTADO qa_encontros{' noite' if noite else ''}: {'ok' if s.ok else 'FALHOU'}")
     return s.ok
 
 
 if __name__ == "__main__":
-    sys.exit(0 if main(*sys.argv[1:4]) else 1)
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    if "--confere" in sys.argv:                              # so as tabelas e o codigo da ROM, sem emulador
+        ok = all([confere_narc(a[0]), confere_headers(a[0]), confere_vazios(a[0])])
+        print(f"RESULTADO qa_encontros confere: {'ok' if ok else 'FALHOU'}")
+        sys.exit(0 if ok else 1)
+    noite = "--noite" in sys.argv
+    if "FAKETIME" not in os.environ:
+        if not shutil.which("faketime"):
+            sys.exit("falta o faketime: a pesca muda com a hora")
+        os.execvp("faketime", ["faketime", "-f", f"@2026-11-25 {21 if noite else 13}:00:00", sys.executable] + sys.argv)
+    sys.exit(0 if main(*a[:3], noite=noite, so_pesca="--so-pesca" in sys.argv) else 1)

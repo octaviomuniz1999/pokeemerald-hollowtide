@@ -9,7 +9,7 @@ moradora do WAILMER; na casa 4, o morador e a moradora. O NIDORAN do motel, a me
 do HGSS nao estao mais la (sem fala nos lugares deles).
 Uso: qa_tidemouth_interiores.py ROM ESTADO_DO_QUARTO PASTA
 """
-import os, sys
+import os, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from qa_visual import Visita
 from qa_cap1 import advance
@@ -57,4 +57,6 @@ def main(rom, estado, pasta):
 
 
 if __name__ == "__main__":
+    if "FAKETIME" not in os.environ and shutil.which("faketime"):
+        os.execvp("faketime", ["faketime", "-f", "@2026-11-25 13:00:00", sys.executable] + sys.argv)
     sys.exit(0 if main(*sys.argv[1:4]) else 1)

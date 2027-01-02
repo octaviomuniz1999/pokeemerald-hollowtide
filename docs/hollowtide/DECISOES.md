@@ -1731,3 +1731,18 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - Fundo de Lunia com o traçado do mapa de Voar e só peças da própria tela; um rótulo só (LUNIA), sem troca de região, também com a Dex
   nacional. Áreas geradas dos encontros do jogo (capim, surf, pedra e varas, por período); "Area Unknown" só para quem não aparece na
   natureza. Gerador `tools/hollowtide_ds/mapa_dex.py`, teste `qa_mapa_dex.py`.
+
+## 02/01/2027 — Selvagens iguais a qualquer hora: sem Pokémon vazio na pesca da noite
+- **O defeito:** à noite (20h às 4h) o HeartGold troca a vaga 1 da Super Rod (40%) e a vaga 3 da Good Rod (4%) pelo "peixe da noite"
+  da tabela, que em Lunia é vazio: abria uma luta contra um Pokémon sem nome nem desenho. A Old Rod não muda.
+- **As outras trocas tinham o mesmo furo**, sem caminho conhecido até elas em Lunia: a música de Hoenn ou de Sinnoh no rádio (capim,
+  vagas 2 a 5; o cartão do rádio só é dado na torre de Goldenrod, fora de alcance) e os enxames (capim, surf e as três varas; nenhum
+  script do jogo os liga).
+- **Correção:** as cinco trocas saem do código do jogo (`0797-selvagens-sem-troca.patch`, 10 bytes no overlay 2). Valem só as vagas
+  normais, iguais às do GBA a qualquer hora. Espécies, níveis e taxas não mudam.
+- _Por quê:_ preencher o campo não serve: ele é um só para as duas varas, e as vagas trocadas têm espécies diferentes em cinco dos seis
+  lugares com pesca; no capim, uma espécie do rádio cobre duas vagas.
+- **Testes:** `qa_encontros.py` reprova qualquer vaga que possa dar vazio (tabelas e código) e roda com hora fixa: 13h e, com `--noite`,
+  21h, com a pesca das duas varas em três mapas. Hora fixa também em sete testes que usavam o relógio da máquina.
+- **Estação de Voltara:** o defeito era do teste (a luta com o recruta do saguão começava depois da espera, e o time das provas,
+  preso num golpe pela Choice Band, perdia). O jogo não mudou.

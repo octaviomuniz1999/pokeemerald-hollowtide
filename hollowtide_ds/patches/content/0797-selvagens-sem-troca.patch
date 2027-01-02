@@ -1,0 +1,17 @@
+--- a/bytereplacement
++++ b/bytereplacement
+@@ -569,3 +569,14 @@
+ 
+ # sub_02070854 always call GetMonPicHeightBySpeciesGenderForm
+ arm9 020708B0 06 E0
++
++# Hollowtide: selvagens iguais a qualquer hora, como no GBA. As cinco trocas de vaga do HeartGold voltam sem fazer nada (bx lr);
++# as tabelas de Lunia nao tem especie para elas e a vaga ficava vazia: luta contra um Pokemon sem nome
++# pesca a noite (nightFish: Good Rod vaga 3, Super Rod vaga 1)
++0002 02246AD4 70 47
++# radio, Hoenn Sound e Sinnoh Sound (capim, vagas 2 a 5)
++0002 02246B00 70 47
++# enxame no capim (vagas 0 e 1), no surf (vaga 0) e na pesca (as tres varas)
++0002 02246B58 70 47
++0002 02246B9C 70 47
++0002 02246BD8 70 47

@@ -11,7 +11,7 @@ sai para Voltara, anda ate a estacao (o Hoc saiu da frente da porta) e entra; o 
 Ferralia; em Ferralia, recusa Voltara e vai para Tradepost; em Tradepost, volta para Voltara; sai da estacao e anda.
 Uso: qa_voltara_estacao.py ROM ESTADO_DO_QUARTO PASTA [--sessao]
 """
-import os, sys
+import os, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from qa_visual import Visita
 from qa_cap1 import walk, advance, goto
@@ -80,24 +80,26 @@ def sessao(v, pasta):
     r2 = rele()
     walk(d, ["RIGHT"] * 8); walk(d, ["DOWN"]); walk(d, ["RIGHT"])
     r3 = rele()
-    goto(d, v.rom, (7, 3), [(0, 0)], ANDAR2, pasta, "andar2", matrix=matriz(v.rom, ANDAR2), avoid={(7, 5), (4, 6)})
+    goto(d, v.rom, (7, 3), [(0, 0)], ANDAR2, pasta, "andar2", matrix=matriz(v.rom, ANDAR2), avoid={(7, 5), (4, 6)}, golpe=0)
     walk(d, ["UP"]); d.wait(240)
-    espera_luta(d, 8)
+    # o recruta 2 do saguao ve o jogador na chegada, anda ate ele e so fala uns 390 quadros depois do elevador; com 8 esperas a
+    # luta caia no fight() do goto, que trocava de golpe com a Choice Band, e o time perdia
+    espera_luta(d, 40)
     advance(d, 6); d.wait(60)
-    goto(d, v.rom, (11, 13), [(0, 0)], SAGUAO, pasta, "saguao", matrix=matriz(v.rom, SAGUAO), max_steps=200)
+    goto(d, v.rom, (11, 13), [(0, 0)], SAGUAO, pasta, "saguao", matrix=matriz(v.rom, SAGUAO), max_steps=200, golpe=0)
     walk(d, ["DOWN"]); walk(d, ["DOWN"]); d.wait(240)
     advance(d, 8); d.wait(90)
     # a pe ate a frente da estacao (27,18: o Hoc saiu com FLAG_HT_VOLTARA_DONE) e entra
     celulas = [(bx, by) for bx in range(7, 9) for by in range(1, 3)]
     npcs = {L.gba("Voltara", *p) for p in ((12, 20), (40, 20), (20, 26), (32, 40), (50, 37))}
-    goto(d, v.rom, L.gba("Voltara", 27, 18), celulas, VOLTARA, pasta, "voltara", avoid=npcs, max_steps=200)
+    goto(d, v.rom, L.gba("Voltara", 27, 18), celulas, VOLTARA, pasta, "voltara", avoid=npcs, max_steps=200, golpe=0)
     perto = d.where()
     walk(d, ["UP"]); d.wait(240)
     dentro = d.where()
     v.foto(f"{pasta}/estacao_dentro.png")
     # ate a frente do atendente (7,4)
     goto(d, v.rom, (7, 4), [(0, 0)], ESTACAO, pasta, "estacao", matrix=matriz(v.rom, ESTACAO),
-         avoid={(7, 3), (2, 7), (2, 5), (12, 4)}, max_steps=120)
+         avoid={(7, 3), (2, 7), (2, 5), (12, 4)}, max_steps=120, golpe=0)
     d.press("UP", 4, 20)
     balcao = d.where()
     ferralia = viagem(d, ["A"], foto=lambda: v.foto(f"{pasta}/pergunta_ferralia.png"))
@@ -110,7 +112,7 @@ def sessao(v, pasta):
     v.foto(f"{pasta}/chegada_voltara.png")
     # sai da estacao e anda em Voltara
     goto(d, v.rom, (7, 10), [(0, 0)], ESTACAO, pasta, "estacao2", matrix=matriz(v.rom, ESTACAO),
-         avoid={(7, 3), (2, 7), (2, 5), (12, 4)}, max_steps=120)
+         avoid={(7, 3), (2, 7), (2, 5), (12, 4)}, max_steps=120, golpe=0)
     walk(d, ["DOWN"]); walk(d, ["DOWN"]); d.wait(240)
     advance(d, 4); d.wait(60)
     fora = d.where()
@@ -145,5 +147,7 @@ def main(rom, estado, pasta, so_sessao=False):
 
 
 if __name__ == "__main__":
+    if "FAKETIME" not in os.environ and shutil.which("faketime"):
+        os.execvp("faketime", ["faketime", "-f", "@2026-11-25 13:00:00", sys.executable] + sys.argv)
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
     sys.exit(0 if main(*a[:3], so_sessao="--sessao" in sys.argv) else 1)

@@ -6,7 +6,7 @@ batalha, o time do adversario e lido na memoria (especie e nivel); capturas da f
 de depois (o nome sai na tela "Hiker Jared would like to battle!").
 Uso: qa_jared.py ROM ESTADO_DO_QUARTO PASTA
 """
-import os, struct, sys
+import os, shutil, struct, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from qa_visual import Visita
 from qa_cap1 import walk, advance
@@ -77,4 +77,6 @@ def main(rom, estado, pasta):
 
 
 if __name__ == "__main__":
+    if "FAKETIME" not in os.environ and shutil.which("faketime"):
+        os.execvp("faketime", ["faketime", "-f", "@2026-11-25 13:00:00", sys.executable] + sys.argv)
     sys.exit(0 if main(*sys.argv[1:4]) else 1)

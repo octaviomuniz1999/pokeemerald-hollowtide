@@ -13,6 +13,8 @@ Conversao (23/11/2026):
 - Pesca: Old Rod do GBA (70/30) nas 5 vagas do DS (60/30/5/4/1) -> 0,1,0,0,0 = 70/30 exato; Super Rod (40/40/15/4/1)
   igual nos dois; Good Rod (60/20/20) nao cabe nas vagas do DS (40/40/15/4/1) -> 0,1,2,0,0 = 45/40/15.
 - Taxas (rateWalk, rateSurf, varas) copiadas do GBA; varas sem tabela ficam 0.
+- Radio, enxames e peixe da noite ficam SPECIES_NONE: o GBA nao os tem. O HeartGold copiaria o campo vazio para a vaga (luta
+  contra um Pokemon sem nome); o 0797-selvagens-sem-troca.patch desliga as cinco trocas no codigo.
 Uso: convert_encounters.py HG_ENGINE [LIGACOES.json PATCH_DE_SAIDA]  (os dois opcionais servem as provas)
 """
 import json, os, re, subprocess, sys, tempfile
