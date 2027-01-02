@@ -22,12 +22,15 @@ from collections import Counter
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import ndspy.code, ndspy.lz10, ndspy.narc, ndspy.rom
+from matrix import Matrix
 
 W, H = 47, 20                      # casas do desenho que o jogo copia para a tela
 OV, RAM = 101, 0x021E7740
 TAB_LUGARES, N_LUGARES = 0xFC32, 100
 TAB_VOAR, N_VOAR = 0x10274, 27
 HDR = 0x020F6BE0                   # map headers no arm9 (24 bytes)
+CEL_W, CEL_H, CEL_N = 9, 17, 153   # celulas da matriz principal que o mapa cobre (casa 2x+4, z+2)
+TAB_ROSTO = 0x021FB300             # fim do overlay 101: CEL_N casas (x, y) do rosto
 INI_MAPA = ((0x021E7A08, 5), (0x021EDA18, 4))        # (inicio do trecho, registrador do app)
 TXT_BANCO, TXT_PRIMEIRA = 273, 10
 
@@ -673,17 +676,53 @@ def _mapas(hg):
 
 
 def codigo_inicio(reg):
-    """Troca a leitura da posicao do jogador no inicio do mapa (registradores iguais) por uma que converte x = 2x+4:
-    ldr r0,[app,#16]; ldr r0,[r0,#32]; r3 = app+0x108; copia os campos; b fim; nops (84 bytes)."""
+    """Troca a leitura da posicao do jogador no inicio do mapa (registradores iguais; 84 bytes) por uma que le a casa do
+    rosto na tabela de casas_rosto (no fim do overlay):
+        r0 = args; r1 = celula cz*9+cx (fora da matriz: 0); r1 = TAB_ROSTO[r1] (x | y<<8);
+        r3 = app+0x108; [r3+4] = args[16]; [r3+6] = args[7]; [r3] = [r3+8] = x; [r3+2] = [r3+10] = y; b fim; nops."""
     ldr = 0x6900 | reg << 3                                              # ldr r0, [reg, #16]
-    ins = [ldr, 0x6A00, 0x2321, 0x00DB, 0x1800 | 3 << 6 | reg << 3 | 3,  # r3 = reg + 0x108
-           0x8A01, 0x8099, 0x79C1, 0x80D9,                               # [+0x10c] = args[16]; [+0x10e] = args[7]
-           0x3022, 0x7801, 0x0049, 0x3104, 0x8019, 0x8119,               # x = 2*args[34] + 4
-           0x7841, 0x3102, 0x8059, 0x8159]                               # y = args[35] + 2
-    fim = 42
-    ins.append(0xE000 | (fim - (len(ins) + 2)))                          # b fim
-    ins += [0x46C0] * (fim - len(ins))
+    ins = [ldr, 0x6A00, 0x3022, 0x7841, 0x2309, 0x4359, 0x7800, 0x1809,  # r1 = cz*9 + cx
+           0x2900 | CEL_N, 0xD300, 0x2100, 0x0049,
+           0x480A, 0x5A41,                                               # r1 = TAB_ROSTO[r1]
+           0x2321, 0x00DB, 0x1800 | 3 << 6 | reg << 3 | 3,               # r3 = reg + 0x108
+           ldr, 0x6A00, 0x8A00, 0x8098,                                  # [+0x10c] = args[16]
+           ldr, 0x6A00, 0x79C0, 0x80D8,                                  # [+0x10e] = args[7]
+           0x0608, 0x0E00, 0x8018, 0x8118,                               # x
+           0x0A08, 0x8058, 0x8158]                                       # y
+    assert len(ins) == 32
+    ins += [0xE008, 0x46C0]                                              # b fim; alinhamento
+    ins += [TAB_ROSTO & 0xFFFF, TAB_ROSTO >> 16]                         # literal (+68)
+    ins += [0x46C0] * (42 - len(ins))
     return struct.pack("<%dH" % len(ins), *ins)
+
+
+def casas_rosto(rom, lugares):
+    """Onde o rosto do jogador aparece, por celula da matriz principal (9x17): a casa 2x+4, z+2 quando ela esta dentro de
+    um lugar com o nome do mapa da celula; senao a casa desse nome mais proxima (distancia ao centro da celula, que
+    ocupa 2x1 casas). Mapa sem lugar com nome fica na casa 2x+4, z+2."""
+    m = Matrix(ndspy.narc.NARC(rom.getFileByName("a/0/4/1")).files[0])
+    sec = secoes(rom)
+    casas = {}
+    for e in lugares:
+        h, x, y, la = struct.unpack_from("<HBBB", e)
+        casas.setdefault(sec(h), set()).update((x + i, y + j) for i in range(la & 15) for j in range(la >> 4))
+    tab = []
+    for cz in range(CEL_H):
+        for cx in range(CEL_W):
+            casa = (2 * cx + 4, cz + 2)
+            alvo = casas.get(sec(m.headers[cz * m.w + cx]))
+            if alvo and casa not in alvo:
+                casa = min(alvo, key=lambda q: ((q[0] - casa[0] - .5) ** 2 + (q[1] - casa[1]) ** 2,
+                                                abs(q[0] - casa[0]), q[1], q[0]))
+            tab.append(casa)
+    return tab
+
+
+def secoes(rom):
+    """header -> nome (map section) lido dos map headers do arm9."""
+    a9 = rom.loadArm9()
+    sec = next(s for s in a9.sections if s.ramAddress <= HDR < s.ramAddress + len(s.data))
+    return lambda h: sec.data[HDR - sec.ramAddress + 24 * h + 18]
 
 
 def aplica_overlay(rom, lugares, voar):
@@ -696,6 +735,8 @@ def aplica_overlay(rom, lugares, voar):
         o = end - RAM
         assert struct.unpack_from("<H", d, o)[0] == (0x6900 | reg << 3) and d[o + 4] == 0x22, "inicio do mapa mudou"
         d[o:o + 84] = codigo_inicio(reg)
+    assert len(d) == TAB_ROSTO - RAM and ov.bssSize == 0, "overlay 101 mudou de tamanho"
+    tab = casas_rosto(rom, lugares)
     for i in range(N_LUGARES):
         e = lugares[i] if i < len(lugares) else struct.pack("<HBBBBBB8x", 0xFFFF, 0, 0, 0, 0, 9, 0)
         d[TAB_LUGARES + 16 * i:TAB_LUGARES + 16 * i + 16] = e
@@ -712,7 +753,10 @@ def aplica_overlay(rom, lugares, voar):
         else:                                          # cidade de Johto/Kanto: fora do desenho, sem icone nem cinza
             struct.pack_into("<BBBBBBBBB", d, o + 5, 255, 62, 0, 0, 0, 0, 0, 0, 0)
     assert usados == set(voar), f"cidades sem entrada na tabela de Voar: {set(voar) - usados}"
+    # a tabela do rosto entra no fim do overlay: nenhum outro overlay comeca ali e o 101 nao tem bss
+    d += b"".join(struct.pack("<BB", x, y) for x, y in tab)
     ov.data = bytes(d)
+    ov.ramSize = len(d)
     rom.files[ov.fileID] = ov.save(compress=False)
     rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
 

@@ -1746,3 +1746,8 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
   21h, com a pesca das duas varas em três mapas. Hora fixa também em sete testes que usavam o relógio da máquina.
 - **Estação de Voltara:** o defeito era do teste (a luta com o recruta do saguão começava depois da espera, e o time das provas,
   preso num golpe pela Choice Band, perdia). O jogo não mudou.
+
+## 02/01/2027 — Rosto do jogador no mapa (retoque aprovado pelo diretor)
+- No Voar, no Pokégear e na área da Pokédex, o rosto cai sempre na casa desenhada mais próxima do lugar onde o jogador está, com o nome
+  desse lugar. _Por quê:_ nas beiras de Horizon, Breezeport e Voltara ele caía na grama ou na rota ao lado. O desenho não mudou.
+- As falas da avaliação da Pokédex dizem "Lunia Pokédex".

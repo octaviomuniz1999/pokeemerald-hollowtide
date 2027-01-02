@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Teste do mapa de Lunia na tela de Voar / Pokegear (mapa_voo.py), na ROM de conteudo + provas/visual.
 
-1. Voar de cada um dos pontos de partida (rua de Dawnmere, Passway, Pillarton, Route 12, ilha da Liga): o mapa abre
-   com o rosto e o cursor na casa do jogador (x = 2*celula+4, y = celula+2); B fecha e volta ao campo.
+1. Voar de cada um dos pontos de partida (rua de Dawnmere, Passway, Pillarton, Route 12, ilha da Liga, o leste e o sul
+   de Horizon): o mapa abre com o rosto e o cursor na casa do jogador (tabela de mapa_voo.casas_rosto); B fecha e volta.
 2. Passar o cursor por todos os lugares da tabela (captura de cada um).
 3. Voar para os 10 destinos pelo mapa (cursor + A), conferindo o lugar de chegada contra a tabela de spawns.
 4. Dentro de casa e no Centro o Voar nao abre.
 O Pokegear (que o jogo nao entrega) foi testado a parte, com a flag e o cartao postos so no teste.
-0. Os nomes caem so sobre o que esta desenhado.\nUso: qa_mapa_voo.py ROM ESTADO_DO_QUARTO PASTA [--so partidas|lugares|voos|dentro]
+0. Os nomes caem so sobre o que esta desenhado; e o rosto, em todo tile andavel de Lunia, cai numa casa com o nome do
+   lugar (a 2x+4, z+2 quando ela ja tem o nome; senao a mais proxima), no mapa de Voar/Pokegear e na area da Pokedex.\nUso: qa_mapa_voo.py ROM ESTADO_DO_QUARTO PASTA [--so partidas|lugares|voos|dentro]
 """
 import json, os, struct, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -24,14 +25,62 @@ NOMES = {"MAP_T20": ("Dawnmere", 1), "MAP_T21": ("Harvestvale", 2), "MAP_T26": (
          "MAP_T07": ("Horizon", 19), "MAP_T09": ("Tidemouth", 21), "MAP_T11": ("Voltara", 23), "MAP_T10": ("Liga", 22)}
 
 
-def casa(x, z):
-    return (2 * (x // 32) + 4, z // 32 + 2)
+TAB_ROSTO, CEL_W, CEL_N = 0x021FB300, 9, 153              # mapa_voo: casa do rosto por celula, no fim do overlay 101
+
+
+def rosto_em_lugar(rom_path):
+    """Varre todos os tiles andaveis de Lunia e le, na ROM pronta, a casa do rosto. Devolve (ok, {celula: casa})."""
+    import ndspy.narc, ndspy.rom
+    import mapa_voo as M
+    import mapa_dex as D
+    from land_data import Land
+    from matrix import Matrix
+    rom = ndspy.rom.NintendoDSRom.fromFile(rom_path)
+    ovs = rom.loadArm9Overlays()
+    d, dex = ovs[M.OV].data, ovs[D.OV].data
+    tab = d[TAB_ROSTO - M.RAM:]
+    assert len(tab) == 2 * CEL_N, "overlay 101 sem a tabela do rosto"
+    m = Matrix(ndspy.narc.NARC(rom.getFileByName("a/0/4/1")).files[0])
+    lands = ndspy.narc.NARC(rom.getFileByName("a/0/6/5")).files
+    sec = M.secoes(rom)
+    nomes = {}
+    for i in range(M.N_LUGARES):
+        h, x, y, la = struct.unpack_from("<HBBB", d, M.TAB_LUGARES + 16 * i)
+        if h != 0xFFFF:
+            nomes.setdefault(sec(h), set()).update((x + a, y + b) for a in range(la & 15) for b in range(la >> 4))
+    casas, tiles, mudadas, erros = {}, 0, 0, []
+    for cz in range(CEL_N // CEL_W):
+        for cx in range(CEL_W):
+            i = cz * CEL_W + cx
+            casa_ = casas[cx, cz] = (tab[2 * i], tab[2 * i + 1])
+            h, land = m.headers[cz * m.w + cx], m.land[cz * m.w + cx]
+            andaveis = sum(1 for q in Land(lands[land]).perms if not q & 0x8000) if land < len(lands) else 0
+            if not andaveis:
+                continue
+            tiles += andaveis
+            alvo = nomes.get(sec(h), set())
+            antiga = (2 * cx + 4, cz + 2)
+            mudadas += casa_ != antiga
+            perto = lambda q: (q[0] - antiga[0] - .5) ** 2 + (q[1] - antiga[1]) ** 2
+            if casa_ not in alvo or (antiga in alvo and casa_ != antiga) or \
+                    (antiga not in alvo and perto(casa_) > min(map(perto, alvo))):
+                erros.append((cx, cz, h, casa_))
+    igual = bytes(dex[D.ROSTO_TAB - D.RAM:D.ROSTO_TAB - D.RAM + len(tab)]) == bytes(tab)
+    codigo = bytes(dex[D.ROSTO - D.RAM:D.ROSTO - D.RAM + len(D.ROSTO_COD)]) == D.ROSTO_COD and \
+        all(bytes(dex[e - D.RAM:e - D.RAM + len(n) // 2]) == bytes.fromhex(n) for e, _, n in D.CODIGO)
+    fora = [c for c in casas if c[0] >= CEL_W]
+    ok = not erros and not fora and igual and codigo and tiles > 0
+    print(f"rosto x nomes: {tiles} tiles andaveis, {mudadas} celulas com o rosto trazido para o lugar; "
+          f"sem nome certo {erros or 'nenhum'}; tabela da Pokedex {'igual' if igual else 'DIFERENTE'}, "
+          f"codigo {'ok' if codigo else 'FALHOU'}")
+    return ok, casas
 
 
 def escolhe(d, mapa, x, z):
     """No mapa de Voar aberto em (x,z), leva o cursor da casa do jogador ao bloco da cidade (mapa_voo.json) e aperta A."""
     c = next(c for c in CFG["cidades"] if c["mapa"] == mapa)
-    de = casa(x, z)
+    i = TAB_ROSTO + 2 * (z // 32 * CEL_W + x // 32)
+    de = (d.emu.memory.unsigned.read_byte(i), d.emu.memory.unsigned.read_byte(i + 1))
     para = (min(max(de[0], c["x"]), c["x"] + c["l"] - 1), min(max(de[1], c["y"]), c["y"] + c["a"] - 1))
     for tecla, n in (("RIGHT", para[0] - de[0]), ("LEFT", de[0] - para[0]), ("DOWN", para[1] - de[1]), ("UP", de[1] - para[1])):
         for _ in range(n):
@@ -41,7 +90,7 @@ def escolhe(d, mapa, x, z):
 
 
 # fim do trecho de mapa_voo.codigo_inicio (antes do "b"): r3 aponta para a casa do jogador no mapa aberto
-ABRIU = tuple(a + 38 for a in (0x021E7A08, 0x021EDA18))
+ABRIU = tuple(a + 0x40 for a in (0x021E7A08, 0x021EDA18))
 
 
 def lugares_no_desenho(rom_path):
@@ -132,8 +181,13 @@ def main(rom, estado, pasta, so=None):
     os.makedirs(pasta, exist_ok=True)
     t = Teste(rom, estado, pasta)
     d = t.d
-    saida = (L.D(25, 18), casa(*L.D(25, 18)))
     ok_total = lugares_no_desenho(rom)
+    ok, casas = rosto_em_lugar(rom)
+    ok_total &= ok
+
+    def casa(x, z):
+        return casas[x // 32, z // 32]
+    saida = (L.D(25, 18), casa(*L.D(25, 18)))
     abertos = []
 
     def abriu(addr, size):
@@ -145,7 +199,8 @@ def main(rom, estado, pasta, so=None):
 
     if so in (None, "partidas"):
         pontos = {"dawnmere": L.D(25, 18), "passway": L.gba("Passway", 18, 16), "pillarton": L.gba("Pillarton", 28, 22),
-                  "route12": L.gba("Route12", 20, 15), "liga": L.gba("Liga", 18, 6)}
+                  "route12": L.gba("Route12", 20, 15), "liga": L.gba("Liga", 18, 6),
+                  "horizon_leste": (231, 297), "horizon_sul": (188, 324)}
         for nome, (x, z) in pontos.items():
             w = t.ir(x, z)
             t.foto(f"partida_{nome}_campo")

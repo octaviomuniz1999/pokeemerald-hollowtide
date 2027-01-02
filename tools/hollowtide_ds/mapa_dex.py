@@ -12,7 +12,8 @@ Nada vai para o git alem das regras: desenho e tabelas sao montados a partir da 
   - overlay 18: tabela id -> map header (fora e cavernas) e a ordem da lista de nomes; o rosto do jogador usa
     x = 2 * celula + 4 (como no mapa); sem troca Johto/Kanto (so ha uma regiao): um rotulo so, mesmo com a Dex nacional;
   - overlay 18: sem as formas de destaque fixas por header do HeartGold (a forma e sempre a da tabela);
-  - banco de texto 802: "JOHTO"/"KANTO" viram o rotulo.
+  - banco de texto 802: "JOHTO"/"KANTO" viram o rotulo; nos bancos da avaliacao, "Johto Pokedex" vira "Lunia Pokedex".
+    A capa ("JOHTO POKeDEX", a/0/6/8 membro 7) continua: o HeartGold nao tem a letra U nessa fonte (so o NATIONAL).
 Os nomes da lista sao os mapsec dos headers: mapas com o mesmo nome viram uma area so; uma caverna so aparece a parte
 quando a especie nao esta do lado de fora com o mesmo nome.
 Uso: mapa_dex.py apply ROM.nds HG_ENGINE mapa_voo.json mapa_dex.json     (grava na propria ROM)
@@ -28,10 +29,13 @@ OV, RAM = 18, 0x021E5900
 TAB_FORA, TAB_CAVERNA, TAB_ORDEM = 0x021F9954, 0x021F98D8, 0x021F99E0
 N_FORA, N_CAVERNA, N_ORDEM = 70, 26, 142
 TXT_BANCO, TXT_REGIOES = 802, (65, 66)
+# avaliacao da Pokedex: (banco, quantos "Johto Pokedex"); o 271 e o menu, o 503 o diploma, o 666 as falas da nota
+TXT_AVALIACAO = ((271, 1), (503, 1), (666, 6))
 TAM_ENC = 196
 # overlay 18: (endereco, bytes originais, bytes novos)
 CODIGO = (
-    (0x021F4104, "172a02d3163a1004020c", "52000432c046c046c046"),   # rosto: x = 2x + 4 (sem a pagina de Kanto)
+    # rosto (sem a pagina de Kanto): bl rosto, que le a casa na mesma tabela do mapa de Voar (mapa_voo.casas_rosto)
+    (0x021F4104, "172a02d3163a1004020c", "00f00cf9c046c046c046"),
     # a tela de AREA se monta como antes da Dex nacional (um rotulo so, sem SELECT); a lista da Dex nao muda
     (0x021E756E, "55d0", "c046"),
     (0x021E77BA, "14d1", "c046"),
@@ -46,8 +50,16 @@ CODIGO = (
     (0x021F41D8, "04d1", "04e0"),
     (0x021F41EC, "0ad1", "0ae0"),
     (0x021F420C, "04d1", "04e0"),
-    (0x021F4318, "f4f7fefb", "0020c046"),
+    (0x021F4318, "f4f7fefb7c28", "00202870f8bd"),                    # destaque sem forma especial: sai da funcao aqui
 )
+# no lugar do codigo morto acima (0x21F4320): r2 = cx, r3 = cz -> r2 = x da casa, r3 = y - 2
+#   movs r0,#9; muls r0,r3; adds r0,r2; cmp r0,#153; bcc +0; movs r0,#0; lsls r0,#1; ldr r1,=TAB; ldrh r0,[r1,r0]
+#   lsls r2,r0,#24; lsrs r2,#24; lsrs r3,r0,#8; subs r3,#2; bx lr; .word TAB
+ROSTO = 0x021F4320
+ORDEM_USADA = 64                     # entradas de TAB_ORDEM para os headers; o resto guarda a tabela do rosto
+ROSTO_TAB = TAB_ORDEM + 4 * ORDEM_USADA
+ROSTO_COD = (struct.pack("<14H", 0x2009, 0x4358, 0x1880, 0x2800 | M.CEL_N, 0xD300, 0x2000, 0x0040, 0x4903, 0x5A08,
+                         0x0602, 0x0E12, 0x0A03, 0x3B02, 0x4770) + struct.pack("<I", ROSTO_TAB))
 NF, SURF, PEDRA, VARA1, VARA2, VARA3 = range(6)
 
 
@@ -213,8 +225,13 @@ def aplica_tabelas(rom, fora, cavernas, ordem_mapas):
     velha = list(struct.unpack_from("<%dI" % N_ORDEM, d, TAB_ORDEM - RAM))
     todos = [f[1][0] for f in fora] + [c[1] for c in cavernas]
     primeiros = sorted(todos, key=lambda h: ordem_mapas.get(h, 999))
-    nova = (primeiros + [h for h in velha if h not in primeiros])[:N_ORDEM]
-    struct.pack_into("<%dI" % N_ORDEM, d, TAB_ORDEM - RAM, *nova)
+    nova = (primeiros + [h for h in velha if h not in primeiros])[:ORDEM_USADA]
+    assert len(primeiros) <= ORDEM_USADA and 2 * M.CEL_N <= 4 * (N_ORDEM - ORDEM_USADA)
+    struct.pack_into("<%dI" % ORDEM_USADA, d, TAB_ORDEM - RAM, *nova)
+    d[ROSTO - RAM:ROSTO - RAM + len(ROSTO_COD)] = ROSTO_COD
+    o101 = ovs[M.OV].data[M.TAB_ROSTO - M.RAM:]
+    assert len(o101) == 2 * M.CEL_N, "mapa_voo (tabela do rosto) nao foi aplicado antes"
+    d[ROSTO_TAB - RAM:ROSTO_TAB - RAM + len(o101)] = o101
     ov.data = bytes(d)
     rom.files[ov.fileID] = ov.save(compress=False)
     rom.arm9OverlayTable = ndspy.code.saveOverlayTable(ovs)
@@ -343,22 +360,37 @@ def desenho(tela, cfg_voo):
 
 
 def textos(rom_path, rom, hg, rotulo):
+    """Rotulo da tela de Area (banco 802) e o nome da Pokedex regional na avaliacao (menus e falas)."""
     aqui = os.path.dirname(os.path.abspath(__file__))
     with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([sys.executable, os.path.join(aqui, "msg_dump.py"), hg, rom_path, tmp], check=True,
                        capture_output=True)
-        t = os.path.join(tmp, f"{TXT_BANCO}.txt")
-        msgs = open(t, encoding="utf-8", newline="").read().split("\r\n")
-        assert [msgs[i] for i in TXT_REGIOES] == ["JOHTO", "KANTO"], "banco 802 inesperado"
-        for i in TXT_REGIOES:
-            msgs[i] = rotulo
-        open(t, "w", encoding="utf-8", newline="").write("\r\n".join(msgs))
-        key = dict(l.strip().split(",") for l in open(os.path.join(tmp, "keys.csv")))[str(TXT_BANCO)]
-        out = os.path.join(tmp, "m.bin")
-        subprocess.run([os.path.join(hg, "tools", "msgenc"), "-e", "-k", key, "-c", os.path.join(hg, "charmap.txt"),
-                        t, out], check=True, capture_output=True)
+        chaves = dict(l.strip().split(",") for l in open(os.path.join(tmp, "keys.csv")))
         narc = ndspy.narc.NARC(rom.getFileByName("a/0/2/7"))
-        narc.files[TXT_BANCO] = open(out, "rb").read()
+
+        def troca(banco, muda):
+            t = os.path.join(tmp, f"{banco}.txt")
+            msgs = open(t, encoding="utf-8", newline="").read().split("\r\n")
+            muda(msgs)
+            open(t, "w", encoding="utf-8", newline="").write("\r\n".join(msgs))
+            out = os.path.join(tmp, f"{banco}.bin")
+            subprocess.run([os.path.join(hg, "tools", "msgenc"), "-e", "-k", chaves[str(banco)], "-c",
+                            os.path.join(hg, "charmap.txt"), t, out], check=True, capture_output=True)
+            narc.files[banco] = open(out, "rb").read()
+
+        def area(msgs):
+            assert [msgs[i] for i in TXT_REGIOES] == ["JOHTO", "KANTO"], "banco 802 inesperado"
+            for i in TXT_REGIOES:
+                msgs[i] = rotulo
+        troca(TXT_BANCO, area)
+        for banco, n in TXT_AVALIACAO:
+            def avaliacao(msgs, n=n, banco=banco):
+                feitas = 0
+                for i, m in enumerate(msgs):
+                    msgs[i], k = re.subn(r"Johto( |\\n|\\f|\\r)(?=Pok)", rotulo.capitalize() + r"\1", m)
+                    feitas += k
+                assert feitas == n, f"banco {banco}: {feitas} 'Johto Pokedex', esperado {n}"
+            troca(banco, avaliacao)
         rom.setFileByName("a/0/2/7", narc.save())
 
 
