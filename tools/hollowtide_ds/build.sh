@@ -114,4 +114,10 @@ MAPA_VOO=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/mapa_voo.json" ] && MAPA_VOO+=("$d/mapa_voo.json"); done
 [ ${#MAPA_VOO[@]} -gt 1 ] && { echo "mapa_voo.json em mais de uma pasta"; exit 1; }
 [ ${#MAPA_VOO[@]} -gt 0 ] && python3 "$HERE/mapa_voo.py" apply test.nds "$HG" "${MAPA_VOO[0]}"
+# tela de Area da Pokedex em Lunia (overlay 18, a/0/6/8, a/1/3/3): mapa_dex.json, com o mapa_voo.json. Depois do mapa_voo:
+# le os encontros ja montados
+MAPA_DEX=()
+for d in "${PATCH_DIRS[@]}"; do [ -e "$d/mapa_dex.json" ] && MAPA_DEX+=("$d/mapa_dex.json"); done
+[ ${#MAPA_DEX[@]} -gt 1 ] && { echo "mapa_dex.json em mais de uma pasta"; exit 1; }
+[ ${#MAPA_DEX[@]} -gt 0 ] && python3 "$HERE/mapa_dex.py" apply test.nds "$HG" "${MAPA_VOO[0]}" "${MAPA_DEX[0]}"
 echo "ok: $HG/test.nds"

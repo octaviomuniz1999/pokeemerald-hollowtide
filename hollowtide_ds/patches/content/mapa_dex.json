@@ -1,0 +1,39 @@
+{
+ "_por_que": "01/01/2027 (diretor: 'pode'): tela de Area da Pokedex em Lunia; ver tools/hollowtide_ds/mapa_dex.py",
+ "rotulo": "LUNIA",
+ "ignorar": {
+  "MAP_D36R0101": "sala herdada do HeartGold (Ilex Forest, encontros originais); a porta da casa de passagem na Route 4 (17,492) esta fechada em todos os lados, nao se entra andando; nao e area de Lunia"
+ },
+ "ordem": [
+  "MAP_R29",
+  "MAP_R30",
+  "MAP_R39",
+  "MAP_R34",
+  "MAP_R06",
+  "MAP_R11",
+  "MAP_R25",
+  "MAP_R09",
+  "MAP_R07",
+  "MAP_R10",
+  "MAP_W19",
+  "MAP_W21",
+  "MAP_R12",
+  "MAP_R24",
+  "MAP_T26",
+  "MAP_T25",
+  "MAP_T04",
+  "MAP_T09",
+  "MAP_T11",
+  "MAP_T31",
+  "MAP_R28",
+  "MAP_D41R0105"
+ ],
+ "trecho": {
+  "MAP_R10": [
+   15,
+   3,
+   3,
+   1
+  ]
+ }
+}

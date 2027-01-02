@@ -1718,7 +1718,16 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - Blocos de cidade como no HeartGold: o vermelho enche as casas da cidade, a borda de 2 px dá a volta inteira e a estrada para nela;
   a Poké Ball de cidade visitada soma-se ao bloco, como no oficial. Passway encosta em Tidemouth e leva a mesma borda entre as duas.
 - A enseada da Liga abre para a borda oeste do quadro.
+- Estradas paralelas não se encostam: Horizon virou um bloco 3x2 (cobre as casas 14 a 16), e as saídas leste e sul têm grama
+  entre si. Exceção: Route 12 sobre Route 4, a sudoeste de Tradepost, fica colada, porque as duas linhas são onde o jogador anda
+  (afastar poria o rosto dele na grama ou pareceria ligação).
+- Na tela de Área da Pokédex o destaque vem sempre da tabela (o HeartGold fixava formas por header; a Route 9 saía vertical).
 - Terreno limpo (revisão pedida pelo testador): grama de um tom, mar só com peças que se encaixam como no desenho oficial, serras como
   montanha sobre a grama. Casas montadas (montanha sobre grama, blocos verdes, contorno sobre o terreno) usam só pedaços oficiais.
   `qa_emendas.py` mede as bordas contra o desenho de Johto.
 - Nomes e descrições são os das placas do jogo. Route 1, Route 2 e Storm Mountain não têm lema em placa e ficam sem descrição.
+
+## 01/01/2027 — Tela de ÁREA da Pokédex em Lunia (diretor: "pode")
+- Fundo de Lunia com o traçado do mapa de Voar e só peças da própria tela; um rótulo só (LUNIA), sem troca de região, também com a Dex
+  nacional. Áreas geradas dos encontros do jogo (capim, surf, pedra e varas, por período); "Area Unknown" só para quem não aparece na
+  natureza. Gerador `tools/hollowtide_ds/mapa_dex.py`, teste `qa_mapa_dex.py`.

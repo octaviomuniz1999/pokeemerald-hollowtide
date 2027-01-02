@@ -69,7 +69,7 @@
    "mapa": "MAP_T07",
    "x": 14,
    "y": 10,
-   "l": 2,
+   "l": 3,
    "a": 2,
    "voar": true,
    "texto": "Where the sky rests\non the water."
@@ -255,10 +255,6 @@
      [
       16,
       11
-     ],
-     [
-      15,
-      11
      ]
     ]
    ]
@@ -285,7 +281,7 @@
    "caminhos": [
     [
      [
-      15,
+      16,
       10
      ],
      [
