@@ -1751,3 +1751,15 @@ O diretor pediu: "Decida por mim". As três pendências ficaram assim.
 - No Voar, no Pokégear e na área da Pokédex, o rosto cai sempre na casa desenhada mais próxima do lugar onde o jogador está, com o nome
   desse lugar. _Por quê:_ nas beiras de Horizon, Breezeport e Voltara ele caía na grama ou na rota ao lado. O desenho não mudou.
 - As falas da avaliação da Pokédex dizem "Lunia Pokédex".
+
+## 02/01/2027 — Capa da Pokédex e rostos do Trainer Card (diretor: "Pode sim")
+- A capa regional da Pokédex diz "LUNIA POKéDEX" (`capa.py`): letras recortadas das imagens "JOHTO" e "NATIONAL" da própria ROM; o U,
+  que essa fonte não tem, é montado com as hastes do H e a curva do O. "NATIONAL POKéDEX" não muda. Essa imagem só existe na capa.
+- As oito casas do cartão mostram os líderes de Lunia na ordem das insígnias, que é a do jogo (`cartao.json`, `cartao.py`): Nevard=Bugsy,
+  Jay=Fantina, Vessel=Byron, Tchum=Brock, Jade=Sabrina, Chelsia=Whitney, Hoc=Lt. Surge, Nami=Misty. Insígnias, verso e parte de Kanto
+  não mudam. Nenhum gráfico no repositório: tudo sai das ROMs no build.
+- Rostos do HeartGold: sem retoque, com a paleta deles. Fantina e Byron: ROM do Platinum, mesmo tamanho e moldura, sem redesenho; o fundo e
+  a moldura são os do cartão do HeartGold, o contorno fica preto, pele e branco quase iguais viram os tons do cartão, e cabelo, olhos e
+  roupa mantêm as cores do Platinum (dois bancos livres da paleta). Sem a ROM do Platinum o build avisa e põe Morty (Jay) e Jasmine
+  (Vessel), escolha provisória da implementação.
+- **Teste:** `qa_capa_cartao.py` (ROM `visual`): as duas capas e o cartão com 0, 1, 4 e 8 insígnias, virar e fechar.

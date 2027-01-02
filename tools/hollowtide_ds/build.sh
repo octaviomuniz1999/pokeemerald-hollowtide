@@ -120,4 +120,12 @@ MAPA_DEX=()
 for d in "${PATCH_DIRS[@]}"; do [ -e "$d/mapa_dex.json" ] && MAPA_DEX+=("$d/mapa_dex.json"); done
 [ ${#MAPA_DEX[@]} -gt 1 ] && { echo "mapa_dex.json em mais de uma pasta"; exit 1; }
 [ ${#MAPA_DEX[@]} -gt 0 ] && python3 "$HERE/mapa_dex.py" apply test.nds "$HG" "${MAPA_VOO[0]}" "${MAPA_DEX[0]}"
+# capa da Pokedex "LUNIA POKeDEX" (a/0/6/8, capa.py), com o mapa_dex; depois dele, que regrava o mesmo NARC
+[ ${#MAPA_DEX[@]} -gt 0 ] && python3 "$HERE/capa.py" apply test.nds
+# rostos dos lideres de Lunia no Trainer Card (a/0/4/9): cartao.json (uma pasta so). Fantina e Byron vem da ROM do
+# Platinum, achada como a das musicas; sem ela, as reservas do HeartGold, com aviso
+CARTAO=()
+for d in "${PATCH_DIRS[@]}"; do [ -e "$d/cartao.json" ] && CARTAO+=("$d/cartao.json"); done
+[ ${#CARTAO[@]} -gt 1 ] && { echo "cartao.json em mais de uma pasta"; exit 1; }
+[ ${#CARTAO[@]} -gt 0 ] && python3 "$HERE/cartao.py" apply test.nds "${CARTAO[0]}" --rom-hg "$ROM"
 echo "ok: $HG/test.nds"

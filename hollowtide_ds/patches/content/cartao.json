@@ -1,0 +1,13 @@
+{
+ "_por_que": "02/01 (diretor: 'Pode sim'): os oito rostos do Trainer Card sao os dos lideres de Lunia, na ordem das insignias (ZEPHYR a RISING = Nevard a Nami). Rostos do HeartGold: as pecas e a paleta deles na pagina de Kanto/Johto, sem retoque. Fantina e Byron: ROM do Platinum, no build; sem ela, 'reserva' (rosto do HeartGold ainda sem uso no cartao).",
+ "casas": [
+  {"lider": "Nevard", "rosto": "bugsy"},
+  {"lider": "Jay", "rosto": "fantina", "platinum": {"quadro": [40, 48], "linha": 4}, "reserva": "morty"},
+  {"lider": "Vessel", "rosto": "byron", "platinum": {"quadro": [80, 48], "linha": 6}, "reserva": "jasmine"},
+  {"lider": "Tchum", "rosto": "brock"},
+  {"lider": "Jade", "rosto": "sabrina"},
+  {"lider": "Chelsia", "rosto": "whitney"},
+  {"lider": "Hoc", "rosto": "surge"},
+  {"lider": "Nami", "rosto": "misty"}
+ ]
+}

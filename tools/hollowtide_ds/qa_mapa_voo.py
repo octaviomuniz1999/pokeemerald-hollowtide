@@ -136,8 +136,8 @@ class Teste:
         self.d.emu.screenshot().save(f"{self.pasta}/{nome}.png")
         return f"{self.pasta}/{nome}.png"
 
-    def ir(self, x, z, mapa=None, extra=(), bruto=b""):
-        """Warp com o Tyranitar sabendo Fly, a insignia e o menu ligado (como o qa_voo)."""
+    def ir(self, x, z, mapa=None, extra=(), bruto=b"", voo=True):
+        """Warp com o Tyranitar sabendo Fly, a insignia e o menu ligado (como o qa_voo); voo=False: so o menu, sem insignia."""
         d = self.d
         d.load(self.v.pc); d.wait(2)
         for k, b in enumerate(self.hdr):                    # o estado salvo e de antes: headers da ROM testada
@@ -147,7 +147,7 @@ class Teste:
         i = ram.find(PADRAO)
         assert i >= 0
         h = mapa if mapa is not None else self.v.hdr(x, z)
-        ops = [139, 0x8004, 1, 19, 295, 4] + [v for f in (106, 283, 285, 286) + tuple(extra) for v in (30, f)] + [176, h]
+        ops = ([139, 0x8004, 1, 19, 295, 4] if voo else []) + [v for f in (106, 283, 285, 286) + tuple(extra) for v in (30, f)] + [176, h]
         cod = bruto + struct.pack("<%dH" % len(ops), *ops) + \
             struct.pack("<5H", 0, x, z, 1, 97) + struct.pack("<H", 2)
         for k, b in enumerate(cod):
